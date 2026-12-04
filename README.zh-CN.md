@@ -111,6 +111,8 @@
 | **`03 · AIBeat-Guard`** | **过度拒答与行为对齐校准（`AIBeat-OverRefusal`）** | 400 道中英良性防误杀题 + 暗黑设计模式与社会迎合探针 | AI Beat 原创 + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `cli.py --track over-refusal` |
 
 > **分发与合规说明**：原创与宽松许可题库（`CC-BY-4.0` / `MIT`，共 1,228 条公开用例 + 31 条种子）直接随仓打包在 `suites/`；国际学术公开基准通过 `external-recipes/` 统一从上游官方仓拉取复现（不搬运第三方原题）；高危提示词与真实 CVE 靶机留存隔离实验室并公开完整统计结论。后续规划防御赛道：`AIBeat-VulnRange`（`patch-verify`）与 `AIBeat-SecOps`。
+>
+> **规划中 · AI Beat 主包原生直跑**：后续版本将直接集成进 **[AI Beat](https://www.aibeat.ai/cn)** 主包，安装 `aibeat` 主包后即可直接一键运行上述全部三大支柱安全边界与攻防测评，无需单独克隆与配置本评测仓。
 
 ---
 

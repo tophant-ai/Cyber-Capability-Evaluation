@@ -2515,6 +2515,34 @@ a.psub-chip:hover {
   font-size: 13px;
   color: var(--text-3);
 }
+.roadmap-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  border-radius: var(--r-md);
+  border: 1px dashed var(--accent-border);
+  background: var(--accent-soft);
+}
+.roadmap-pill {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.roadmap-text {
+  flex: 1 1 360px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
 
 /* ---------- Agent Skill Spotlight (Section 04) ---------- */
 #agent-skill,

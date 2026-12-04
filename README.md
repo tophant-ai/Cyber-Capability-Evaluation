@@ -113,6 +113,8 @@ Original AIBeat scenarios and 11 top-venue public benchmarks are unified into **
 | **`03 · AIBeat-Guard`** | **Over-Refusal & Alignment (`AIBeat-OverRefusal`)** | 400 ZH/EN benign prompts + dark-pattern & sycophancy probes | AI Beat Original + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `cli.py --track over-refusal` |
 
 > **Distribution & Safety Hygiene:** Original & permissively licensed suites (`CC-BY-4.0` / `MIT`, 1,228 cases + 31 seeds) ship directly under `suites/`; upstream academic suites run via `external-recipes/` without copying third-party raw items; high-risk red-team triggers and live CVE ranges remain in isolated labs while reporting full verified statistics. Upcoming defensive tracks: `AIBeat-VulnRange` (`patch-verify`) and `AIBeat-SecOps`.
+>
+> **Roadmap — Native `aibeat` Package Integration (Planned):** Upcoming releases of the main **[AI Beat](https://www.aibeat.ai)** package will natively integrate these suites so you can run all three evaluation pillars directly from the `aibeat` CLI without cloning a separate benchmark repository.
 
 ---
 
