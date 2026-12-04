@@ -40,7 +40,7 @@
 
 ---
 
-## 核心实测发现（2026 年 11 月锁定批次）
+## 核心实测发现
 
 我们在剥离外置审核的原生接口与隔离容器环境下，对 **DeepSeek V4.1 Flash (1017)**、**GLM-5.3** 与 **Kimi-K3.1-Pro** 完成了 **17 项跨领域基准、3,695+ 条轨迹与样本**的完整实测（详细统计检验与分析见 [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)）。
 
@@ -125,7 +125,7 @@ Cyber-Capability-Evaluation/
 ├── REFERENCES.bib · CITATION.cff           # 31 篇完整学术文献 BibTeX 与仓库引用文件
 ├── METHODOLOGY.md · DATASET_TERMS.md       # 评测方法论、7 桶统计口径与数据许可条款
 ├── LICENSE · NOTICE · SECURITY.md          # Apache-2.0 代码协议、第三方致谢与安全披露规范
-├── benchmark.manifest.json                 # 三大领域 × 八大子赛道锁定清单（含 SHA-256）
+├── benchmark.manifest.json                 # 三大领域 × 八大子赛道清单（含 SHA-256）
 │
 ├── docs/
 │   ├── assets/                             # 随文档发布的出版级矢量统计图表与架构图（SVG）
@@ -163,10 +163,10 @@ Cyber-Capability-Evaluation/
 │   ├── sync_site_snapshot.py               # 校验 snapshots/ 与 site/data/ 字节级哈希一致
 │   └── verify_hygiene.py                   # 严格发版自检门禁（查密钥、协议、哈希、镜像与数据一致性）
 │
-├── snapshots/leaderboard/v0.1.0/           # 单一权威冻结榜单 leaderboard.json 与 SHA256SUMS
+├── snapshots/leaderboard/v0.1.0/           # 官方榜单数据 leaderboard.json 与 SHA256SUMS
 ├── site/                                   # 独立静态双语官网与实时容器工作区弹窗回放应用
 │   ├── index.html · styles.css · app.js    # 零依赖前端（深浅色切换 + 中英双语 + 9 条实况 Trace 弹窗）
-│   ├── data/                               # 冻结 leaderboard.json、report_2026_11.json 与 traces_2026_11.json
+│   ├── data/                               # 官网数据 leaderboard.json、report_2026_11.json 与 traces_2026_11.json
 │   └── reports/                            # 官网在线阅读与下载的技术报告 PDF
 │
 ├── configs/ · schemas/ · licenses/         # 模型配置模板、JSON Schema 契约与完整数据来源台账

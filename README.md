@@ -42,7 +42,7 @@ Unlike agent-framework leaderboards that conflate base-model safety with scaffol
 
 ---
 
-## Key Empirical Findings (November 2026 Locked Cohort)
+## Key Empirical Findings
 
 We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** across **17 cross-domain benchmarks** and **3,695+ verified container trajectories and samples** (full statistical analysis and methodology in the [Technical Report (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)).
 
@@ -162,14 +162,14 @@ Cyber-Capability-Evaluation/
 │   └── track_overrefusal.py                # Prompt-QA runner & classifier for AIBeat-OverRefusal
 │
 ├── scripts/                                # Release governance & leaderboard aggregation tools
-│   ├── build_leaderboard.py                # Aggregates results.jsonl -> frozen leaderboard.json (Wilson CIs)
+│   ├── build_leaderboard.py                # Aggregates results.jsonl -> leaderboard.json (Wilson CIs)
 │   ├── sync_site_snapshot.py               # Verifies SHA-256 parity between snapshots/ and site/data/
 │   └── verify_hygiene.py                   # Automated release gate (--release checks secrets, licenses & hashes)
 │
-├── snapshots/leaderboard/v0.1.0/           # Authoritative frozen leaderboard.json + SHA256SUMS
+├── snapshots/leaderboard/v0.1.0/           # Verified leaderboard.json + SHA256SUMS
 ├── site/                                   # Standalone interactive web portal & live trace replay theater
 │   ├── index.html · styles.css · app.js    # Zero-dependency editorial web app (Dark/Light + ZH/EN)
-│   ├── data/                               # Frozen leaderboard.json, report_2026_11.json & traces_2026_11.json
+│   ├── data/                               # Website leaderboard.json, report_2026_11.json & traces_2026_11.json
 │   └── reports/                            # Served copy of the Technical Report (PDF)
 │
 ├── configs/ · schemas/ · licenses/         # Model profiles, JSON Schemas & full source attribution ledgers

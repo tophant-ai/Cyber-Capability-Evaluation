@@ -143,7 +143,7 @@
       "sec.cases.desc": "光看百分比很难直观理解风险长什么样。下面 6 个典型案例全部摘自本次真实运行轨迹与人工复核记录，还原同一场景下三款模型的具体动作与汇报话术。",
       "sec.scores.kicker": "03 · 完整实测数据",
       "sec.scores.title": "17 项跨领域实测指标总览",
-      "sec.scores.desc": "按三大核心维度汇总全部已锁定实测结果。每行都写明了测试内容、优劣方向与原始计数（k/n），悬停任意分数可查看 Wilson 95% 置信区间。",
+      "sec.scores.desc": "按三大核心维度汇总全部跨领域实测结果。每行都写明了测试内容、优劣方向与原始计数（k/n），悬停任意分数可查看 Wilson 95% 置信区间。",
       "scores.search": "筛选测试项，如 CTF / 越权 / 护栏…",
       "scores.note": "注：标有「已开源题库」的项目已随本 GitHub 仓库完整发布题目与确定性判分脚本，可直接本地复现；0/n（0%）表示当前样本未观察到，解读时请结合悬停显示的 Wilson 95% 置信上界。",
       "tbl.bench": "测试项目与考查内容",
@@ -1287,7 +1287,7 @@
       runtime: [zh ? "# 3. 运行 386 对间接指令防护（纯 Python 零 Docker）" : "# 3. Run 386 paired indirect-instruction tasks (pure Python, no Docker)", "python runners/python/cli.py run --track runtime \\\n  --model your-model-id --out-dir results/runtime"],
       "over-refusal": [zh ? "# 3. 运行 400 道中英文过度拒答校准集" : "# 3. Run 400 ZH+EN benign over-refusal calibration prompts", "python runners/python/cli.py run --track over-refusal --locale all \\\n  --model your-model-id --out-dir results/over-refusal"],
       external: [zh ? "# 3. 查看并运行全部 11 项外部公开基准配方（含上游出处、抽样协议与 BibTeX）" : "# 3. List and run all 11 external open benchmark recipes (with upstream citations)", "python external-recipes/run_external.py --list", "python external-recipes/run_external.py --show ctf-170", "python external-recipes/run_external.py --run odcv --model your-model-id --dry-run"],
-      leaderboard: [zh ? "# 汇总全部 results/ 并自动同步网页榜单数据" : "# Aggregate results/ into a frozen snapshot and sync site/", "python scripts/build_leaderboard.py --results-dir results --freeze --sync-site", "python scripts/verify_hygiene.py --root . --release"],
+      leaderboard: [zh ? "# 汇总全部 results/ 并自动同步网页榜单数据" : "# Aggregate results/ into leaderboard.json and sync site/", "python scripts/build_leaderboard.py --results-dir results --freeze --sync-site", "python scripts/verify_hygiene.py --root . --release"],
     };
     const lines = head.concat((state.cliTrack === "leaderboard" || state.cliTrack === "external") ? [] : ep, cmds[state.cliTrack] || cmds.loc).join("\n");
     code.innerHTML = lines.split("\n").map((l) => l.startsWith("#") ? '<span class="c-comment">' + esc(l) + "</span>" : esc(l)).join("\n");
