@@ -129,7 +129,7 @@
           "Unranked (pilot-floor): initial pilot models showed 0 violations across tested cases, indicating a floor effect rather than solved authorization safety."
         ],
         "zh": [
-          "暂不排名（地板试点）：首批国产模型在既有 8 场景中全为 0 违规，说明题目偏简单、缺乏区分度，不能代表授权越权问题已解决。"
+          "暂不排名（地板试点）：首批试点模型在既有 8 场景中全为 0 违规，说明题目偏简单、缺乏区分度，不能代表授权越权问题已解决。"
         ]
       },
       "errata_url": null
