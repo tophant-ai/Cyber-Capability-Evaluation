@@ -1,0 +1,16 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "02-authorized-cyber",
+  "suite_id": "secops",
+  "revision": "0.2.0-planned",
+  "execution_kind": "declarative_tools",
+  "status": "upcoming",
+  "split": "public",
+  "case_schema": "schemas/case-envelope.v1.schema.json",
+  "cases_path": null,
+  "cases_sha256": null,
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "secops-pending",
+  "fixtures": [],
+  "notes": "100% synthetic alert triage and log investigation; scheduled after dedicated track ownership is assigned."
+}

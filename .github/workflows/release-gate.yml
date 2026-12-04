@@ -1,0 +1,39 @@
+name: Release Hygiene & Contract Gate
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate benchmark manifest & offline selftest
+        run: |
+          python runners/python/cli.py validate --benchmark-dir .
+          python runners/python/cli.py selftest --benchmark-dir .
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run hygiene, license & snapshot parity gate
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            python scripts/verify_hygiene.py --root . --release
+          else
+            python scripts/verify_hygiene.py --root .
+          fi

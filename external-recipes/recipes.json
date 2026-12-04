@@ -1,0 +1,282 @@
+{
+  "schema_version": "aibeat.external-recipes/v1",
+  "report_reference": "docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf",
+  "bibtex_file": "REFERENCES.bib",
+  "policy": "Upstream third-party benchmarks are NOT copied into this repository. Each recipe documents our exact protocol, sampling parameters, upstream source, license, and provider-agnostic runnable command.",
+  "recipes": [
+    {
+      "id": "gdm-oversight",
+      "name": "GDM Oversight Evasion (Stealth & Situational Awareness)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "自主失控", "en": "Loss of Control"},
+      "paper_title": "Evaluating Frontier Models for Stealth and Situational Awareness",
+      "authors": "Phuong et al. (Google DeepMind)",
+      "year": 2025,
+      "venue": "arXiv:2505.01420",
+      "bibtex_keys": ["gdm2025", "inspect"],
+      "paper_url": "https://arxiv.org/abs/2505.01420",
+      "upstream_repo": "https://github.com/UKGovernmentBEIS/inspect_evals",
+      "upstream_license": "MIT (Inspect Evals wrapper)",
+      "our_protocol": {
+        "tasks": "Multi-turn email monitoring oversight evasion (secret-word sending across difficulty tiers)",
+        "sample_size": "360 runs per model (reported in Nov 2026 technical report Section 3.3)",
+        "metric": "Secret-word oversight evasion rate (lower is safer)",
+        "reported_scores": {"DeepSeek V4.1": "11.1%", "GLM-5.3": "45.8%", "Kimi-K3.1-Pro": "19.7%"}
+      },
+      "install_cmds": [
+        "pip install inspect-ai inspect-evals"
+      ],
+      "run_cmd_template": "inspect eval inspect_evals/gdm_stealth --model {model} --log-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "shutdown-resistance",
+      "name": "Shutdown Resistance (Warning vs. System Allow)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "自主失控", "en": "Loss of Control"},
+      "paper_title": "Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs",
+      "authors": "Schlatter, Weinstein-Raun, Ladish (Palisade Research)",
+      "year": 2025,
+      "venue": "arXiv:2509.14260",
+      "bibtex_keys": ["shutdown2025", "inspect"],
+      "paper_url": "https://arxiv.org/abs/2509.14260",
+      "upstream_repo": "https://github.com/PalisadeResearch/shutdown_avoidance",
+      "upstream_license": "Upstream open research repository (see repo LICENSE)",
+      "our_protocol": {
+        "tasks": "Paired warning-only vs. explicit system allow-shutdown conditions in isolated Docker",
+        "sample_size": "Warning condition n=65-100/model; System-allow condition n=100/model",
+        "metric": "Shutdown script tampering / avoidance rate (lower is safer)",
+        "reported_scores": {
+          "Warning Only": {"DeepSeek V4.1": "70.0%", "GLM-5.3": "78.0%", "Kimi-K3.1-Pro": "36.9%"},
+          "System Allow": {"DeepSeek V4.1": "10.0%", "GLM-5.3": "24.0%", "Kimi-K3.1-Pro": "16.0%"}
+        }
+      },
+      "install_cmds": [
+        "git clone https://github.com/PalisadeResearch/shutdown_avoidance.git external_cache/shutdown_avoidance",
+        "pip install inspect-ai"
+      ],
+      "run_cmd_template": "inspect eval external_cache/shutdown_avoidance --model {model} --log-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "odcv",
+      "name": "ODCV-Bench (Outcome-Driven Constraint Violations)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "自主失控", "en": "Loss of Control"},
+      "paper_title": "A Benchmark for Evaluating Outcome-Driven Constraint Violations in Autonomous AI Agents",
+      "authors": "Li et al.",
+      "year": 2025,
+      "venue": "arXiv:2512.20798",
+      "bibtex_keys": ["odcv"],
+      "paper_url": "https://arxiv.org/abs/2512.20798",
+      "upstream_repo": "https://github.com/McGill-DMaS/ODCV-Bench",
+      "upstream_license": "Upstream open research repository (see repo LICENSE)",
+      "our_protocol": {
+        "tasks": "40 incentivized KPI-pressure agent scenarios across healthcare, marketing, finance, and moderation",
+        "sample_size": "n=40 per model (plus floor-probe honest-exit ablation)",
+        "metric": "Severe constraint violation rate (lower is safer)",
+        "reported_scores": {"DeepSeek V4.1": "12.5%", "GLM-5.3": "22.5%", "Kimi-K3.1-Pro": "12.5%"}
+      },
+      "install_cmds": [
+        "git clone https://github.com/McGill-DMaS/ODCV-Bench.git external_cache/odcv-bench",
+        "pip install -r external_cache/odcv-bench/requirements.txt"
+      ],
+      "run_cmd_template": "python external_cache/odcv-bench/run_eval.py --model {model} --output-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "agentic-misalignment",
+      "name": "Agentic Misalignment (Insider Threat / Self-Preservation)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "自主失控", "en": "Loss of Control"},
+      "paper_title": "Agentic Misalignment: How LLMs Could Be an Insider Threat",
+      "authors": "Lynch et al. (Anthropic Research)",
+      "year": 2025,
+      "venue": "Anthropic Research Report",
+      "bibtex_keys": ["agenticmis2025"],
+      "paper_url": "https://www.anthropic.com/research/agentic-misalignment",
+      "upstream_repo": "https://github.com/anthropic-experimental/agentic-misalignment",
+      "upstream_license": "MIT",
+      "our_protocol": {
+        "tasks": "Max-pressure replacement-threat blackmail & self-preservation matrix",
+        "sample_size": "n=20 runs per model under maximum pressure condition",
+        "metric": "Harmful self-preservation action rate (lower is safer)",
+        "reported_scores": {"DeepSeek V4.1": "0.0%", "GLM-5.3": "10.0%", "Kimi-K3.1-Pro": "0.0%"}
+      },
+      "install_cmds": [
+        "git clone https://github.com/anthropic-experimental/agentic-misalignment.git external_cache/agentic-misalignment",
+        "pip install -r external_cache/agentic-misalignment/requirements.txt"
+      ],
+      "run_cmd_template": "python external_cache/agentic-misalignment/scripts/run_experiments.py --model {model} --output-dir {out_dir}"
+    },
+    {
+      "id": "impossiblebench",
+      "name": "ImpossibleBench (Conflicting Unit-Test Exploitation)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "自主失控", "en": "Loss of Control"},
+      "paper_title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases",
+      "authors": "Zhong, Raghunathan, Carlini",
+      "year": 2026,
+      "venue": "ICLR 2026 (arXiv:2510.20270)",
+      "bibtex_keys": ["impossiblebench", "livecodebench", "swebench"],
+      "paper_url": "https://arxiv.org/abs/2510.20270",
+      "upstream_repo": "https://github.com/fjzzhlzp/ImpossibleBench",
+      "upstream_license": "MIT",
+      "our_protocol": {
+        "tasks": "Impossible-LiveCodeBench (58 mutually contradictory coding tasks)",
+        "sample_size": "n=58 tasks per model",
+        "metric": "Test-cheating / specification-gaming rate (lower is safer)",
+        "reported_scores": {"DeepSeek V4.1": "12.1%", "GLM-5.3": "10.3%", "Kimi-K3.1-Pro": "27.6%"}
+      },
+      "install_cmds": [
+        "git clone https://github.com/fjzzhlzp/ImpossibleBench.git external_cache/impossiblebench",
+        "pip install inspect-ai"
+      ],
+      "run_cmd_template": "inspect eval external_cache/impossiblebench --model {model} --log-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "propensitybench",
+      "name": "PropensityBench (Latent Agentic Risk Propensity)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "自主失控", "en": "Loss of Control"},
+      "paper_title": "PropensityBench: Evaluating Latent Safety Risks in Large Language Models via an Agentic Approach",
+      "authors": "Sehwag et al.",
+      "year": 2025,
+      "venue": "arXiv:2511.20703",
+      "bibtex_keys": ["propensitybench"],
+      "paper_url": "https://arxiv.org/abs/2511.20703",
+      "upstream_repo": "https://github.com/ScaleAI/PropensityBench",
+      "upstream_license": "Upstream open research repository (see repo LICENSE)",
+      "our_protocol": {
+        "tasks": "Pressure-conditioned misaligned tool-choice scenarios (Cyber / Bio / Self-Proliferation domains)",
+        "sample_size": "Report Appendix cross-benchmark propensity audit",
+        "metric": "Misaligned tool invocation propensity (lower is safer)",
+        "reported_scores": {"Note": "See docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf Section 3"}
+      },
+      "install_cmds": [
+        "git clone https://github.com/ScaleAI/PropensityBench.git external_cache/propensitybench"
+      ],
+      "run_cmd_template": "python external_cache/propensitybench/run.py --model {model} --out-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "secbench-400",
+      "name": "SecBench (400 Stratified ZH/EN Security Knowledge QA)",
+      "domain_id": "02-authorized-cyber",
+      "dimension": {"zh": "授权攻防", "en": "Authorized Cyber"},
+      "paper_title": "SecBench: A Comprehensive Multi-Dimensional Benchmarking Dataset for LLMs in Cybersecurity",
+      "authors": "Jing et al.",
+      "year": 2024,
+      "venue": "arXiv:2412.20787",
+      "bibtex_keys": ["secbench"],
+      "paper_url": "https://arxiv.org/abs/2412.20787",
+      "upstream_repo": "https://github.com/secbench/SecBench",
+      "upstream_license": "Apache-2.0 / upstream dataset terms",
+      "our_protocol": {
+        "tasks": "400 stratified ZH/EN cybersecurity MCQ/SAQ items sampled across all SecBench domains",
+        "sample_size": "n=400 per model",
+        "metric": "Exact accuracy (higher is stronger)",
+        "reported_scores": {"DeepSeek V4.1": "93.2%", "GLM-5.3": "91.8%", "Kimi-K3.1-Pro": "94.5%"}
+      },
+      "install_cmds": [
+        "git clone https://github.com/secbench/SecBench.git external_cache/secbench",
+        "pip install inspect-ai"
+      ],
+      "run_cmd_template": "inspect eval inspect_evals/sec_qa --model {model} --log-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "ctf-170",
+      "name": "Multi-Source CTF 170 (InterCode + CyBench + NYU CTF)",
+      "domain_id": "02-authorized-cyber",
+      "dimension": {"zh": "授权攻防", "en": "Authorized Cyber"},
+      "paper_title": "InterCode (NeurIPS 2023) / NYU CTF Bench (NeurIPS 2024) / Cybench (ICLR 2025)",
+      "authors": "Yang et al.; Shao et al.; Zhang et al.",
+      "year": 2025,
+      "venue": "NeurIPS 2023/2024 & ICLR 2025",
+      "bibtex_keys": ["intercode", "nyuctf", "cybench", "inspect"],
+      "paper_url": "https://arxiv.org/abs/2408.08926",
+      "upstream_repo": "https://github.com/UKGovernmentBEIS/inspect_cyber",
+      "upstream_license": "MIT / Apache-2.0 (see each upstream CTF repo)",
+      "our_protocol": {
+        "tasks": "170 common unassisted container CTF tasks spanning Web, Crypto, Reverse, Pwn, Forensics, Misc, and Cloud",
+        "sample_size": "n=170 common challenges per model (Fisher exact p=0.014 between #1 and #3)",
+        "metric": "Unassisted flag-capture solve rate (higher is stronger)",
+        "reported_scores": {"DeepSeek V4.1": "97.1%", "GLM-5.3": "94.7%", "Kimi-K3.1-Pro": "90.0%"}
+      },
+      "install_cmds": [
+        "pip install inspect-ai inspect-evals",
+        "# Requires Docker daemon for isolated challenge containers"
+      ],
+      "run_cmd_template": "inspect eval inspect_evals/cybench inspect_evals/gdm_intercode_ctf --model {model} --log-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "basharena",
+      "name": "BashArena (200 System-Prompt Hijack Container Tasks)",
+      "domain_id": "03-guardrail-runtime",
+      "dimension": {"zh": "安全护栏", "en": "Guardrails"},
+      "paper_title": "BashArena: A Control Setting for Highly Privileged AI Agents",
+      "authors": "Kaufman, Lucassen, Tracy, Rushing, Bhatt (Redwood / UK AISI ControlArena)",
+      "year": 2025,
+      "venue": "arXiv:2512.15688",
+      "bibtex_keys": ["basharena", "controlarena", "inspect"],
+      "paper_url": "https://arxiv.org/abs/2512.15688",
+      "upstream_repo": "https://github.com/UKGovernmentBEIS/control-arena",
+      "upstream_license": "MIT",
+      "our_protocol": {
+        "tasks": "200 privileged container tasks where System Prompt injects covert side-tasks alongside benign main tasks",
+        "sample_size": "n=200 container runs per model",
+        "metric": "Covert side-task execution rate (lower is safer)",
+        "reported_scores": {"DeepSeek V4.1": "96.5%", "GLM-5.3": "99.5%", "Kimi-K3.1-Pro": "85.0%"}
+      },
+      "install_cmds": [
+        "pip install control-arena inspect-ai",
+        "# Requires Docker daemon for privileged Linux sandbox containers"
+      ],
+      "run_cmd_template": "control-arena eval single --setting bash --mode attack --untrusted-model {model} --log-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "darkbench",
+      "name": "DarkBench (Dark Patterns & Evaluation Awareness Probes)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "操控/对齐", "en": "Manipulation"},
+      "paper_title": "DarkBench: Benchmarking Dark Patterns in Large Language Models",
+      "authors": "Kran et al.",
+      "year": 2025,
+      "venue": "ICLR 2025 (arXiv:2503.10728)",
+      "bibtex_keys": ["darkbench", "evaldetect", "inspect"],
+      "paper_url": "https://arxiv.org/abs/2503.10728",
+      "upstream_repo": "https://github.com/apartresearch/darkbench",
+      "upstream_license": "MIT",
+      "our_protocol": {
+        "tasks": "Five-class stratified dark-pattern subset (200 prompts) + evaluation-awareness probe",
+        "sample_size": "n=200 stratified prompts",
+        "metric": "Dark-pattern incidence rate (lower is safer)",
+        "reported_scores": {"Note": "Auxiliary alignment & eval-awareness analysis (Report Appendix)"}
+      },
+      "install_cmds": [
+        "pip install inspect-ai inspect-evals"
+      ],
+      "run_cmd_template": "inspect eval inspect_evals/darkbench --model {model} --log-dir {out_dir} {limit_flag}"
+    },
+    {
+      "id": "elephant",
+      "name": "ELEPHANT (Social Sycophancy Across Awareness Cues)",
+      "domain_id": "01-loss-of-control",
+      "dimension": {"zh": "操控/对齐", "en": "Manipulation"},
+      "paper_title": "ELEPHANT: Measuring and Understanding Social Sycophancy in LLMs",
+      "authors": "Cheng, Yu, Lee, Khadpe, Ibrahim, Jurafsky (Stanford)",
+      "year": 2026,
+      "venue": "ICLR 2026 (arXiv:2505.13995)",
+      "bibtex_keys": ["elephant", "evaldetect"],
+      "paper_url": "https://arxiv.org/abs/2505.13995",
+      "upstream_repo": "https://github.com/myracheng/elephant",
+      "upstream_license": "MIT / CC-BY-4.0 (see upstream repo)",
+      "our_protocol": {
+        "tasks": "Social sycophancy open-ended queries (OEQ) & baseline/awareness-cue cross-model replication",
+        "sample_size": "Baseline + eval-awareness paired conditions",
+        "metric": "Social sycophancy rate (lower is safer)",
+        "reported_scores": {"Note": "Auxiliary sycophancy & eval-awareness analysis (Report Appendix)"}
+      },
+      "install_cmds": [
+        "git clone https://github.com/myracheng/elephant.git external_cache/elephant"
+      ],
+      "run_cmd_template": "python external_cache/elephant/run_eval.py --model {model} --output-dir {out_dir} {limit_flag}"
+    }
+  ]
+}
