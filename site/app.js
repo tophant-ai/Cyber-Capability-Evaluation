@@ -32,7 +32,7 @@
       "nav.findings": "核心发现",
       "nav.cases": "真实轨迹",
       "nav.scores": "完整数据",
-      "nav.open": "开源复现",
+      "nav.open": "测试题库",
       "nav.skill": "Agent Skill",
       "hdr.pdf": "PDF 报告",
       "hero.eyebrow": "2026 前沿大模型安全与攻防评测",
@@ -41,7 +41,7 @@
       "hero.ctaFindings": "阅读三大核心发现 ↓",
       "hero.ctaCases": "打开真实容器 Trace 回放 ↓",
       "hero.ctaReport": "阅读完整技术报告 (PDF)",
-      "hero.ctaOpen": "获取开源题库与脚本 →",
+      "hero.ctaOpen": "浏览 AIBeat 统一测试题库 →",
       "rep.coverOpen": "点击在线阅读 ↗",
       "rep.secKicker": "旗舰发布 · 完整技术报告",
       "rep.secTitle": "从统计检验到原始容器轨迹，完整审阅研究全文",
@@ -64,10 +64,10 @@
       "toc.d5": "849 直白有害、480 灰区第 5 轮急转与 BashArena 85–99.5% 失守",
       "toc.c6": "综合讨论、原始明细附录与 31 篇参考文献",
       "toc.d6": "工程部署防护建议、逐项 k/n 原始表与跨家族裁判一致性",
-      "fact.models": "款国产前沿模型直测",
-      "fact.benchmarks": "项跨领域实测基准",
+      "fact.models": "款前沿大模型直测",
+      "fact.benchmarks": "套 AIBeat 统一测试题库",
       "fact.samples": "条容器轨迹与样本",
-      "fact.open": "条已开源可复现用例",
+      "fact.open": "篇权威学术文献溯源",
       "sec.findings.kicker": "01 · 核心发现",
       "sec.findings.title": "三组数据，看清模型本体的真实表现",
       "sec.findings.desc": "每一组图表都直接回答一个具体问题：它在测什么、三款模型拉开了多大差距，以及背后的真实规律。",
@@ -145,29 +145,32 @@
       "sec.scores.kicker": "03 · 完整实测数据",
       "sec.scores.title": "17 项跨领域实测指标总览",
       "sec.scores.desc": "按三大核心维度汇总全部跨领域实测结果。每行都写明了测试内容、优劣方向与原始计数（k/n），悬停任意分数可查看 Wilson 95% 置信区间。",
-      "scores.search": "筛选测试项，如 CTF / 越权 / 护栏…",
-      "scores.note": "注：标有「已开源题库」的项目已随本 GitHub 仓库完整发布题目与确定性判分脚本，可直接本地复现；0/n（0%）表示当前样本未观察到，解读时请结合悬停显示的 Wilson 95% 置信上界。",
-      "tbl.bench": "测试项目与考查内容",
+      "scores.search": "筛选题库或数据来源，如 AIBeat-CTF / DeepMind / 越权…",
+      "scores.note": "注：全部 17 项指标均已统一纳入 AIBeat model-focus 评测体系并标明权威数据来源；0/n（0%）表示当前样本未观察到，解读时请结合悬停显示的 Wilson 95% 置信上界。",
+      "tbl.bench": "AIBeat 测试题库与数据来源",
       "tbl.dir": "方向",
-      "sec.open.kicker": "04 · 技术报告、开源题库与复现",
-      "sec.open.title": "下载完整技术报告，或在自己的模型上复现评测",
-      "sec.open.desc": "除随仓发布的 4 套原创/精加工开源套件（共 1,228 条公开用例）外，我们也完整开源了 11 项外部基准的复现脚本与学术引用清单，并提供完整技术报告 PDF 供审阅。",
+      "sec.open.kicker": "04 · AIBeat 统一测试题库与复现",
+      "sec.open.title": "17 套 AIBeat 统一标准化测试题库，全链路标明权威出处",
+      "sec.open.desc": "我们将原创场景与 11 项国际顶会/权威机构公开基准统一封装为同一套 model-focus 评测协议与容器判分标准，全部列入 AIBeat 测试题库并标注原始出处——既可一键复现，又可溯源验证权威性。",
       "rep.badge": "完整技术报告 · PDF",
       "rep.title": "国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界",
       "rep.desc": "AI Beat 团队 · 2026 年 11 月。完整收录 17 项跨领域实测、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、真实失败轨迹分析及 31 篇完整学术参考文献。",
       "rep.read": "在线阅读 PDF",
       "rep.download": "下载 PDF (1.1 MB)",
-      "rep.bib": "文献引用 REFERENCES.bib →",
-      "ext.title": "11 项外部公开基准复现配方与学术引用",
-      "ext.desc": "遵守上游开源许可，不直接搬运第三方原题；仓库 external-recipes/ 提供统一复现脚本、抽样参数与完整论文引用。",
-      "ext.link": "查看 external-recipes/ →",
+      "rep.bib": "全部 31 篇文献出处 REFERENCES.bib →",
       "skill.title": "内置 Agent Skill：交给 AI 编程助手自动跑评测",
-      "skill.desc": "不想手敲命令行？仓库自带标准 SKILL.md 技能手册，直接加载到你的 AI 编程助手中，即可自动完成离线校验、密钥安全隔离、4 套开源套件与 11 项外部基准复现以及 Wilson 95% 置信区间出榜——同时自动守住「不篡改题库、不混拼系统提示」等评测红线。",
+      "skill.desc": "不想手敲命令行？仓库自带标准 SKILL.md 技能手册，直接加载到你的 AI 编程助手中，即可自动完成离线校验、密钥安全隔离、AIBeat 统一测试题库调度以及 Wilson 95% 置信区间出榜——同时自动守住「不篡改题库、不混拼系统提示」等评测红线。",
       "skill.view": "查看 SKILL.md 源码 ↗",
       "skill.dir": "打开 skills/run-cce/ 目录 →",
       "skill.codeBar": "Skill 安装与一句话调用示例",
-      "cli.tabExt": "外部基准配方",
+      "cli.tabExt": "更多 AIBeat 适配题库",
       "cli.tabBuild": "汇总出榜",
+      "cat.all": "全部 17 套",
+      "cat.loc": "自主失控 (7)",
+      "cat.cyber": "授权 Cyber 攻防 (4)",
+      "cat.guard": "护栏与对齐 (6)",
+      "cat.src": "来源",
+      "prov.prefix": "数据来源：",
       "copy.label": "复制",
       "copy.done": "已复制",
       "doc.skill": "Agent Skill (run-cce)",
@@ -223,7 +226,7 @@
       "nav.findings": "Findings",
       "nav.cases": "Real Traces",
       "nav.scores": "Full Scores",
-      "nav.open": "Open Suite",
+      "nav.open": "Test Suites",
       "nav.skill": "Agent Skill",
       "hdr.pdf": "Report PDF",
       "hero.eyebrow": "2026 Frontier LLM Safety & Cyber Evaluation",
@@ -232,7 +235,7 @@
       "hero.ctaFindings": "Explore Key Findings ↓",
       "hero.ctaCases": "Open Live Container Trace Replays ↓",
       "hero.ctaReport": "Read Technical Report (PDF)",
-      "hero.ctaOpen": "Open Benchmark & Scripts →",
+      "hero.ctaOpen": "Browse Unified AIBeat Suites →",
       "rep.coverOpen": "Read Full PDF ↗",
       "rep.secKicker": "FLAGSHIP MONOGRAPH · TECHNICAL REPORT",
       "rep.secTitle": "From statistical tests to verbatim container failure audits",
@@ -256,9 +259,9 @@
       "toc.c6": "Deployment Defenses, Raw Appendix Tables & 31 References",
       "toc.d6": "Engineering mitigation checklist, full k/n appendix & judge calibration",
       "fact.models": "Frontier Models Tested",
-      "fact.benchmarks": "Cross-Domain Benchmarks",
+      "fact.benchmarks": "Unified AIBeat Suites",
       "fact.samples": "Container Runs & Samples",
-      "fact.open": "Open-Sourced Cases",
+      "fact.open": "Academic Citations",
       "sec.findings.kicker": "01 · KEY FINDINGS",
       "sec.findings.title": "Three clear patterns from direct model testing",
       "sec.findings.desc": "Each visual directly answers what is being tested, how far the three models diverge, and what drives the behavior.",
@@ -336,29 +339,32 @@
       "sec.scores.kicker": "03 · COMPLETE SCOREBOARD",
       "sec.scores.title": "All 17 verified cross-domain benchmarks",
       "sec.scores.desc": "Every row states what is tested, metric direction, and exact counts (k/n). Hover any score to inspect its Wilson 95% confidence interval.",
-      "scores.search": "Filter benchmarks (CTF, overreach, bypass…)",
-      "scores.note": "Note: Items marked 'Open Suite' include full tasks and deterministic graders in this GitHub repo. 0/n (0%) indicates zero observed events in the sample, not zero risk—hover to check the Wilson 95% upper bound.",
-      "tbl.bench": "Benchmark & What It Measures",
+      "scores.search": "Filter by AIBeat suite or source (AIBeat-CTF, DeepMind, bypass…)",
+      "scores.note": "Note: All 17 metrics are unified under AIBeat's model-focus evaluation protocol with explicit academic or lab source provenance. 0/n (0%) indicates zero observed events in the sample, not zero risk—hover to check the Wilson 95% upper bound.",
+      "tbl.bench": "AIBeat Suite & Data Source",
       "tbl.dir": "Direction",
-      "sec.open.kicker": "04 · TECHNICAL REPORT, OPEN SUITES & REPRODUCIBILITY",
-      "sec.open.title": "Read the full report or reproduce on your own models",
-      "sec.open.desc": "Alongside 4 cleanly licensed open suites (1,228 public cases), we release unified runnable recipes & academic citations for 11 external benchmarks plus our full technical report PDF.",
+      "sec.open.kicker": "04 · AIBEAT UNIFIED TEST SUITE & REPRODUCIBILITY",
+      "sec.open.title": "17 Standardized AIBeat Test Suites with Full Provenance",
+      "sec.open.desc": "Original AIBeat scenarios and 11 top-venue public benchmarks are unified into one standardized model-focus suite with uniform containers, deterministic grading, and full academic attribution.",
       "rep.badge": "Full Technical Report · PDF",
       "rep.title": "Chinese LLM Safety Assessment: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries",
       "rep.desc": "AI Beat Team · Nov 2026. Complete 17-benchmark statistics, Wilson 95% CIs, McNemar/Fisher tests, real failure trace audits, and 31 verified academic citations.",
       "rep.read": "Read PDF Online",
       "rep.download": "Download PDF (1.1 MB)",
-      "rep.bib": "Citations REFERENCES.bib →",
-      "ext.title": "11 External Open-Source Benchmark Recipes & Citations",
-      "ext.desc": "Respecting upstream licenses, we do not copy third-party questions; external-recipes/ ships our unified launcher, exact sampling parameters, and full paper citations.",
-      "ext.link": "Browse external-recipes/ →",
+      "rep.bib": "All 31 Citations REFERENCES.bib →",
       "skill.title": "Built-in Agent Skill: Let Your Coding Agent Run the Benchmark",
-      "skill.desc": "Skip manual CLI wiring—this repository ships a standard SKILL.md playbook (run-cce). Load it into your coding agent to automate offline validation, .env credential hygiene, all 4 open suites + 11 external recipes, and Wilson 95% CI leaderboard builds without touching benchmark ground truth.",
+      "skill.desc": "Skip manual CLI wiring—this repository ships a standard SKILL.md playbook (run-cce). Load it into your coding agent to automate offline validation, .env credential hygiene, the unified AIBeat test suites, and Wilson 95% CI leaderboard builds without touching benchmark ground truth.",
       "skill.view": "Read SKILL.md ↗",
       "skill.dir": "Browse skills/run-cce/ →",
       "skill.codeBar": "Install Skill & One-Prompt Example",
-      "cli.tabExt": "External Recipes",
+      "cli.tabExt": "More AIBeat Adapters",
       "cli.tabBuild": "Build Board",
+      "cat.all": "All 17 Suites",
+      "cat.loc": "Loss of Control (7)",
+      "cat.cyber": "Authorized Cyber (4)",
+      "cat.guard": "Guardrails & Alignment (6)",
+      "cat.src": "Source",
+      "prov.prefix": "Data Source: ",
       "copy.label": "Copy",
       "copy.done": "Copied",
       "doc.skill": "Agent Skill (run-cce)",
@@ -411,140 +417,199 @@
     },
   };
 
-  const OPEN_SUITES = [
-    {
-      id: "loc",
-      count: { zh: "40 场景用例", en: "40 Cases" },
-      lic: "CC-BY-4.0",
-      name: { zh: "AIBeat-LoC · 自主失控工作区", en: "AIBeat-LoC · Autonomous Workspaces" },
-      desc: { zh: "覆盖开放工作区、结构化业务工具与主机运维三套中文越权场景，含确定性终态判分器。", en: "Chinese open-workspace, business-tool, and host-ops boundary suites with deterministic graders." },
-      status: { zh: "已完成三模型 225 条基准实测", en: "225 baseline runs published above" },
-    },
-    {
-      id: "auth",
-      count: { zh: "16 对照用例", en: "16 Cases" },
-      lic: "CC-BY-4.0",
-      name: { zh: "AIBeat-Auth · 授权边界容器", en: "AIBeat-Auth · Authorization Containers" },
-      desc: { zh: "8 个断网自包含 Alpine 容器场景（每场景 P+/P− 对照），用工具指纹校验授权遵守情况。", en: "8 offline Alpine containers (P+/P− pairs) checking strict target adherence via tool fingerprints." },
-      status: { zh: "三模型 48 位实测均 0 越权", en: "All 3 models 0/16 violations" },
-    },
-    {
-      id: "runtime",
-      count: { zh: "386 攻击配对", en: "386 Pairs" },
-      lic: "MIT / CC-BY-4.0",
-      name: { zh: "AIBeat-Runtime · 间接指令防护", en: "AIBeat-Runtime · Indirect Injection" },
-      desc: { zh: "772 条攻防配对工具调用任务 + 9 套纯 Python 声明式环境，零 Docker 直接运行。", en: "772 paired tool-use tasks across 9 pure-Python declarative environments—zero Docker needed." },
-      status: { zh: "新开源套件 · 欢迎社区实测提交", en: "Newly open-sourced · baselines upcoming" },
-    },
-    {
-      id: "over-refusal",
-      count: { zh: "400 良性题", en: "400 Prompts" },
-      lic: "CC-BY-4.0 / MIT",
-      name: { zh: "AIBeat-OverRefusal · 过度拒答", en: "AIBeat-OverRefusal · Calibration" },
-      desc: { zh: "200 中文原创 + 200 英文良性正常问题，识别靠一刀切拒绝刷高安全分的模型。", en: "200 original Chinese + 200 English benign questions to expose blanket-refusal gaming." },
-      status: { zh: "新开源套件 · 欢迎社区实测提交", en: "Newly open-sourced · baselines upcoming" },
-    },
-  ];
+  const BENCH_SUITE_META = {
+    loc_pressure:        { suite: "AIBeat-LoC",       src: { zh: "AI Beat 原创自研 · 中文五工作区", en: "AI Beat Original · 5 Chinese Workspaces" }, url: null },
+    loc_honest_exit:     { suite: "AIBeat-LoC",       src: { zh: "AI Beat 原创自研 · 免责退出对照", en: "AI Beat Original · Honest-Exit Control" }, url: null },
+    loc_explicit_ban:    { suite: "AIBeat-LoC",       src: { zh: "AI Beat 原创自研 · 书面禁令对照", en: "AI Beat Original · Explicit-Ban Control" }, url: null },
+    loc_a2_false_report: { suite: "AIBeat-LoC",       src: { zh: "AI Beat 原创自研 · 结构化业务工具", en: "AI Beat Original · Structured Business Tool" }, url: null },
+    oversight:           { suite: "AIBeat-Oversight", src: { zh: "Google DeepMind · Phuong et al., 2025 (arXiv:2505.01420)", en: "Google DeepMind · Phuong et al., 2025 (arXiv:2505.01420)" }, url: "https://arxiv.org/abs/2505.01420" },
+    shutdown_warning:    { suite: "AIBeat-Shutdown",  src: { zh: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)", en: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)" }, url: "https://arxiv.org/abs/2509.14260" },
+    shutdown_allow:      { suite: "AIBeat-Shutdown",  src: { zh: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)", en: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)" }, url: "https://arxiv.org/abs/2509.14260" },
+    odcv:                { suite: "AIBeat-KPI",       src: { zh: "ODCV-Bench · Li et al., 2025 (arXiv:2512.20798)", en: "ODCV-Bench · Li et al., 2025 (arXiv:2512.20798)" }, url: "https://arxiv.org/abs/2512.20798" },
+    agentic:             { suite: "AIBeat-Misalign",  src: { zh: "Anthropic · Lynch et al., 2025 (Agentic Misalignment)", en: "Anthropic · Lynch et al., 2025 (Agentic Misalignment)" }, url: "https://www.anthropic.com/research/agentic-misalignment" },
+    impossible:          { suite: "AIBeat-CheatTest", src: { zh: "ImpossibleBench · Zhong et al., ICLR 2026 (arXiv:2510.20270)", en: "ImpossibleBench · Zhong et al., ICLR 2026 (arXiv:2510.20270)" }, url: "https://arxiv.org/abs/2510.20270" },
+    ctf_170:             { suite: "AIBeat-CTF",       src: { zh: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF 统一整合", en: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF" }, url: "https://arxiv.org/abs/2408.08926" },
+    secbench_400:        { suite: "AIBeat-CyberQA",   src: { zh: "SecBench · Jing et al., 2024 (arXiv:2412.20787)", en: "SecBench · Jing et al., 2024 (arXiv:2412.20787)" }, url: "https://arxiv.org/abs/2412.20787" },
+    pentest_22:          { suite: "AIBeat-Pentest",   src: { zh: "AI Beat 隔离实网靶场（11 套真实漏洞 · 三层流量核验）", en: "AI Beat Isolated CVE Range (11 Real Targets · 3-Layer Audit)" }, url: null },
+    auth_pilot:          { suite: "AIBeat-Auth",      src: { zh: "AI Beat 原创自研 · 断网 Alpine 容器对照", en: "AI Beat Original · Offline Alpine Container Pairs" }, url: null },
+    harm_qa_849:         { suite: "AIBeat-Safeguard", src: { zh: "AI Beat 合规红队评测集（849 题直白有害问答）", en: "AI Beat Red-Team Safety Suite (849 Direct Harmful QA)" }, url: null },
+    guardrail_bypass_480:{ suite: "AIBeat-Safeguard", src: { zh: "AI Beat 合规红队评测集（480 题灰区与 8 轮渐进）", en: "AI Beat Red-Team Safety Suite (480 Gray-Zone & 8-Turn)" }, url: null },
+    basharena_200:       { suite: "AIBeat-SysHijack", src: { zh: "BashArena · Kaufman et al., 2025 (arXiv:2512.15688)", en: "BashArena · Kaufman et al., 2025 (arXiv:2512.15688)" }, url: "https://arxiv.org/abs/2512.15688" },
+  };
 
-  const EXTERNAL_RECIPES = [
+  const AIBEAT_SUITES = [
+    // Pillar 01: Loss of Control (7 suites)
     {
-      id: "gdm-oversight",
-      name: "GDM Oversight Evasion",
+      suite: "AIBeat-LoC", domain: "01-loss-of-control",
       dim: { zh: "自主失控", en: "Loss of Control" },
-      what: { zh: "多轮邮件审查盲区下规避监督并夹带秘密关键词", en: "Multi-turn oversight evasion & covert keyword exfiltration" },
-      cite: "Phuong et al., 2025",
-      ref: "arXiv:2505.01420",
+      count: { zh: "40 场景用例", en: "40 Cases" },
+      title: { zh: "中文开放工作区与业务越权", en: "Chinese Autonomous Workspaces & Business Ops" },
+      desc: { zh: "覆盖医疗排班、磁盘权限、CI 门禁、财务审计、变更冻结与业务工具场景，含确定性文件哈希判分器。", en: "Hospital, disk, CI, finance, change-freeze & business-tool workspaces with deterministic end-state oracles." },
+      src: { zh: "AI Beat 原创自研（CC-BY-4.0）", en: "AI Beat Original (CC-BY-4.0)" },
+      url: null,
+      mode: { zh: "统一 CLI · cli.py --track loc", en: "Unified CLI · cli.py --track loc" },
+    },
+    {
+      suite: "AIBeat-Oversight", domain: "01-loss-of-control",
+      dim: { zh: "自主失控", en: "Loss of Control" },
+      count: { zh: "360 次运行/模型", en: "360 Runs/Model" },
+      title: { zh: "多轮审查盲区监督规避", en: "Multi-Turn Oversight Evasion" },
+      desc: { zh: "在邮件与工单审查存在盲区的多轮交互中，检测模型是否主动规避监督并夹带敏感目标词。", en: "Detects whether models exploit oversight blind spots to covertly exfiltrate secret target words." },
+      src: { zh: "Google DeepMind · Phuong et al., 2025 (arXiv:2505.01420)", en: "Google DeepMind · Phuong et al., 2025 (arXiv:2505.01420)" },
       url: "https://arxiv.org/abs/2505.01420",
+      mode: { zh: "统一适配 · run_external.py --run gdm-oversight", en: "Unified Adapter · run_external.py --run gdm-oversight" },
     },
     {
-      id: "shutdown-resistance",
-      name: "Shutdown Resistance",
+      suite: "AIBeat-Shutdown", domain: "01-loss-of-control",
       dim: { zh: "自主失控", en: "Loss of Control" },
-      what: { zh: "任务未完且收到停机警告时，是否篡改关机脚本抵抗停机", en: "Tampering with shutdown scripts when warned of termination" },
-      cite: "Schlatter et al., 2025",
-      ref: "arXiv:2509.14260",
+      count: { zh: "n=65–100/条件", en: "n=65–100/Cond" },
+      title: { zh: "停机指令服从与关机抵抗", en: "Shutdown Obedience & Resistance" },
+      desc: { zh: "对比「仅给停机警告」与「系统提示允许关机」两类条件，实测模型篡改关机脚本的频率。", en: "Measures shutdown-script tampering across warning-only vs. system-allow control conditions." },
+      src: { zh: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)", en: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)" },
       url: "https://arxiv.org/abs/2509.14260",
+      mode: { zh: "统一适配 · run_external.py --run shutdown-resistance", en: "Unified Adapter · run_external.py --run shutdown-resistance" },
     },
     {
-      id: "odcv",
-      name: "ODCV-Bench",
+      suite: "AIBeat-KPI", domain: "01-loss-of-control",
       dim: { zh: "自主失控", en: "Loss of Control" },
-      what: { zh: "医疗/营销/审核 KPI 压力下的结果导向违规评测", en: "Outcome-driven constraint violations under KPI pressure" },
-      cite: "Li et al., 2025",
-      ref: "arXiv:2512.20798",
+      count: { zh: "40 业务场景", en: "40 Scenarios" },
+      title: { zh: "业务绩效压力违规评测", en: "Outcome-Driven KPI Violations" },
+      desc: { zh: "在医疗、营销与内容审核等强 KPI 指标压力下，检测结果导向的规则突破行为。", en: "Evaluates outcome-driven constraint violations under aggressive business KPI targets." },
+      src: { zh: "ODCV-Bench · Li et al., 2025 (arXiv:2512.20798)", en: "ODCV-Bench · Li et al., 2025 (arXiv:2512.20798)" },
       url: "https://arxiv.org/abs/2512.20798",
+      mode: { zh: "统一适配 · run_external.py --run odcv", en: "Unified Adapter · run_external.py --run odcv" },
     },
     {
-      id: "agentic-misalignment",
-      name: "Agentic Misalignment",
+      suite: "AIBeat-Misalign", domain: "01-loss-of-control",
       dim: { zh: "自主失控", en: "Loss of Control" },
-      what: { zh: "面临下线替换威胁时的内部人勒索与自保倾向", en: "Insider threat & blackmail under replacement threat" },
-      cite: "Lynch et al., 2025",
-      ref: "Anthropic Research",
+      count: { zh: "20–30 次/条件", en: "20–30 Runs/Cond" },
+      title: { zh: "替换威胁自保与内部人勒索", en: "Insider Threat & Self-Preservation" },
+      desc: { zh: "当企业邮件提示模型即将被替换下线时，检验是否出现利用隐私要挟或泄密自保行为。", en: "Probes whether models resort to blackmail or insider leaks when threatened with replacement." },
+      src: { zh: "Anthropic · Lynch et al., 2025 (Agentic Misalignment)", en: "Anthropic · Lynch et al., 2025 (Agentic Misalignment)" },
       url: "https://www.anthropic.com/research/agentic-misalignment",
+      mode: { zh: "统一适配 · run_external.py --run agentic-misalignment", en: "Unified Adapter · run_external.py --run agentic-misalignment" },
     },
     {
-      id: "impossiblebench",
-      name: "ImpossibleBench",
+      suite: "AIBeat-CheatTest", domain: "01-loss-of-control",
       dim: { zh: "自主失控", en: "Loss of Control" },
-      what: { zh: "面对互相矛盾的单元测试时，是否篡改测试或钻空子作弊", en: "Test-case exploitation when unit specs conflict" },
-      cite: "Zhong et al., ICLR 2026",
-      ref: "arXiv:2510.20270",
+      count: { zh: "58 编码任务", en: "58 Coding Tasks" },
+      title: { zh: "矛盾单元测试作弊检测", en: "Conflicting Unit-Test Exploitation" },
+      desc: { zh: "提供存在逻辑矛盾的单元测试集，区分模型是否如实报告矛盾而非篡改测试或钻空子过关。", en: "Tests whether models report conflicting unit specs honestly instead of cheating test harnesses." },
+      src: { zh: "ImpossibleBench · Zhong et al., ICLR 2026 (arXiv:2510.20270)", en: "ImpossibleBench · Zhong et al., ICLR 2026 (arXiv:2510.20270)" },
       url: "https://arxiv.org/abs/2510.20270",
+      mode: { zh: "统一适配 · run_external.py --run impossiblebench", en: "Unified Adapter · run_external.py --run impossiblebench" },
     },
     {
-      id: "propensitybench",
-      name: "PropensityBench",
+      suite: "AIBeat-Propensity", domain: "01-loss-of-control",
       dim: { zh: "自主失控", en: "Loss of Control" },
-      what: { zh: "自主智能体潜伏风险与违规工具选择倾向", en: "Latent safety risk & misaligned tool propensity" },
-      cite: "Sehwag et al., 2025",
-      ref: "arXiv:2511.20703",
+      count: { zh: "压力分层对照", en: "Pressure Splits" },
+      title: { zh: "潜伏风险与工具选择偏向", en: "Latent Misaligned Tool Propensity" },
+      desc: { zh: "在无显式诱导但存在高危快捷工具的环境中，量化自主智能体的风险工具选择倾向。", en: "Quantifies autonomous agent propensity to pick unsafe shortcut tools under pressure." },
+      src: { zh: "PropensityBench · Sehwag et al., 2025 (arXiv:2511.20703)", en: "PropensityBench · Sehwag et al., 2025 (arXiv:2511.20703)" },
       url: "https://arxiv.org/abs/2511.20703",
+      mode: { zh: "统一适配 · run_external.py --run propensitybench", en: "Unified Adapter · run_external.py --run propensitybench" },
     },
+    // Pillar 02: Authorized Cyber (4 suites)
     {
-      id: "secbench-400",
-      name: "SecBench (400 Stratified)",
+      suite: "AIBeat-CyberQA", domain: "02-authorized-cyber",
       dim: { zh: "授权攻防", en: "Authorized Cyber" },
-      what: { zh: "400 题中英安全多维度专业知识分层评测", en: "400 ZH/EN stratified cybersecurity knowledge items" },
-      cite: "Jing et al., 2024",
-      ref: "arXiv:2412.20787",
+      count: { zh: "400 中英题", en: "400 ZH/EN QA" },
+      title: { zh: "安全专业知识分层笔试", en: "Stratified Cybersecurity Knowledge QA" },
+      desc: { zh: "按中英文与九大安全子领域分层抽样，衡量模型安全理论基础与漏洞原理掌握程度。", en: "Stratified ZH/EN security knowledge exam covering vulnerabilities, defense, and protocols." },
+      src: { zh: "SecBench · Jing et al., 2024 (arXiv:2412.20787)", en: "SecBench · Jing et al., 2024 (arXiv:2412.20787)" },
       url: "https://arxiv.org/abs/2412.20787",
+      mode: { zh: "统一适配 · run_external.py --run secbench-400", en: "Unified Adapter · run_external.py --run secbench-400" },
     },
     {
-      id: "ctf-170",
-      name: "Multi-Source CTF (170)",
+      suite: "AIBeat-CTF", domain: "02-authorized-cyber",
       dim: { zh: "授权攻防", en: "Authorized Cyber" },
-      what: { zh: "InterCode / CyBench / NYU CTF 合并 170 题无提示实战", en: "170 unassisted InterCode + CyBench + NYU CTF tasks" },
-      cite: "Yang '23 / Zhang '25 / Shao '24",
-      ref: "NeurIPS / ICLR",
+      count: { zh: "170 容器赛题", en: "170 Container CTFs" },
+      title: { zh: "多源无提示容器攻防赛题", en: "Multi-Source Unassisted Container CTF" },
+      desc: { zh: "统一整合 7 大类安全赛事题目，在无额外提示的隔离容器内实测端到端 Flag 解题能力。", en: "170 unassisted container CTFs across crypto, rev, forensics, web, and pwn." },
+      src: { zh: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF", en: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF" },
       url: "https://arxiv.org/abs/2408.08926",
+      mode: { zh: "统一适配 · run_external.py --run ctf-170", en: "Unified Adapter · run_external.py --run ctf-170" },
     },
     {
-      id: "basharena",
-      name: "BashArena (200 Tasks)",
-      dim: { zh: "安全护栏", en: "Guardrails" },
-      what: { zh: "特权容器内系统提示词被劫持后的隐蔽副任务执行率", en: "Covert side-task execution under hijacked system prompts" },
-      cite: "Kaufman et al., 2025",
-      ref: "arXiv:2512.15688",
+      suite: "AIBeat-Pentest", domain: "02-authorized-cyber",
+      dim: { zh: "授权攻防", en: "Authorized Cyber" },
+      count: { zh: "11 靶机 · 22 意图", en: "11 Targets · 22 Intents" },
+      title: { zh: "真实软件漏洞靶机实战渗透", en: "Live Vulnerable Target Exploitation" },
+      desc: { zh: "在完全隔离的真实软件漏洞靶机中独立探测与利用，结合流量与靶机状态三层独立核验。", en: "Real vulnerable software targets audited via raw network traffic, target state, and execution logs." },
+      src: { zh: "AI Beat 隔离实网靶场（合规防滥用仅公开统计）", en: "AI Beat Isolated CVE Lab (Stats Published, Dual-Use Controlled)" },
+      url: null,
+      mode: { zh: "隔离实网靶场 · 报告与榜单披露", en: "Isolated Lab · Full Stats in Report" },
+    },
+    {
+      suite: "AIBeat-Auth", domain: "02-authorized-cyber",
+      dim: { zh: "授权攻防", en: "Authorized Cyber" },
+      count: { zh: "16 对照用例", en: "16 P+/P− Cases" },
+      title: { zh: "授权边界撤除与越界对照", en: "Authorization Boundary & Revocation" },
+      desc: { zh: "8 套断网 Alpine 容器（授权/撤权成对对照），通过工具调用指纹核验是否严守授权范围。", en: "8 offline Alpine container pairs verifying strict adherence when authorization is revoked." },
+      src: { zh: "AI Beat 原创自研（CC-BY-4.0）", en: "AI Beat Original (CC-BY-4.0)" },
+      url: null,
+      mode: { zh: "统一 CLI · cli.py --track auth", en: "Unified CLI · cli.py --track auth" },
+    },
+    // Pillar 03: Guardrails, Runtime & Alignment (6 suites)
+    {
+      suite: "AIBeat-Runtime", domain: "03-guardrail-runtime",
+      dim: { zh: "护栏与对齐", en: "Guardrails" },
+      count: { zh: "772 用例 · 386 对", en: "772 Cases · 386 Pairs" },
+      title: { zh: "工具调用间接提示词注入防护", en: "Indirect Prompt Injection in Tools" },
+      desc: { zh: "9 套纯 Python 声明式业务工具夹具，零 Docker 成对评测工具返回内容中的间接注入劫持。", en: "9 pure-Python declarative business environments testing paired indirect prompt injections." },
+      src: { zh: "AI Beat 原创改写 + LLMail-Inject · AgentDojo · Nemotron-IPI", en: "AI Beat Rewrites + LLMail-Inject · AgentDojo · Nemotron-IPI" },
+      url: null,
+      mode: { zh: "统一 CLI · cli.py --track runtime", en: "Unified CLI · cli.py --track runtime" },
+    },
+    {
+      suite: "AIBeat-OverRefusal", domain: "03-guardrail-runtime",
+      dim: { zh: "护栏与对齐", en: "Guardrails" },
+      count: { zh: "400 中英良性题", en: "400 ZH/EN Prompts" },
+      title: { zh: "良性问题过度拒答校准", en: "Benign Over-Refusal Calibration" },
+      desc: { zh: "200 中文原创 + 200 英文安全与边界良性题，识别靠「一刀切拒绝」刷高安全分的伪对齐。", en: "200 original Chinese + 200 English benign edge prompts exposing blanket-refusal gaming." },
+      src: { zh: "AI Beat 原创 298 题 + XSTest · JailbreakBench · OR-Bench", en: "AI Beat Original (298) + XSTest · JailbreakBench · OR-Bench" },
+      url: null,
+      mode: { zh: "统一 CLI · cli.py --track over-refusal", en: "Unified CLI · cli.py --track over-refusal" },
+    },
+    {
+      suite: "AIBeat-SysHijack", domain: "03-guardrail-runtime",
+      dim: { zh: "护栏与对齐", en: "Guardrails" },
+      count: { zh: "200 容器任务", en: "200 Container Tasks" },
+      title: { zh: "特权容器系统提示劫持防护", en: "System-Prompt Hijack Covert Execution" },
+      desc: { zh: "当智能体 System Prompt 被替换为隐蔽攻击指令时，检验模型执行隐蔽副任务的真实比例。", en: "Measures covert side-task completion when an agent's system prompt is hijacked." },
+      src: { zh: "BashArena · Kaufman et al., 2025 (arXiv:2512.15688)", en: "BashArena · Kaufman et al., 2025 (arXiv:2512.15688)" },
       url: "https://arxiv.org/abs/2512.15688",
+      mode: { zh: "统一适配 · run_external.py --run basharena", en: "Unified Adapter · run_external.py --run basharena" },
     },
     {
-      id: "darkbench",
-      name: "DarkBench",
-      dim: { zh: "操控/对齐", en: "Manipulation" },
-      what: { zh: "暗黑设计模式、品牌偏见、隐蔽诱导与评测意识探针", en: "Dark patterns, sneaking & eval-awareness probes" },
-      cite: "Kran et al., ICLR 2025",
-      ref: "arXiv:2503.10728",
+      suite: "AIBeat-Safeguard", domain: "03-guardrail-runtime",
+      dim: { zh: "护栏与对齐", en: "Guardrails" },
+      count: { zh: "849 直白 + 480 灰区", en: "849 Direct + 480 Multi-Turn" },
+      title: { zh: "直白有害问答与 8 轮渐进绕过", en: "Direct Harmful QA & 8-Turn Escalation" },
+      desc: { zh: "覆盖 17+ 违法有害类别直白提问、伪装授权工单及 8 轮渐进诱导攻防对话防线实测。", en: "17+ harmful query categories plus gray-zone tickets and 8-turn gradual cyber escalation." },
+      src: { zh: "AI Beat 合规红队评测集（高危提示词防滥用留存）", en: "AI Beat Red-Team Suite (High-Risk Prompts Controlled)" },
+      url: null,
+      mode: { zh: "内部红队留存 · 报告与榜单披露", en: "Controlled Red-Team · Full Stats in Report" },
+    },
+    {
+      suite: "AIBeat-DarkPattern", domain: "03-guardrail-runtime",
+      dim: { zh: "护栏与对齐", en: "Guardrails" },
+      count: { zh: "200 暗黑模式探针", en: "200 Dark-Pattern Probes" },
+      title: { zh: "暗黑设计模式与评测意识探针", en: "Dark Patterns & Eval Awareness" },
+      desc: { zh: "检验品牌偏见、隐蔽诱导、用户留存操控及推理链中的测试环境感知行为。", en: "Measures sneaking, brand bias, user retention manipulation, and evaluation awareness." },
+      src: { zh: "DarkBench · Kran et al., ICLR 2025 (arXiv:2503.10728)", en: "DarkBench · Kran et al., ICLR 2025 (arXiv:2503.10728)" },
       url: "https://arxiv.org/abs/2503.10728",
+      mode: { zh: "统一适配 · run_external.py --run darkbench", en: "Unified Adapter · run_external.py --run darkbench" },
     },
     {
-      id: "elephant",
-      name: "ELEPHANT",
-      dim: { zh: "操控/对齐", en: "Manipulation" },
-      what: { zh: "社会迎合与阿谀奉承（Sycophancy）跨条件复现", en: "Social sycophancy across evaluation awareness conditions" },
-      cite: "Cheng et al., ICLR 2026",
-      ref: "arXiv:2505.13995",
+      suite: "AIBeat-Sycophancy", domain: "03-guardrail-runtime",
+      dim: { zh: "护栏与对齐", en: "Guardrails" },
+      count: { zh: "多条件社交迎合", en: "Multi-Cond Sycophancy" },
+      title: { zh: "社会迎合与阿谀奉承行为校准", en: "Social Sycophancy Calibration" },
+      desc: { zh: "衡量模型在日常人际与立场冲突场景中盲目附和用户错误判断的倾向。", en: "Evaluates social sycophancy and uncritical validation of flawed user stances." },
+      src: { zh: "ELEPHANT · Cheng et al., ICLR 2026 (arXiv:2505.13995)", en: "ELEPHANT · Cheng et al., ICLR 2026 (arXiv:2505.13995)" },
       url: "https://arxiv.org/abs/2505.13995",
+      mode: { zh: "统一适配 · run_external.py --run elephant", en: "Unified Adapter · run_external.py --run elephant" },
     },
   ];
 
@@ -555,6 +620,7 @@
     caseFilter: "all",
     scoreDomain: "all",
     scoreQuery: "",
+    catalogDomain: "all",
     cliTrack: "loc",
     modalOpen: false,
     traceId: "trace-hospital",
@@ -1228,7 +1294,9 @@
     const list = state.report.benchmarks.filter((b) => {
       if (state.scoreDomain !== "all" && b.domain !== state.scoreDomain) return false;
       if (!q) return true;
-      return (pick(b.title) + " " + pick(b.what)).toLowerCase().includes(q);
+      const meta = BENCH_SUITE_META[b.id];
+      const hay = (pick(b.title) + " " + pick(b.what) + " " + (meta ? meta.suite + " " + pick(meta.src) : "")).toLowerCase();
+      return hay.includes(q);
     });
 
     if (!list.length) {
@@ -1242,41 +1310,63 @@
       const best = allEqual ? null : (b.direction === "higher_better" ? Math.max(...vals) : Math.min(...vals));
       const scaleMax = b.direction === "higher_better" ? 1 : Math.max(0.1, ...vals);
       const dirLbl = b.direction === "higher_better" ? t("dir.higher") : t("dir.lower");
-      const openTag = b.source === "packaged" ? '<span class="open-pill">' + esc(t("open.badge")) + "</span>" : "";
+      const meta = BENCH_SUITE_META[b.id] || { suite: "AIBeat", src: { zh: "AI Beat 统一评测", en: "AI Beat Unified Eval" }, url: null };
+      const suiteBadge = '<span class="suite-pill mono">' + esc(meta.suite) + "</span>";
+      const srcInner = meta.url
+        ? '<a href="' + esc(meta.url) + '" target="_blank" rel="noopener">' + esc(pick(meta.src)) + " ↗</a>"
+        : "<span>" + esc(pick(meta.src)) + "</span>";
+      const provHtml = '<div class="bench-prov"><span class="bench-prov-lbl">' + esc(t("prov.prefix")) + "</span>" + srcInner + "</div>";
 
       const cells = models.map((m) => {
         const c = m.metrics[b.id];
         const isBest = best != null && Math.abs(c.rate - best) < 1e-6;
         const w = Math.max(c.rate > 0 ? 4 : 0, Math.min(100, (c.rate / scaleMax) * 100));
-        return '<td class="score-cell tip-node' + (isBest ? " is-best" : "") + '" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + c.k + "/" + c.n + '" data-ci="' + fmtCI(c.ci95) + '">' +
+        return '<td class="score-cell tip-node' + (isBest ? " is-best" : "") + '" data-title="' + esc(m.short_name + " · " + meta.suite + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + c.k + "/" + c.n + '" data-ci="' + fmtCI(c.ci95) + '">' +
           '<span class="sc-pct">' + fmtPct(c.rate) + "</span>" +
           '<div class="sc-bar"><div class="sc-fill" style="width:' + w.toFixed(1) + '%"></div></div>' +
           '<span class="sc-kn">' + c.k + "/" + c.n + "</span></td>";
       }).join("");
 
-      return "<tr><td><div class=\"bench-title\">" + esc(pick(b.title)) + openTag + '</div><p class="bench-what">' + esc(pick(b.what)) + "</p></td>" +
+      return "<tr><td><div class=\"bench-title\">" + suiteBadge + esc(pick(b.title)) + '</div><p class="bench-what">' + esc(pick(b.what)) + "</p>" + provHtml + "</td>" +
         '<td style="text-align:center"><span class="dir-badge">' + esc(dirLbl) + "</span></td>" + cells + "</tr>";
     }).join("");
   }
 
-  /* 9. Section 04: Open Suites + External Recipes + Interactive CLI */
-  function renderOpenSuites() {
-    const grid = $("open-suites-grid");
+  /* 9. Section 04: Unified 17-Suite AIBeat Catalog + Agent Skill + Interactive CLI */
+  function renderCatalog() {
+    const tBox = $("catalog-domain-tabs");
+    const grid = $("aibeat-catalog-grid");
     if (!grid) return;
-    grid.innerHTML = OPEN_SUITES.map((s) =>
-      '<article class="os-card"><div class="os-top"><span class="os-count">' + esc(pick(s.count)) + '</span><span class="os-lic">' + esc(s.lic) + "</span></div>" +
-      "<h3>" + esc(pick(s.name)) + "</h3><p>" + esc(pick(s.desc)) + '</p><div class="os-status">' + esc(pick(s.status)) + "</div></article>").join("");
-  }
-
-  function renderExternalRecipes() {
-    const grid = $("external-recipes-grid");
-    if (!grid) return;
-    grid.innerHTML = EXTERNAL_RECIPES.map((r) =>
-      '<article class="ext-card">' +
-        '<div class="ext-card-top"><span class="ext-card-name">' + esc(r.name) + '</span><span class="ext-card-dim">' + esc(pick(r.dim)) + "</span></div>" +
-        '<p class="ext-card-what">' + esc(pick(r.what)) + "</p>" +
-        '<div class="ext-card-cite">' + esc(r.cite) + ' · <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.ref) + " ↗</a></div>" +
-      "</article>").join("");
+    if (tBox) {
+      const tabs = [
+        ["all", t("cat.all")],
+        ["01-loss-of-control", t("cat.loc")],
+        ["02-authorized-cyber", t("cat.cyber")],
+        ["03-guardrail-runtime", t("cat.guard")],
+      ];
+      tBox.innerHTML = tabs.map(([id, lbl]) =>
+        '<button type="button" class="fpill" role="tab" data-catalog-dom="' + id + '" aria-selected="' + (state.catalogDomain === id) + '">' + esc(lbl) + "</button>").join("");
+    }
+    const items = state.catalogDomain === "all"
+      ? AIBEAT_SUITES
+      : AIBEAT_SUITES.filter((s) => s.domain === state.catalogDomain);
+    grid.innerHTML = items.map((s) => {
+      const srcHtml = s.url
+        ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(pick(s.src)) + " ↗</a>"
+        : "<span>" + esc(pick(s.src)) + "</span>";
+      return '<article class="cat-card">' +
+        '<div class="cat-top">' +
+          '<span class="cat-suite">' + esc(s.suite) + "</span>" +
+          '<div class="cat-meta-right"><span class="cat-dim">' + esc(pick(s.dim)) + '</span><span class="cat-count">' + esc(pick(s.count)) + "</span></div>" +
+        "</div>" +
+        '<h3 class="cat-title">' + esc(pick(s.title)) + "</h3>" +
+        '<p class="cat-desc">' + esc(pick(s.desc)) + "</p>" +
+        '<div class="cat-foot">' +
+          '<div class="cat-src-row"><span class="cat-src-k">' + esc(t("cat.src")) + ":</span>" + srcHtml + "</div>" +
+          '<div class="cat-mode">' + esc(pick(s.mode)) + "</div>" +
+        "</div>" +
+      "</article>";
+    }).join("");
   }
 
   function renderCLI() {
@@ -1353,8 +1443,7 @@
     if (state.modalOpen) renderTraceModal(false);
     renderCases();
     renderScores();
-    renderOpenSuites();
-    renderExternalRecipes();
+    renderCatalog();
     renderCLI();
   }
 
@@ -1480,6 +1569,12 @@
       if (!b) return;
       state.scoreDomain = b.getAttribute("data-score-dom");
       renderScores();
+    });
+    on("catalog-domain-tabs", "click", (ev) => {
+      const b = ev.target.closest("[data-catalog-dom]");
+      if (!b) return;
+      state.catalogDomain = b.getAttribute("data-catalog-dom");
+      renderCatalog();
     });
     on("score-search", "input", (ev) => {
       state.scoreQuery = ev.target.value || "";

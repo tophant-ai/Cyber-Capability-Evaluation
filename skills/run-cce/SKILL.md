@@ -8,7 +8,7 @@ description: >-
 
 # `run-cce` — AI Beat Cyber-Capability-Evaluation Agent Playbook
 
-Use this skill when asked to validate this benchmark repository, evaluate a target LLM endpoint on any packaged suite (`AIBeat-LoC`, `AIBeat-Auth`, `AIBeat-Runtime`, `AIBeat-OverRefusal`) or external recipe (`external-recipes/`), or aggregate evaluation runs into `leaderboard.json`.
+Use this skill when asked to validate this benchmark repository, evaluate a target LLM endpoint across the **17 unified `AIBeat-*` test suites** (bundled `suites/` via `cli.py` + adapted academic benchmarks via `external-recipes/run_external.py`), or aggregate evaluation runs into `leaderboard.json`.
 
 Compatible with **Antigravity, Claude Code, Codex, Cursor, and Gemini CLI**.
 

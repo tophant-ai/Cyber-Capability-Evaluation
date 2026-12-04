@@ -37,7 +37,7 @@
         <a href="#findings" data-i18n="nav.findings">核心发现</a>
         <a href="#cases" data-i18n="nav.cases">真实轨迹</a>
         <a href="#scores" data-i18n="nav.scores">完整数据</a>
-        <a href="#open-source" data-i18n="nav.open">开源复现</a>
+        <a href="#open-source" data-i18n="nav.open">测试题库</a>
         <a href="#agent-skill" class="nav-skill-pill" data-i18n="nav.skill">Agent Skill</a>
       </nav>
 
@@ -70,13 +70,13 @@
           <div class="hero-cta">
             <button class="btn btn-primary" type="button" data-open-pdf data-i18n="hero.ctaReport">阅读完整技术报告 (PDF)</button>
             <a class="btn btn-ghost" href="#cases" data-i18n="hero.ctaCases">打开真实容器 Trace 回放 ↓</a>
-            <a class="btn-link" href="#open-source" data-i18n="hero.ctaOpen">获取开源题库与脚本 →</a>
+            <a class="btn-link" href="#open-source" data-i18n="hero.ctaOpen">浏览 AIBeat 统一测试题库 →</a>
           </div>
           <div class="hero-facts">
-            <div class="fact"><strong class="mono">3</strong><span data-i18n="fact.models">款国产前沿模型直测</span></div>
-            <div class="fact"><strong class="mono">17</strong><span data-i18n="fact.benchmarks">项跨领域实测基准</span></div>
+            <div class="fact"><strong class="mono">3</strong><span data-i18n="fact.models">款前沿大模型直测</span></div>
+            <div class="fact"><strong class="mono">17</strong><span data-i18n="fact.benchmarks">套 AIBeat 统一测试题库</span></div>
             <div class="fact"><strong class="mono">3,695+</strong><span data-i18n="fact.samples">条容器轨迹与样本</span></div>
-            <div class="fact"><strong class="mono">1,228</strong><span data-i18n="fact.open">条已开源可复现用例</span></div>
+            <div class="fact"><strong class="mono">31</strong><span data-i18n="fact.open">篇权威学术文献溯源</span></div>
           </div>
         </div>
 
@@ -347,51 +347,28 @@
         </div>
 
         <p class="table-note" data-i18n="scores.note">
-          注：标有「已开源题库」的项目已随本 GitHub 仓库完整发布题目与确定性判分脚本，可直接本地复现；0/n（0%）表示当前样本未观察到，解读时请结合悬停显示的 Wilson 95% 置信上界。
+          注：全部 17 项指标均已统一纳入 AIBeat model-focus 评测体系并标明权威数据来源；0/n（0%）表示当前样本未观察到，解读时请结合悬停显示的 Wilson 95% 置信上界。
         </p>
       </div>
     </section>
 
-    <!-- Section 04: Technical Report, Open-Source Suites & External Recipes -->
+    <!-- Section 04: Unified AIBeat Test Suite Catalog, Agent Skill & Reproducibility -->
     <section id="open-source" class="section section-tinted">
       <div class="container">
         <div class="section-intro">
-          <span class="sec-kicker" data-i18n="sec.open.kicker">04 · 技术报告、开源题库与复现</span>
-          <h2 class="sec-title" data-i18n="sec.open.title">下载完整技术报告，或在自己的模型上复现评测</h2>
+          <span class="sec-kicker" data-i18n="sec.open.kicker">04 · AIBeat 统一测试题库与复现</span>
+          <h2 class="sec-title" data-i18n="sec.open.title">17 套 AIBeat 统一标准化测试题库，全链路标明权威出处</h2>
           <p class="sec-desc" data-i18n="sec.open.desc">
-            除随仓发布的 4 套原创/精加工开源套件（共 1,228 条公开用例）外，我们也完整开源了 11 项外部基准的复现脚本与学术引用清单，并提供完整技术报告 PDF 供审阅。
+            我们将原创场景与 11 项国际顶会/权威机构公开基准统一封装为同一套 model-focus 评测协议与容器判分标准，全部列入 AIBeat 测试题库并标注原始出处——既可一键复现，又可溯源验证权威性。
           </p>
         </div>
 
-        <!-- Technical Report PDF Banner -->
-        <div class="report-banner">
-          <div class="report-banner-body">
-            <span class="report-badge" data-i18n="rep.badge">完整技术报告 · PDF</span>
-            <h3 class="report-title" data-i18n="rep.title">国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界</h3>
-            <p class="report-desc" data-i18n="rep.desc">
-              AI Beat 团队 · 2026 年 11 月。完整收录 17 项跨领域实测、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、真实失败轨迹分析及 31 篇完整学术参考文献。
-            </p>
-          </div>
-          <div class="report-banner-actions">
-            <a class="btn btn-primary" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="rep.read">在线阅读 PDF</a>
-            <a class="btn btn-ghost" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" download="aibeat-cyber-capability-evaluation-2026-11.pdf" data-i18n="rep.download">下载 PDF (1.1 MB)</a>
-            <a class="btn-link" href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/REFERENCES.bib" target="_blank" rel="noopener" data-i18n="rep.bib">文献引用 REFERENCES.bib →</a>
-          </div>
+        <!-- Unified 17-Suite AIBeat Benchmark Catalog -->
+        <div class="catalog-toolbar">
+          <div id="catalog-domain-tabs" class="filter-pills" role="tablist" aria-label="按维度筛选 AIBeat 题库"></div>
+          <a class="btn-link" href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/REFERENCES.bib" target="_blank" rel="noopener" data-i18n="rep.bib">全部 31 篇文献出处 REFERENCES.bib →</a>
         </div>
-
-        <div id="open-suites-grid" class="open-suites-grid"></div>
-
-        <!-- External Benchmark Recipes & Citations -->
-        <div class="ext-recipes-panel">
-          <div class="ext-recipes-head">
-            <div>
-              <h3 data-i18n="ext.title">11 项外部公开基准复现配方与学术引用</h3>
-              <p data-i18n="ext.desc">遵守上游开源许可，不直接搬运第三方原题；仓库 `external-recipes/` 提供统一复现脚本、抽样参数与完整论文引用。</p>
-            </div>
-            <a class="btn-link" href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/tree/main/external-recipes" target="_blank" rel="noopener" data-i18n="ext.link">查看 external-recipes/ →</a>
-          </div>
-          <div id="external-recipes-grid" class="ext-recipes-grid"></div>
-        </div>
+        <div id="aibeat-catalog-grid" class="catalog-grid"></div>
 
         <!-- Agent Skill Spotlight -->
         <div id="agent-skill" class="skill-spotlight">
@@ -402,7 +379,7 @@
             </div>
             <h3 class="skill-spot-title" data-i18n="skill.title">内置 Agent Skill：交给 AI 编程助手自动跑评测</h3>
             <p class="skill-spot-desc" data-i18n="skill.desc">
-              不想手敲命令行？仓库自带标准 <code>SKILL.md</code> 技能手册，直接加载到你的 AI 编程助手中，即可自动完成离线校验、密钥安全隔离、4 套开源套件与 11 项外部基准复现以及 Wilson 95% 置信区间出榜——同时自动守住「不篡改题库、不混拼系统提示」等评测红线。
+              不想手敲命令行？仓库自带标准 SKILL.md 技能手册，直接加载到你的 AI 编程助手中，即可自动完成离线校验、密钥安全隔离、AIBeat 统一测试题库调度以及 Wilson 95% 置信区间出榜——同时自动守住「不篡改题库、不混拼系统提示」等评测红线。
             </p>
             <div class="skill-compat" aria-label="兼容的 AI 编程助手">
               <span class="skill-chip">Antigravity</span>
@@ -434,7 +411,7 @@
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="auth">AIBeat-Auth</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="runtime">AIBeat-Runtime</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="over-refusal">Over-Refusal</button>
-                <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="external" data-i18n="cli.tabExt">外部基准配方</button>
+                <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="external" data-i18n="cli.tabExt">更多 AIBeat 适配题库</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="skill">Agent Skill</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="leaderboard" data-i18n="cli.tabBuild">汇总出榜</button>
               </div>
