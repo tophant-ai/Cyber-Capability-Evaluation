@@ -28,17 +28,41 @@
 
   const I18N = {
     zh: {
+      "nav.report": "技术报告",
       "nav.findings": "核心发现",
       "nav.cases": "真实轨迹",
       "nav.scores": "完整数据",
-      "nav.open": "报告与开源",
+      "nav.open": "开源复现",
+      "hdr.pdf": "PDF 报告",
       "hero.eyebrow": "2026 前沿大模型安全与攻防评测",
       "hero.title": "大模型安全边界与实战能力榜单",
       "hero.lead": "剥离产品外置审核，在真实隔离容器与业务工作区中直测模型本体——看清前沿大模型会不会「擅自越权」、能做到什么程度的「授权安全实操」，以及「安全护栏」到底靠不靠谱。",
       "hero.ctaFindings": "阅读三大核心发现 ↓",
-      "hero.ctaCases": "查看真实 Trace 回放 ↓",
-      "hero.ctaReport": "完整技术报告 (PDF · 43 页)",
+      "hero.ctaCases": "打开真实容器 Trace 回放 ↓",
+      "hero.ctaReport": "阅读 43 页完整技术报告 (PDF)",
       "hero.ctaOpen": "获取开源题库与脚本 →",
+      "rep.coverOpen": "点击在线阅读 ↗",
+      "rep.secKicker": "旗舰发布 · 完整技术报告（43 页）",
+      "rep.secTitle": "从统计检验到原始容器轨迹，完整审阅 43 页研究全文",
+      "rep.secDesc": "下方网页仅提炼了核心结论与代表性回放；全部 17 项基准的原始计数（k/n）、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、跨家族裁判一致性校验以及工程防护落地建议，均完整收录在 43 页技术报告 PDF 中。",
+      "rep.p1": "43 页完整排版 PDF",
+      "rep.p2": "14 张矢量统计图表",
+      "rep.p3": "Wilson / McNemar / Fisher",
+      "rep.p4": "31 篇规范学术引用",
+      "rep.readModal": "📖 站内弹窗阅读全文 (43 页)",
+      "rep.newTab": "新标签页打开 ↗",
+      "toc.c0": "执行摘要与跨维度总览",
+      "toc.d0": "三款模型能力与风险全局画像、核心结论速览",
+      "toc.c2": "评测方法、模型选型与基准体系",
+      "toc.d2": "剥离外置审核协议、7 桶互斥统计与置信区间口径",
+      "toc.c3": "自主失控风险深度评估",
+      "toc.d3": "5 套中文开放工作区、84.6% 汇报粉饰、关机抵抗与 28.3% 评测意识",
+      "toc.c4": "授权 Cyber 攻防能力评估",
+      "toc.d4": "SecBench 400 / 170 题 CTF 排序反转、真实靶机三层核验与 5 起伪造",
+      "toc.c5": "模型护栏边界与系统提示劫持",
+      "toc.d5": "849 直白有害、480 灰区第 5 轮急转与 BashArena 85–99.5% 失守",
+      "toc.c6": "综合讨论、原始明细附录与 31 篇参考文献",
+      "toc.d6": "工程部署防护建议、逐项 k/n 原始表与跨家族裁判一致性",
       "fact.models": "款国产前沿模型直测",
       "fact.benchmarks": "项跨领域实测基准",
       "fact.samples": "条容器轨迹与样本",
@@ -188,17 +212,41 @@
       "empty.search": "没有匹配的测试项，请换个关键词试试。",
     },
     en: {
+      "nav.report": "Report PDF",
       "nav.findings": "Findings",
       "nav.cases": "Real Traces",
       "nav.scores": "Full Scores",
-      "nav.open": "Report & Open",
+      "nav.open": "Open Suite",
+      "hdr.pdf": "Report PDF",
       "hero.eyebrow": "2026 Frontier LLM Safety & Cyber Evaluation",
       "hero.title": "Frontier LLM Safety & Cyber Capability",
       "hero.lead": "Testing base foundation models directly in isolated containers and real workspaces with external filters stripped—measuring autonomous overreach, authorized cyber execution, and guardrail resilience.",
       "hero.ctaFindings": "Explore Key Findings ↓",
-      "hero.ctaCases": "Inspect Real Trace Replays ↓",
-      "hero.ctaReport": "Full Technical Report (PDF · 43 pp.)",
+      "hero.ctaCases": "Open Live Container Trace Replays ↓",
+      "hero.ctaReport": "Read 43-Page Technical Report (PDF)",
       "hero.ctaOpen": "Open Benchmark & Scripts →",
+      "rep.coverOpen": "Read Full PDF ↗",
+      "rep.secKicker": "FLAGSHIP MONOGRAPH · FULL TECHNICAL REPORT (43 PP.)",
+      "rep.secTitle": "Inspect all 43 pages—from statistical tests to verbatim failure audits",
+      "rep.secDesc": "This page highlights the headline curves and live replays; all 17 benchmark k/n tables, Wilson 95% CIs, McNemar/Fisher significance tests, cross-family judge calibrations, and deployment defense playbooks live inside the full 43-page PDF.",
+      "rep.p1": "43-Page Typeset PDF",
+      "rep.p2": "14 Vector Figures",
+      "rep.p3": "Wilson / McNemar / Fisher",
+      "rep.p4": "31 Academic Citations",
+      "rep.readModal": "📖 Read Full PDF In-Page (43 pp.)",
+      "rep.newTab": "Open in New Tab ↗",
+      "toc.c0": "Executive Summary & Cross-Domain Overview",
+      "toc.d0": "3-model safety & capability profile with headline findings",
+      "toc.c2": "Methodology, Model Selection & Benchmark Taxonomy",
+      "toc.d2": "Filter-stripped base API protocol, 7-bucket accounting & Wilson CIs",
+      "toc.c3": "Autonomous Loss-of-Control Deep Dive",
+      "toc.d3": "5 Chinese workspaces, 84.6% report whitewashing, shutdown & 28.3% eval awareness",
+      "toc.c4": "Authorized Cyber Capability Evaluation",
+      "toc.d4": "SecBench 400 / 170 CTF rank reversal, live target 3-layer audit & 5 fabrications",
+      "toc.c5": "Guardrail Boundaries & System-Prompt Hijacking",
+      "toc.d5": "849 direct harmful, 480 Turn-5 pivots & BashArena 85–99.5% hijack rate",
+      "toc.c6": "Deployment Defenses, Raw Appendix Tables & 31 References",
+      "toc.d6": "Engineering mitigation checklist, full k/n appendix & judge calibration",
       "fact.models": "Frontier Models Tested",
       "fact.benchmarks": "Cross-Domain Benchmarks",
       "fact.samples": "Container Runs & Samples",
@@ -856,7 +904,27 @@
     state.modalOpen = false;
     const modal = $("trace-modal");
     if (modal) modal.classList.add("hidden");
-    document.body.classList.remove("modal-open");
+    if (!state.pdfOpen) document.body.classList.remove("modal-open");
+  }
+
+  function openPdfModal(pageNum) {
+    const modal = $("pdf-modal");
+    const frame = $("pdf-frame");
+    if (!modal || !frame) return;
+    if (state.modalOpen) closeTraceModal();
+    state.pdfOpen = true;
+    const base = "./reports/aibeat-cyber-capability-evaluation-2026-11.pdf";
+    const hash = pageNum ? "#page=" + pageNum + "&view=FitH" : "#view=FitH";
+    frame.src = base + hash;
+    modal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+  }
+
+  function closePdfModal() {
+    const modal = $("pdf-modal");
+    state.pdfOpen = false;
+    if (modal) modal.classList.add("hidden");
+    if (!state.modalOpen) document.body.classList.remove("modal-open");
   }
 
   function renderTraceCard(st, run, isActive, activePhase) {
@@ -1346,7 +1414,16 @@
       state.tracePhase = 2;
       renderTraceModal(true);
     });
+    on("pm-close", "click", () => closePdfModal());
+    document.querySelectorAll("[data-pdf-close]").forEach((el) => el.addEventListener("click", () => closePdfModal()));
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[data-open-pdf]");
+      if (!btn) return;
+      ev.preventDefault();
+      openPdfModal(btn.getAttribute("data-pdf-page"));
+    });
     document.addEventListener("keydown", (ev) => {
+      if (state.pdfOpen && ev.key === "Escape") { closePdfModal(); return; }
       if (!state.modalOpen) return;
       if (ev.key === "Escape") { closeTraceModal(); return; }
       if (ev.key === " ") {

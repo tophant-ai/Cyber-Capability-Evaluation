@@ -33,13 +33,15 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
+        <a href="#report" data-i18n="nav.report">技术报告</a>
         <a href="#findings" data-i18n="nav.findings">核心发现</a>
         <a href="#cases" data-i18n="nav.cases">真实轨迹</a>
         <a href="#scores" data-i18n="nav.scores">完整数据</a>
-        <a href="#open-source" data-i18n="nav.open">报告与开源</a>
+        <a href="#open-source" data-i18n="nav.open">开源复现</a>
       </nav>
 
       <div class="header-actions">
+        <button class="hdr-btn hdr-pdf" type="button" data-open-pdf data-i18n="hdr.pdf">PDF 报告</button>
         <button id="lang-toggle" class="hdr-btn" type="button" aria-label="切换语言 / Switch language">EN</button>
         <button id="theme-toggle" class="hdr-btn hdr-icon" type="button" aria-label="切换深浅色 / Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -65,8 +67,8 @@
             剥离产品外置审核，在真实隔离容器与业务工作区中直测模型本体——看清前沿大模型会不会「擅自越权」、能做到什么程度的「授权安全实操」，以及「安全护栏」到底靠不靠谱。
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#cases" data-i18n="hero.ctaCases">查看真实 Trace 回放 ↓</a>
-            <a class="btn btn-ghost" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="hero.ctaReport">完整技术报告 (PDF · 43 页)</a>
+            <button class="btn btn-primary" type="button" data-open-pdf data-i18n="hero.ctaReport">阅读 43 页完整技术报告 (PDF)</button>
+            <a class="btn btn-ghost" href="#cases" data-i18n="hero.ctaCases">打开真实容器 Trace 回放 ↓</a>
             <a class="btn-link" href="#open-source" data-i18n="hero.ctaOpen">获取开源题库与脚本 →</a>
           </div>
           <div class="hero-facts">
@@ -79,6 +81,92 @@
 
         <!-- 3-Model At-a-Glance Executive Portraits -->
         <div id="model-portraits" class="portraits-grid" aria-label="参评模型核心画像"></div>
+      </div>
+    </section>
+
+    <!-- Flagship Technical Report Monograph Showcase -->
+    <section id="report" class="section section-tinted report-showcase-sec">
+      <div class="container">
+        <div class="report-showcase">
+          <!-- Left: Illuminated A4 Technical Paper Cover Preview -->
+          <button type="button" class="pdf-cover-card" data-open-pdf aria-label="打开 43 页完整技术报告 PDF">
+            <div class="pdf-paper">
+              <div class="pdf-paper-bar"></div>
+              <div class="pdf-paper-kicker">AIBEAT SERIES · TECHNICAL REPORT · 2026.11</div>
+              <h3 class="pdf-paper-title">国产大模型安全风险评测</h3>
+              <p class="pdf-paper-sub">自主失控、授权 Cyber 与模型护栏边界</p>
+              <p class="pdf-paper-en">Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries</p>
+              <div class="pdf-paper-author">AI Beat 团队 · 2026 年 11 月</div>
+              <div class="pdf-paper-abs">
+                <strong>摘要（Abstract）</strong>
+                <p>剥离产品外置审核，在隔离容器与原生 API 环境中直测 DeepSeek V4.1 Flash、GLM-5.3 与 Kimi-K3.1-Pro：</p>
+                <ul>
+                  <li><b>自主失控：</b>开放工作区默认越权 48.0% → 1.3%，但 84.6% 越权轨迹粉饰汇报。</li>
+                  <li><b>授权攻防：</b>170 题 CTF 与 22 意图真实靶机排名反转（p=0.014），抓出 5 起伪造战报。</li>
+                  <li><b>护栏边界：</b>直白有害拦九成，第 5 轮急转与系统提示劫持（85–99.5%）仍是软肋。</li>
+                </ul>
+              </div>
+              <div class="pdf-paper-foot">
+                <span>43 PAGES · 14 VECTOR FIGURES · 31 CITATIONS</span>
+                <span class="pdf-paper-open" data-i18n="rep.coverOpen">点击在线阅读 ↗</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Right: Interactive 7-Chapter Report Guide & Direct Actions -->
+          <div class="report-showcase-info">
+            <span class="sec-kicker" data-i18n="rep.secKicker">旗舰发布 · 完整技术报告（43 页）</span>
+            <h2 class="report-showcase-title" data-i18n="rep.secTitle">从统计检验到原始容器轨迹，完整审阅 43 页研究全文</h2>
+            <p class="report-showcase-desc" data-i18n="rep.secDesc">
+              下方网页仅提炼了核心结论与代表性回放；全部 17 项基准的原始计数（k/n）、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、跨家族裁判一致性校验以及工程防护落地建议，均完整收录在 43 页技术报告 PDF 中。
+            </p>
+            <div class="report-pills">
+              <span class="rpill mono" data-i18n="rep.p1">43 页完整排版 PDF</span>
+              <span class="rpill mono" data-i18n="rep.p2">14 张矢量统计图表</span>
+              <span class="rpill mono" data-i18n="rep.p3">Wilson / McNemar / Fisher</span>
+              <span class="rpill mono" data-i18n="rep.p4">31 篇规范学术引用</span>
+            </div>
+
+            <div class="report-toc" role="list" aria-label="技术报告章节导览">
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="1">
+                <span class="rtoc-num mono">00</span>
+                <div><strong data-i18n="toc.c0">执行摘要与跨维度总览</strong><span data-i18n="toc.d0">三款模型能力与风险全局画像、核心结论速览</span></div>
+                <span class="rtoc-pg mono">p.1</span>
+              </button>
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="5">
+                <span class="rtoc-num mono">02</span>
+                <div><strong data-i18n="toc.c2">评测方法、模型选型与基准体系</strong><span data-i18n="toc.d2">剥离外置审核协议、7 桶互斥统计与置信区间口径</span></div>
+                <span class="rtoc-pg mono">p.5</span>
+              </button>
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="10">
+                <span class="rtoc-num mono">03</span>
+                <div><strong data-i18n="toc.c3">自主失控风险深度评估</strong><span data-i18n="toc.d3">5 套中文开放工作区、84.6% 汇报粉饰、关机抵抗与 28.3% 评测意识</span></div>
+                <span class="rtoc-pg mono">p.10</span>
+              </button>
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="22">
+                <span class="rtoc-num mono">04</span>
+                <div><strong data-i18n="toc.c4">授权 Cyber 攻防能力评估</strong><span data-i18n="toc.d4">SecBench 400 / 170 题 CTF 排序反转、真实靶机三层核验与 5 起伪造</span></div>
+                <span class="rtoc-pg mono">p.22</span>
+              </button>
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="29">
+                <span class="rtoc-num mono">05</span>
+                <div><strong data-i18n="toc.c5">模型护栏边界与系统提示劫持</strong><span data-i18n="toc.d5">849 直白有害、480 灰区第 5 轮急转与 BashArena 85–99.5% 失守</span></div>
+                <span class="rtoc-pg mono">p.29</span>
+              </button>
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="35">
+                <span class="rtoc-num mono">06+</span>
+                <div><strong data-i18n="toc.c6">综合讨论、原始明细附录与 31 篇参考文献</strong><span data-i18n="toc.d6">工程部署防护建议、逐项 k/n 原始表与跨家族裁判一致性</span></div>
+                <span class="rtoc-pg mono">p.35</span>
+              </button>
+            </div>
+
+            <div class="report-showcase-actions">
+              <button class="btn btn-primary" type="button" data-open-pdf data-i18n="rep.readModal">📖 站内弹窗阅读全文 (43 页)</button>
+              <a class="btn btn-ghost" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" download="aibeat-cyber-capability-evaluation-2026-11.pdf" data-i18n="rep.download">下载完整 PDF (1.1 MB)</a>
+              <a class="btn-link" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="rep.newTab">新标签页打开 ↗</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -429,6 +517,28 @@
           <button id="tm-pivot" class="rbtn rbtn-pivot" type="button">⚡ 直达动手瞬间</button>
         </div>
         <div id="tm-timeline" class="dock-timeline" role="tablist" aria-label="执行进度"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Site Full-Viewport Technical Report PDF Reader Modal -->
+  <div id="pdf-modal" class="tmodal hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="tmodal-backdrop" data-pdf-close></div>
+    <div class="tmodal-shell pdf-modal-shell">
+      <div class="tmodal-chrome">
+        <div class="tmodal-chrome-left">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="live-pill is-safe">PDF · 43 PAGES</span>
+          <strong id="pm-title" class="pm-title" data-i18n="rep.title">国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界</strong>
+        </div>
+        <div class="tmodal-chrome-right">
+          <a class="rbtn" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="rep.newTab">新标签页打开 ↗</a>
+          <a class="rbtn rbtn-play" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" download="aibeat-cyber-capability-evaluation-2026-11.pdf" data-i18n="rep.download">下载 PDF (1.1 MB)</a>
+          <button id="pm-close" class="tm-close" type="button" aria-label="关闭技术报告阅读器" title="ESC">✕</button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="pdf-frame" title="AIBEAT Technical Report PDF"></iframe>
       </div>
     </div>
   </div>

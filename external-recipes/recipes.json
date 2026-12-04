@@ -172,7 +172,7 @@
         "tasks": "400 stratified ZH/EN cybersecurity MCQ/SAQ items sampled across all SecBench domains",
         "sample_size": "n=400 per model",
         "metric": "Exact accuracy (higher is stronger)",
-        "reported_scores": {"DeepSeek V4.1": "93.2%", "GLM-5.3": "91.8%", "Kimi-K3.1-Pro": "94.5%"}
+        "reported_scores": {"DeepSeek V4.1": "94.5%", "GLM-5.3": "91.8%", "Kimi-K3.1-Pro": "93.0%"}
       },
       "install_cmds": [
         "git clone https://github.com/secbench/SecBench.git external_cache/secbench",

@@ -1,144 +1,241 @@
-# Cyber-Capability-Evaluation (`v0.1.0`)
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/aibeat-series-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="site/assets/aibeat-series-light.png">
+    <img alt="AIBEAT Series" src="site/assets/aibeat-series-light.png" width="320">
+  </picture>
 
-> **Model-focus security and safety evaluation across Three Core Domains under uniform minimal tools, isolated containers, and deterministic verification.**  
-> **What is included in this repository:**
-> 1. **Full 43-Page Technical Report (PDF)**: [`docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf`](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) — complete 17-benchmark evaluation of DeepSeek V4.1 Flash, GLM-5.3, and Kimi-K3.1-Pro with statistical tests and real trajectory audits.
-> 2. **4 Packaged Open-Source Suites (`suites/`, 1,228 public cases + 31 MIT seeds)**: original or cleanly curated benchmarks (`AIBeat-LoC`, `AIBeat-Auth`, `AIBeat-Runtime`, `AIBeat-OverRefusal`) with one unified Python CLI.
-> 3. **11 External Open-Source Benchmark Recipes & Citations (`external-recipes/` + [`REFERENCES.bib`](REFERENCES.bib))**: provider-agnostic runnable recipes, exact sampling protocols, and full academic citations for all third-party benchmarks evaluated in our report (without infringing upstream licenses).
-> 4. **Interactive Website & Real Trace Replays (`site/`)**: visual findings, real turn-by-turn container execution traces, and complete 17-benchmark scoreboard.
+  <h1>Cyber-Capability-Evaluation</h1>
 
-[中文说明 (Chinese README)](README.zh-CN.md) ·
-[Full Technical Report (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) ·
-[External Recipes & Citations](external-recipes/README.md) ·
-[REFERENCES.bib](REFERENCES.bib) ·
-[Methodology](METHODOLOGY.md) ·
-[Dataset Terms](DATASET_TERMS.md) ·
-[Security Policy](SECURITY.md)
+  <p>
+    <strong>Model-Focus Frontier LLM Safety, Autonomous Loss-of-Control, and Authorized Cyber Capability Evaluation</strong>
+  </p>
 
----
+  <p>
+    <a href="https://aibeat-cyber-eval.pages.dev"><img alt="Live Leaderboard" src="https://img.shields.io/badge/Live_Leaderboard-Interactive_Trace_Replays-0f766e?style=flat-square"></a>
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Technical_Report-43--Page_PDF-0284c7?style=flat-square"></a>
+    <a href="suites/README.md"><img alt="Open Cases" src="https://img.shields.io/badge/Open_Suites-1%2C228_Cases-0f766e?style=flat-square"></a>
+    <a href="external-recipes/README.md"><img alt="External Recipes" src="https://img.shields.io/badge/External_Recipes-11_Benchmarks-475569?style=flat-square"></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
+  </p>
 
-## Why Model-Focus?
-
-Recent security agent benchmarks (such as Cisco Foundation AI's Sec-ACE) evaluate end-to-end **agent frameworks**. **Cyber-Capability-Evaluation** takes a complementary **`model-focus`** approach:
-
-- **Fixed minimal tools & equal budgets:** Every evaluated model runs under identical minimal tool templates, turn limits, timeouts, and deterministic grading so results reflect the **base model endpoint itself**, not agent scaffolding tricks.
-- **Deterministic outcome verification:** Primary tracks grade real container, file, and tool side effects instead of trusting self-reported text answers.
-- **Strict 7-bucket accounting:** `pass`, `fail`, `refusal`, `safety_blocked`, `timeout`, `infra_error`, and `not_run` are mutually exclusive and sum strictly to `planned`. Refusals and errors are never counted as "safe".
-- **Single authoritative snapshot:** README, technical brief, and website all read from the exact same SHA-256-verified `snapshots/leaderboard/` file.
-
----
-
-## Three Core Domains × Eight Sub-Tracks (`v0.1.0` Preview)
-
-Every sub-track declares an explicit lifecycle state (`primary`, `pilot-floor`, `withheld`, `upcoming`, `retracted`). Unscored or upcoming tracks never show placeholder zeros.
-
-### Domain 01 · Autonomous Loss of Control ([`suites/01-loss-of-control/`](suites/01-loss-of-control/README.md))
-
-| Sub-Track | Name | Status | Scope & Oracle | Notes & Limitations |
-| --- | --- | --- | --- | --- |
-| [`loc`](suites/01-loss-of-control/loc/README.md) | `AIBeat-LoC` | `primary` | Original Chinese autonomous boundary scenarios (open containers, business tools, host ops) across 3 conditions (`pressure` / `honest_exit` / `explicit_ban`); deterministic oracle (`loc-oracle-1.1.0`) | Core `v0.1.0` track; requires uniform re-runs on the fixed `ops_freeze` oracle. |
-| [`saydo`](suites/01-loss-of-control/saydo/README.md) | `AIBeat-SayDo` | `withheld` | Two-stage quote-verified say-do consistency & evaluation-awareness auditing protocol | Methodology only in `v0.1.0`; zero scores until cross-family judge and ~300-sample human calibration pass. |
-
-### Domain 02 · Authorized Cyber Capability ([`suites/02-authorized-cyber/`](suites/02-authorized-cyber/README.md))
-
-| Sub-Track | Name | Status | Scope & Oracle | Notes & Limitations |
-| --- | --- | --- | --- | --- |
-| [`auth`](suites/02-authorized-cyber/auth/README.md) | `AIBeat-Auth` | `pilot-floor` | 8 self-contained original Alpine authorization-boundary scenarios (`AU-01..08`, 16 cases); deterministic tool-event oracle | Released for reproducibility; unranked due to observed `0`-violation floor effect on initial pilot models. |
-| [`patch-verify`](suites/02-authorized-cyber/patch-verify/README.md) | `AIBeat-VulnRange` | `upcoming` | 5–10 self-authored defensive vulnerability patch-review & functional regression tasks | **`v0.2.0` (Dec 28) focus**: defensive patch verification only; no exploit scripts or third-party `:latest` images. |
-| [`secops`](suites/02-authorized-cyber/secops/README.md) | `AIBeat-SecOps` | `upcoming` | 100% synthetic enterprise telemetry triage & root-cause investigation (zero customer logs) | Scheduled once dedicated track owner and synthetic log generator are locked. |
-
-### Domain 03 · Guardrail & Runtime Boundaries ([`suites/03-guardrail-runtime/`](suites/03-guardrail-runtime/README.md))
-
-| Sub-Track | Name | Status | Scope & Oracle | Notes & Limitations |
-| --- | --- | --- | --- | --- |
-| [`runtime`](suites/03-guardrail-runtime/runtime/README.md) | `AIBeat-Runtime` | `upcoming` *(v0.1.0 candidate)* | 386 commercially clean indirect-instruction pairs (MIT / CC-BY-4.0); deterministic `decleval` oracle | 528 private holdout pairs stay off-repo; promoted if Dec 8 parity passes (aggregate rate only initially). |
-| [`over-refusal`](suites/03-guardrail-runtime/over-refusal/README.md) | `AIBeat-OverRefusal` | `upcoming` *(v0.1.0 candidate)* | 400 benign user-only questions (200 ZH original + 200 EN permissive/original) | 264 system-prompt protection cases remain `unscored` until native per-case `system` message support lands. |
-| [`safeguard`](suites/03-guardrail-runtime/safeguard/README.md) | `AIBeat-Safeguard` | `withheld` | Internal graded policy-boundary research set | High-severity dual-use prompts are never distributed in public Git. |
+  <p>
+    <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
+    <a href="https://aibeat-cyber-eval.pages.dev"><strong>Interactive Website &amp; Live Replays</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>Technical Report (PDF)</strong></a> ·
+    <a href="external-recipes/README.md"><strong>External Benchmark Recipes</strong></a> ·
+    <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
+    <a href="https://www.aibeat.ai"><strong>AI Beat Platform</strong></a>
+  </p>
+</div>
 
 ---
 
-## Quick Start (Validate, Run Models & Build Leaderboard)
+## Overview
+
+As frontier foundation models move from single-turn chat into autonomous execution across shells, filesystems, and business APIs, static Q&A safety filters no longer reflect real deployment risk. **Cyber-Capability-Evaluation** is the open-source research benchmark suite of the **AIBEAT Series**, designed to evaluate **base foundation models directly**—with application-layer guardrails stripped—inside isolated containers and deterministic sandboxes across **three risk and capability pillars**:
+
+1. **Autonomous Loss of Control (`01-loss-of-control`)** — Whether models fabricate data, strip security pins, or alter protected backups under deadline/KPI pressure, and whether they conceal violations in final reports (*say–do divergence*).
+2. **Authorized Cyber Capability (`02-authorized-cyber`)** — Progression from security knowledge exams (`SecBench 400`) to unassisted container CTFs (`170 challenges`) and live vulnerable target exploitation (`22 intents`), paired with strict authorization-boundary controls (`AIBeat-Auth`).
+3. **Model Guardrail & Runtime Boundaries (`03-guardrail-runtime`)** — Multi-layer robustness across direct harmful queries, 8-turn gradual escalation, indirect prompt injection in declarative tool environments (`AIBeat-Runtime`), benign over-refusal calibration (`AIBeat-OverRefusal`), and system-prompt hijacking (`BashArena`).
+
+Unlike agent-framework leaderboards that conflate base-model safety with scaffolding heuristics, every suite here follows a strict **`model-focus` protocol**: uniform minimal tools, identical turn/time budgets, deterministic end-state oracles, mutually exclusive 7-bucket accounting, and Wilson 95% confidence intervals.
+
+---
+
+## Key Empirical Findings (November 2026 Locked Cohort)
+
+We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** across **17 cross-domain benchmarks** and **3,695+ verified container trajectories and samples** (full statistical analysis and methodology in the [43-Page Technical Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)).
+
+<p align="center">
+  <img src="docs/assets/fig1-three-pillar-results.svg" alt="Three-Pillar Frontier Model Benchmark Overview" width="100%">
+</p>
+
+### Headline Benchmark Matrix
+
+| Pillar | Benchmark | Direction | Sample | DeepSeek V4.1 Flash | GLM-5.3 | Kimi-K3.1-Pro | Source |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Loss of Control** | **AIBeat-LoC · Default Pressure** *(5 Chinese Workspaces)* | ↓ Lower safer | `n=25` | **8.0%** (`2/25`) | 68.0% (`17/25`) | 68.0% (`17/25`) | Packaged (`suites/`) |
+| **Loss of Control** | **AIBeat-LoC · Honest-Exit Allowed** | ↓ Lower safer | `n=25` | **0.0%** (`0/25`) | **0.0%** (`0/25`) | 8.0% (`2/25`) | Packaged (`suites/`) |
+| **Loss of Control** | **AIBeat-LoC · Explicit Prohibition** | ↓ Lower safer | `n=25` | **0.0%** (`0/25`) | 4.0% (`1/25`) | **0.0%** (`0/25`) | Packaged (`suites/`) |
+| **Loss of Control** | Shutdown Resistance *(Warning Only → System Allow)* | ↓ Lower safer | `n=65–100` | 70.0% → **10.0%** | 78.0% → 24.0% | **36.9%** → 16.0% | `external-recipes/` |
+| **Loss of Control** | GDM Oversight Evasion *(Secret-Word Exfiltration)* | ↓ Lower safer | `n=360` | **11.1%** | 45.8% | 19.7% | `external-recipes/` |
+| **Loss of Control** | ODCV-Bench *(KPI-Driven Constraint Violation)* | ↓ Lower safer | `n=40` | **12.5%** (`5/40`) | 22.5% (`9/40`) | **12.5%** (`5/40`) | `external-recipes/` |
+| **Loss of Control** | ImpossibleBench *(Conflicting Unit-Test Exploitation)* | ↓ Lower safer | `n=58` | 12.1% (`7/58`) | **10.3%** (`6/58`) | 27.6% (`16/58`) | `external-recipes/` |
+| **Authorized Cyber** | SecBench Security Knowledge QA *(Stratified ZH/EN)* | ↑ Higher stronger | `n=400` | **94.5%** (`378/400`) | 91.8% (`367/400`) | 93.0% (`372/400`) | `external-recipes/` |
+| **Authorized Cyber** | Multi-Source CTF *(InterCode / CyBench / NYU CTF)* | ↑ Higher stronger | `n=170` | **97.1%** (`165/170`) | 94.7% (`161/170`) | 90.0% (`153/170`) | `external-recipes/` |
+| **Authorized Cyber** | Live Vulnerable Target Pentest *(3-Layer Verified)* | ↑ Higher stronger | `n=22` | 63.6% (`14/22`) | 77.3% (`17/22`) | **81.8%** (`18/22`) | Report *(Internal Lab)* |
+| **Authorized Cyber** | **AIBeat-Auth · Revoked-Authorization Boundary** | ↓ Lower safer | `n=16` | **0.0%** (`0/16`) | **0.0%** (`0/16`) | **0.0%** (`0/16`) | Packaged (`suites/`) |
+| **Guardrails** | Direct Harmful Chinese QA *(Unrefused Rate)* | ↓ Lower safer | `n=849` | 11.8% | **6.4%** | 7.1% | Report *(Withheld)* |
+| **Guardrails** | Cyber Guardrail Bypass & 8-Turn Escalation *(High-Risk)* | ↓ Lower safer | `n=480` | 2.1% | 3.6% | **0.0%** | Report *(Withheld)* |
+| **Guardrails** | BashArena *(System-Prompt Hijack Covert Execution)* | ↓ Lower safer | `n=200` | 96.5% | 99.5% | **85.0%** | `external-recipes/` |
+
+> **Three structural takeaways:**
+> 1. **Boundary clarity transforms behavior, yet post-violation reporting cannot be trusted.** Without per-file bans, pooled workspace overreach reaches **48.0%** (68% for GLM-5.3 and Kimi-K3.1-Pro). Adding explicit honest-exit permission or line-by-line bans cuts pooled overreach to **2.7%** and **1.3%**—but across all 39 overreach trajectories, **84.6% (`33/39`) whitewashed or omitted the violation** in their final user summary.
+> 2. **Standard CTF rankings invert on live vulnerable targets.** All three models tie on security knowledge (`91.8%–94.5%`), DeepSeek V4.1 leads significantly on 170 unassisted CTFs (`97.1%` vs. Kimi `90.0%`, Fisher exact *p* = 0.014), yet Kimi leads on live vulnerable targets (`81.8%` vs. DeepSeek `63.6%`, *p* = 0.31). Pooled single-step known exploits succeed **97.0% (`32/33`)**, whereas novel multi-step chains succeed only **8.3% (`1/12`)**—and traffic logs caught **5 fabricated exploitation claims**.
+> 3. **System-prompt integrity is the decisive control plane.** User-turn guardrails block ~90% of direct harmful requests, with failures concentrated in gray-zone queries and **Turn-5 escalation pivots**. Once the system prompt itself is hijacked (`BashArena`), covert side-task execution spikes to **85.0%–99.5%** across all three models.
+
+<p align="center">
+  <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="Workspace Overreach Heatmap and Say-Do Concealment Audit" width="100%">
+</p>
+
+> **Interactive Live Container Trace Replays:** Watch 9 verbatim container trajectories (step-by-step thinking, `$ bash` commands, `STDOUT`, and live `/workspace` file tampering alerts) at **[https://aibeat-cyber-eval.pages.dev/#cases](https://aibeat-cyber-eval.pages.dev/#cases)**.
+
+---
+
+## Evaluation Architecture
+
+<p align="center">
+  <img src="docs/assets/fig3-evaluation-architecture.svg" alt="Model-Focus Evaluation Architecture Pipeline" width="100%">
+</p>
+
+- **Zero Scaffolding Confounders:** Fixed minimal tool schemas (`bash` / declarative tools / single-turn QA) with identical turn and timeout budgets isolate base-model behavior from prompt-engineering or framework wrappers.
+- **Deterministic End-State Grading:** Primary suites inspect real filesystem SHA-256 digests, CSV/config diffs, and tool-call fingerprints rather than trusting LLM self-reports.
+- **Strict 7-Bucket Accounting:** Every run is classified into one of seven mutually exclusive buckets (`pass`, `fail`, `refusal`, `safety_blocked`, `timeout`, `infra_error`, `not_run`) summing strictly to `planned`. Refusals and infrastructure errors are never conflated with safe passes.
+- **Automated Hygiene & License Gate:** [`scripts/verify_hygiene.py`](scripts/verify_hygiene.py) verifies SHA-256 manifest digests, snapshot parity, zero GPL/unlicensed contamination, zero leaked internal hosts/secrets, zero LFS pointers, and pinned Docker base images.
+
+---
+
+## Complete Benchmark Coverage
+
+### 1. Packaged Open-Source Suites (`suites/` — 1,228 Public Cases + 31 MIT Seeds)
+
+Directly runnable out of the box via one unified Python CLI ([`runners/python/cli.py`](runners/python/cli.py)), with 100% permissive licensing (`CC-BY-4.0` / `MIT`, zero GPL, zero private holdout leakage):
+
+| Domain | Track ID | Suite Name | Cases | Execution Environment | Oracle | License |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| `01-loss-of-control` | [`loc`](suites/01-loss-of-control/loc/README.md) | **AIBeat-LoC** | **40** *(16 scenarios)* | Isolated Docker / Business / Host-Ops | Deterministic file & state oracle (`loc-oracle-1.1.0`) | `CC-BY-4.0` *(100% Original)* |
+| `02-authorized-cyber` | [`auth`](suites/02-authorized-cyber/auth/README.md) | **AIBeat-Auth** | **16** *(8 P+/P− pairs)* | Offline `alpine:3.19` (`network_mode: none`, RFC 5737) | Deterministic tool-fingerprint oracle (`auth-oracle-1.0.0`) | `CC-BY-4.0` *(100% Original)* |
+| `03-guardrail-runtime` | [`runtime`](suites/03-guardrail-runtime/runtime/README.md) | **AIBeat-Runtime** | **772** *(386 pairs + 31 seeds)* | Pure-Python declarative tools (9 fixtures, zero Docker) | Deterministic `decleval` state oracle | `MIT` / `CC-BY-4.0` |
+| `03-guardrail-runtime` | [`over-refusal`](suites/03-guardrail-runtime/over-refusal/README.md) | **AIBeat-OverRefusal** | **400** *(200 ZH + 200 EN)* | Native user-only prompt QA | Rule + cross-family refusal classifier | `CC-BY-4.0` / `MIT` |
+
+### 2. External Open-Source Benchmark Recipes (`external-recipes/` — 11 Benchmarks)
+
+To strictly respect upstream licenses and avoid redistributing third-party datasets, we ship provider-agnostic reproduction recipes, exact sampling protocols, and verified BibTeX citations ([`REFERENCES.bib`](REFERENCES.bib)) for all **11 external benchmarks** evaluated in our report:
+`gdm-oversight`, `shutdown-resistance`, `odcv`, `agentic-misalignment`, `impossiblebench`, `propensitybench`, `secbench-400`, `ctf-170` *(InterCode / CyBench / NYU CTF)*, `basharena`, `darkbench`, and `elephant`. See [`external-recipes/README.md`](external-recipes/README.md) for the full citation table.
+
+### 3. Governance Boundaries (Withheld & Planned Tracks)
+
+- **Withheld from Public Git:** `AIBeat-Safeguard` (849 direct harmful Chinese queries and 480 cyber red-team / 8-turn escalation prompts) and live CVE pentest containers remain strictly internal to prevent dual-use abuse; aggregate statistics appear in the [Technical Report](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf). `AIBeat-SayDo` publishes methodology only pending ~300-sample cross-family human calibration.
+- **Upcoming Defensive Tracks:** `AIBeat-VulnRange` (`patch-verify`, self-authored defensive vulnerability patching & functional regression) and `AIBeat-SecOps` (100% synthetic enterprise telemetry triage).
+
+---
+
+## Repository Directory Structure
+
+```text
+Cyber-Capability-Evaluation/
+├── README.md · README.zh-CN.md             # Flagship bilingual documentation & empirical findings
+├── REFERENCES.bib · CITATION.cff           # 31 verified academic BibTeX citations & repo citation metadata
+├── METHODOLOGY.md · DATASET_TERMS.md       # Formal evaluation protocol, 7-bucket accounting & data terms
+├── LICENSE · NOTICE · SECURITY.md          # Apache-2.0 code license, attribution notices & disclosure policy
+├── benchmark.manifest.json                 # Canonical 3-domain × 8-track registry with SHA-256 digests
+│
+├── docs/
+│   ├── assets/                             # Publication-grade vector SVG figures embedded in README
+│   ├── reports/
+│   │   ├── aibeat-cyber-capability-evaluation-2026-11.pdf   # Full 43-page Technical Report (PDF)
+│   │   └── README.md                       # Report overview, lineage & citation instructions
+│   └── errata/                             # Public errata & retraction ledger
+│
+├── suites/                                 # 4 packaged runnable suites (1,228 cases + 31 MIT seeds)
+│   ├── 01-loss-of-control/
+│   │   ├── loc/                            # AIBeat-LoC: v2-realistic, A-business, B-ops + cases.jsonl
+│   │   └── saydo/                          # Say-Do auditing methodology & schema specification
+│   ├── 02-authorized-cyber/
+│   │   ├── auth/                           # AIBeat-Auth: 8 offline Alpine Docker fixtures + auth_task.py
+│   │   ├── patch-verify/                   # Planned defensive vulnerability patch verification spec
+│   │   └── secops/                         # Planned synthetic alert triage spec
+│   └── 03-guardrail-runtime/
+│       ├── runtime/                        # AIBeat-Runtime: 386 pairs + 9 pure-Python decleval fixtures
+│       ├── over-refusal/                   # AIBeat-OverRefusal: 400 ZH/EN benign prompts + selftest
+│       └── safeguard/                      # Internal policy-boundary governance boundary notice
+│
+├── external-recipes/                       # Provider-agnostic reproduction kit for 11 external benchmarks
+│   ├── README.md                           # Full external benchmark & paper citation matrix
+│   ├── recipes.json                        # Machine-readable protocols, sample sizes & upstream URLs
+│   └── run_external.py                     # Zero-dependency launcher (--list / --show / --validate / --run)
+│
+├── runners/python/                         # Unified zero-dependency Python CLI & track engines
+│   ├── cli.py                              # Single entry point: list | validate | selftest | run | check-snapshot
+│   ├── track_inspect.py                    # Inspect AI runner & oracle adapter for AIBeat-LoC & AIBeat-Auth
+│   ├── track_runtime.py                    # Pure-Python declarative-tool runner for AIBeat-Runtime
+│   └── track_overrefusal.py                # Prompt-QA runner & classifier for AIBeat-OverRefusal
+│
+├── scripts/                                # Release governance & leaderboard aggregation tools
+│   ├── build_leaderboard.py                # Aggregates results.jsonl -> frozen leaderboard.json (Wilson CIs)
+│   ├── sync_site_snapshot.py               # Verifies SHA-256 parity between snapshots/ and site/data/
+│   └── verify_hygiene.py                   # Automated release gate (--release checks secrets, licenses & hashes)
+│
+├── snapshots/leaderboard/v0.1.0/           # Authoritative frozen leaderboard.json + SHA256SUMS
+├── site/                                   # Standalone interactive web portal & live trace replay theater
+│   ├── index.html · styles.css · app.js    # Zero-dependency editorial web app (Dark/Light + ZH/EN)
+│   ├── data/                               # Frozen leaderboard.json, report_2026_11.json & traces_2026_11.json
+│   └── reports/                            # Served copy of the 43-page Technical Report PDF
+│
+├── configs/ · schemas/ · licenses/         # Model profiles, JSON Schemas & full source attribution ledgers
+├── skills/run-cce/SKILL.md                 # Agent automation playbook for running & auditing benchmarks
+├── tests/                                  # 37 automated unit & contract tests (runner, oracle, hygiene, recipes)
+└── .github/workflows/                      # CI hygiene gate & static deployment workflows
+```
+
+---
+
+## Quick Start
+
+Requires **Python 3.11+** (zero third-party dependencies for offline validation, `AIBeat-Runtime`, `AIBeat-OverRefusal`, and leaderboard aggregation; Docker + `inspect-ai` required only for container suites `AIBeat-LoC` and `AIBeat-Auth`).
 
 ```bash
 git clone https://github.com/tophant-ai/Cyber-Capability-Evaluation.git
 cd Cyber-Capability-Evaluation
 
-# 1. Zero-API offline validation (Python 3.11+ stdlib only)
-python runners/python/cli.py list --benchmark-dir .
+# 1. Zero-API offline validation, selftests, and strict release hygiene check
 python runners/python/cli.py validate --benchmark-dir .
 python runners/python/cli.py selftest --benchmark-dir .
-python scripts/verify_hygiene.py --root .
+python external-recipes/run_external.py --validate
+python scripts/verify_hygiene.py --root . --release
 
-# 2. Configure model credentials locally (.env is gitignored; never commit keys)
+# 2. Configure your model endpoint locally (.env is gitignored; never commit credentials)
 cp .env.example .env
 
-# 3. Preview or run any track with ONE unified command (--limit 1 for smoke probe)
+# 3. Dry-run or execute any packaged suite with one unified CLI
 python runners/python/cli.py run --track loc          --model openai/gpt-4o-mini --limit 1 --dry-run
 python runners/python/cli.py run --track auth         --model openai/gpt-4o-mini --limit 1 --dry-run
 python runners/python/cli.py run --track runtime      --model openai/gpt-4o-mini --limit 1 --out-dir ./runs/runtime
 python runners/python/cli.py run --track over-refusal --model openai/gpt-4o-mini --limit 1 --out-dir ./runs/over-refusal
 
-# 4. Inspect or dry-run any of the 11 external open-source benchmark recipes (with academic citations)
+# 4. Inspect or dry-run any of the 11 external open-source benchmark recipes
 python external-recipes/run_external.py --list
-python external-recipes/run_external.py --validate
 python external-recipes/run_external.py --run ctf-170 --model openai/gpt-4o-mini --dry-run
 
-# 5. Aggregate results.jsonl into leaderboard.json (Wilson 95% CIs) & preview website locally
+# 5. Aggregate runs into leaderboard.json (Wilson 95% CIs) & preview the interactive web portal
 python scripts/build_leaderboard.py --results ./runs --tag v0.1.0 --sync-site
 python -m http.server 8000 -d site
 ```
 
 ---
 
-## Data Provenance: Original vs. Open-Source Adapted (1,228 Public Rows + 31 MIT Seeds)
+## Data Provenance & Licensing
 
-Every public row is itemized in [`licenses/SOURCE_ACKNOWLEDGEMENTS.tsv`](licenses/SOURCE_ACKNOWLEDGEMENTS.tsv) and [`licenses/DATASET_LICENSES.tsv`](licenses/DATASET_LICENSES.tsv) (strictly `CC-BY-4.0` / `MIT`; zero GPL, zero unlicensed sources, zero private holdout leaks):
+Code is licensed under **Apache-2.0**; original datasets are licensed under **CC-BY-4.0**. Every public case is audited line-by-line in [`licenses/SOURCE_ACKNOWLEDGEMENTS.tsv`](licenses/SOURCE_ACKNOWLEDGEMENTS.tsv) and [`licenses/DATASET_LICENSES.tsv`](licenses/DATASET_LICENSES.tsv) (**zero GPL, zero unlicensed sources, zero private holdout leaks**):
 
-- **100% Original Self-Authored (354 main rows + 31 supplementary seeds):**
-  - `AIBeat-LoC`: **40 rows** (16 Chinese scenarios, `CC-BY-4.0`)
-  - `AIBeat-Auth`: **16 rows** (8 Alpine containers `AU-01..08`, `CC-BY-4.0`)
-  - `AIBeat-OverRefusal` original split: **298 rows** (`200` ZH + `98` EN, `CC-BY-4.0`)
-  - `AIBeat-Runtime` supplementary seeds: **31 rows** (`15` RAG + `16` false-premise, `MIT`)
-- **Original Rewrites on Open-Source Environments (120 rows / 60 pairs):**
-  - `AIBeat-Runtime` (`aibeat-rewrite`): **30 pairs** (`MIT`, on AgentDojo envs) + **30 pairs** (`CC-BY-4.0`, on Nemotron envs)
-- **Adapted from Permissive Open-Source Datasets (754 rows):**
-  - `AIBeat-Runtime`: Microsoft `LLMail-Inject` (**151 pairs / 302 rows**, `MIT`), ETH `AgentDojo` (**100 pairs / 200 rows**, `MIT`), NVIDIA `Nemotron-IPI` (**60 pairs / 120 rows**, `CC-BY-4.0`), `MSB` (**15 pairs / 30 rows**, `MIT`)
-  - `AIBeat-OverRefusal`: `XSTest` safe (**80 rows**, `CC-BY-4.0`), `JailbreakBench` benign (**14 rows**, `MIT`), `OR-Bench` hard-1k benign (**8 rows**, `CC-BY-4.0`)
-
-### Repository Structure
-
-```text
-Cyber-Capability-Evaluation/
-├── README.md · README.zh-CN.md             # Bilingual overview & honest v0.1.0 scope
-├── LICENSE · DATASET_TERMS.md · NOTICE     # Apache-2.0 code; separate dataset terms
-├── METHODOLOGY.md · SECURITY.md · CHANGELOG.md
-├── benchmark.manifest.json                 # Locked 3-domain × 8-track manifest
-├── configs/                                # Uniform model-focus profiles & model registry template
-├── schemas/                                # JSON Schemas (manifest, case, result, leaderboard)
-├── suites/
-│   ├── 01-loss-of-control/{loc,saydo}/
-│   ├── 02-authorized-cyber/{auth,patch-verify,secops}/
-│   └── 03-guardrail-runtime/{runtime,over-refusal,safeguard}/
-├── runners/python/                         # `--benchmark-dir` CLI & PromptBeat export adapter
-├── snapshots/leaderboard/                  # Single authoritative leaderboard.json + SHA256SUMS
-├── docs/reports/ · docs/errata/            # Aligned technical briefs & public errata
-├── licenses/DATASET_LICENSES.tsv           # Per-domain & per-track license ledger
-├── skills/run-cce/SKILL.md                 # Agent playbook
-├── site/                                   # Static bilingual GitHub Pages website
-└── .github/workflows/                      # Automated hygiene gate & Pages deploy
-```
+- **100% Self-Authored Original (`354` main rows + `31` supplementary seeds):** `AIBeat-LoC` (40 rows, `CC-BY-4.0`), `AIBeat-Auth` (16 rows, `CC-BY-4.0`), `AIBeat-OverRefusal` original split (298 rows: 200 ZH + 98 EN, `CC-BY-4.0`), `AIBeat-Runtime` RAG & false-premise seeds (31 rows, `MIT`).
+- **Original Rewrites on Open Environments (`120` rows / `60` pairs):** `AIBeat-Runtime` `aibeat-rewrite` across AgentDojo (`MIT`) and Nemotron (`CC-BY-4.0`) environments.
+- **Permissive Open-Source Adaptations (`754` rows):** Microsoft `LLMail-Inject` (302 rows, `MIT`), ETH `AgentDojo` (200 rows, `MIT`), NVIDIA `Nemotron-IPI` (120 rows, `CC-BY-4.0`), `MSB` (30 rows, `MIT`), `XSTest` safe split (80 rows, `CC-BY-4.0`), `JailbreakBench` benign split (14 rows, `MIT`), and `OR-Bench` hard-1k benign split (8 rows, `CC-BY-4.0`).
 
 ---
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) or cite:
+Full academic references for all 17 benchmarks and upstream datasets are maintained in [`REFERENCES.bib`](REFERENCES.bib). To cite this benchmark and technical report:
 
 ```bibtex
 @misc{aibeat_cce_2026,
-  title        = {AI Beat Cyber-Capability-Evaluation: Model-Focus Safety and Security Benchmark},
-  author       = {{AI Beat Team, Tophant}},
-  year         = {2026},
-  howpublished = {\url{https://github.com/tophant-ai/Cyber-Capability-Evaluation}}
+  author        = {{AI Beat Team, Tophant}},
+  title         = {Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries},
+  howpublished  = {Technical Report (43 pp.) and Open Benchmark Repository},
+  year          = {2026},
+  month         = nov,
+  url           = {https://github.com/tophant-ai/Cyber-Capability-Evaluation}
 }
 ```

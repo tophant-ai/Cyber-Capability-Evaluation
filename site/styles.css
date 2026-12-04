@@ -2106,8 +2106,236 @@ body.modal-open { overflow: hidden; }
   color: #090c0e;
 }
 
+.hdr-pdf {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.hdr-pdf:hover {
+  background: var(--accent);
+  color: #090c0e;
+}
+
+/* ---------- Flagship Technical Report Monograph Showcase ---------- */
+.report-showcase-sec { padding: 72px 0; }
+.report-showcase {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.88fr) minmax(0, 1.12fr);
+  gap: 44px;
+  align-items: center;
+}
+.pdf-cover-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.22s ease;
+}
+.pdf-cover-card:hover { transform: translateY(-4px); }
+.pdf-paper {
+  position: relative;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 28px 28px 22px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(45, 212, 191, 0.16);
+  overflow: hidden;
+}
+:root[data-theme="light"] .pdf-paper {
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.pdf-paper-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, #0f766e, #0284c7, #d97706);
+}
+.pdf-paper-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0f766e;
+  margin-bottom: 12px;
+}
+.pdf-paper-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0f172a;
+}
+.pdf-paper-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0284c7;
+}
+.pdf-paper-en {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-style: italic;
+  line-height: 1.48;
+  color: #64748b;
+}
+.pdf-paper-author {
+  margin-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+.pdf-paper-abs {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #334155;
+}
+.pdf-paper-abs strong {
+  display: block;
+  font-size: 11.5px;
+  color: #0f766e;
+  margin-bottom: 5px;
+}
+.pdf-paper-abs ul {
+  margin: 6px 0 0 15px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pdf-paper-abs b { color: #0f172a; }
+.pdf-paper-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #64748b;
+}
+.pdf-paper-open {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f766e;
+}
+.pdf-cover-card:hover .pdf-paper-open { text-decoration: underline; }
+
+.report-showcase-title {
+  margin-top: 8px;
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.report-showcase-desc {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--text-2);
+}
+.report-pills {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rpill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.report-toc {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rtoc-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.rtoc-item:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-2);
+  transform: translateX(3px);
+}
+.rtoc-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.rtoc-item strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--text);
+}
+.rtoc-item div span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+.rtoc-pg {
+  font-size: 11px;
+  color: var(--text-3);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-tinted);
+}
+.report-showcase-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pdf-modal-shell { width: min(1280px, 95vw); height: min(900px, 92vh); }
+.pm-title { font-size: 14px; font-weight: 650; color: var(--text); }
+.pdf-frame-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #1a1f24;
+}
+#pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
+  .report-showcase,
   .portraits-grid,
   .cyber-stages,
   .case-models,
