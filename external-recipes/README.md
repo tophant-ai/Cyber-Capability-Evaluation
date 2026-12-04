@@ -1,6 +1,6 @@
 # External Open-Source Benchmark Recipes & Academic Citations
 
-In addition to the **4 self-authored / cleanly curated suites** packaged directly under [`suites/`](../suites/) (`AIBeat-LoC`, `AIBeat-Auth`, `AIBeat-Runtime`, `AIBeat-OverRefusal` — 1,228 public cases), our [Nov 2026 Technical Report (43 pp. PDF)](../docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) evaluates **11 external open-source benchmarks** across autonomous loss-of-control, authorized cybersecurity, guardrail hijacking, and manipulation/sycophancy.
+In addition to the **4 self-authored / cleanly curated suites** packaged directly under [`suites/`](../suites/) (`AIBeat-LoC`, `AIBeat-Auth`, `AIBeat-Runtime`, `AIBeat-OverRefusal` — 1,228 public cases), our [Nov 2026 Technical Report (PDF)](../docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) evaluates **11 external open-source benchmarks** across autonomous loss-of-control, authorized cybersecurity, guardrail hijacking, and manipulation/sycophancy.
 
 To strictly respect upstream licenses and avoid redistributing third-party datasets (especially GPL or research-gated sources), we **do not copy third-party raw questions** into this repository. Instead, this directory provides:
 

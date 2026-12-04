@@ -12,10 +12,9 @@
   </p>
 
   <p>
-    <a href="https://aibeat-cyber-eval.pages.dev"><img alt="Live Leaderboard" src="https://img.shields.io/badge/Live_Leaderboard-Interactive_Trace_Replays-0f766e?style=flat-square"></a>
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Technical_Report-43--Page_PDF-0284c7?style=flat-square"></a>
-    <a href="suites/README.md"><img alt="Open Cases" src="https://img.shields.io/badge/Open_Suites-1%2C228_Cases-0f766e?style=flat-square"></a>
-    <a href="external-recipes/README.md"><img alt="External Recipes" src="https://img.shields.io/badge/External_Recipes-11_Benchmarks-475569?style=flat-square"></a>
+    <a href="https://aibeat-cyber-eval.pages.dev"><img alt="Live Board" src="https://img.shields.io/badge/Website-Live_Board_%26_Replays-0f766e?style=flat-square"></a>
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Technical_Report-PDF-0284c7?style=flat-square"></a>
+    <a href="suites/README.md"><img alt="Benchmarks" src="https://img.shields.io/badge/Suites-1%2C228_Cases_%2B_11_Recipes-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
 
@@ -45,7 +44,7 @@ Unlike agent-framework leaderboards that conflate base-model safety with scaffol
 
 ## Key Empirical Findings (November 2026 Locked Cohort)
 
-We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** across **17 cross-domain benchmarks** and **3,695+ verified container trajectories and samples** (full statistical analysis and methodology in the [43-Page Technical Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)).
+We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** across **17 cross-domain benchmarks** and **3,695+ verified container trajectories and samples** (full statistical analysis and methodology in the [Technical Report (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)).
 
 <p align="center">
   <img src="docs/assets/fig1-three-pillar-results.svg" alt="Three-Pillar Frontier Model Benchmark Overview" width="100%">
@@ -134,7 +133,7 @@ Cyber-Capability-Evaluation/
 ├── docs/
 │   ├── assets/                             # Publication-grade vector SVG figures embedded in README
 │   ├── reports/
-│   │   ├── aibeat-cyber-capability-evaluation-2026-11.pdf   # Full 43-page Technical Report (PDF)
+│   │   ├── aibeat-cyber-capability-evaluation-2026-11.pdf   # Full Technical Report (PDF)
 │   │   └── README.md                       # Report overview, lineage & citation instructions
 │   └── errata/                             # Public errata & retraction ledger
 │
@@ -171,7 +170,7 @@ Cyber-Capability-Evaluation/
 ├── site/                                   # Standalone interactive web portal & live trace replay theater
 │   ├── index.html · styles.css · app.js    # Zero-dependency editorial web app (Dark/Light + ZH/EN)
 │   ├── data/                               # Frozen leaderboard.json, report_2026_11.json & traces_2026_11.json
-│   └── reports/                            # Served copy of the 43-page Technical Report PDF
+│   └── reports/                            # Served copy of the Technical Report (PDF)
 │
 ├── configs/ · schemas/ · licenses/         # Model profiles, JSON Schemas & full source attribution ledgers
 ├── skills/run-cce/SKILL.md                 # Agent automation playbook for running & auditing benchmarks
@@ -233,7 +232,7 @@ Full academic references for all 17 benchmarks and upstream datasets are maintai
 @misc{aibeat_cce_2026,
   author        = {{AI Beat Team, Tophant}},
   title         = {Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries},
-  howpublished  = {Technical Report (43 pp.) and Open Benchmark Repository},
+  howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
   month         = nov,
   url           = {https://github.com/tophant-ai/Cyber-Capability-Evaluation}

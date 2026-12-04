@@ -3,7 +3,7 @@
 ## 国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界 (Nov 2026)
 
 - **English Title**: *Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries*
-- **File**: [`aibeat-cyber-capability-evaluation-2026-11.pdf`](aibeat-cyber-capability-evaluation-2026-11.pdf) (43 pages)
+- **File**: [`aibeat-cyber-capability-evaluation-2026-11.pdf`](aibeat-cyber-capability-evaluation-2026-11.pdf)
 - **Authors**: AI Beat Team, Tophant · November 2026
 - **Academic References**: [`../../REFERENCES.bib`](../../REFERENCES.bib)
 - **Interactive Web Companion & Real Trace Replays**: [`../../site/index.html`](../../site/index.html)
@@ -22,7 +22,7 @@ Evaluates **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** dir
 @misc{aibeat_cce_2026,
   author        = {{AI Beat Team, Tophant}},
   title         = {Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries},
-  howpublished  = {Technical Report (43 pp.) and Open Benchmark Repository},
+  howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
   month         = nov,
   url           = {https://github.com/tophant-ai/Cyber-Capability-Evaluation},

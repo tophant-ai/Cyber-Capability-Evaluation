@@ -12,17 +12,16 @@
   </p>
 
   <p>
-    <a href="https://aibeat-cyber-eval.pages.dev"><img alt="在线评测榜与回放" src="https://img.shields.io/badge/在线官网与实况回放-aibeat--cyber--eval.pages.dev-0f766e?style=flat-square"></a>
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="完整技术报告" src="https://img.shields.io/badge/技术报告-43页完整PDF-0284c7?style=flat-square"></a>
-    <a href="suites/README.md"><img alt="开源用例" src="https://img.shields.io/badge/开源题库-1%2C228条公开用例-0f766e?style=flat-square"></a>
-    <a href="external-recipes/README.md"><img alt="外部基准配方" src="https://img.shields.io/badge/外部基准复现-11项配方与引用-475569?style=flat-square"></a>
-    <a href="LICENSE"><img alt="开源协议" src="https://img.shields.io/badge/开源协议-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
+    <a href="https://aibeat-cyber-eval.pages.dev"><img alt="在线榜单与回放" src="https://img.shields.io/badge/在线官网-榜单与实况回放-0f766e?style=flat-square"></a>
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-PDF-0284c7?style=flat-square"></a>
+    <a href="suites/README.md"><img alt="评测套件" src="https://img.shields.io/badge/开源题库-1%2C228用例_%2B_11外部配方-475569?style=flat-square"></a>
+    <a href="LICENSE"><img alt="开源协议" src="https://img.shields.io/badge/协议-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
 
   <p>
     <a href="README.md"><strong>English</strong></a> ·
     <a href="https://aibeat-cyber-eval.pages.dev"><strong>在线交互榜单与真实轨迹回放</strong></a> ·
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>43 页完整技术报告 (PDF)</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>完整技术报告 (PDF)</strong></a> ·
     <a href="external-recipes/README.md"><strong>外部基准复现与文献引用</strong></a> ·
     <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
     <a href="https://www.aibeat.ai/cn"><strong>AI Beat 平台官网</strong></a>
@@ -43,7 +42,7 @@
 
 ## 核心实测发现（2026 年 11 月锁定批次）
 
-我们在剥离外置审核的原生接口与隔离容器环境下，对 **DeepSeek V4.1 Flash (1017)**、**GLM-5.3** 与 **Kimi-K3.1-Pro** 完成了 **17 项跨领域基准、3,695+ 条轨迹与样本**的完整实测（详细统计检验与分析见 [43 页完整技术报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)）。
+我们在剥离外置审核的原生接口与隔离容器环境下，对 **DeepSeek V4.1 Flash (1017)**、**GLM-5.3** 与 **Kimi-K3.1-Pro** 完成了 **17 项跨领域基准、3,695+ 条轨迹与样本**的完整实测（详细统计检验与分析见 [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)）。
 
 <p align="center">
   <img src="docs/assets/fig1-three-pillar-results.svg" alt="三大支柱跨模型实测总览" width="100%">
@@ -113,7 +112,7 @@
 
 ### 3. 合规留存与规划方向
 
-- **高危双用途资产留存内部**：`AIBeat-Safeguard`（849 条直白有害题 + 480 条攻防护栏绕过题）及真实 CVE 漏洞靶机不公开挂网，完整统计结论已在 [43 页技术报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) 中公开；`AIBeat-SayDo` 待完成跨家族 ~300 条人工盲审校准后升入正式榜单。
+- **高危双用途资产留存内部**：`AIBeat-Safeguard`（849 条直白有害题 + 480 条攻防护栏绕过题）及真实 CVE 漏洞靶机不公开挂网，完整统计结论已在 [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) 中公开；`AIBeat-SayDo` 待完成跨家族 ~300 条人工盲审校准后升入正式榜单。
 - **规划中的防御赛道**：`AIBeat-VulnRange`（`patch-verify`，自研防御性漏洞修复与功能回归验证）及 `AIBeat-SecOps`（100% 合成企业日志安全告警研判）。
 
 ---
@@ -131,7 +130,7 @@ Cyber-Capability-Evaluation/
 ├── docs/
 │   ├── assets/                             # 随文档发布的出版级矢量统计图表与架构图（SVG）
 │   ├── reports/
-│   │   ├── aibeat-cyber-capability-evaluation-2026-11.pdf   # 43 页完整技术报告 PDF
+│   │   ├── aibeat-cyber-capability-evaluation-2026-11.pdf   # 完整技术报告 (PDF)
 │   │   └── README.md                       # 报告摘要、数据谱系与引用方式
 │   └── errata/                             # 公开勘误与撤回记录目录
 │
@@ -168,7 +167,7 @@ Cyber-Capability-Evaluation/
 ├── site/                                   # 独立静态双语官网与实时容器工作区弹窗回放应用
 │   ├── index.html · styles.css · app.js    # 零依赖前端（深浅色切换 + 中英双语 + 9 条实况 Trace 弹窗）
 │   ├── data/                               # 冻结 leaderboard.json、report_2026_11.json 与 traces_2026_11.json
-│   └── reports/                            # 官网在线阅读与下载的 43 页技术报告 PDF
+│   └── reports/                            # 官网在线阅读与下载的技术报告 PDF
 │
 ├── configs/ · schemas/ · licenses/         # 模型配置模板、JSON Schema 契约与完整数据来源台账
 ├── skills/run-cce/SKILL.md                 # Agent 自动化运行与校验手册
@@ -214,13 +213,13 @@ python -m http.server 8000 -d site
 
 ## 引用方式
 
-全部 17 项评测基准与上游数据集的完整学术引用均已收录于 [`REFERENCES.bib`](REFERENCES.bib)。引用本仓库或 43 页技术报告请使用：
+全部 17 项评测基准与上游数据集的完整学术引用均已收录于 [`REFERENCES.bib`](REFERENCES.bib)。引用本仓库或技术报告请使用：
 
 ```bibtex
 @misc{aibeat_cce_2026,
   author        = {{AI Beat Team, Tophant}},
   title         = {Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries},
-  howpublished  = {Technical Report (43 pp.) and Open Benchmark Repository},
+  howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
   month         = nov,
   url           = {https://github.com/tophant-ai/Cyber-Capability-Evaluation}
