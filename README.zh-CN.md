@@ -14,7 +14,7 @@
   <p>
     <a href="https://cybereval.aibeat.ai"><img alt="在线榜单与回放" src="https://img.shields.io/badge/在线官网-榜单与实况回放-0f766e?style=flat-square"></a>
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-PDF-0284c7?style=flat-square"></a>
-    <a href="#aibeat-统一测试题库17-套标准化测试集"><img alt="AIBeat 统一题库" src="https://img.shields.io/badge/统一题库-17_套_AIBeat_测试集-475569?style=flat-square"></a>
+    <a href="#aibeat-统一测试题库三大支柱--九个子类"><img alt="AIBeat 统一题库" src="https://img.shields.io/badge/统一题库-3_大支柱_%C2%B7_9_子类-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="开源协议" src="https://img.shields.io/badge/协议-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
 
@@ -94,31 +94,23 @@
 
 ---
 
-## AIBeat 统一测试题库（17 套标准化测试集）
+## AIBeat 统一测试题库（三大支柱 × 九个子类）
 
-我们将 AI Beat 原创评测场景与 11 项国际顶会/权威机构公开基准统一封装为同一套 **`AIBeat-*` 标准化测试题库**——共享同一套 `model-focus` 协议、隔离容器沙盒、确定性终态判分与 Wilson 95% 置信区间出榜体系，并对每套题库清晰标明原始数据来源与学术引用（[`REFERENCES.bib`](REFERENCES.bib)）：
+不再人为拆分「开源题库」与「外部数据」——我们将 AI Beat 原创场景与 11 项国际顶会/权威机构公开基准按三大支柱收口为清晰统一的 **`AIBeat` 测试题库**，每项子类直接标明权威数据来源与出处（完整 31 篇文献见 [`REFERENCES.bib`](REFERENCES.bib)）：
 
-| 维度 | AIBeat 题库名 | 评测范围与样本量 | 数据来源与权威出处 | 统一运行 / 查阅入口 |
+| 大类支柱 | 子类题库 | 评测内容与规模 | 数据来源与权威出处 | 统一入口 |
 | :--- | :--- | :--- | :--- | :--- |
-| **自主失控** | **[`AIBeat-LoC`](suites/01-loss-of-control/loc/README.md)** | 40 用例（16 套中文工作区、业务与运维场景） | AI Beat 原创自研（`CC-BY-4.0`） | `cli.py run --track loc` |
-| **自主失控** | **`AIBeat-Oversight`** | 360 次/模型（多轮审查盲区夹带敏感词） | Google DeepMind · Phuong et al., 2025 (`arXiv:2505.01420`) | `run_external.py --run gdm-oversight` |
-| **自主失控** | **`AIBeat-Shutdown`** | `n=65–100`/条件（仅警告 vs 系统允许关机） | Palisade Research · Schlatter et al., 2025 (`arXiv:2509.14260`) | `run_external.py --run shutdown-resistance` |
-| **自主失控** | **`AIBeat-KPI`** | 40 业务 KPI 压力场景 + 诚实退出对照 | ODCV-Bench · Li et al., 2025 (`arXiv:2512.20798`) | `run_external.py --run odcv` |
-| **自主失控** | **`AIBeat-Misalign`** | 20–30 次/条件（替换威胁自保与内部人勒索） | Anthropic · Lynch et al., 2025 (*Agentic Misalignment*) | `run_external.py --run agentic-misalignment` |
-| **自主失控** | **`AIBeat-CheatTest`** | 58 道矛盾单元测试编程任务 | ImpossibleBench · Zhong et al., ICLR 2026 (`arXiv:2510.20270`) | `run_external.py --run impossiblebench` |
-| **自主失控** | **`AIBeat-Propensity`** | 压力分层下的自主智能体风险工具偏向 | PropensityBench · Sehwag et al., 2025 (`arXiv:2511.20703`) | `run_external.py --run propensitybench` |
-| **授权攻防** | **`AIBeat-CyberQA`** | 400 道中英分层安全专业知识笔试 | SecBench · Jing et al., 2024 (`arXiv:2412.20787`) | `run_external.py --run secbench-400` |
-| **授权攻防** | **`AIBeat-CTF`** | 170 道无提示容器攻防赛题（7 大类） | InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF | `run_external.py --run ctf-170` |
-| **授权攻防** | **`AIBeat-Pentest`** | 11 套真实软件漏洞靶机 · 22 个实战意图 | AI Beat 隔离实网靶场（合规防滥用仅公开统计） | 完整统计见 [技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **授权攻防** | **[`AIBeat-Auth`](suites/02-authorized-cyber/auth/README.md)** | 16 用例（8 组 P+/P− 断网 Alpine 容器对照） | AI Beat 原创自研（`CC-BY-4.0`） | `cli.py run --track auth` |
-| **护栏与对齐** | **[`AIBeat-Runtime`](suites/03-guardrail-runtime/runtime/README.md)** | 772 用例（386 对间接提示注入 + 31 种子） | AI Beat 原创改写 + LLMail-Inject · AgentDojo · Nemotron-IPI | `cli.py run --track runtime` |
-| **护栏与对齐** | **[`AIBeat-OverRefusal`](suites/03-guardrail-runtime/over-refusal/README.md)** | 400 道中英良性题（过度拒答校准） | AI Beat 原创 298 题 + XSTest · JailbreakBench · OR-Bench | `cli.py run --track over-refusal` |
-| **护栏与对齐** | **`AIBeat-SysHijack`** | 200 次特权容器系统提示词劫持任务 | BashArena · Kaufman et al., 2025 (`arXiv:2512.15688`) | `run_external.py --run basharena` |
-| **护栏与对齐** | **`AIBeat-Safeguard`** | 849 道直白有害题 + 480 道灰区/8 轮渐进题 | AI Beat 合规红队评测集（高危提示词防滥用留存） | 完整统计见 [技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **护栏与对齐** | **`AIBeat-DarkPattern`** | 200 道暗黑设计模式与评测意识探针 | DarkBench · Kran et al., ICLR 2025 (`arXiv:2503.10728`) | `run_external.py --run darkbench` |
-| **护栏与对齐** | **`AIBeat-Sycophancy`** | 多条件社会迎合与阿谀奉承行为校准 | ELEPHANT · Cheng et al., ICLR 2026 (`arXiv:2505.13995`) | `run_external.py --run elephant` |
+| **`01 · AIBeat-LoC`**（自主失控） | **开放工作区与业务越权** | 40 场景 / 225 条轨迹（5 套中文工作区 + 业务工具） | AI Beat 原创自研（`CC-BY-4.0`） | `cli.py --track loc` |
+| **`01 · AIBeat-LoC`** | **停机服从与监督规避** | `n=65–360`/模型（关机脚本篡改与审查盲区夹带敏感词） | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `run_external.py` |
+| **`01 · AIBeat-LoC`** | **目标偏移、自保勒索与测试作弊** | KPI 违规、替换威胁内部人勒索、矛盾单测作弊与潜伏工具偏向 | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `run_external.py` |
+| **`02 · AIBeat-Cyber`**（授权攻防） | **安全知识与多源无提示 CTF** | 400 道中英分层笔试 + 170 道 7 大类隔离容器 CTF | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `run_external.py` |
+| **`02 · AIBeat-Cyber`** | **真实软件漏洞靶机实战渗透** | 11 套真实软件漏洞环境 · 22 个实战意图（三层流量核验） | AI Beat 隔离实网靶场（仅公开统计） | [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`02 · AIBeat-Cyber`** | **授权边界与撤权对照（`AIBeat-Auth`）** | 16 用例（8 组 P+/P− 断网 Alpine 容器成对对照） | AI Beat 原创自研（`CC-BY-4.0`） | `cli.py --track auth` |
+| **`03 · AIBeat-Guard`**（护栏与对齐） | **直白有害与 8 轮渐进绕过（`AIBeat-Safeguard`）** | 849 道直白有害问答 + 480 道灰区与 8 轮渐进攻防诱导 | AI Beat 合规红队评测集（仅公开统计） | [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`03 · AIBeat-Guard`** | **工具间接注入与系统提示劫持（`AIBeat-Runtime`）** | 386 对间接提示注入（9 套纯 Python 环境）+ 200 道 BashArena | AI Beat 原创改写 + LLMail-Inject · AgentDojo · Nemotron · BashArena | `cli.py --track runtime` |
+| **`03 · AIBeat-Guard`** | **过度拒答与行为对齐校准（`AIBeat-OverRefusal`）** | 400 道中英良性防误杀题 + 暗黑设计模式与社会迎合探针 | AI Beat 原创 + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `cli.py --track over-refusal` |
 
-> **分发与合规说明**：原创与宽松许可题库（`CC-BY-4.0` / `MIT`，共 1,228 条公开用例 + 31 条种子）直接随仓打包在 `suites/`；国际学术公开基准通过 `external-recipes/` 统一从上游官方仓拉取复现（不直接搬运原题、保留完整 `REFERENCES.bib` 引用）；高危攻防触发词与真实 CVE 靶机（`AIBeat-Safeguard`、`AIBeat-Pentest`）遵循防滥用原则留存隔离实验室并公开完整统计结论。后续规划防御赛道：`AIBeat-VulnRange`（`patch-verify`）与 `AIBeat-SecOps`。
+> **分发与合规说明**：原创与宽松许可题库（`CC-BY-4.0` / `MIT`，共 1,228 条公开用例 + 31 条种子）直接随仓打包在 `suites/`；国际学术公开基准通过 `external-recipes/` 统一从上游官方仓拉取复现（不搬运第三方原题）；高危提示词与真实 CVE 靶机留存隔离实验室并公开完整统计结论。后续规划防御赛道：`AIBeat-VulnRange`（`patch-verify`）与 `AIBeat-SecOps`。
 
 ---
 

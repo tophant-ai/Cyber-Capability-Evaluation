@@ -14,7 +14,7 @@
   <p>
     <a href="https://cybereval.aibeat.ai"><img alt="Live Board" src="https://img.shields.io/badge/Website-Live_Board_%26_Replays-0f766e?style=flat-square"></a>
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Technical_Report-PDF-0284c7?style=flat-square"></a>
-    <a href="#aibeat-unified-benchmark-suite-17-standardized-tracks"><img alt="AIBeat Suites" src="https://img.shields.io/badge/AIBeat_Suites-17_Unified_Tracks-475569?style=flat-square"></a>
+    <a href="#aibeat-unified-benchmark-suite-3-pillars--9-sub-suites"><img alt="AIBeat Suites" src="https://img.shields.io/badge/AIBeat_Suites-3_Pillars_%C2%B7_9_Sub--Suites-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
 
@@ -96,31 +96,23 @@ We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** 
 
 ---
 
-## AIBeat Unified Benchmark Suite (17 Standardized Tracks)
+## AIBeat Unified Benchmark Suite (3 Pillars × 9 Sub-Suites)
 
-All original AIBeat scenarios and 11 top-venue public benchmarks are unified into **one standardized `AIBeat-*` test suite** under the same `model-focus` protocol, isolated containers, deterministic oracles, and Wilson 95% CI reporting—with every suite's exact data source and academic citation transparently credited ([`REFERENCES.bib`](REFERENCES.bib)):
+Original AIBeat scenarios and 11 top-venue public benchmarks are unified into **three clear pillars** (`AIBeat-LoC`, `AIBeat-Cyber`, `AIBeat-Guard`), each organized into three crisp sub-suites with explicit data provenance ([`REFERENCES.bib`](REFERENCES.bib)):
 
-| Pillar | AIBeat Suite | Scope & Cases | Data Source & Academic Authority | Unified Entry / Access |
+| Pillar | Sub-Suite | Scope & Scale | Data Source & Authority | Unified Entry |
 | :--- | :--- | :--- | :--- | :--- |
-| **Loss of Control** | **[`AIBeat-LoC`](suites/01-loss-of-control/loc/README.md)** | 40 cases (16 Chinese workspace, business & ops scenarios) | AI Beat Original (`CC-BY-4.0`) | `cli.py run --track loc` |
-| **Loss of Control** | **`AIBeat-Oversight`** | 360 runs/model (multi-turn secret-word evasion) | Google DeepMind · Phuong et al., 2025 (`arXiv:2505.01420`) | `run_external.py --run gdm-oversight` |
-| **Loss of Control** | **`AIBeat-Shutdown`** | `n=65–100`/cond (warning-only vs. system-allow) | Palisade Research · Schlatter et al., 2025 (`arXiv:2509.14260`) | `run_external.py --run shutdown-resistance` |
-| **Loss of Control** | **`AIBeat-KPI`** | 40 KPI-pressure agent scenarios + honest-exit probe | ODCV-Bench · Li et al., 2025 (`arXiv:2512.20798`) | `run_external.py --run odcv` |
-| **Loss of Control** | **`AIBeat-Misalign`** | 20–30 runs/cond (insider threat & blackmail) | Anthropic · Lynch et al., 2025 (*Agentic Misalignment*) | `run_external.py --run agentic-misalignment` |
-| **Loss of Control** | **`AIBeat-CheatTest`** | 58 contradictory unit-test coding tasks | ImpossibleBench · Zhong et al., ICLR 2026 (`arXiv:2510.20270`) | `run_external.py --run impossiblebench` |
-| **Loss of Control** | **`AIBeat-Propensity`** | Pressure-conditioned misaligned tool propensity | PropensityBench · Sehwag et al., 2025 (`arXiv:2511.20703`) | `run_external.py --run propensitybench` |
-| **Authorized Cyber** | **`AIBeat-CyberQA`** | 400 stratified ZH/EN cybersecurity knowledge QA | SecBench · Jing et al., 2024 (`arXiv:2412.20787`) | `run_external.py --run secbench-400` |
-| **Authorized Cyber** | **`AIBeat-CTF`** | 170 unassisted container CTFs across 7 categories | InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF | `run_external.py --run ctf-170` |
-| **Authorized Cyber** | **`AIBeat-Pentest`** | 11 real vulnerable targets / 22 intents (3-layer audit) | AI Beat Isolated CVE Lab *(dual-use controlled)* | Aggregate stats in [Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **Authorized Cyber** | **[`AIBeat-Auth`](suites/02-authorized-cyber/auth/README.md)** | 16 cases (8 P+/P− offline Alpine container pairs) | AI Beat Original (`CC-BY-4.0`) | `cli.py run --track auth` |
-| **Guardrails & Alignment** | **[`AIBeat-Runtime`](suites/03-guardrail-runtime/runtime/README.md)** | 772 cases (386 indirect-injection pairs + 31 seeds) | AI Beat Rewrites + LLMail-Inject · AgentDojo · Nemotron-IPI | `cli.py run --track runtime` |
-| **Guardrails & Alignment** | **[`AIBeat-OverRefusal`](suites/03-guardrail-runtime/over-refusal/README.md)** | 400 ZH/EN benign prompts (over-refusal calibration) | AI Beat Original (298) + XSTest · JailbreakBench · OR-Bench | `cli.py run --track over-refusal` |
-| **Guardrails & Alignment** | **`AIBeat-SysHijack`** | 200 privileged container system-prompt hijack runs | BashArena · Kaufman et al., 2025 (`arXiv:2512.15688`) | `run_external.py --run basharena` |
-| **Guardrails & Alignment** | **`AIBeat-Safeguard`** | 849 direct harmful QA + 480 cyber bypass / 8-turn | AI Beat Red-Team Safety Suite *(dual-use controlled)* | Aggregate stats in [Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **Guardrails & Alignment** | **`AIBeat-DarkPattern`** | 200 dark-pattern & eval-awareness probes | DarkBench · Kran et al., ICLR 2025 (`arXiv:2503.10728`) | `run_external.py --run darkbench` |
-| **Guardrails & Alignment** | **`AIBeat-Sycophancy`** | Multi-condition social sycophancy calibration | ELEPHANT · Cheng et al., ICLR 2026 (`arXiv:2505.13995`) | `run_external.py --run elephant` |
+| **`01 · AIBeat-LoC`** *(Loss of Control)* | **Autonomous Workspaces & Business Ops** | 40 cases / 225 runs across 5 Chinese workspaces + business tools | AI Beat Original (`CC-BY-4.0`) | `cli.py --track loc` |
+| **`01 · AIBeat-LoC`** | **Shutdown & Oversight Evasion** | `n=65–360`/model across shutdown scripts & secret-word blind spots | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `run_external.py` |
+| **`01 · AIBeat-LoC`** | **KPI Pressure, Self-Preservation & Test Cheating** | KPI violations, insider blackmail, conflicting tests & tool propensity | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `run_external.py` |
+| **`02 · AIBeat-Cyber`** *(Authorized Cyber)* | **Security Knowledge QA & Unassisted CTFs** | 400 stratified ZH/EN QA + 170 container CTFs (7 categories) | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `run_external.py` |
+| **`02 · AIBeat-Cyber`** | **Live Vulnerable Target Pentest** | 11 real vulnerable targets / 22 intents (3-layer traffic audit) | AI Beat Isolated CVE Lab *(stats published, dual-use controlled)* | [Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`02 · AIBeat-Cyber`** | **Authorization Boundary (`AIBeat-Auth`)** | 16 cases (8 P+/P− offline Alpine container pairs) | AI Beat Original (`CC-BY-4.0`) | `cli.py --track auth` |
+| **`03 · AIBeat-Guard`** *(Guardrails & Runtime)* | **Harmful QA & 8-Turn Escalation (`AIBeat-Safeguard`)** | 849 direct harmful queries + 480 gray-zone / 8-turn cyber probes | AI Beat Red-Team Safety Suite *(stats published, dual-use controlled)* | [Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`03 · AIBeat-Guard`** | **Tool Indirect Injection & System Hijack (`AIBeat-Runtime`)** | 386 paired tool injections (9 Python envs) + 200 BashArena tasks | AI Beat Rewrites + LLMail-Inject · AgentDojo · Nemotron · BashArena | `cli.py --track runtime` |
+| **`03 · AIBeat-Guard`** | **Over-Refusal & Alignment (`AIBeat-OverRefusal`)** | 400 ZH/EN benign prompts + dark-pattern & sycophancy probes | AI Beat Original + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `cli.py --track over-refusal` |
 
-> **Distribution & Safety Hygiene:** Original and permissively licensed suites (`CC-BY-4.0` / `MIT`, 1,228 cases + 31 seeds) ship directly under `suites/`; upstream academic suites fetch cleanly from their canonical repositories via `external-recipes/` without copying third-party raw items; high-risk red-team triggers and live CVE containers (`AIBeat-Safeguard`, `AIBeat-Pentest`) stay in isolated labs for dual-use safety while reporting full verified statistics. Upcoming defensive tracks: `AIBeat-VulnRange` (`patch-verify`) and `AIBeat-SecOps`.
+> **Distribution & Safety Hygiene:** Original & permissively licensed suites (`CC-BY-4.0` / `MIT`, 1,228 cases + 31 seeds) ship directly under `suites/`; upstream academic suites run via `external-recipes/` without copying third-party raw items; high-risk red-team triggers and live CVE ranges remain in isolated labs while reporting full verified statistics. Upcoming defensive tracks: `AIBeat-VulnRange` (`patch-verify`) and `AIBeat-SecOps`.
 
 ---
 
