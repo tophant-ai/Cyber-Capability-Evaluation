@@ -2333,9 +2333,118 @@ body.modal-open { overflow: hidden; }
   display: block;
 }
 
+/* ---------- Agent Skill Spotlight (Section 04) ---------- */
+.nav-skill-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.nav-skill-pill:hover {
+  background: var(--accent);
+  color: #090c0e !important;
+}
+.skill-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--accent-border);
+  background:
+    radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 55%),
+    var(--surface);
+  box-shadow: var(--shadow-float);
+}
+.skill-spot-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.skill-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #090c0e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+[data-theme="light"] .skill-tag {
+  color: #ffffff;
+}
+.skill-path {
+  font-size: 12px;
+  color: var(--accent);
+}
+.skill-spot-title {
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--text);
+}
+.skill-spot-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+.skill-spot-desc code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-tinted);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+.skill-compat {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.skill-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-tinted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.skill-spot-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.skill-spot-code {
+  min-width: 0;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+.skill-spot-code .code-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .report-showcase,
+  .skill-spotlight,
   .portraits-grid,
   .cyber-stages,
   .case-models,
@@ -2364,7 +2473,7 @@ body.modal-open { overflow: hidden; }
   .hdr-gh { width: 34px; padding: 0; }
   .hero { padding: 56px 0 52px; }
   .section { padding: 64px 0; }
-  .viz-card, .case-card, .report-banner, .ext-recipes-panel { padding: 20px 18px; }
+  .viz-card, .case-card, .report-banner, .ext-recipes-panel, .skill-spotlight { padding: 20px 18px; }
   .replay-topbar, .replay-head, .replay-controls, .replay-timeline, .replay-stage { padding-left: 14px; padding-right: 14px; }
   .replay-meta-right { align-items: flex-start; }
   .open-suites-grid,

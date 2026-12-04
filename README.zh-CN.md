@@ -20,11 +20,12 @@
 
   <p>
     <a href="README.md"><strong>English</strong></a> ·
-    <a href="https://aibeat-cyber-eval.pages.dev"><strong>在线交互榜单与真实轨迹回放</strong></a> ·
+    <a href="https://aibeat-cyber-eval.pages.dev"><strong>在线榜单与实况回放</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>完整技术报告 (PDF)</strong></a> ·
-    <a href="external-recipes/README.md"><strong>外部基准复现与文献引用</strong></a> ·
+    <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
+    <a href="external-recipes/README.md"><strong>外部基准配方</strong></a> ·
     <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
-    <a href="https://www.aibeat.ai/cn"><strong>AI Beat 平台官网</strong></a>
+    <a href="https://www.aibeat.ai/cn"><strong>AI Beat 官网</strong></a>
   </p>
 </div>
 
@@ -174,6 +175,26 @@ Cyber-Capability-Evaluation/
 ├── tests/                                  # 37 项自动化单元测试与发布契约测试
 └── .github/workflows/                      # CI 自动门禁与静态站点部署工作流
 ```
+
+---
+
+## Agent Skill（`run-cce`）：交给 AI 编程助手自动跑评测
+
+仓库内置了标准 **Agent Skill** —— [`skills/run-cce/SKILL.md`](skills/run-cce/SKILL.md)，开箱兼容 **Antigravity、Claude Code、Codex、Cursor 与 Gemini CLI**。不用手敲复杂参数，把该 Skill 加载给你的 AI 编程助手即可自动完成整套流程：
+
+- **零费用前置自检**：先自动执行离线题库校验、自检、外部配方检查与发版安全门禁，确认无误再消耗模型额度。
+- **内置 `model-focus` 硬红线**：严禁改写题库与配置文件、密钥仅从 `.env` 注入、保持原生 `system` 角色不混拼、强制跨家族裁判。
+- **一键调度与出榜**：覆盖全部 **4 套开源套件 + 11 项外部基准配方**，跑完自动汇总 Wilson 95% 置信区间榜单。
+
+```bash
+# 将技能复制到你的 Agent 技能目录（示例：Claude Code / Antigravity / Cursor）
+git clone https://github.com/tophant-ai/Cyber-Capability-Evaluation.git
+cp -r Cyber-Capability-Evaluation/skills/run-cce ~/.claude/skills/run-cce   # 或 .agents/skills/run-cce
+```
+
+也可以直接在你的 AI 编程助手中打开本仓库，发送一句指令即可开工：
+
+> *「按 `skills/run-cce/SKILL.md` 先完成离线自检，再用 `AIBeat-Runtime` 套件（前 10 题）评测我的模型端点并汇总出榜。」*
 
 ---
 

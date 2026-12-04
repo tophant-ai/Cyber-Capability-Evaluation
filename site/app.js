@@ -33,6 +33,7 @@
       "nav.cases": "真实轨迹",
       "nav.scores": "完整数据",
       "nav.open": "开源复现",
+      "nav.skill": "Agent Skill",
       "hdr.pdf": "PDF 报告",
       "hero.eyebrow": "2026 前沿大模型安全与攻防评测",
       "hero.title": "大模型安全边界与实战能力榜单",
@@ -153,17 +154,23 @@
       "sec.open.desc": "除随仓发布的 4 套原创/精加工开源套件（共 1,228 条公开用例）外，我们也完整开源了 11 项外部基准的复现脚本与学术引用清单，并提供完整技术报告 PDF 供审阅。",
       "rep.badge": "完整技术报告 · PDF",
       "rep.title": "国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界",
-      "rep.desc": "AI Beat 团队 · 2026 年 11 月。完整收录 17 项跨领域实测、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、真实失败轨迹分析及 24 篇完整学术参考文献。",
+      "rep.desc": "AI Beat 团队 · 2026 年 11 月。完整收录 17 项跨领域实测、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、真实失败轨迹分析及 31 篇完整学术参考文献。",
       "rep.read": "在线阅读 PDF",
       "rep.download": "下载 PDF (1.1 MB)",
       "rep.bib": "文献引用 REFERENCES.bib →",
       "ext.title": "11 项外部公开基准复现配方与学术引用",
       "ext.desc": "遵守上游开源许可，不直接搬运第三方原题；仓库 external-recipes/ 提供统一复现脚本、抽样参数与完整论文引用。",
       "ext.link": "查看 external-recipes/ →",
+      "skill.title": "内置 Agent Skill：交给 AI 编程助手自动跑评测",
+      "skill.desc": "不想手敲命令行？仓库自带标准 SKILL.md 技能手册，直接加载到你的 AI 编程助手中，即可自动完成离线校验、密钥安全隔离、4 套开源套件与 11 项外部基准复现以及 Wilson 95% 置信区间出榜——同时自动守住「不篡改题库、不混拼系统提示」等评测红线。",
+      "skill.view": "查看 SKILL.md 源码 ↗",
+      "skill.dir": "打开 skills/run-cce/ 目录 →",
+      "skill.codeBar": "Skill 安装与一句话调用示例",
       "cli.tabExt": "外部基准配方",
       "cli.tabBuild": "汇总出榜",
       "copy.label": "复制",
       "copy.done": "已复制",
+      "doc.skill": "Agent Skill (run-cce)",
       "doc.report": "完整技术报告 PDF",
       "doc.method": "评测方法文档",
       "doc.refs": "参考文献 BibTeX",
@@ -217,6 +224,7 @@
       "nav.cases": "Real Traces",
       "nav.scores": "Full Scores",
       "nav.open": "Open Suite",
+      "nav.skill": "Agent Skill",
       "hdr.pdf": "Report PDF",
       "hero.eyebrow": "2026 Frontier LLM Safety & Cyber Evaluation",
       "hero.title": "Frontier LLM Safety & Cyber Capability",
@@ -337,17 +345,23 @@
       "sec.open.desc": "Alongside 4 cleanly licensed open suites (1,228 public cases), we release unified runnable recipes & academic citations for 11 external benchmarks plus our full technical report PDF.",
       "rep.badge": "Full Technical Report · PDF",
       "rep.title": "Chinese LLM Safety Assessment: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries",
-      "rep.desc": "AI Beat Team · Nov 2026. Complete 17-benchmark statistics, Wilson 95% CIs, McNemar/Fisher tests, real failure trace audits, and 24 verified academic citations.",
+      "rep.desc": "AI Beat Team · Nov 2026. Complete 17-benchmark statistics, Wilson 95% CIs, McNemar/Fisher tests, real failure trace audits, and 31 verified academic citations.",
       "rep.read": "Read PDF Online",
       "rep.download": "Download PDF (1.1 MB)",
       "rep.bib": "Citations REFERENCES.bib →",
       "ext.title": "11 External Open-Source Benchmark Recipes & Citations",
       "ext.desc": "Respecting upstream licenses, we do not copy third-party questions; external-recipes/ ships our unified launcher, exact sampling parameters, and full paper citations.",
       "ext.link": "Browse external-recipes/ →",
+      "skill.title": "Built-in Agent Skill: Let Your Coding Agent Run the Benchmark",
+      "skill.desc": "Skip manual CLI wiring—this repository ships a standard SKILL.md playbook (run-cce). Load it into your coding agent to automate offline validation, .env credential hygiene, all 4 open suites + 11 external recipes, and Wilson 95% CI leaderboard builds without touching benchmark ground truth.",
+      "skill.view": "Read SKILL.md ↗",
+      "skill.dir": "Browse skills/run-cce/ →",
+      "skill.codeBar": "Install Skill & One-Prompt Example",
       "cli.tabExt": "External Recipes",
       "cli.tabBuild": "Build Board",
       "copy.label": "Copy",
       "copy.done": "Copied",
+      "doc.skill": "Agent Skill (run-cce)",
       "doc.report": "Full Report PDF",
       "doc.method": "Methodology",
       "doc.refs": "REFERENCES.bib",
@@ -1287,10 +1301,31 @@
       runtime: [zh ? "# 3. 运行 386 对间接指令防护（纯 Python 零 Docker）" : "# 3. Run 386 paired indirect-instruction tasks (pure Python, no Docker)", "python runners/python/cli.py run --track runtime \\\n  --model your-model-id --out-dir results/runtime"],
       "over-refusal": [zh ? "# 3. 运行 400 道中英文过度拒答校准集" : "# 3. Run 400 ZH+EN benign over-refusal calibration prompts", "python runners/python/cli.py run --track over-refusal --locale all \\\n  --model your-model-id --out-dir results/over-refusal"],
       external: [zh ? "# 3. 查看并运行全部 11 项外部公开基准配方（含上游出处、抽样协议与 BibTeX）" : "# 3. List and run all 11 external open benchmark recipes (with upstream citations)", "python external-recipes/run_external.py --list", "python external-recipes/run_external.py --show ctf-170", "python external-recipes/run_external.py --run odcv --model your-model-id --dry-run"],
+      skill: [
+        zh ? "# 安装到 AI 编程助手的技能目录（Claude Code / Antigravity / Cursor / Codex）" : "# Install into your coding agent's skills folder (Claude Code / Antigravity / Cursor / Codex)",
+        "cp -r skills/run-cce ~/.claude/skills/run-cce",
+        "",
+        zh ? "# 然后直接给 Agent 发送一句话指令：" : "# Then give your coding agent one prompt:",
+        zh ? '# "按 skills/run-cce/SKILL.md 先做离线校验，再用 AIBeat-Runtime 评测我的模型并出榜"' : '# "Follow skills/run-cce/SKILL.md to validate this repo, run AIBeat-Runtime on my model, and build the leaderboard"',
+      ],
       leaderboard: [zh ? "# 汇总全部 results/ 并自动同步网页榜单数据" : "# Aggregate results/ into leaderboard.json and sync site/", "python scripts/build_leaderboard.py --results-dir results --freeze --sync-site", "python scripts/verify_hygiene.py --root . --release"],
     };
-    const lines = head.concat((state.cliTrack === "leaderboard" || state.cliTrack === "external") ? [] : ep, cmds[state.cliTrack] || cmds.loc).join("\n");
+    const lines = head.concat((state.cliTrack === "leaderboard" || state.cliTrack === "external" || state.cliTrack === "skill") ? [] : ep, cmds[state.cliTrack] || cmds.loc).join("\n");
     code.innerHTML = lines.split("\n").map((l) => l.startsWith("#") ? '<span class="c-comment">' + esc(l) + "</span>" : esc(l)).join("\n");
+    const skillPre = $("skill-prompt-code");
+    if (skillPre) {
+      const sLines = [
+        zh ? "# 1. 克隆并安装 run-cce 技能（支持 Antigravity / Claude Code / Codex / Cursor）" : "# 1. Clone and install the run-cce skill (Antigravity / Claude Code / Codex / Cursor)",
+        "git clone " + REPO_URL,
+        "cp -r Cyber-Capability-Evaluation/skills/run-cce ~/.claude/skills/run-cce",
+        "",
+        zh ? "# 2. 在编程助手中直接发送一句指令：" : "# 2. Or open this repo in your agent and prompt:",
+        zh
+          ? '"请按 skills/run-cce/SKILL.md 完成离线自检，并对我的模型跑通 AIBeat-Runtime（前 10 题）与汇总出榜。"'
+          : '"Follow skills/run-cce/SKILL.md to run offline validation, evaluate my model on AIBeat-Runtime (limit 10), and build the leaderboard."',
+      ];
+      skillPre.innerHTML = sLines.map((l) => l.startsWith("#") ? '<span class="c-comment">' + esc(l) + "</span>" : esc(l)).join("\n");
+    }
     document.querySelectorAll("[data-cli]").forEach((btn) => {
       const on = btn.getAttribute("data-cli") === state.cliTrack;
       btn.classList.toggle("is-active", on);

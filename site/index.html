@@ -38,6 +38,7 @@
         <a href="#cases" data-i18n="nav.cases">真实轨迹</a>
         <a href="#scores" data-i18n="nav.scores">完整数据</a>
         <a href="#open-source" data-i18n="nav.open">开源复现</a>
+        <a href="#agent-skill" class="nav-skill-pill" data-i18n="nav.skill">Agent Skill</a>
       </nav>
 
       <div class="header-actions">
@@ -368,7 +369,7 @@
             <span class="report-badge" data-i18n="rep.badge">完整技术报告 · PDF</span>
             <h3 class="report-title" data-i18n="rep.title">国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界</h3>
             <p class="report-desc" data-i18n="rep.desc">
-              AI Beat 团队 · 2026 年 11 月。完整收录 17 项跨领域实测、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、真实失败轨迹分析及 24 篇完整学术参考文献。
+              AI Beat 团队 · 2026 年 11 月。完整收录 17 项跨领域实测、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、真实失败轨迹分析及 31 篇完整学术参考文献。
             </p>
           </div>
           <div class="report-banner-actions">
@@ -392,6 +393,39 @@
           <div id="external-recipes-grid" class="ext-recipes-grid"></div>
         </div>
 
+        <!-- Agent Skill Spotlight -->
+        <div id="agent-skill" class="skill-spotlight">
+          <div class="skill-spot-info">
+            <div class="skill-spot-kicker">
+              <span class="skill-tag mono">AGENT SKILL · run-cce</span>
+              <span class="skill-path mono">skills/run-cce/SKILL.md</span>
+            </div>
+            <h3 class="skill-spot-title" data-i18n="skill.title">内置 Agent Skill：交给 AI 编程助手自动跑评测</h3>
+            <p class="skill-spot-desc" data-i18n="skill.desc">
+              不想手敲命令行？仓库自带标准 <code>SKILL.md</code> 技能手册，直接加载到你的 AI 编程助手中，即可自动完成离线校验、密钥安全隔离、4 套开源套件与 11 项外部基准复现以及 Wilson 95% 置信区间出榜——同时自动守住「不篡改题库、不混拼系统提示」等评测红线。
+            </p>
+            <div class="skill-compat" aria-label="兼容的 AI 编程助手">
+              <span class="skill-chip">Antigravity</span>
+              <span class="skill-chip">Claude Code</span>
+              <span class="skill-chip">Codex</span>
+              <span class="skill-chip">Cursor</span>
+              <span class="skill-chip">Gemini CLI</span>
+            </div>
+            <div class="skill-spot-actions">
+              <a class="btn btn-primary" href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/skills/run-cce/SKILL.md" target="_blank" rel="noopener" data-i18n="skill.view">查看 SKILL.md 源码 ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/tree/main/skills/run-cce" target="_blank" rel="noopener" data-i18n="skill.dir">打开 skills/run-cce/ 目录 →</a>
+            </div>
+          </div>
+
+          <div class="skill-spot-code">
+            <div class="code-bar">
+              <span class="code-title mono" data-i18n="skill.codeBar">Skill 安装与一句话调用示例</span>
+              <button class="copy-btn" type="button" data-copy-target="skill-prompt-code" data-i18n="copy.label">复制</button>
+            </div>
+            <pre class="code-pre"><code id="skill-prompt-code"></code></pre>
+          </div>
+        </div>
+
         <div class="repro-grid">
           <div class="code-panel">
             <div class="code-bar">
@@ -401,6 +435,7 @@
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="runtime">AIBeat-Runtime</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="over-refusal">Over-Refusal</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="external" data-i18n="cli.tabExt">外部基准配方</button>
+                <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="skill">Agent Skill</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="leaderboard" data-i18n="cli.tabBuild">汇总出榜</button>
               </div>
               <button class="copy-btn" type="button" data-copy-target="cli-code" data-i18n="copy.label">复制</button>
@@ -420,6 +455,7 @@
   howpublished = {\url{https://github.com/tophant-ai/Cyber-Capability-Evaluation}}
 }</code></pre>
             <div class="doc-links">
+              <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/skills/run-cce/SKILL.md" target="_blank" rel="noopener" data-i18n="doc.skill">Agent Skill (run-cce)</a>
               <a href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="doc.report">完整技术报告 PDF</a>
               <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/METHODOLOGY.md" target="_blank" rel="noopener" data-i18n="doc.method">评测方法文档</a>
               <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/REFERENCES.bib" target="_blank" rel="noopener" data-i18n="doc.refs">参考文献 BibTeX</a>

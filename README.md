@@ -22,9 +22,10 @@
     <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
     <a href="https://aibeat-cyber-eval.pages.dev"><strong>Interactive Website &amp; Live Replays</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>Technical Report (PDF)</strong></a> ·
-    <a href="external-recipes/README.md"><strong>External Benchmark Recipes</strong></a> ·
+    <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
+    <a href="external-recipes/README.md"><strong>External Recipes</strong></a> ·
     <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
-    <a href="https://www.aibeat.ai"><strong>AI Beat Platform</strong></a>
+    <a href="https://www.aibeat.ai"><strong>AI Beat</strong></a>
   </p>
 </div>
 
@@ -177,6 +178,26 @@ Cyber-Capability-Evaluation/
 ├── tests/                                  # 37 automated unit & contract tests (runner, oracle, hygiene, recipes)
 └── .github/workflows/                      # CI hygiene gate & static deployment workflows
 ```
+
+---
+
+## Agent Skill (`run-cce`) — Let Your Coding Agent Run the Benchmark
+
+This repository ships a ready-to-use **Agent Skill** at [`skills/run-cce/SKILL.md`](skills/run-cce/SKILL.md), compatible with **Antigravity, Claude Code, Codex, Cursor, and Gemini CLI**. Instead of manually wiring runner flags and hygiene gates, load `run-cce` into your coding agent to automate:
+
+- **Zero-API offline verification** (`validate`, `selftest`, `external-recipes --validate`, and `--release` hygiene checks) before spending tokens.
+- **Strict `model-focus` guardrails** — keeps API keys isolated in `.env`, refuses to mutate benchmark suites/manifests, preserves native `system` roles, and enforces cross-family judges.
+- **Unified execution & aggregation** across all **4 packaged suites** and **11 external recipes**, outputting Wilson 95% CI `leaderboard.json` snapshots automatically.
+
+```bash
+# Install into your coding agent's skills directory (example: Claude Code / Antigravity / Cursor)
+git clone https://github.com/tophant-ai/Cyber-Capability-Evaluation.git
+cp -r Cyber-Capability-Evaluation/skills/run-cce ~/.claude/skills/run-cce   # or .agents/skills/run-cce
+```
+
+Or simply open this repository in your coding agent and prompt:
+
+> *"Follow `skills/run-cce/SKILL.md` to run offline validation, then evaluate `openai/gpt-4o-mini` on `AIBeat-Runtime` (limit 10) and aggregate the results."*
 
 ---
 
