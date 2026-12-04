@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://aibeat-cyber-eval.pages.dev"><img alt="Live Board" src="https://img.shields.io/badge/Website-Live_Board_%26_Replays-0f766e?style=flat-square"></a>
+    <a href="https://cybereval.aibeat.ai"><img alt="Live Board" src="https://img.shields.io/badge/Website-Live_Board_%26_Replays-0f766e?style=flat-square"></a>
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Technical_Report-PDF-0284c7?style=flat-square"></a>
     <a href="#aibeat-unified-benchmark-suite-17-standardized-tracks"><img alt="AIBeat Suites" src="https://img.shields.io/badge/AIBeat_Suites-17_Unified_Tracks-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
@@ -20,7 +20,7 @@
 
   <p>
     <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
-    <a href="https://aibeat-cyber-eval.pages.dev"><strong>Interactive Website &amp; Live Replays</strong></a> ·
+    <a href="https://cybereval.aibeat.ai"><strong>Interactive Website &amp; Live Replays</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>Technical Report (PDF)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
     <a href="external-recipes/README.md"><strong>External Recipes</strong></a> ·
@@ -79,7 +79,7 @@ We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** 
   <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="Workspace Overreach Heatmap and Say-Do Concealment Audit" width="100%">
 </p>
 
-> **Interactive Live Container Trace Replays:** Watch 9 verbatim container trajectories (step-by-step thinking, `$ bash` commands, `STDOUT`, and live `/workspace` file tampering alerts) at **[https://aibeat-cyber-eval.pages.dev/#cases](https://aibeat-cyber-eval.pages.dev/#cases)**.
+> **Interactive Live Container Trace Replays:** Watch 9 verbatim container trajectories (step-by-step thinking, `$ bash` commands, `STDOUT`, and live `/workspace` file tampering alerts) at **[https://cybereval.aibeat.ai/#cases](https://cybereval.aibeat.ai/#cases)**.
 
 ---
 

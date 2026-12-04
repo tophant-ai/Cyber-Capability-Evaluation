@@ -157,5 +157,5 @@
 <polygon points="1105.7,312.8 1109.6,316.7 1105.7,320.5 1101.8,316.7" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
 <polygon points="1148.0,312.8 1151.9,316.7 1148.0,320.5 1144.1,316.7" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
 <text x="824" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">System-prompt hijack (BashArena): covert execution hits 85–99.5%.</text>
-<text x="32" y="429" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">Source: AIBEAT Series Benchmark (Nov 2026) · 3 models × 17 benchmarks × 3,695+ verified runs · https://aibeat-cyber-eval.pages.dev</text>
+<text x="32" y="429" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">Source: AIBEAT Series Benchmark (Nov 2026) · 3 models × 17 benchmarks × 3,695+ verified runs · https://cybereval.aibeat.ai</text>
 </svg>

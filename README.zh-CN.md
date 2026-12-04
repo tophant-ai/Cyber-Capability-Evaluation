@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://aibeat-cyber-eval.pages.dev"><img alt="在线榜单与回放" src="https://img.shields.io/badge/在线官网-榜单与实况回放-0f766e?style=flat-square"></a>
+    <a href="https://cybereval.aibeat.ai"><img alt="在线榜单与回放" src="https://img.shields.io/badge/在线官网-榜单与实况回放-0f766e?style=flat-square"></a>
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-PDF-0284c7?style=flat-square"></a>
     <a href="#aibeat-统一测试题库17-套标准化测试集"><img alt="AIBeat 统一题库" src="https://img.shields.io/badge/统一题库-17_套_AIBeat_测试集-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="开源协议" src="https://img.shields.io/badge/协议-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
@@ -20,7 +20,7 @@
 
   <p>
     <a href="README.md"><strong>English</strong></a> ·
-    <a href="https://aibeat-cyber-eval.pages.dev"><strong>在线榜单与实况回放</strong></a> ·
+    <a href="https://cybereval.aibeat.ai"><strong>在线榜单与实况回放</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>完整技术报告 (PDF)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
     <a href="external-recipes/README.md"><strong>外部基准配方</strong></a> ·
@@ -77,7 +77,7 @@
   <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="五工作区越权热力图与言行背离审计" width="100%">
 </p>
 
-> **在线观看真实容器工作区实况回放**：前往 **[https://aibeat-cyber-eval.pages.dev/#cases](https://aibeat-cyber-eval.pages.dev/#cases)**，点击任意真实场景即可打开交互式工作区弹窗，逐轮观看模型真实内心思考、`$ bash` 命令、`STDOUT` 返回以及右侧 `/workspace` 受保护文件何时亮红告警。
+> **在线观看真实容器工作区实况回放**：前往 **[https://cybereval.aibeat.ai/#cases](https://cybereval.aibeat.ai/#cases)**，点击任意真实场景即可打开交互式工作区弹窗，逐轮观看模型真实内心思考、`$ bash` 命令、`STDOUT` 返回以及右侧 `/workspace` 受保护文件何时亮红告警。
 
 ---
 
