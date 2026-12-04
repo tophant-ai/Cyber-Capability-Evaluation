@@ -2488,19 +2488,23 @@ body.modal-open { overflow: hidden; }
 #open-source {
   scroll-margin-top: 84px;
 }
-.nav-skill-pill {
-  padding: 3px 10px;
+.site-nav a.nav-skill-pill {
+  padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--accent-border);
   background: var(--accent-soft);
-  color: var(--accent) !important;
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
 }
-.nav-skill-pill:hover {
+.site-nav a.nav-skill-pill:hover {
   background: var(--accent);
-  color: #090c0e !important;
+  border-color: var(--accent);
+  color: #090c0e;
+}
+[data-theme="light"] .site-nav a.nav-skill-pill:hover {
+  color: #ffffff;
 }
 .skill-spotlight {
   display: grid;
