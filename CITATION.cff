@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this benchmark or leaderboard snapshot, please cite it as below."
-title: "AI Beat Cyber-Capability-Evaluation: Model-Focus Safety and Security Benchmark"
+message: "If you use this benchmark or technical report, please cite it as below."
+title: "Open-Source LLM Cyber Capability and Safety Evaluation: Authorized Cyber Offense and Defense, Autonomous Loss of Control, and Guardrail Boundaries"
 type: dataset
 authors:
   - name: "AI Beat Team, Tophant"
 repository-code: "https://github.com/tophant-ai/Cyber-Capability-Evaluation"
-url: "https://tophant-ai.github.io/Cyber-Capability-Evaluation/"
+url: "https://cybereval.aibeat.ai"
 license: Apache-2.0
-version: "0.1.0-draft"
-date-released: "2026-12-09"
+version: "2026.11"
+date-released: "2026-11-25"

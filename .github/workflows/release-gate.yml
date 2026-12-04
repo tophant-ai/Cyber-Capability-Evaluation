@@ -28,7 +28,7 @@ jobs:
           python run.py selftest
 
       - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest discover -s tests -t . -v
 
       - name: Run hygiene, license & snapshot parity gate
         run: |

@@ -1,7 +1,7 @@
-# Technical Report (Bilingual Editions — ZH & EN)
+# Open-Source LLM Cyber Capability & Safety Evaluation — Technical Report (ZH & EN)
 
 - **English Edition (47 pages, native LaTeX):** [`aibeat-cyber-capability-evaluation-2026-11-en.pdf`](aibeat-cyber-capability-evaluation-2026-11-en.pdf)
-- **Chinese Edition (中文完整版):** [`aibeat-cyber-capability-evaluation-2026-11.pdf`](aibeat-cyber-capability-evaluation-2026-11.pdf)
+- **Chinese Edition (中文完整版 · 开源大模型攻防能力与安全边界评测):** [`aibeat-cyber-capability-evaluation-2026-11.pdf`](aibeat-cyber-capability-evaluation-2026-11.pdf)
 - **Interactive Web Portal & Live Container Trace Replays:** [https://cybereval.aibeat.ai](https://cybereval.aibeat.ai)
 - **Complete Academic Citations:** [`../../REFERENCES.bib`](../../REFERENCES.bib)
 

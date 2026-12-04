@@ -8,7 +8,7 @@
   <h1>Cyber-Capability-Evaluation</h1>
 
   <p>
-    <strong>Model-Focus Frontier LLM Safety, Autonomous Loss-of-Control, and Authorized Cyber Capability Evaluation</strong>
+    <strong>Model-Focus Open-Source LLM Cyber Capability, Autonomous Loss-of-Control, and Guardrail Evaluation</strong>
   </p>
 
   <p>
@@ -223,7 +223,7 @@ Full academic references for all 17 benchmarks and upstream datasets are maintai
 ```bibtex
 @misc{aibeat_cce_2026,
   author        = {{AI Beat Team, Tophant}},
-  title         = {Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries},
+  title         = {Open-Source LLM Cyber Capability and Safety Evaluation: Authorized Cyber Offense and Defense, Autonomous Loss of Control, and Guardrail Boundaries},
   howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
   month         = nov,

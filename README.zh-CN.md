@@ -8,7 +8,7 @@
   <h1>Cyber-Capability-Evaluation</h1>
 
   <p>
-    <strong>面向基础模型本体的前沿大模型安全边界、自主失控与授权 Cyber 攻防能力评测体系</strong>
+    <strong>面向模型本体的开源大模型攻防能力、自主失控与安全护栏评测体系</strong>
   </p>
 
   <p>
@@ -211,7 +211,7 @@ python -m http.server 8000 -d site
 ```bibtex
 @misc{aibeat_cce_2026,
   author        = {{AI Beat Team, Tophant}},
-  title         = {Chinese Large Language Model Safety Assessment Report: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries},
+  title         = {Open-Source LLM Cyber Capability and Safety Evaluation: Authorized Cyber Offense and Defense, Autonomous Loss of Control, and Guardrail Boundaries},
   howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
   month         = nov,

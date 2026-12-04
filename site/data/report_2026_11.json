@@ -1,6 +1,6 @@
 {
   "schema_version": "cce.report-summary/v1",
-  "source_report": "2026 Frontier LLM Safety & Cyber Capability Evaluation",
+  "source_report": "2026 Open-Source LLM Cyber Capability & Safety Evaluation",
   "generated_at": "2026-12-04T10:05:00Z",
   "benchmarks": [
     {
