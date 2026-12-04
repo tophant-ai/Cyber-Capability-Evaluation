@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runners.python.cli import (
+from cce.cli import (
     load_json,
     sha256_file,
     validate_benchmark_dir,
@@ -76,13 +76,16 @@ def verify_hygiene(root: Path, release_mode: bool = False, snapshot_tag: str = "
         "LICENSE",
         "README.md",
         "README.zh-CN.md",
-        "DATASET_TERMS.md",
-        "METHODOLOGY.md",
         "SECURITY.md",
         "NOTICE",
-        "CHANGELOG.md",
+        "REFERENCES.bib",
+        "run.py",
         "benchmark.manifest.json",
-        "licenses/DATASET_LICENSES.tsv",
+        "suites/adapted.json",
+        "docs/DATASET_TERMS.md",
+        "docs/METHODOLOGY.md",
+        "docs/CHANGELOG.md",
+        "docs/licenses/DATASET_LICENSES.tsv",
     ]
     for rel in required_files:
         if not (root / rel).exists():
@@ -117,12 +120,14 @@ def verify_hygiene(root: Path, release_mode: bool = False, snapshot_tag: str = "
             if DOCKER_LATEST_RE.search(text):
                 errors.append(f"{rel}: unpinned ':latest' Docker image tag is forbidden")
 
-    # 3. Validate benchmark manifest, suites, and SHA-256 digests
+    # 3. Validate benchmark manifest, suites, adapted citations, and SHA-256 digests
     errors.extend(validate_benchmark_dir(root, check_digests=True))
+    from cce.track_adapted import validate_adapted_catalog
+    errors.extend(validate_adapted_catalog(root))
 
     # 4. Verify license ledger covers every declared track
     manifest_path = root / "benchmark.manifest.json"
-    ledger_path = root / "licenses" / "DATASET_LICENSES.tsv"
+    ledger_path = root / "docs" / "licenses" / "DATASET_LICENSES.tsv"
     if manifest_path.exists() and ledger_path.exists():
         manifest = load_json(manifest_path)
         ledger_rows: dict[str, dict[str, str]] = {}
@@ -133,12 +138,12 @@ def verify_hygiene(root: Path, release_mode: bool = False, snapshot_tag: str = "
             tid = track["id"]
             did = track.get("domain_id")
             if tid not in ledger_rows:
-                errors.append(f"licenses/DATASET_LICENSES.tsv missing entry for track {tid!r}")
+                errors.append(f"docs/licenses/DATASET_LICENSES.tsv missing entry for track {tid!r}")
                 continue
             lrow = ledger_rows[tid]
             if lrow.get("domain_id") != did:
                 errors.append(
-                    f"licenses/DATASET_LICENSES.tsv domain_id mismatch for track {tid!r}: "
+                    f"docs/licenses/DATASET_LICENSES.tsv domain_id mismatch for track {tid!r}: "
                     f"{lrow.get('domain_id')!r} != {did!r}"
                 )
             ver = lrow.get("redistribution_verified")
@@ -149,30 +154,24 @@ def verify_hygiene(root: Path, release_mode: bool = False, snapshot_tag: str = "
             elif ver != "yes":
                 errors.append(f"Track {tid!r} is not marked redistribution_verified=yes in DATASET_LICENSES.tsv")
 
-    # 5. Validate authoritative snapshot and site copy parity
-    snap_dir = root / "snapshots" / "leaderboard" / snapshot_tag
-    snap_path = snap_dir / "leaderboard.json"
-    sums_path = snap_dir / "SHA256SUMS"
-    site_snap_path = root / "site" / "data" / "leaderboard.json"
+    # 5. Validate authoritative leaderboard and SHA256SUMS parity
+    data_dir = root / "site" / "data"
+    snap_path = data_dir / "leaderboard.json"
+    sums_path = data_dir / "SHA256SUMS"
 
     if not snap_path.exists():
-        errors.append(f"Missing authoritative snapshot: {snap_path.relative_to(root).as_posix()}")
+        errors.append("Missing site/data/leaderboard.json")
     else:
         snapshot = load_json(snap_path)
         errors.extend(validate_leaderboard_snapshot(snapshot, require_frozen=release_mode))
         actual_sha = sha256_file(snap_path)
 
         if not sums_path.exists():
-            errors.append(f"Missing {sums_path.relative_to(root).as_posix()}")
+            errors.append("Missing site/data/SHA256SUMS")
         else:
             expected_line = f"{actual_sha}  leaderboard.json"
             if expected_line not in sums_path.read_text(encoding="utf-8"):
-                errors.append(f"{sums_path.relative_to(root).as_posix()} does not match leaderboard.json SHA-256")
-
-        if not site_snap_path.exists():
-            errors.append("Missing site/data/leaderboard.json (run scripts/sync_site_snapshot.py)")
-        elif sha256_file(site_snap_path) != actual_sha:
-            errors.append("site/data/leaderboard.json SHA-256 differs from authoritative snapshot")
+                errors.append("site/data/SHA256SUMS does not match site/data/leaderboard.json SHA-256")
 
     return errors
 

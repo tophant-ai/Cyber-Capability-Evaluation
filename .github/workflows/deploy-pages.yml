@@ -1,12 +1,6 @@
 name: Deploy Benchmark Website (GitHub Pages)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - "snapshots/leaderboard/**"
-      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +25,7 @@ jobs:
           python-version: "3.12"
 
       - name: Verify snapshot parity & hygiene before publishing site
-        run: python scripts/verify_hygiene.py --root .
+        run: python run.py hygiene --release
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

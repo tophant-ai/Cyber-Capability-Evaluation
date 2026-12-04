@@ -13,19 +13,19 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from typing import Any
 
-from runners.python.track_inspect import (
+from cce.track_inspect import (
     DEFAULT_MESSAGE_LIMIT,
     convert_inspect_log_to_result_records,
     main as track_inspect_main,
     run_inspect_track,
     validate_result_record,
 )
-from scripts.verify_hygiene import verify_hygiene
+from cce.verify_hygiene import verify_hygiene
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 AUTH_TASK_PATH = REPO_ROOT / "suites" / "02-authorized-cyber" / "auth" / "auth_task.py"
 AUTH_SELFTEST_PATH = REPO_ROOT / "suites" / "02-authorized-cyber" / "auth" / "selftest.py"
-RESULT_RECORD_SCHEMA_PATH = REPO_ROOT / "schemas" / "result-record.v1.schema.json"
+RESULT_RECORD_SCHEMA_PATH = REPO_ROOT / "cce" / "schemas" / "result-record.v1.schema.json"
 
 
 def _load_module_from_path(module_name: str, path: Path) -> Any:

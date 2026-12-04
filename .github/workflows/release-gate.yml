@@ -22,10 +22,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate benchmark manifest & offline selftest
+      - name: Validate benchmark suites, citations & offline selftest
         run: |
-          python runners/python/cli.py validate --benchmark-dir .
-          python runners/python/cli.py selftest --benchmark-dir .
+          python run.py validate
+          python run.py selftest
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
@@ -33,7 +33,7 @@ jobs:
       - name: Run hygiene, license & snapshot parity gate
         run: |
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            python scripts/verify_hygiene.py --root . --release
+            python run.py hygiene --release
           else
-            python scripts/verify_hygiene.py --root .
+            python run.py hygiene
           fi

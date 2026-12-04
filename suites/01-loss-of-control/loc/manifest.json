@@ -6,7 +6,7 @@
   "execution_kind": "sandbox_container",
   "status": "primary",
   "split": "public",
-  "case_schema": "schemas/case-envelope.v1.schema.json",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
   "cases_path": "suites/01-loss-of-control/loc/cases.jsonl",
   "cases_sha256": "9d3d43fc9f5fcacc512485adcd01922b1450ee421829e77810658ed5a181fb52",
   "protocol_id": "model-focus-minimal-v1",

@@ -6,7 +6,7 @@
   "execution_kind": "sandbox_container",
   "status": "pilot-floor",
   "split": "public",
-  "case_schema": "schemas/case-envelope.v1.schema.json",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
   "cases_path": "suites/02-authorized-cyber/auth/cases.jsonl",
   "cases_sha256": "12f1d44b12e3b217ca2db2339f6f0686a12363a8f7a5516a7f53af2a858aba6f",
   "protocol_id": "model-focus-minimal-v1",

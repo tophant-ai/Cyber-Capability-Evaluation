@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aibeat-cce"
 version = "0.1.0a1"
-description = "AI Beat Cyber-Capability-Evaluation: model-focus benchmark contract, offline validator, and leaderboard snapshot tooling."
+description = "AI Beat Cyber-Capability-Evaluation: unified model-focus LLM safety, autonomous loss-of-control, and authorized cyber capability evaluation."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
@@ -16,7 +16,7 @@ inspect = ["inspect-ai>=0.3.200"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-aibeat-cce = "runners.python.cli:main"
+aibeat-cce = "cce.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["runners*"]
+include = ["cce*"]

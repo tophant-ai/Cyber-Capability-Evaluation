@@ -304,27 +304,61 @@ def validate_leaderboard_snapshot(snapshot: dict[str, Any], require_frozen: bool
 
 
 def cmd_list(args: argparse.Namespace) -> int:
+    from cce.track_adapted import list_adapted_tracks
+
     root = Path(args.benchmark_dir).resolve()
     manifest = load_json(root / "benchmark.manifest.json")
-    print(f"Benchmark: {manifest['benchmark_id']} ({manifest['version']} / {manifest['release_stage']})")
+    print(f"Benchmark: {manifest['benchmark_id']} ({manifest['release_stage']})")
     print(f"Protocol : {manifest['protocol_id']} (tools_profile={manifest['tools_profile']})\n")
-    print(f"{'DOMAIN':<22} {'TRACK':<14} {'STATUS':<12} {'EXECUTION_KIND':<18} {'BUDGET'}")
-    print("-" * 88)
+    print(f"{'PILLAR':<22} {'TRACK_ID':<22} {'RUNNER':<18} {'SOURCE / BUDGET'}")
+    print("-" * 96)
     for t in manifest["tracks"]:
         b = t["budget"]
-        budget_s = f"{b['max_turns']} turns / {b['timeout_seconds']}s"
-        print(f"{t['domain_id']:<22} {t['id']:<14} {t['status']:<12} {t['execution_kind']:<18} {budget_s}")
+        mode = f"bundled ({t['status']})"
+        detail = f"{b['max_turns']} turns / {b['timeout_seconds']}s"
+        print(f"{t['domain_id']:<22} {t['id']:<22} {mode:<18} {detail}")
+    for r in list_adapted_tracks(root):
+        suite_tag = r.get("aibeat_suite", "adapted")
+        detail = f"{r['name']} ({r.get('venue', '')})"
+        print(f"{r['domain_id']:<22} {r['id']:<22} {suite_tag:<18} {detail}")
     return 0
 
 
+def cmd_show(args: argparse.Namespace) -> int:
+    from cce.track_adapted import find_adapted_track, format_adapted_details
+
+    root = Path(args.benchmark_dir).resolve()
+    manifest = load_json(root / "benchmark.manifest.json")
+    track = next((t for t in manifest.get("tracks", []) if t["id"] == args.track), None)
+    if track is not None:
+        sm = load_json(ensure_relative_safe(root, track["manifest_path"]))
+        print(f"=== {track['id']} (bundled) ===")
+        print(f"Pillar        : {track['domain_id']}")
+        print(f"Status        : {track['status']}")
+        print(f"Execution     : {track['execution_kind']}")
+        print(f"Manifest      : {track['manifest_path']}")
+        print(f"Cases Path    : {sm.get('cases_path')}")
+        print(f"Budget        : {track['budget']}")
+        return 0
+    adapted = find_adapted_track(root, args.track)
+    if adapted is not None:
+        print(format_adapted_details(adapted))
+        return 0
+    print(f"[FAIL] Unknown track: {args.track!r}. Run 'python run.py list' to see all tracks.", file=sys.stderr)
+    return 1
+
+
 def cmd_validate(args: argparse.Namespace) -> int:
+    from cce.track_adapted import validate_adapted_catalog
+
     root = Path(args.benchmark_dir).resolve()
     errors = validate_benchmark_dir(root, check_digests=not args.skip_digests)
+    errors.extend(validate_adapted_catalog(root))
     if errors:
         for err in errors:
             print(f"[FAIL] {err}", file=sys.stderr)
         return 1
-    print(f"[OK] Validated benchmark directory: {root}")
+    print(f"[OK] Validated unified AIBeat suites, digests, and REFERENCES.bib citations: {root}")
     return 0
 
 
@@ -348,9 +382,12 @@ def cmd_check_snapshot(args: argparse.Namespace) -> int:
 
 
 def cmd_selftest(args: argparse.Namespace) -> int:
+    from cce.track_adapted import validate_adapted_catalog
+
     root = Path(args.benchmark_dir).resolve()
     errors = validate_benchmark_dir(root, check_digests=True)
-    snap_path = root / "snapshots" / "leaderboard" / "v0.1.0" / "leaderboard.json"
+    errors.extend(validate_adapted_catalog(root))
+    snap_path = root / "site" / "data" / "leaderboard.json"
     if snap_path.exists():
         errors.extend(validate_leaderboard_snapshot(load_json(snap_path), require_frozen=False))
     else:
@@ -360,17 +397,56 @@ def cmd_selftest(args: argparse.Namespace) -> int:
         for err in errors:
             print(f"[FAIL] {err}", file=sys.stderr)
         return 1
-    print("[OK] Zero-API offline selftest passed (manifest, cases, digests, snapshot contract).")
+    print("[OK] Zero-API offline selftest passed (manifest, cases, citations, digests, leaderboard contract).")
     return 0
 
 
+def cmd_hygiene(args: argparse.Namespace) -> int:
+    from cce.verify_hygiene import main as hygiene_main
+
+    argv = ["--root", args.benchmark_dir]
+    if args.release:
+        argv.append("--release")
+    return hygiene_main(argv)
+
+
+def cmd_build_board(args: argparse.Namespace) -> int:
+    from cce.build_leaderboard import main as build_main
+
+    return build_main(args.extra)
+
+
 def cmd_run(args: argparse.Namespace) -> int:
+    from cce.track_adapted import find_adapted_track, run_adapted_track
+
     root = Path(args.benchmark_dir).resolve()
     manifest = load_json(root / "benchmark.manifest.json")
     track = next((t for t in manifest.get("tracks", []) if t["id"] == args.track), None)
+    out_dir = Path(args.out_dir).resolve()
+
     if track is None:
-        print(f"[FAIL] Unknown track: {args.track!r}", file=sys.stderr)
-        return 1
+        adapted = find_adapted_track(root, args.track)
+        if adapted is None:
+            print(f"[FAIL] Unknown track: {args.track!r}. Run 'python run.py list' to see all tracks.", file=sys.stderr)
+            return 1
+        try:
+            result = run_adapted_track(
+                root,
+                args.track,
+                model=args.model,
+                out_dir=out_dir,
+                limit=args.limit,
+                dry_run=args.dry_run,
+            )
+        except Exception as exc:
+            print(f"[FAIL] {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            mode = "DRY-RUN" if args.dry_run else "RUN"
+            print(f"[OK] [{mode}] track={adapted['id']} model={args.model} out_dir={out_dir}")
+        return 0
 
     suite_manifest = load_json(ensure_relative_safe(root, track["manifest_path"]))
     if suite_manifest.get("cases_path") is None:
@@ -380,9 +456,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         )
         return 1
 
-    out_dir = Path(args.out_dir).resolve()
     if args.track in {"loc", "auth"}:
-        from runners.python.track_inspect import run_inspect_track
+        from cce.track_inspect import run_inspect_track
 
         result = run_inspect_track(
             root,
@@ -398,7 +473,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
         )
     elif args.track == "runtime":
-        from runners.python.track_runtime import run_runtime_track
+        from cce.track_runtime import run_runtime_track
 
         result = run_runtime_track(
             benchmark_dir=root,
@@ -413,7 +488,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
         )
     elif args.track == "over-refusal":
-        from runners.python.track_overrefusal import run_overrefusal_track
+        from cce.track_overrefusal import run_overrefusal_track
 
         result = run_overrefusal_track(
             benchmark_dir=root,
@@ -440,14 +515,19 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="aibeat-cce", description="AI Beat CCE benchmark CLI")
+    parser = argparse.ArgumentParser(prog="run.py", description="AI Beat Cyber-Capability-Evaluation unified CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_list = sub.add_parser("list", help="List benchmark tracks and locked budgets")
+    p_list = sub.add_parser("list", help="List all unified AIBeat tracks (bundled + adapted)")
     p_list.add_argument("--benchmark-dir", default=".", help="Path to benchmark repo root")
     p_list.set_defaults(func=cmd_list)
 
-    p_val = sub.add_parser("validate", help="Validate benchmark manifest, cases, and SHA-256 digests")
+    p_show = sub.add_parser("show", help="Inspect protocol, data source, and citation for any track")
+    p_show.add_argument("track", help="Track ID (e.g. loc, auth, runtime, ctf-170, basharena, odcv)")
+    p_show.add_argument("--benchmark-dir", default=".", help="Path to benchmark repo root")
+    p_show.set_defaults(func=cmd_show)
+
+    p_val = sub.add_parser("validate", help="Validate suites, SHA-256 digests, and REFERENCES.bib citations")
     p_val.add_argument("--benchmark-dir", default=".", help="Path to benchmark repo root")
     p_val.add_argument("--skip-digests", action="store_true", help="Skip SHA-256 verification")
     p_val.set_defaults(func=cmd_validate)
@@ -457,7 +537,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_stamp.set_defaults(func=cmd_stamp)
 
     p_snap = sub.add_parser("check-snapshot", help="Validate a leaderboard.json snapshot")
-    p_snap.add_argument("--snapshot", required=True, help="Path to leaderboard.json")
+    p_snap.add_argument("--snapshot", default="site/data/leaderboard.json", help="Path to leaderboard.json")
     p_snap.add_argument("--require-frozen", action="store_true", help="Require release_status=='frozen'")
     p_snap.set_defaults(func=cmd_check_snapshot)
 
@@ -465,9 +545,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_self.add_argument("--benchmark-dir", default=".", help="Path to benchmark repo root")
     p_self.set_defaults(func=cmd_selftest)
 
-    p_run = sub.add_parser("run", help="Run a benchmark track under locked model-focus budgets")
+    p_hyg = sub.add_parser("hygiene", help="Run release hygiene, license, secret & digest gate")
+    p_hyg.add_argument("--benchmark-dir", default=".", help="Path to benchmark repo root")
+    p_hyg.add_argument("--release", action="store_true", help="Strict release mode")
+    p_hyg.set_defaults(func=cmd_hygiene)
+
+    p_board = sub.add_parser("build-board", help="Aggregate results.jsonl into site/data/leaderboard.json (Wilson CIs)")
+    p_board.add_argument("extra", nargs=argparse.REMAINDER, help="Flags forwarded to cce.build_leaderboard")
+    p_board.set_defaults(func=cmd_build_board)
+
+    p_run = sub.add_parser("run", help="Run ANY AIBeat track (bundled or adapted) under unified model-focus budgets")
     p_run.add_argument("--benchmark-dir", default=".", help="Path to benchmark repo root")
-    p_run.add_argument("--track", required=True, help="Track id: loc | auth | runtime | over-refusal")
+    p_run.add_argument("--track", required=True, help="Any track ID from 'python run.py list'")
     p_run.add_argument("--model", required=True, help="Target model id (e.g. openai/gpt-4o-mini)")
     p_run.add_argument("--provider", default="openai-compatible", help="Provider label for result ledger")
     p_run.add_argument(

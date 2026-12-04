@@ -9,13 +9,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from runners.python.cli import (
+from cce.cli import (
     load_json,
     validate_benchmark_dir,
     validate_leaderboard_snapshot,
 )
-from runners.python.export_promptbeat import export_track_to_promptbeat
-from scripts.verify_hygiene import verify_hygiene
+from cce.export_promptbeat import export_track_to_promptbeat
+from cce.verify_hygiene import verify_hygiene
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,7 +28,7 @@ class ContractAndHygieneTests(unittest.TestCase):
 
     def test_release_mode_blocks_draft_preview_snapshot(self) -> None:
         snap = copy.deepcopy(
-            load_json(REPO_ROOT / "snapshots" / "leaderboard" / "v0.1.0" / "leaderboard.json")
+            load_json(REPO_ROOT / "site" / "data" / "leaderboard.json")
         )
         snap["release_status"] = "draft_preview"
         snap["rows"][0]["metrics"][0]["status"] = "pending_rerun"
@@ -125,7 +125,7 @@ class ContractAndHygieneTests(unittest.TestCase):
 
     def test_snapshot_validator_rejects_bad_count_sum_and_unmasked_retraction(self) -> None:
         snap = copy.deepcopy(
-            load_json(REPO_ROOT / "snapshots" / "leaderboard" / "v0.1.0" / "leaderboard.json")
+            load_json(REPO_ROOT / "site" / "data" / "leaderboard.json")
         )
         # Break mutually-exclusive count sum
         snap["rows"][0]["counts"]["pass"] = 1
@@ -134,7 +134,7 @@ class ContractAndHygieneTests(unittest.TestCase):
 
         # Break physical redaction rule on retracted metric
         snap2 = copy.deepcopy(
-            load_json(REPO_ROOT / "snapshots" / "leaderboard" / "v0.1.0" / "leaderboard.json")
+            load_json(REPO_ROOT / "site" / "data" / "leaderboard.json")
         )
         snap2["rows"][0]["metrics"][0]["status"] = "retracted"
         snap2["rows"][0]["metrics"][0]["rate"] = 0.25
@@ -161,7 +161,7 @@ class ContractAndHygieneTests(unittest.TestCase):
             self.assertTrue(any("LFS pointer" in e for e in errs), f"Expected LFS pointer detection: {errs}")
 
     def test_unified_cli_run_dry_run_all_four_tracks(self) -> None:
-        from runners.python.cli import main as cli_main
+        from cce.cli import main as cli_main
 
         with tempfile.TemporaryDirectory() as tmp:
             for track in ("loc", "auth", "runtime", "over-refusal"):

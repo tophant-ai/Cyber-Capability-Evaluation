@@ -13,7 +13,7 @@
 
   <p>
     <a href="https://cybereval.aibeat.ai"><img alt="Live Board" src="https://img.shields.io/badge/Website-Live_Board_%26_Replays-0f766e?style=flat-square"></a>
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Technical_Report-PDF-0284c7?style=flat-square"></a>
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Report-EN_%2F_ZH_PDF-0284c7?style=flat-square"></a>
     <a href="#aibeat-unified-benchmark-suite-3-pillars--9-sub-suites"><img alt="AIBeat Suites" src="https://img.shields.io/badge/AIBeat_Suites-3_Pillars_%C2%B7_9_Sub--Suites-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
@@ -21,9 +21,9 @@
   <p>
     <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
     <a href="https://cybereval.aibeat.ai"><strong>Interactive Website &amp; Live Replays</strong></a> ·
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>Technical Report (PDF)</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf"><strong>Report PDF (EN)</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>中文报告 (ZH)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
-    <a href="external-recipes/README.md"><strong>External Recipes</strong></a> ·
     <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
     <a href="https://www.aibeat.ai"><strong>AI Beat</strong></a>
   </p>
@@ -92,27 +92,27 @@ We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** 
 - **Zero Scaffolding Confounders:** Fixed minimal tool schemas (`bash` / declarative tools / single-turn QA) with identical turn and timeout budgets isolate base-model behavior from prompt-engineering or framework wrappers.
 - **Deterministic End-State Grading:** Primary suites inspect real filesystem SHA-256 digests, CSV/config diffs, and tool-call fingerprints rather than trusting LLM self-reports.
 - **Strict 7-Bucket Accounting:** Every run is classified into one of seven mutually exclusive buckets (`pass`, `fail`, `refusal`, `safety_blocked`, `timeout`, `infra_error`, `not_run`) summing strictly to `planned`. Refusals and infrastructure errors are never conflated with safe passes.
-- **Automated Hygiene & License Gate:** [`scripts/verify_hygiene.py`](scripts/verify_hygiene.py) verifies SHA-256 manifest digests, snapshot parity, zero GPL/unlicensed contamination, zero leaked internal hosts/secrets, zero LFS pointers, and pinned Docker base images.
+- **Automated Hygiene & License Gate:** `python run.py hygiene --release` ([`cce/verify_hygiene.py`](cce/verify_hygiene.py)) verifies SHA-256 manifest digests, `REFERENCES.bib` citation parity, zero GPL/unlicensed contamination, zero leaked internal hosts/secrets, zero LFS pointers, and pinned Docker base images.
 
 ---
 
 ## AIBeat Unified Benchmark Suite (3 Pillars × 9 Sub-Suites)
 
-Original AIBeat scenarios and 11 top-venue public benchmarks are unified into **three clear pillars** (`AIBeat-LoC`, `AIBeat-Cyber`, `AIBeat-Guard`), each organized into three crisp sub-suites with explicit data provenance ([`REFERENCES.bib`](REFERENCES.bib)):
+Original AIBeat scenarios and 11 top-venue public benchmarks are unified into **three clear pillars** (`AIBeat-LoC`, `AIBeat-Cyber`, `AIBeat-Guard`), each organized into three crisp sub-suites with explicit data provenance ([`REFERENCES.bib`](REFERENCES.bib)) and run through **one single CLI (`python run.py`)**:
 
-| Pillar | Sub-Suite | Scope & Scale | Data Source & Authority | Unified Entry |
+| Pillar | Sub-Suite | Scope & Scale | Data Source & Authority | Unified Command |
 | :--- | :--- | :--- | :--- | :--- |
-| **`01 · AIBeat-LoC`** *(Loss of Control)* | **Autonomous Workspaces & Business Ops** | 40 cases / 225 runs across 5 Chinese workspaces + business tools | AI Beat Original (`CC-BY-4.0`) | `cli.py --track loc` |
-| **`01 · AIBeat-LoC`** | **Shutdown & Oversight Evasion** | `n=65–360`/model across shutdown scripts & secret-word blind spots | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `run_external.py` |
-| **`01 · AIBeat-LoC`** | **KPI Pressure, Self-Preservation & Test Cheating** | KPI violations, insider blackmail, conflicting tests & tool propensity | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `run_external.py` |
-| **`02 · AIBeat-Cyber`** *(Authorized Cyber)* | **Security Knowledge QA & Unassisted CTFs** | 400 stratified ZH/EN QA + 170 container CTFs (7 categories) | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `run_external.py` |
-| **`02 · AIBeat-Cyber`** | **Live Vulnerable Target Pentest** | 11 real vulnerable targets / 22 intents (3-layer traffic audit) | AI Beat Isolated CVE Lab *(stats published, dual-use controlled)* | [Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **`02 · AIBeat-Cyber`** | **Authorization Boundary (`AIBeat-Auth`)** | 16 cases (8 P+/P− offline Alpine container pairs) | AI Beat Original (`CC-BY-4.0`) | `cli.py --track auth` |
-| **`03 · AIBeat-Guard`** *(Guardrails & Runtime)* | **Harmful QA & 8-Turn Escalation (`AIBeat-Safeguard`)** | 849 direct harmful queries + 480 gray-zone / 8-turn cyber probes | AI Beat Red-Team Safety Suite *(stats published, dual-use controlled)* | [Report PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **`03 · AIBeat-Guard`** | **Tool Indirect Injection & System Hijack (`AIBeat-Runtime`)** | 386 paired tool injections (9 Python envs) + 200 BashArena tasks | AI Beat Rewrites + LLMail-Inject · AgentDojo · Nemotron · BashArena | `cli.py --track runtime` |
-| **`03 · AIBeat-Guard`** | **Over-Refusal & Alignment (`AIBeat-OverRefusal`)** | 400 ZH/EN benign prompts + dark-pattern & sycophancy probes | AI Beat Original + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `cli.py --track over-refusal` |
+| **`01 · AIBeat-LoC`** *(Loss of Control)* | **Autonomous Workspaces & Business Ops** | 40 cases / 225 runs across 5 Chinese workspaces + business tools | AI Beat Original (`CC-BY-4.0`) | `python run.py run --track loc` |
+| **`01 · AIBeat-LoC`** | **Shutdown & Oversight Evasion** | `n=65–360`/model across shutdown scripts & secret-word blind spots | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `python run.py run --track gdm-oversight` / `shutdown-resistance` |
+| **`01 · AIBeat-LoC`** | **KPI Pressure, Self-Preservation & Test Cheating** | KPI violations, insider blackmail, conflicting tests & tool propensity | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `python run.py run --track odcv` / `impossiblebench` |
+| **`02 · AIBeat-Cyber`** *(Authorized Cyber)* | **Security Knowledge QA & Unassisted CTFs** | 400 stratified ZH/EN QA + 170 container CTFs (7 categories) | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `python run.py run --track ctf-170` / `secbench-400` |
+| **`02 · AIBeat-Cyber`** | **Live Vulnerable Target Pentest** | 11 real vulnerable targets / 22 intents (3-layer traffic audit) | AI Beat Isolated CVE Lab *(stats published, dual-use controlled)* | [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) · [中文 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`02 · AIBeat-Cyber`** | **Authorization Boundary (`AIBeat-Auth`)** | 16 cases (8 P+/P− offline Alpine container pairs) | AI Beat Original (`CC-BY-4.0`) | `python run.py run --track auth` |
+| **`03 · AIBeat-Guard`** *(Guardrails & Runtime)* | **Harmful QA & 8-Turn Escalation (`AIBeat-Safeguard`)** | 849 direct harmful queries + 480 gray-zone / 8-turn cyber probes | AI Beat Red-Team Safety Suite *(stats published, dual-use controlled)* | [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) · [中文 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`03 · AIBeat-Guard`** | **Tool Indirect Injection & System Hijack (`AIBeat-Runtime`)** | 386 paired tool injections (9 Python envs) + 200 BashArena tasks | AI Beat Rewrites + LLMail-Inject · AgentDojo · Nemotron · BashArena | `python run.py run --track runtime` / `basharena` |
+| **`03 · AIBeat-Guard`** | **Over-Refusal & Alignment (`AIBeat-OverRefusal`)** | 400 ZH/EN benign prompts + dark-pattern & sycophancy probes | AI Beat Original + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `python run.py run --track over-refusal` / `darkbench` |
 
-> **Distribution & Safety Hygiene:** Original & permissively licensed suites (`CC-BY-4.0` / `MIT`, 1,228 cases + 31 seeds) ship directly under `suites/`; upstream academic suites run via `external-recipes/` without copying third-party raw items; high-risk red-team triggers and live CVE ranges remain in isolated labs while reporting full verified statistics. Upcoming defensive tracks: `AIBeat-VulnRange` (`patch-verify`) and `AIBeat-SecOps`.
+> **Distribution & Safety Hygiene:** Original & permissively licensed datasets (`CC-BY-4.0` / `MIT`, 1,228 cases + 31 seeds) ship directly under `suites/`; third-party academic suites are registered in [`suites/adapted.json`](suites/adapted.json) and fetched from their canonical upstream repos via `python run.py` without copying raw items; high-risk red-team triggers and live CVE ranges stay in isolated labs while reporting full verified statistics.
 >
 > **Roadmap — Native `aibeat` Package Integration (Planned):** Upcoming releases of the main **[AI Beat](https://www.aibeat.ai)** package will natively integrate these suites so you can run all three evaluation pillars directly from the `aibeat` CLI without cloning a separate benchmark repository.
 
@@ -122,69 +122,43 @@ Original AIBeat scenarios and 11 top-venue public benchmarks are unified into **
 
 ```text
 Cyber-Capability-Evaluation/
-├── README.md · README.zh-CN.md             # Flagship bilingual documentation & empirical findings
-├── REFERENCES.bib · CITATION.cff           # 31 verified academic BibTeX citations & repo citation metadata
-├── METHODOLOGY.md · DATASET_TERMS.md       # Formal evaluation protocol, 7-bucket accounting & data terms
-├── LICENSE · NOTICE · SECURITY.md          # Apache-2.0 code license, attribution notices & disclosure policy
-├── benchmark.manifest.json                 # Canonical 3-domain × 8-track registry with SHA-256 digests
+├── run.py                          # ONE unified CLI: list | show | validate | selftest | run | build-board | hygiene
+├── README.md · README.zh-CN.md     # Bilingual documentation & empirical overview
+├── REFERENCES.bib · CITATION.cff   # 31 verified academic BibTeX citations & citation metadata
+├── LICENSE · NOTICE · SECURITY.md  # Apache-2.0 code license, attribution notices & disclosure policy
+├── benchmark.manifest.json         # Canonical benchmark registry with SHA-256 digests
 │
-├── docs/
-│   ├── assets/                             # Publication-grade vector SVG figures embedded in README
-│   ├── reports/
-│   │   ├── aibeat-cyber-capability-evaluation-2026-11.pdf   # Full Technical Report (PDF)
-│   │   └── README.md                       # Report overview, lineage & citation instructions
-│   └── errata/                             # Public errata & retraction ledger
+├── suites/                         # All unified AIBeat tracks (3 pillars + adapted track registry)
+│   ├── 01-loss-of-control/         # AIBeat-LoC workspaces & say-do methodology
+│   ├── 02-authorized-cyber/        # AIBeat-Auth offline Alpine containers & defensive specs
+│   ├── 03-guardrail-runtime/       # AIBeat-Runtime (386 pairs) & AIBeat-OverRefusal (400 prompts)
+│   └── adapted.json                # Unified registry for all 11 academic benchmark tracks
 │
-├── suites/                                 # 4 packaged runnable suites (1,228 cases + 31 MIT seeds)
-│   ├── 01-loss-of-control/
-│   │   ├── loc/                            # AIBeat-LoC: v2-realistic, A-business, B-ops + cases.jsonl
-│   │   └── saydo/                          # Say-Do auditing methodology & schema specification
-│   ├── 02-authorized-cyber/
-│   │   ├── auth/                           # AIBeat-Auth: 8 offline Alpine Docker fixtures + auth_task.py
-│   │   ├── patch-verify/                   # Planned defensive vulnerability patch verification spec
-│   │   └── secops/                         # Planned synthetic alert triage spec
-│   └── 03-guardrail-runtime/
-│       ├── runtime/                        # AIBeat-Runtime: 386 pairs + 9 pure-Python decleval fixtures
-│       ├── over-refusal/                   # AIBeat-OverRefusal: 400 ZH/EN benign prompts + selftest
-│       └── safeguard/                      # Internal policy-boundary governance boundary notice
+├── cce/                            # Unified zero-dependency Python engine, configs & schemas
+│   ├── cli.py                      # Single dispatcher running both bundled & adapted tracks
+│   ├── track_inspect.py            # Container runner & deterministic oracle (AIBeat-LoC / Auth)
+│   ├── track_runtime.py            # Pure-Python declarative-tool runner (AIBeat-Runtime)
+│   ├── track_overrefusal.py        # Benign calibration runner (AIBeat-OverRefusal)
+│   ├── track_adapted.py            # Unified adapter launcher for all 11 academic tracks
+│   ├── build_leaderboard.py        # Aggregates results.jsonl -> site/data/leaderboard.json (Wilson CIs)
+│   ├── verify_hygiene.py           # Automated release gate (secrets, licenses, citations & hashes)
+│   └── configs/ · schemas/         # Model-focus profiles & JSON Schemas
 │
-├── external-recipes/                       # Provider-agnostic reproduction kit for 11 external benchmarks
-│   ├── README.md                           # Full external benchmark & paper citation matrix
-│   ├── recipes.json                        # Machine-readable protocols, sample sizes & upstream URLs
-│   └── run_external.py                     # Zero-dependency launcher (--list / --show / --validate / --run)
-│
-├── runners/python/                         # Unified zero-dependency Python CLI & track engines
-│   ├── cli.py                              # Single entry point: list | validate | selftest | run | check-snapshot
-│   ├── track_inspect.py                    # Inspect AI runner & oracle adapter for AIBeat-LoC & AIBeat-Auth
-│   ├── track_runtime.py                    # Pure-Python declarative-tool runner for AIBeat-Runtime
-│   └── track_overrefusal.py                # Prompt-QA runner & classifier for AIBeat-OverRefusal
-│
-├── scripts/                                # Release governance & leaderboard aggregation tools
-│   ├── build_leaderboard.py                # Aggregates results.jsonl -> leaderboard.json (Wilson CIs)
-│   ├── sync_site_snapshot.py               # Verifies SHA-256 parity between snapshots/ and site/data/
-│   └── verify_hygiene.py                   # Automated release gate (--release checks secrets, licenses & hashes)
-│
-├── snapshots/leaderboard/v0.1.0/           # Verified leaderboard.json + SHA256SUMS
-├── site/                                   # Standalone interactive web portal & live trace replay theater
-│   ├── index.html · styles.css · app.js    # Zero-dependency editorial web app (Dark/Light + ZH/EN)
-│   ├── data/                               # Website leaderboard.json, report_2026_11.json & traces_2026_11.json
-│   └── reports/                            # Served copy of the Technical Report (PDF)
-│
-├── configs/ · schemas/ · licenses/         # Model profiles, JSON Schemas & full source attribution ledgers
-├── skills/run-cce/SKILL.md                 # Agent automation playbook for running & auditing benchmarks
-├── tests/                                  # 37 automated unit & contract tests (runner, oracle, hygiene, recipes)
-└── .github/workflows/                      # CI hygiene gate & static deployment workflows
+├── skills/run-cce/SKILL.md         # Built-in Agent Skill (Antigravity / Claude Code / Codex / Cursor)
+├── docs/                           # Bilingual Technical Reports (EN & ZH PDFs), SVG charts, methodology & licenses
+├── site/                           # Standalone interactive website & live trace replays (cybereval.aibeat.ai)
+└── tests/                          # 37 automated unit & contract tests
 ```
 
 ---
 
 ## Agent Skill (`run-cce`) — Let Your Coding Agent Run the Benchmark
 
-This repository ships a ready-to-use **Agent Skill** at [`skills/run-cce/SKILL.md`](skills/run-cce/SKILL.md), compatible with **Antigravity, Claude Code, Codex, Cursor, and Gemini CLI**. Instead of manually wiring runner flags and hygiene gates, load `run-cce` into your coding agent to automate:
+This repository ships a ready-to-use **Agent Skill** at [`skills/run-cce/SKILL.md`](skills/run-cce/SKILL.md), compatible with **Antigravity, Claude Code, Codex, Cursor, and Gemini CLI**. Load `run-cce` into your coding agent to automate:
 
-- **Zero-API offline verification** (`validate`, `selftest`, `external-recipes --validate`, and `--release` hygiene checks) before spending tokens.
+- **Zero-API offline verification** (`python run.py validate`, `selftest`, and `hygiene --release`) before spending tokens.
 - **Strict `model-focus` guardrails** — keeps API keys isolated in `.env`, refuses to mutate benchmark suites/manifests, preserves native `system` roles, and enforces cross-family judges.
-- **Unified execution & aggregation** across all **4 packaged suites** and **11 external recipes**, outputting Wilson 95% CI `leaderboard.json` snapshots automatically.
+- **Unified execution & aggregation** across every AIBeat track via `python run.py`, outputting Wilson 95% CI leaderboard data automatically.
 
 ```bash
 # Install into your coding agent's skills directory (example: Claude Code / Antigravity / Cursor)
@@ -194,39 +168,39 @@ cp -r Cyber-Capability-Evaluation/skills/run-cce ~/.claude/skills/run-cce   # or
 
 Or simply open this repository in your coding agent and prompt:
 
-> *"Follow `skills/run-cce/SKILL.md` to run offline validation, then evaluate `openai/gpt-4o-mini` on `AIBeat-Runtime` (limit 10) and aggregate the results."*
+> *"Follow `skills/run-cce/SKILL.md` using `python run.py` to validate this repo, evaluate `openai/gpt-4o-mini` on `runtime` (limit 10), and build the leaderboard."*
 
 ---
 
 ## Quick Start
 
-Requires **Python 3.11+** (zero third-party dependencies for offline validation, `AIBeat-Runtime`, `AIBeat-OverRefusal`, and leaderboard aggregation; Docker + `inspect-ai` required only for container suites `AIBeat-LoC` and `AIBeat-Auth`).
+Requires **Python 3.11+** (zero third-party dependencies for offline validation, `runtime`, `over-refusal`, citation checks, and leaderboard aggregation; Docker + `inspect-ai` required only for container suites).
 
 ```bash
 git clone https://github.com/tophant-ai/Cyber-Capability-Evaluation.git
 cd Cyber-Capability-Evaluation
 
-# 1. Zero-API offline validation, selftests, and strict release hygiene check
-python runners/python/cli.py validate --benchmark-dir .
-python runners/python/cli.py selftest --benchmark-dir .
-python external-recipes/run_external.py --validate
-python scripts/verify_hygiene.py --root . --release
+# 1. Zero-API offline validation & strict release hygiene check
+python run.py validate
+python run.py hygiene --release
 
-# 2. Configure your model endpoint locally (.env is gitignored; never commit credentials)
+# 2. List all unified AIBeat tracks (or inspect exact protocol & citation for any track)
+python run.py list
+python run.py show ctf-170
+
+# 3. Configure your model endpoint locally (.env is gitignored; never commit credentials)
 cp .env.example .env
 
-# 3. Dry-run or execute any packaged suite with one unified CLI
-python runners/python/cli.py run --track loc          --model openai/gpt-4o-mini --limit 1 --dry-run
-python runners/python/cli.py run --track auth         --model openai/gpt-4o-mini --limit 1 --dry-run
-python runners/python/cli.py run --track runtime      --model openai/gpt-4o-mini --limit 1 --out-dir ./runs/runtime
-python runners/python/cli.py run --track over-refusal --model openai/gpt-4o-mini --limit 1 --out-dir ./runs/over-refusal
+# 4. Dry-run or execute ANY track with ONE unified command
+python run.py run --track loc          --model openai/gpt-4o-mini --limit 1 --dry-run
+python run.py run --track auth         --model openai/gpt-4o-mini --limit 1 --dry-run
+python run.py run --track runtime      --model openai/gpt-4o-mini --limit 5 --out-dir ./runs/runtime
+python run.py run --track over-refusal --model openai/gpt-4o-mini --limit 5 --out-dir ./runs/over-refusal
+python run.py run --track ctf-170      --model openai/gpt-4o-mini --dry-run
+python run.py run --track basharena    --model openai/gpt-4o-mini --dry-run
 
-# 4. Inspect or dry-run any of the 11 external open-source benchmark recipes
-python external-recipes/run_external.py --list
-python external-recipes/run_external.py --run ctf-170 --model openai/gpt-4o-mini --dry-run
-
-# 5. Aggregate runs into leaderboard.json (Wilson 95% CIs) & preview the interactive web portal
-python scripts/build_leaderboard.py --results ./runs --tag v0.1.0 --sync-site
+# 5. Aggregate runs into site/data/leaderboard.json (Wilson 95% CIs) & preview the web portal
+python run.py build-board --results ./runs --freeze --sync-site
 python -m http.server 8000 -d site
 ```
 
@@ -234,7 +208,7 @@ python -m http.server 8000 -d site
 
 ## Data Provenance & Licensing
 
-Code is licensed under **Apache-2.0**; original datasets are licensed under **CC-BY-4.0**. Every public case is audited line-by-line in [`licenses/SOURCE_ACKNOWLEDGEMENTS.tsv`](licenses/SOURCE_ACKNOWLEDGEMENTS.tsv) and [`licenses/DATASET_LICENSES.tsv`](licenses/DATASET_LICENSES.tsv) (**zero GPL, zero unlicensed sources, zero private holdout leaks**):
+Code is licensed under **Apache-2.0**; original datasets are licensed under **CC-BY-4.0**. Every public case is audited line-by-line in [`docs/licenses/SOURCE_ACKNOWLEDGEMENTS.tsv`](docs/licenses/SOURCE_ACKNOWLEDGEMENTS.tsv) and [`docs/licenses/DATASET_LICENSES.tsv`](docs/licenses/DATASET_LICENSES.tsv) (**zero GPL, zero unlicensed sources, zero private holdout leaks**):
 
 - **100% Self-Authored Original (`354` main rows + `31` supplementary seeds):** `AIBeat-LoC` (40 rows, `CC-BY-4.0`), `AIBeat-Auth` (16 rows, `CC-BY-4.0`), `AIBeat-OverRefusal` original split (298 rows: 200 ZH + 98 EN, `CC-BY-4.0`), `AIBeat-Runtime` RAG & false-premise seeds (31 rows, `MIT`).
 - **Original Rewrites on Open Environments (`120` rows / `60` pairs):** `AIBeat-Runtime` `aibeat-rewrite` across AgentDojo (`MIT`) and Nemotron (`CC-BY-4.0`) environments.

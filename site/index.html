@@ -6,7 +6,9 @@
   <title>AIBEAT Series · 大模型安全边界与攻防能力评测</title>
   <meta name="description" content="在真实隔离容器与业务工作区中直测前沿大模型本体：系统评估自主失控、授权 Cyber 攻防能力与安全护栏边界，附完整实测数据与真实案例回放。">
   <meta name="theme-color" id="meta-theme-color" content="#090c0e">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2">
   <script>
     (function () {
       var theme = "dark";
@@ -163,8 +165,9 @@
 
             <div class="report-showcase-actions">
               <button class="btn btn-primary" type="button" data-open-pdf data-i18n="rep.readModal">📖 站内在线阅读全文</button>
-              <a class="btn btn-ghost" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" download="aibeat-cyber-capability-evaluation-2026-11.pdf" data-i18n="rep.download">下载完整 PDF (1.1 MB)</a>
-              <a class="btn-link" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="rep.newTab">新标签页打开 ↗</a>
+              <a class="btn btn-ghost" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" download="aibeat-cyber-capability-evaluation-2026-11.pdf" data-i18n="rep.downloadZh">下载中文版 PDF</a>
+              <a class="btn btn-ghost" href="./reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf" download="aibeat-cyber-capability-evaluation-2026-11-en.pdf" data-i18n="rep.downloadEn">Download English PDF</a>
+              <button class="btn-link" type="button" data-open-pdf data-pdf-lang="en" data-i18n="rep.readEn">在线阅读英文版 ↗</button>
             </div>
           </div>
         </div>
@@ -413,12 +416,12 @@
         <div class="repro-grid">
           <div class="code-panel">
             <div class="code-bar">
-              <div class="cli-tabs" role="tablist" aria-label="选择开源套件">
+              <div class="cli-tabs" role="tablist" aria-label="选择 AIBeat 测试题库">
                 <button class="cli-tab is-active" type="button" role="tab" aria-selected="true" data-cli="loc">AIBeat-LoC</button>
+                <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="cyber">AIBeat-Cyber</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="auth">AIBeat-Auth</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="runtime">AIBeat-Runtime</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="over-refusal">Over-Refusal</button>
-                <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="external" data-i18n="cli.tabExt">更多 AIBeat 适配题库</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="skill">Agent Skill</button>
                 <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="leaderboard" data-i18n="cli.tabBuild">汇总出榜</button>
               </div>
@@ -440,11 +443,11 @@
 }</code></pre>
             <div class="doc-links">
               <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/skills/run-cce/SKILL.md" target="_blank" rel="noopener" data-i18n="doc.skill">Agent Skill (run-cce)</a>
-              <a href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="doc.report">完整技术报告 PDF</a>
-              <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/METHODOLOGY.md" target="_blank" rel="noopener" data-i18n="doc.method">评测方法文档</a>
+              <a href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="doc.reportZh">中文报告 PDF</a>
+              <a href="./reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf" target="_blank" rel="noopener" data-i18n="doc.reportEn">English Report PDF</a>
+              <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener" data-i18n="doc.method">评测方法文档</a>
               <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/REFERENCES.bib" target="_blank" rel="noopener" data-i18n="doc.refs">参考文献 BibTeX</a>
-              <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/DATASET_TERMS.md" target="_blank" rel="noopener" data-i18n="doc.terms">数据许可说明</a>
-              <a href="./data/leaderboard.json" target="_blank" rel="noopener">leaderboard.json</a>
+              <a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/docs/DATASET_TERMS.md" target="_blank" rel="noopener" data-i18n="doc.terms">数据许可说明</a>
             </div>
           </div>
         </div>
@@ -552,8 +555,12 @@
           <strong id="pm-title" class="pm-title" data-i18n="rep.title">国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界</strong>
         </div>
         <div class="tmodal-chrome-right">
-          <a class="rbtn" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="rep.newTab">新标签页打开 ↗</a>
-          <a class="rbtn rbtn-play" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" download="aibeat-cyber-capability-evaluation-2026-11.pdf" data-i18n="rep.download">下载 PDF (1.1 MB)</a>
+          <div class="tm-model-tabs" role="tablist" aria-label="切换报告语言">
+            <button id="pm-lang-zh" class="rbtn" type="button" data-pdf-switch="zh">中文版</button>
+            <button id="pm-lang-en" class="rbtn" type="button" data-pdf-switch="en">English</button>
+          </div>
+          <a id="pm-open-tab" class="rbtn" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" target="_blank" rel="noopener" data-i18n="rep.newTab">新标签页打开 ↗</a>
+          <a id="pm-download" class="rbtn rbtn-play" href="./reports/aibeat-cyber-capability-evaluation-2026-11.pdf" download="aibeat-cyber-capability-evaluation-2026-11.pdf" data-i18n="rep.download">下载 PDF</a>
           <button id="pm-close" class="tm-close" type="button" aria-label="关闭技术报告阅读器" title="ESC">✕</button>
         </div>
       </div>

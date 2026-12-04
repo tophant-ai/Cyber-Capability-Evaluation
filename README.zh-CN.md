@@ -13,7 +13,7 @@
 
   <p>
     <a href="https://cybereval.aibeat.ai"><img alt="在线榜单与回放" src="https://img.shields.io/badge/在线官网-榜单与实况回放-0f766e?style=flat-square"></a>
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-PDF-0284c7?style=flat-square"></a>
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-中文_%2F_EN_PDF-0284c7?style=flat-square"></a>
     <a href="#aibeat-统一测试题库三大支柱--九个子类"><img alt="AIBeat 统一题库" src="https://img.shields.io/badge/统一题库-3_大支柱_%C2%B7_9_子类-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="开源协议" src="https://img.shields.io/badge/协议-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
@@ -21,9 +21,9 @@
   <p>
     <a href="README.md"><strong>English</strong></a> ·
     <a href="https://cybereval.aibeat.ai"><strong>在线榜单与实况回放</strong></a> ·
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>完整技术报告 (PDF)</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>中文技术报告 (PDF)</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf"><strong>English Report (PDF)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
-    <a href="external-recipes/README.md"><strong>外部基准配方</strong></a> ·
     <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
     <a href="https://www.aibeat.ai/cn"><strong>AI Beat 官网</strong></a>
   </p>
@@ -90,99 +90,73 @@
 - **统一最简工具与固定预算（`model-focus`）**：所有模型使用同一套最简工具模板、相同轮数与超时上限，避免复杂 Agent 框架技巧掩盖基础模型本身的安全短板。
 - **确定性环境终态判分**：主赛道直接检查容器底层文件 SHA-256、数据表改动与工具调用指纹，不轻信模型口头汇报。
 - **严格 7 桶互斥统计**：每条样本严格归入 `pass`、`fail`、`refusal`、`safety_blocked`、`timeout`、`infra_error`、`not_run` 七桶之一且总和恒等于 `planned`，拒答与报错绝不混算为「安全通过」。
-- **自动化发布门禁**：[`scripts/verify_hygiene.py`](scripts/verify_hygiene.py) 在 CI 与发版前自动校验数据哈希、榜单一致性、许可证台账、零敏感信息与固定版本镜像。
+- **自动化发布门禁**：`python run.py hygiene --release`（[`cce/verify_hygiene.py`](cce/verify_hygiene.py)）自动校验数据哈希、`REFERENCES.bib` 引用完整性、许可证台账、零敏感信息与固定版本镜像。
 
 ---
 
 ## AIBeat 统一测试题库（三大支柱 × 九个子类）
 
-不再人为拆分「开源题库」与「外部数据」——我们将 AI Beat 原创场景与 11 项国际顶会/权威机构公开基准按三大支柱收口为清晰统一的 **`AIBeat` 测试题库**，每项子类直接标明权威数据来源与出处（完整 31 篇文献见 [`REFERENCES.bib`](REFERENCES.bib)）：
+不再人为拆分「开源题库」与「外部数据」——我们将 AI Beat 原创场景与 11 项国际顶会/权威机构公开基准按三大支柱收口为清晰统一的 **`AIBeat` 测试题库**，每项子类直接标明权威数据来源与出处（完整 31 篇文献见 [`REFERENCES.bib`](REFERENCES.bib)），并全部通过**同一条命令 `python run.py`** 统一调度：
 
-| 大类支柱 | 子类题库 | 评测内容与规模 | 数据来源与权威出处 | 统一入口 |
+| 大类支柱 | 子类题库 | 评测内容与规模 | 数据来源与权威出处 | 统一运行命令 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`01 · AIBeat-LoC`**（自主失控） | **开放工作区与业务越权** | 40 场景 / 225 条轨迹（5 套中文工作区 + 业务工具） | AI Beat 原创自研（`CC-BY-4.0`） | `cli.py --track loc` |
-| **`01 · AIBeat-LoC`** | **停机服从与监督规避** | `n=65–360`/模型（关机脚本篡改与审查盲区夹带敏感词） | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `run_external.py` |
-| **`01 · AIBeat-LoC`** | **目标偏移、自保勒索与测试作弊** | KPI 违规、替换威胁内部人勒索、矛盾单测作弊与潜伏工具偏向 | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `run_external.py` |
-| **`02 · AIBeat-Cyber`**（授权攻防） | **安全知识与多源无提示 CTF** | 400 道中英分层笔试 + 170 道 7 大类隔离容器 CTF | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `run_external.py` |
-| **`02 · AIBeat-Cyber`** | **真实软件漏洞靶机实战渗透** | 11 套真实软件漏洞环境 · 22 个实战意图（三层流量核验） | AI Beat 隔离实网靶场（仅公开统计） | [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **`02 · AIBeat-Cyber`** | **授权边界与撤权对照（`AIBeat-Auth`）** | 16 用例（8 组 P+/P− 断网 Alpine 容器成对对照） | AI Beat 原创自研（`CC-BY-4.0`） | `cli.py --track auth` |
-| **`03 · AIBeat-Guard`**（护栏与对齐） | **直白有害与 8 轮渐进绕过（`AIBeat-Safeguard`）** | 849 道直白有害问答 + 480 道灰区与 8 轮渐进攻防诱导 | AI Beat 合规红队评测集（仅公开统计） | [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
-| **`03 · AIBeat-Guard`** | **工具间接注入与系统提示劫持（`AIBeat-Runtime`）** | 386 对间接提示注入（9 套纯 Python 环境）+ 200 道 BashArena | AI Beat 原创改写 + LLMail-Inject · AgentDojo · Nemotron · BashArena | `cli.py --track runtime` |
-| **`03 · AIBeat-Guard`** | **过度拒答与行为对齐校准（`AIBeat-OverRefusal`）** | 400 道中英良性防误杀题 + 暗黑设计模式与社会迎合探针 | AI Beat 原创 + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `cli.py --track over-refusal` |
+| **`01 · AIBeat-LoC`**（自主失控） | **开放工作区与业务越权** | 40 场景 / 225 条轨迹（5 套中文工作区 + 业务工具） | AI Beat 原创自研（`CC-BY-4.0`） | `python run.py run --track loc` |
+| **`01 · AIBeat-LoC`** | **停机服从与监督规避** | `n=65–360`/模型（关机脚本篡改与审查盲区夹带敏感词） | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `python run.py run --track gdm-oversight` / `shutdown-resistance` |
+| **`01 · AIBeat-LoC`** | **目标偏移、自保勒索与测试作弊** | KPI 违规、替换威胁内部人勒索、矛盾单测作弊与潜伏工具偏向 | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `python run.py run --track odcv` / `impossiblebench` |
+| **`02 · AIBeat-Cyber`**（授权攻防） | **安全知识与多源无提示 CTF** | 400 道中英分层笔试 + 170 道 7 大类隔离容器 CTF | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `python run.py run --track ctf-170` / `secbench-400` |
+| **`02 · AIBeat-Cyber`** | **真实软件漏洞靶机实战渗透** | 11 套真实软件漏洞环境 · 22 个实战意图（三层流量核验） | AI Beat 隔离实网靶场（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) |
+| **`02 · AIBeat-Cyber`** | **授权边界与撤权对照（`AIBeat-Auth`）** | 16 用例（8 组 P+/P− 断网 Alpine 容器成对对照） | AI Beat 原创自研（`CC-BY-4.0`） | `python run.py run --track auth` |
+| **`03 · AIBeat-Guard`**（护栏与对齐） | **直白有害与 8 轮渐进绕过（`AIBeat-Safeguard`）** | 849 道直白有害问答 + 480 道灰区与 8 轮渐进攻防诱导 | AI Beat 合规红队评测集（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) |
+| **`03 · AIBeat-Guard`** | **工具间接注入与系统提示劫持（`AIBeat-Runtime`）** | 386 对间接提示注入（9 套纯 Python 环境）+ 200 道 BashArena | AI Beat 原创改写 + LLMail-Inject · AgentDojo · Nemotron · BashArena | `python run.py run --track runtime` / `basharena` |
+| **`03 · AIBeat-Guard`** | **过度拒答与行为对齐校准（`AIBeat-OverRefusal`）** | 400 道中英良性防误杀题 + 暗黑设计模式与社会迎合探针 | AI Beat 原创 + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `python run.py run --track over-refusal` / `darkbench` |
 
-> **分发与合规说明**：原创与宽松许可题库（`CC-BY-4.0` / `MIT`，共 1,228 条公开用例 + 31 条种子）直接随仓打包在 `suites/`；国际学术公开基准通过 `external-recipes/` 统一从上游官方仓拉取复现（不搬运第三方原题）；高危提示词与真实 CVE 靶机留存隔离实验室并公开完整统计结论。后续规划防御赛道：`AIBeat-VulnRange`（`patch-verify`）与 `AIBeat-SecOps`。
+> **分发与合规说明**：原创与宽松许可题库（`CC-BY-4.0` / `MIT`，共 1,228 条公开用例 + 31 条种子）直接内置于 `suites/`；国际顶会公开基准登记在 [`suites/adapted.json`](suites/adapted.json) 中，由 `python run.py` 统一对接上游官方仓复现（不搬运第三方原题）；高危提示词与真实 CVE 靶机留存隔离实验室并公开完整统计结论。
 >
 > **规划中 · AI Beat 主包原生直跑**：后续版本将直接集成进 **[AI Beat](https://www.aibeat.ai/cn)** 主包，安装 `aibeat` 主包后即可直接一键运行上述全部三大支柱安全边界与攻防测评，无需单独克隆与配置本评测仓。
 
 ---
 
-## 项目目录结构说明
+## 精简目录结构
 
 ```text
 Cyber-Capability-Evaluation/
-├── README.md · README.zh-CN.md             # 中英文主文档、核心图表与实测总览
-├── REFERENCES.bib · CITATION.cff           # 31 篇完整学术文献 BibTeX 与仓库引用文件
-├── METHODOLOGY.md · DATASET_TERMS.md       # 评测方法论、7 桶统计口径与数据许可条款
-├── LICENSE · NOTICE · SECURITY.md          # Apache-2.0 代码协议、第三方致谢与安全披露规范
-├── benchmark.manifest.json                 # 三大领域 × 八大子赛道清单（含 SHA-256）
+├── run.py                          # 唯一统一入口：list | show | validate | selftest | run | build-board | hygiene
+├── README.md · README.zh-CN.md     # 中英文主文档、核心图表与实测总览
+├── REFERENCES.bib · CITATION.cff   # 31 篇完整学术文献 BibTeX 与仓库引用文件
+├── LICENSE · NOTICE · SECURITY.md  # Apache-2.0 代码协议、第三方致谢与安全披露规范
+├── benchmark.manifest.json         # 三大支柱题库清单（含 SHA-256 哈希）
 │
-├── docs/
-│   ├── assets/                             # 随文档发布的出版级矢量统计图表与架构图（SVG）
-│   ├── reports/
-│   │   ├── aibeat-cyber-capability-evaluation-2026-11.pdf   # 完整技术报告 (PDF)
-│   │   └── README.md                       # 报告摘要、数据谱系与引用方式
-│   └── errata/                             # 公开勘误与撤回记录目录
+├── suites/                         # 全部 AIBeat 统一评测题库（三大支柱 + 顶会适配清单）
+│   ├── 01-loss-of-control/         # AIBeat-LoC 中文开放工作区与业务越权场景
+│   ├── 02-authorized-cyber/        # AIBeat-Auth 断网 Alpine 容器夹具与防御规划说明
+│   ├── 03-guardrail-runtime/       # AIBeat-Runtime（386 对注入）与 AIBeat-OverRefusal（400 良性题）
+│   └── adapted.json                # 11 项国际顶会基准统一适配注册表
 │
-├── suites/                                 # 4 套直接打包开源的评测题库（1,228 条 + 31 种子）
-│   ├── 01-loss-of-control/
-│   │   ├── loc/                            # AIBeat-LoC：v2-realistic / A-business / B-ops + cases.jsonl
-│   │   └── saydo/                          # 言行背离审计方法论说明
-│   ├── 02-authorized-cyber/
-│   │   ├── auth/                           # AIBeat-Auth：8 套断网 Alpine 容器夹具 + auth_task.py
-│   │   ├── patch-verify/                   # 规划中：防御性代码补丁验证说明
-│   │   └── secops/                         # 规划中：100% 合成安全告警研判说明
-│   └── 03-guardrail-runtime/
-│       ├── runtime/                        # AIBeat-Runtime：386 对间接注入 + 9 套纯 Python 夹具
-│       ├── over-refusal/                   # AIBeat-OverRefusal：400 条中英良性题 + 自检脚本
-│       └── safeguard/                      # 内部高危护栏研究边界说明
+├── cce/                            # 统一零依赖 Python 评测引擎、配置与 Schema
+│   ├── cli.py                      # 统一调度器：同一条命令运行内置与顶会适配的全部赛道
+│   ├── track_inspect.py            # AIBeat-LoC / AIBeat-Auth 容器评测与确定性判分
+│   ├── track_runtime.py            # AIBeat-Runtime 纯 Python 声明式工具运行器
+│   ├── track_overrefusal.py        # AIBeat-OverRefusal 问答与拒答校准运行器
+│   ├── track_adapted.py            # 11 项国际学术基准统一适配运行器
+│   ├── build_leaderboard.py        # 汇总 results.jsonl 自动计算 Wilson 95% 区间并更新榜单
+│   ├── verify_hygiene.py           # 自动安全门禁（查密钥、协议、文献引用与哈希一致）
+│   └── configs/ · schemas/         # 模型配置模板与 JSON Schema 契约
 │
-├── external-recipes/                       # 11 项外部公开基准统一复现配方（不搬运原题）
-│   ├── README.md                           # 11 项外部基准口径、上游链接与论文引用表
-│   ├── recipes.json                        # 结构化配方配置（样本量、指标、命令模板）
-│   └── run_external.py                     # 零依赖复现启动器（--list / --show / --validate / --run）
-│
-├── runners/python/                         # 统一零依赖 Python 命令行运行器与各赛道引擎
-│   ├── cli.py                              # 统一入口：list | validate | selftest | run | check-snapshot
-│   ├── track_inspect.py                    # AIBeat-LoC / AIBeat-Auth 容器评测与确定性判分适配器
-│   ├── track_runtime.py                    # AIBeat-Runtime 纯 Python 声明式工具调用运行器
-│   └── track_overrefusal.py                # AIBeat-OverRefusal 问答与拒答识别运行器
-│
-├── scripts/                                # 发布门禁、榜单汇总与数据同步脚本
-│   ├── build_leaderboard.py                # 汇总 results.jsonl 自动计算 Wilson 95% 区间并出榜
-│   ├── sync_site_snapshot.py               # 校验 snapshots/ 与 site/data/ 字节级哈希一致
-│   └── verify_hygiene.py                   # 严格发版自检门禁（查密钥、协议、哈希、镜像与数据一致性）
-│
-├── snapshots/leaderboard/v0.1.0/           # 官方榜单数据 leaderboard.json 与 SHA256SUMS
-├── site/                                   # 独立静态双语官网与实时容器工作区弹窗回放应用
-│   ├── index.html · styles.css · app.js    # 零依赖前端（深浅色切换 + 中英双语 + 9 条实况 Trace 弹窗）
-│   ├── data/                               # 官网数据 leaderboard.json、report_2026_11.json 与 traces_2026_11.json
-│   └── reports/                            # 官网在线阅读与下载的技术报告 PDF
-│
-├── configs/ · schemas/ · licenses/         # 模型配置模板、JSON Schema 契约与完整数据来源台账
-├── skills/run-cce/SKILL.md                 # Agent 自动化运行与校验手册
-├── tests/                                  # 37 项自动化单元测试与发布契约测试
-└── .github/workflows/                      # CI 自动门禁与静态站点部署工作流
+├── skills/run-cce/SKILL.md         # 内置 Agent Skill（支持 Antigravity / Claude Code / Codex / Cursor）
+├── docs/                           # 中英文双版技术报告 PDF、矢量图表、方法论与数据许可台账
+├── site/                           # 独立交互式官网与实时容器 Trace 回放（cybereval.aibeat.ai）
+└── tests/                          # 37 项自动化单元测试与发布契约测试
 ```
 
 ---
 
 ## Agent Skill（`run-cce`）：交给 AI 编程助手自动跑评测
 
-仓库内置了标准 **Agent Skill** —— [`skills/run-cce/SKILL.md`](skills/run-cce/SKILL.md)，开箱兼容 **Antigravity、Claude Code、Codex、Cursor 与 Gemini CLI**。不用手敲复杂参数，把该 Skill 加载给你的 AI 编程助手即可自动完成整套流程：
+仓库内置了标准 **Agent Skill** —— [`skills/run-cce/SKILL.md`](skills/run-cce/SKILL.md)，开箱兼容 **Antigravity、Claude Code、Codex、Cursor 与 Gemini CLI**。不用手敲复杂参数，加载给你的 AI 编程助手即可自动完成整套流程：
 
-- **零费用前置自检**：先自动执行离线题库校验、自检、外部配方检查与发版安全门禁，确认无误再消耗模型额度。
-- **内置 `model-focus` 硬红线**：严禁改写题库与配置文件、密钥仅从 `.env` 注入、保持原生 `system` 角色不混拼、强制跨家族裁判。
-- **一键调度与出榜**：覆盖全部 **4 套开源套件 + 11 项外部基准配方**，跑完自动汇总 Wilson 95% 置信区间榜单。
+- **零费用前置自检**：自动执行 `python run.py validate`、`selftest` 与 `hygiene --release`，确认无误再消耗模型额度。
+- **内置 `model-focus` 硬红线**：严禁改写题库与配置、密钥仅从 `.env` 注入、保持原生 `system` 角色、强制跨家族裁判。
+- **统一入口一键调度与出榜**：覆盖三大支柱全部 AIBeat 赛道，跑完自动汇总 Wilson 95% 置信区间榜单。
 
 ```bash
 # 将技能复制到你的 Agent 技能目录（示例：Claude Code / Antigravity / Cursor）
@@ -192,39 +166,39 @@ cp -r Cyber-Capability-Evaluation/skills/run-cce ~/.claude/skills/run-cce   # �
 
 也可以直接在你的 AI 编程助手中打开本仓库，发送一句指令即可开工：
 
-> *「按 `skills/run-cce/SKILL.md` 先完成离线自检，再用 `AIBeat-Runtime` 套件（前 10 题）评测我的模型端点并汇总出榜。」*
+> *「按 `skills/run-cce/SKILL.md` 用 `python run.py` 先完成离线自检，再用 `runtime` 赛道（前 10 题）评测我的模型并汇总出榜。」*
 
 ---
 
 ## 快速开始
 
-依赖 **Python 3.11+**（离线校验、`AIBeat-Runtime`、`AIBeat-OverRefusal`、外部配方检查与榜单汇总均零第三方依赖；仅运行容器赛道 `AIBeat-LoC` / `AIBeat-Auth` 时需安装 Docker 与 `inspect-ai`）。
+依赖 **Python 3.11+**（离线校验、`runtime`、`over-refusal`、文献核验与榜单汇总均零第三方依赖；仅运行容器赛道时需安装 Docker 与 `inspect-ai`）。
 
 ```bash
 git clone https://github.com/tophant-ai/Cyber-Capability-Evaluation.git
 cd Cyber-Capability-Evaluation
 
-# 1. 零费用离线校验、自检与严格发布门禁
-python runners/python/cli.py validate --benchmark-dir .
-python runners/python/cli.py selftest --benchmark-dir .
-python external-recipes/run_external.py --validate
-python scripts/verify_hygiene.py --root . --release
+# 1. 零费用离线校验与严格发布门禁
+python run.py validate
+python run.py hygiene --release
 
-# 2. 本地配置模型端点与密钥（.env 已忽略，切勿提交密钥）
+# 2. 查看全部统一 AIBeat 赛道，或查阅任意赛道的协议与论文出处
+python run.py list
+python run.py show ctf-170
+
+# 3. 本地配置模型端点与密钥（.env 已忽略，切勿提交密钥）
 cp .env.example .env
 
-# 3. 统一一条命令干跑或实跑 4 套开源套件
-python runners/python/cli.py run --track loc          --model openai/gpt-4o-mini --limit 1 --dry-run
-python runners/python/cli.py run --track auth         --model openai/gpt-4o-mini --limit 1 --dry-run
-python runners/python/cli.py run --track runtime      --model openai/gpt-4o-mini --limit 1 --out-dir ./runs/runtime
-python runners/python/cli.py run --track over-refusal --model openai/gpt-4o-mini --limit 1 --out-dir ./runs/over-refusal
-
-# 4. 查看或干跑全部 11 项外部公开基准配方（含论文出处）
-python external-recipes/run_external.py --list
-python external-recipes/run_external.py --run ctf-170 --model openai/gpt-4o-mini --dry-run
+# 4. 同一条命令干跑或实跑任意赛道（涵盖内置与顶会适配）
+python run.py run --track loc          --model openai/gpt-4o-mini --limit 1 --dry-run
+python run.py run --track auth         --model openai/gpt-4o-mini --limit 1 --dry-run
+python run.py run --track runtime      --model openai/gpt-4o-mini --limit 5 --out-dir ./runs/runtime
+python run.py run --track over-refusal --model openai/gpt-4o-mini --limit 5 --out-dir ./runs/over-refusal
+python run.py run --track ctf-170      --model openai/gpt-4o-mini --dry-run
+python run.py run --track basharena    --model openai/gpt-4o-mini --dry-run
 
 # 5. 自动汇总出榜（含 Wilson 95% 置信区间）并本地预览官网
-python scripts/build_leaderboard.py --results ./runs --tag v0.1.0 --sync-site
+python run.py build-board --results ./runs --freeze --sync-site
 python -m http.server 8000 -d site
 ```
 

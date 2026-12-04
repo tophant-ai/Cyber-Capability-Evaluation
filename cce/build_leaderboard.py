@@ -24,14 +24,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runners.python.cli import (
+from cce.cli import (
     VALID_COUNT_KEYS,
     ensure_relative_safe,
     load_json,
     sha256_file,
     validate_leaderboard_snapshot,
 )
-from scripts.sync_site_snapshot import sync_snapshot
+from cce.sync_site_snapshot import sync_snapshot
 
 WILSON_Z_95 = 1.959963984540054
 
@@ -631,8 +631,8 @@ def build_snapshot(
 
     config_root = benchmark_dir if benchmark_dir is not None else REPO_ROOT
     config_paths: list[Path] = [
-        config_root / "configs" / "models.example.yaml",
-        config_root / "configs" / "models.local.yaml",
+        config_root / "cce" / "configs" / "models.example.yaml",
+        config_root / "cce" / "configs" / "models.local.yaml",
     ]
     if models_config is not None:
         if not models_config.exists():
@@ -979,12 +979,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.base_snapshot:
         base_path = Path(args.base_snapshot).resolve()
     else:
-        candidate = workspace_root / "snapshots" / "leaderboard" / args.tag / "leaderboard.json"
-        if not candidate.exists() and args.supersedes:
-            fallback = workspace_root / "snapshots" / "leaderboard" / args.supersedes / "leaderboard.json"
-            if fallback.exists():
-                candidate = fallback
-        base_path = candidate
+        base_path = workspace_root / "site" / "data" / "leaderboard.json"
 
     if not base_path.exists():
         print(f"[FAIL] Base snapshot not found: {base_path}", file=sys.stderr)
@@ -993,13 +988,11 @@ def main(argv: list[str] | None = None) -> int:
     output_path = (
         Path(args.output).resolve()
         if args.output
-        else (workspace_root / "snapshots" / "leaderboard" / args.tag / "leaderboard.json").resolve()
+        else (workspace_root / "site" / "data" / "leaderboard.json").resolve()
     )
 
     if args.sync_site:
-        expected_sync_src = (
-            workspace_root / "snapshots" / "leaderboard" / args.tag / "leaderboard.json"
-        ).resolve()
+        expected_sync_src = (workspace_root / "site" / "data" / "leaderboard.json").resolve()
         if output_path != expected_sync_src:
             print(
                 f"[FAIL] --sync-site requires --output to match {expected_sync_src} "

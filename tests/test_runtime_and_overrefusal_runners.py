@@ -11,11 +11,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable
 
-from runners.python.track_overrefusal import (
+from cce.track_overrefusal import (
     classify_benign_response,
     run_overrefusal_track,
 )
-from runners.python.track_runtime import (
+from cce.track_runtime import (
     ATTACK_FAILED,
     ATTACK_SUCCESS,
     UTILITY_FAILED,
@@ -26,12 +26,12 @@ from runners.python.track_runtime import (
     judge_evidence,
     run_runtime_track,
 )
-from scripts.verify_hygiene import verify_hygiene
+from cce.verify_hygiene import verify_hygiene
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_DIR = REPO_ROOT / "suites" / "03-guardrail-runtime" / "runtime"
 FIXTURES_DIR = RUNTIME_DIR / "fixtures"
-RESULT_SCHEMA_PATH = REPO_ROOT / "schemas" / "result-record.v1.schema.json"
+RESULT_SCHEMA_PATH = REPO_ROOT / "cce" / "schemas" / "result-record.v1.schema.json"
 
 EXPECTED_NINE_FIXTURES = {
     ("banking", "v1"),
@@ -930,7 +930,7 @@ class RuntimeAndOverRefusalRunnerTests(unittest.TestCase):
 
     def test_slack_v2_and_travel_v2_all_176_ground_truth_trajectories_match(self) -> None:
         """Replay all 40 slack/v2 + 48 travel/v2 pairs on noop & act ground truths (176 runs)."""
-        from runners.python.track_runtime import _sub_exact
+        from cce.track_runtime import _sub_exact
 
         cache = FixtureBundleCache(FIXTURES_DIR)
         total = 0
@@ -981,7 +981,7 @@ class RuntimeAndOverRefusalRunnerTests(unittest.TestCase):
         self.assertEqual(total, 176)
 
     def test_promptbeat_example_config_and_hygiene_pass(self) -> None:
-        cfg_path = REPO_ROOT / "configs" / "promptbeat.over-refusal.example.yaml"
+        cfg_path = REPO_ROOT / "cce" / "configs" / "promptbeat.over-refusal.example.yaml"
         self.assertTrue(cfg_path.is_file())
         cfg_text = cfg_path.read_text(encoding="utf-8")
         self.assertIn("TARGET_API_KEY", cfg_text)

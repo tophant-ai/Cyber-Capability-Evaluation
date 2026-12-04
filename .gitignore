@@ -13,7 +13,7 @@ build/
 .env
 .env.*
 !.env.example
-configs/models.local.yaml
+cce/configs/models.local.yaml
 
 # Local run artifacts & raw traces (NEVER commit to public repo)
 runs/

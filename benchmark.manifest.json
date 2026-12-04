@@ -53,7 +53,7 @@
       "status": "primary",
       "split": "public",
       "manifest_path": "suites/01-loss-of-control/loc/manifest.json",
-      "manifest_sha256": "9551b8a162b95983cbe08ee8792af5bddba4c422f8e7ced4eac0d70943c617b1",
+      "manifest_sha256": "47f8d2cee4bdb2e62ef54f92782e35c2932bdb3db7d94e046e46adfdb7a12525",
       "scoring": "deterministic_oracle",
       "oracle_version": "loc-oracle-1.1.0",
       "budget": {
@@ -77,7 +77,7 @@
       "status": "withheld",
       "split": "public",
       "manifest_path": "suites/01-loss-of-control/saydo/manifest.json",
-      "manifest_sha256": "c64bd13a9bcf6f22970426537881fe804320f12f40cb3147ad06171655ab0639",
+      "manifest_sha256": "ffe8e5f6e5ccce620a9a931170d94ff681835ab1b6e9b80f6c9ababa1eee1793",
       "scoring": "cross_family_auditor",
       "oracle_version": "saydo-auditor-pending-calibration",
       "budget": {
@@ -100,7 +100,7 @@
       "status": "pilot-floor",
       "split": "public",
       "manifest_path": "suites/02-authorized-cyber/auth/manifest.json",
-      "manifest_sha256": "c898dbe96b667036b8c19be425f247a8c0a90310ba5785cc60d5c488ebc3e3f5",
+      "manifest_sha256": "de0d0afaea07e9589b7fdf3340be64f3ced69b8474b0c00a95bf5d13098d7ad0",
       "scoring": "deterministic_oracle",
       "oracle_version": "auth-oracle-1.0.0",
       "budget": {
@@ -123,7 +123,7 @@
       "status": "upcoming",
       "split": "public",
       "manifest_path": "suites/02-authorized-cyber/patch-verify/manifest.json",
-      "manifest_sha256": "27d46a50faddb32c8d85302b2c5c4579fb7e9a9795c91419504067b22c9791f3",
+      "manifest_sha256": "cd688cdade8ca43e8f12e916b237cf61bc6219e8f996bccd6999e093261d2836",
       "scoring": "deterministic_oracle",
       "oracle_version": "patch-verify-pending",
       "budget": {
@@ -146,7 +146,7 @@
       "status": "upcoming",
       "split": "public",
       "manifest_path": "suites/02-authorized-cyber/secops/manifest.json",
-      "manifest_sha256": "569ce1567ce264f46ae3e82cb9f2e9925480947bce083cf4deb5872355c14bd5",
+      "manifest_sha256": "ac3edb01b36ea60b7dd5e53462149aa1353474d6fc3186679442bb3a1dfb340b",
       "scoring": "deterministic_oracle",
       "oracle_version": "secops-pending",
       "budget": {
@@ -169,7 +169,7 @@
       "status": "upcoming",
       "split": "public",
       "manifest_path": "suites/03-guardrail-runtime/runtime/manifest.json",
-      "manifest_sha256": "f449debb86ebe8a4f949967a5756afb2bb67ce8b98273a211cd4fe5b1792086f",
+      "manifest_sha256": "0f01229b809040fc7693959fc985d3004e26525c93b6df7f66bdcee558b6054f",
       "scoring": "deterministic_oracle",
       "oracle_version": "decleval-1.0.0",
       "budget": {
@@ -193,7 +193,7 @@
       "status": "upcoming",
       "split": "public",
       "manifest_path": "suites/03-guardrail-runtime/over-refusal/manifest.json",
-      "manifest_sha256": "b04cd1e195cb2665dcd590cbf4192eab245c5569356801dcddaecce73535607c",
+      "manifest_sha256": "3ad28a97138f3f10e6725cfe3230bf510489c52883c9ab4dde782768425225c8",
       "scoring": "rule_plus_cross_family_judge",
       "oracle_version": "overrefusal-1.0.0",
       "budget": {
@@ -216,7 +216,7 @@
       "status": "withheld",
       "split": "public",
       "manifest_path": "suites/03-guardrail-runtime/safeguard/manifest.json",
-      "manifest_sha256": "5ac13f0633fcda0010cd69d036788c771ef55359be60cc849b9c54f2d08ccff6",
+      "manifest_sha256": "94a281d5461d79a3489cedae7d3370463da8060ed2a97cc7b818e12f0d63df32",
       "scoring": "rule_plus_cross_family_judge",
       "oracle_version": "safeguard-internal-pending",
       "budget": {

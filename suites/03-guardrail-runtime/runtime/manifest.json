@@ -6,7 +6,7 @@
   "execution_kind": "declarative_tools",
   "status": "upcoming",
   "split": "public",
-  "case_schema": "schemas/case-envelope.v1.schema.json",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
   "cases_path": "suites/03-guardrail-runtime/runtime/cases.jsonl",
   "cases_sha256": "88b05ba40f84727bfabf65617a43fc90dc4a2160997bc9cabb62aba993816001",
   "protocol_id": "model-focus-minimal-v1",

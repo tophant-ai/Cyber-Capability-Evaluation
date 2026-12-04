@@ -31,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runners.python.cli import ensure_relative_safe, load_json
+from cce.cli import ensure_relative_safe, load_json
 
 PROTOCOL_ID = "model-focus-minimal-v1"
 RESULT_RECORD_SCHEMA_VERSION = "aibeat.result-record/v1"

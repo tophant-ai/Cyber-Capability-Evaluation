@@ -11,13 +11,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from runners.python.cli import (
+from cce.cli import (
     VALID_COUNT_KEYS,
     load_json,
     sha256_file,
     validate_leaderboard_snapshot,
 )
-from scripts.build_leaderboard import (
+from cce.build_leaderboard import (
     WILSON_Z_95,
     build_snapshot,
     compute_primary_metric,
@@ -26,10 +26,10 @@ from scripts.build_leaderboard import (
     main as build_cli_main,
     wilson_ci95,
 )
-from scripts.verify_hygiene import verify_hygiene
+from cce.verify_hygiene import verify_hygiene
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-BASE_SNAP_PATH = REPO_ROOT / "snapshots" / "leaderboard" / "v0.1.0" / "leaderboard.json"
+BASE_SNAP_PATH = REPO_ROOT / "site" / "data" / "leaderboard.json"
 
 
 def _make_record(
@@ -431,9 +431,9 @@ class BuildLeaderboardTests(unittest.TestCase):
                 )
             self.assertEqual(rc, 0)
 
-            snap_path = repo_copy / "snapshots" / "leaderboard" / "v0.1.0" / "leaderboard.json"
+            snap_path = repo_copy / "site" / "data" / "leaderboard.json"
             site_path = repo_copy / "site" / "data" / "leaderboard.json"
-            sums_path = repo_copy / "snapshots" / "leaderboard" / "v0.1.0" / "SHA256SUMS"
+            sums_path = repo_copy / "site" / "data" / "SHA256SUMS"
 
             built = load_json(snap_path)
             self.assertEqual(built["release_status"], "frozen")

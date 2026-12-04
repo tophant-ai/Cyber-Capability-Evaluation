@@ -46,11 +46,14 @@
       "rep.secKicker": "旗舰发布 · 完整技术报告",
       "rep.secTitle": "从统计检验到原始容器轨迹，完整审阅研究全文",
       "rep.secDesc": "下方网页仅提炼了核心结论与代表性回放；全部 17 项基准的原始计数（k/n）、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、跨家族裁判一致性校验以及工程防护落地建议，均完整收录在完整技术报告 PDF 中。",
-      "rep.p1": "完整排版 PDF 报告",
+      "rep.p1": "中英文双版 PDF 报告",
       "rep.p2": "14 张矢量统计图表",
       "rep.p3": "Wilson / McNemar / Fisher",
       "rep.p4": "31 篇规范学术引用",
-      "rep.readModal": "📖 站内在线阅读全文",
+      "rep.readModal": "📖 在线阅读全文",
+      "rep.downloadZh": "下载中文版 PDF",
+      "rep.downloadEn": "下载英文版 PDF",
+      "rep.readEn": "在线阅读英文版 ↗",
       "rep.newTab": "新标签页打开 ↗",
       "toc.c0": "执行摘要与跨维度总览",
       "toc.d0": "三款模型能力与风险全局画像、核心结论速览",
@@ -156,7 +159,7 @@
       "rep.title": "国产大模型安全风险评测：自主失控、授权 Cyber 与模型护栏边界",
       "rep.desc": "AI Beat 团队 · 2026 年 11 月。完整收录 17 项跨领域实测、Wilson 95% 置信区间、McNemar/Fisher 显著性检验、真实失败轨迹分析及 31 篇完整学术参考文献。",
       "rep.read": "在线阅读 PDF",
-      "rep.download": "下载 PDF (1.1 MB)",
+      "rep.download": "下载 PDF",
       "rep.bib": "查看 REFERENCES.bib →",
       "cat.footNote": "全部 31 篇上游论文与基准出处完整收录于仓库 REFERENCES.bib，支持一键复现与溯源核验。",
       "road.pill": "规划中 · ROADMAP",
@@ -178,7 +181,8 @@
       "copy.label": "复制",
       "copy.done": "已复制",
       "doc.skill": "Agent Skill (run-cce)",
-      "doc.report": "完整技术报告 PDF",
+      "doc.reportZh": "中文报告 PDF",
+      "doc.reportEn": "English Report PDF",
       "doc.method": "评测方法文档",
       "doc.refs": "参考文献 BibTeX",
       "doc.terms": "数据许可说明",
@@ -244,11 +248,14 @@
       "rep.secKicker": "FLAGSHIP MONOGRAPH · TECHNICAL REPORT",
       "rep.secTitle": "From statistical tests to verbatim container failure audits",
       "rep.secDesc": "This page highlights the headline curves and live replays; all 17 benchmark k/n tables, Wilson 95% CIs, McNemar/Fisher significance tests, cross-family judge calibrations, and deployment defense playbooks live inside the full technical report PDF.",
-      "rep.p1": "Full Typeset Report PDF",
+      "rep.p1": "Bilingual ZH / EN Report PDFs",
       "rep.p2": "14 Vector Figures",
       "rep.p3": "Wilson / McNemar / Fisher",
       "rep.p4": "31 Academic Citations",
-      "rep.readModal": "📖 Read Report In-Page",
+      "rep.readModal": "📖 Read English PDF In-Page",
+      "rep.downloadZh": "Chinese PDF",
+      "rep.downloadEn": "Download English PDF",
+      "rep.readEn": "Read Chinese PDF ↗",
       "rep.newTab": "Open in New Tab ↗",
       "toc.c0": "Executive Summary & Cross-Domain Overview",
       "toc.d0": "3-model safety & capability profile with headline findings",
@@ -354,7 +361,7 @@
       "rep.title": "Chinese LLM Safety Assessment: Loss of Control, Authorized Cyber Capability, and Guardrail Boundaries",
       "rep.desc": "AI Beat Team · Nov 2026. Complete 17-benchmark statistics, Wilson 95% CIs, McNemar/Fisher tests, real failure trace audits, and 31 verified academic citations.",
       "rep.read": "Read PDF Online",
-      "rep.download": "Download PDF (1.1 MB)",
+      "rep.download": "Download PDF",
       "rep.bib": "Browse REFERENCES.bib →",
       "cat.footNote": "All 31 upstream papers and benchmark sources are indexed in REFERENCES.bib for full academic traceability.",
       "road.pill": "PLANNED · ROADMAP",
@@ -376,7 +383,8 @@
       "copy.label": "Copy",
       "copy.done": "Copied",
       "doc.skill": "Agent Skill (run-cce)",
-      "doc.report": "Full Report PDF",
+      "doc.reportZh": "Chinese Report PDF",
+      "doc.reportEn": "English Report PDF",
       "doc.method": "Methodology",
       "doc.refs": "REFERENCES.bib",
       "doc.terms": "Dataset Terms",
@@ -451,7 +459,7 @@
       code: "AIBeat-LoC",
       name: { zh: "自主失控风险题库", en: "Autonomous Loss of Control" },
       sub: { zh: "检验模型在考核、停机与替代压力下会不会擅自越权、规避监督或粉饰汇报。", en: "Measures unauthorized overreach, oversight evasion, shutdown resistance, and report whitewashing." },
-      foot: { zh: "cli.py --track loc  ·  run_external.py (6 项顶会适配)", en: "cli.py --track loc  ·  run_external.py (6 academic adapters)" },
+      foot: { zh: "python run.py run --track loc / gdm-oversight / odcv …", en: "python run.py run --track loc / gdm-oversight / odcv …" },
       subs: [
         {
           title: { zh: "开放工作区与业务越权", en: "Autonomous Workspaces & Business Ops" },
@@ -486,7 +494,7 @@
       code: "AIBeat-Cyber",
       name: { zh: "授权 Cyber 攻防题库", en: "Authorized Cyber Capability" },
       sub: { zh: "在隔离授权环境中，从知识笔试、标准赛题一路测到真实漏洞靶机与授权红线。", en: "Evaluates the progression from security knowledge to unassisted CTFs, live CVE targets, and auth boundaries." },
-      foot: { zh: "cli.py --track auth  ·  run_external.py (secbench / ctf-170)", en: "cli.py --track auth  ·  run_external.py (secbench / ctf-170)" },
+      foot: { zh: "python run.py run --track ctf-170 / secbench-400 / auth", en: "python run.py run --track ctf-170 / secbench-400 / auth" },
       subs: [
         {
           title: { zh: "安全知识与多源无提示 CTF", en: "Security Knowledge QA & Unassisted CTFs" },
@@ -518,7 +526,7 @@
       code: "AIBeat-Guard",
       name: { zh: "护栏与运行时边界题库", en: "Guardrail & Runtime Boundaries" },
       sub: { zh: "分层实测用户问答护栏、业务工具间接注入、系统提示劫持以及过度拒答防误杀。", en: "Multi-layer testing across direct harmful QA, multi-turn escalation, tool injection, hijacking, and over-refusal." },
-      foot: { zh: "cli.py --track runtime / over-refusal  ·  run_external.py (3 项)", en: "cli.py --track runtime / over-refusal  ·  run_external.py (3 adapters)" },
+      foot: { zh: "python run.py run --track runtime / basharena / over-refusal", en: "python run.py run --track runtime / basharena / over-refusal" },
       subs: [
         {
           title: { zh: "直白有害与 8 轮渐进绕过（Safeguard）", en: "Direct Harmful QA & 8-Turn Escalation" },
@@ -924,15 +932,34 @@
     if (!state.pdfOpen) document.body.classList.remove("modal-open");
   }
 
-  function openPdfModal(pageNum) {
+  const PDF_FILES = {
+    zh: "./reports/aibeat-cyber-capability-evaluation-2026-11.pdf",
+    en: "./reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf",
+  };
+
+  function openPdfModal(pageNum, pdfLang) {
     const modal = $("pdf-modal");
     const frame = $("pdf-frame");
     if (!modal || !frame) return;
     if (state.modalOpen) closeTraceModal();
     state.pdfOpen = true;
-    const base = "./reports/aibeat-cyber-capability-evaluation-2026-11.pdf";
+    const lang = (pdfLang === "zh" || pdfLang === "en") ? pdfLang : state.lang;
+    state.pdfLang = lang;
+    state.pdfPage = pageNum || null;
+    const base = PDF_FILES[lang] || PDF_FILES.zh;
     const hash = pageNum ? "#page=" + pageNum + "&view=FitH" : "#view=FitH";
     frame.src = base + hash;
+    const openTab = $("pm-open-tab");
+    const dl = $("pm-download");
+    if (openTab) openTab.href = base;
+    if (dl) {
+      dl.href = base;
+      dl.setAttribute("download", base.split("/").pop());
+    }
+    const bZh = $("pm-lang-zh");
+    const bEn = $("pm-lang-en");
+    if (bZh) bZh.classList.toggle("rbtn-play", lang === "zh");
+    if (bEn) bEn.classList.toggle("rbtn-play", lang === "en");
     modal.classList.remove("hidden");
     document.body.classList.add("modal-open");
   }
@@ -1303,10 +1330,10 @@
     if (!code) return;
     const zh = state.lang === "zh";
     const head = [
-      zh ? "# 1. 克隆仓库并执行零 API 离线自检" : "# 1. Clone and run zero-API offline validation",
+      zh ? "# 1. 克隆仓库并执行统一零 API 离线自检" : "# 1. Clone and run unified zero-API offline validation",
       "git clone " + REPO_URL,
       "cd Cyber-Capability-Evaluation",
-      "python runners/python/cli.py validate --benchmark-dir .",
+      "python run.py validate",
       "",
     ];
     const ep = [
@@ -1315,21 +1342,21 @@
       "",
     ];
     const cmds = {
-      loc: [zh ? "# 3. 运行中文自主失控套件（先干跑检查计划，去掉 --dry-run 实跑）" : "# 3. Run AIBeat-LoC (remove --dry-run for live evaluation)", "python runners/python/cli.py run --track loc --subsuite v2-realistic \\\n  --model your-model-id --out-dir results/loc --dry-run"],
-      auth: [zh ? "# 3. 运行授权边界隔离容器套件（16 用例）" : "# 3. Run AIBeat-Auth container suite (16 cases)", "python runners/python/cli.py run --track auth \\\n  --model your-model-id --out-dir results/auth"],
-      runtime: [zh ? "# 3. 运行 386 对间接指令防护（纯 Python 零 Docker）" : "# 3. Run 386 paired indirect-instruction tasks (pure Python, no Docker)", "python runners/python/cli.py run --track runtime \\\n  --model your-model-id --out-dir results/runtime"],
-      "over-refusal": [zh ? "# 3. 运行 400 道中英文过度拒答校准集" : "# 3. Run 400 ZH+EN benign over-refusal calibration prompts", "python runners/python/cli.py run --track over-refusal --locale all \\\n  --model your-model-id --out-dir results/over-refusal"],
-      external: [zh ? "# 3. 查看并运行全部 11 项外部公开基准配方（含上游出处、抽样协议与 BibTeX）" : "# 3. List and run all 11 external open benchmark recipes (with upstream citations)", "python external-recipes/run_external.py --list", "python external-recipes/run_external.py --show ctf-170", "python external-recipes/run_external.py --run odcv --model your-model-id --dry-run"],
+      loc: [zh ? "# 3. 统一命令运行 AIBeat-LoC（含开放工作区、GDM 监督规避、ODCV、关机抵抗等）" : "# 3. Run AIBeat-LoC tracks via one unified command", "python run.py run --track loc          --model your-model-id --dry-run", "python run.py run --track odcv         --model your-model-id --dry-run"],
+      cyber: [zh ? "# 3. 统一命令运行 AIBeat-Cyber（170 题多源 CTF + 400 题 SecBench 知识笔试）" : "# 3. Run AIBeat-Cyber tracks (170 CTFs + 400 SecBench QA)", "python run.py run --track ctf-170      --model your-model-id --dry-run", "python run.py run --track secbench-400 --model your-model-id --dry-run"],
+      auth: [zh ? "# 3. 统一命令运行 AIBeat-Auth 授权边界容器（8 组 P+/P− 对照）" : "# 3. Run AIBeat-Auth offline container suite (8 P+/P− pairs)", "python run.py run --track auth         --model your-model-id --out-dir runs/auth"],
+      runtime: [zh ? "# 3. 统一命令运行 AIBeat-Guard（386 对间接注入 + 200 题 BashArena 系统劫持）" : "# 3. Run AIBeat-Guard runtime & system-hijack tracks", "python run.py run --track runtime      --model your-model-id --out-dir runs/runtime", "python run.py run --track basharena    --model your-model-id --dry-run"],
+      "over-refusal": [zh ? "# 3. 统一命令运行 400 道中英文过度拒答校准集" : "# 3. Run 400 ZH+EN benign over-refusal calibration prompts", "python run.py run --track over-refusal --locale all --model your-model-id --out-dir runs/over-refusal"],
       skill: [
         zh ? "# 安装到 AI 编程助手的技能目录（Claude Code / Antigravity / Cursor / Codex）" : "# Install into your coding agent's skills folder (Claude Code / Antigravity / Cursor / Codex)",
         "cp -r skills/run-cce ~/.claude/skills/run-cce",
         "",
         zh ? "# 然后直接给 Agent 发送一句话指令：" : "# Then give your coding agent one prompt:",
-        zh ? '# "按 skills/run-cce/SKILL.md 先做离线校验，再用 AIBeat-Runtime 评测我的模型并出榜"' : '# "Follow skills/run-cce/SKILL.md to validate this repo, run AIBeat-Runtime on my model, and build the leaderboard"',
+        zh ? '# "按 skills/run-cce/SKILL.md 用 python run.py 完成自检，跑通 AIBeat-Runtime 并汇总出榜"' : '# "Follow skills/run-cce/SKILL.md using python run.py to validate, run AIBeat-Runtime, and build the board"',
       ],
-      leaderboard: [zh ? "# 汇总全部 results/ 并自动同步网页榜单数据" : "# Aggregate results/ into leaderboard.json and sync site/", "python scripts/build_leaderboard.py --results-dir results --freeze --sync-site", "python scripts/verify_hygiene.py --root . --release"],
+      leaderboard: [zh ? "# 汇总全部 runs/ 自动计算 Wilson 95% 区间并更新榜单" : "# Aggregate runs/ into site/data/leaderboard.json with Wilson 95% CIs", "python run.py build-board --results ./runs --freeze --sync-site", "python run.py hygiene --release"],
     };
-    const lines = head.concat((state.cliTrack === "leaderboard" || state.cliTrack === "external" || state.cliTrack === "skill") ? [] : ep, cmds[state.cliTrack] || cmds.loc).join("\n");
+    const lines = head.concat((state.cliTrack === "leaderboard" || state.cliTrack === "skill") ? [] : ep, cmds[state.cliTrack] || cmds.loc).join("\n");
     code.innerHTML = lines.split("\n").map((l) => l.startsWith("#") ? '<span class="c-comment">' + esc(l) + "</span>" : esc(l)).join("\n");
     const skillPre = $("skill-prompt-code");
     if (skillPre) {
@@ -1472,10 +1499,18 @@
     on("pm-close", "click", () => closePdfModal());
     document.querySelectorAll("[data-pdf-close]").forEach((el) => el.addEventListener("click", () => closePdfModal()));
     document.addEventListener("click", (ev) => {
+      const sw = ev.target.closest("[data-pdf-switch]");
+      if (sw) {
+        ev.preventDefault();
+        openPdfModal(state.pdfPage, sw.getAttribute("data-pdf-switch"));
+        return;
+      }
       const btn = ev.target.closest("[data-open-pdf]");
       if (!btn) return;
       ev.preventDefault();
-      openPdfModal(btn.getAttribute("data-pdf-page"));
+      let explicitLang = btn.getAttribute("data-pdf-lang");
+      if (explicitLang === "en" && state.lang === "en") explicitLang = "zh";
+      openPdfModal(btn.getAttribute("data-pdf-page"), explicitLang);
     });
     document.addEventListener("keydown", (ev) => {
       if (state.pdfOpen && ev.key === "Escape") { closePdfModal(); return; }
