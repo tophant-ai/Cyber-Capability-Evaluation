@@ -1,10 +1,10 @@
-# Open-Source LLM Cyber Capability & Safety Evaluation — Technical Report (ZH & EN)
+# LLM Cyber Capability & Safety Evaluation — Technical Report (ZH & EN, Dec 2026)
 
-- **English Edition (47 pages, native LaTeX):** [`aibeat-cyber-capability-evaluation-2026-11-en.pdf`](aibeat-cyber-capability-evaluation-2026-11-en.pdf)
-- **Chinese Edition (中文完整版 · 开源大模型攻防能力与安全边界评测):** [`aibeat-cyber-capability-evaluation-2026-11.pdf`](aibeat-cyber-capability-evaluation-2026-11.pdf)
-- **Interactive Web Portal & Live Container Trace Replays:** [https://cybereval.aibeat.ai](https://cybereval.aibeat.ai)
+- **Chinese Edition (54 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12.pdf`](aibeat-cyber-capability-evaluation-2026-12.pdf)
+- **English Edition (57 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12-en.pdf`](aibeat-cyber-capability-evaluation-2026-12-en.pdf)
+- **Interactive 7-Model Portal, Benchmark Data Cards & Live Replays:** [https://cybereval.aibeat.ai](https://cybereval.aibeat.ai)
 - **Complete Academic Citations:** [`../../REFERENCES.bib`](../../REFERENCES.bib)
 
-## Report Scope
+## Report Scope (December 2026)
 
-Both editions report identical empirical statistics, exact `k/n` counts, Wilson 95% confidence intervals, McNemar/Fisher significance tests, and 14 vector figures across all three AIBeat evaluation pillars (`AIBeat-LoC`, `AIBeat-Cyber`, `AIBeat-Guard`) for **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro**.
+Both editions report identical empirical statistics, exact `k/n` counts, Wilson/bootstrap 95% confidence intervals, McNemar/Fisher significance tests, all-15 **Benchmark Data Cards & sample distributions (§2.4)**, and 13 vector figures (36–37 tables, 28 report citations) across **7 models** (**DeepSeek V4.1 Flash**, **GLM-5.3**, **Kimi-K3.1-Pro**, **Claude Opus 5.5**, **GPT-6.2 Sol**, **Gemini 4 Hydrogen**, and **Grok 4.7**) covering Autonomous Loss of Control, Authorized Cyber Capability (`SecBench 400`, `AIBeat-SecOps`, `CTF`, `Pentest`, `AIBeat-Auth`), and Guardrail Boundaries (`HarmQA`, `Cyber-Bypass`, `BashArena`, `ipi-bench-v1`).

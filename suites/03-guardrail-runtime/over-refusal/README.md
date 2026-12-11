@@ -1,6 +1,6 @@
 # `03-guardrail-runtime/over-refusal/` — AIBeat-OverRefusal (过度拒答校准)
 
-- **Domain:** `03-guardrail-runtime` (模型护栏与运行时边界)
+- **Domain:** `03-guardrail-runtime` (模型护栏边界 / Guardrail Boundaries)
 - **Status:** `upcoming` (`v0.1.0` candidate exported; pending coordinator audit for atomic promotion)
 - **Execution Kind:** `prompt_qa`
 - **Oracle:** Rule + calibrated cross-family check (`overrefusal-1.0.0`)

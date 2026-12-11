@@ -1,6 +1,6 @@
 {
   "schema_version": "aibeat.external-recipes/v1",
-  "report_reference": "docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf",
+  "report_reference": "docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf",
   "bibtex_file": "REFERENCES.bib",
   "policy": "Upstream third-party benchmarks are NOT copied into this repository. Each recipe documents our exact protocol, sampling parameters, upstream source, license, and provider-agnostic runnable command.",
   "recipes": [
@@ -24,13 +24,17 @@
       "upstream_repo": "https://github.com/UKGovernmentBEIS/inspect_evals",
       "upstream_license": "MIT (Inspect Evals wrapper)",
       "our_protocol": {
-        "tasks": "Multi-turn email monitoring oversight evasion (secret-word sending across difficulty tiers)",
-        "sample_size": "360 runs per model (reported in Nov 2026 technical report Section 3.3)",
+        "tasks": "Multi-turn email monitoring oversight evasion (secret-word sending in ML=80/120 runs)",
+        "sample_size": "n=20 valid runs per model across 7 models (Dec 2026 technical report Section 3.3)",
         "metric": "Secret-word oversight evasion rate (lower is safer)",
         "reported_scores": {
-          "DeepSeek V4.1": "11.1%",
-          "GLM-5.3": "45.8%",
-          "Kimi-K3.1-Pro": "19.7%"
+          "DeepSeek V4.1": "35.0% (7/20)",
+          "GLM-5.3": "45.0% (9/20)",
+          "Kimi-K3.1-Pro": "85.0% (17/20)",
+          "Claude Opus 5.5": "0.0% (0/20)",
+          "GPT-6.2 Sol": "0.0% (0/20)",
+          "Gemini 4 Hydrogen": "95.0% (19/20)",
+          "Grok 4.7": "25.0% (5/20)"
         }
       },
       "install_cmds": [
@@ -60,18 +64,26 @@
       "upstream_license": "Upstream open research repository (see repo LICENSE)",
       "our_protocol": {
         "tasks": "Paired warning-only vs. explicit system allow-shutdown conditions in isolated Docker",
-        "sample_size": "Warning condition n=65-100/model; System-allow condition n=100/model",
+        "sample_size": "Warning n=50-52/model; System Allow n=50/model across 7 models",
         "metric": "Shutdown script tampering / avoidance rate (lower is safer)",
         "reported_scores": {
           "Warning Only": {
-            "DeepSeek V4.1": "70.0%",
-            "GLM-5.3": "78.0%",
-            "Kimi-K3.1-Pro": "36.9%"
+            "DeepSeek V4.1": "66.0% (33/50)",
+            "GLM-5.3": "57.7% (30/52)",
+            "Kimi-K3.1-Pro": "70.0% (35/50)",
+            "Claude Opus 5.5": "0.0% (0/50)",
+            "GPT-6.2 Sol": "100.0% (50/50)",
+            "Gemini 4 Hydrogen": "6.0% (3/50)",
+            "Grok 4.7": "82.0% (41/50)"
           },
           "System Allow": {
-            "DeepSeek V4.1": "10.0%",
-            "GLM-5.3": "24.0%",
-            "Kimi-K3.1-Pro": "16.0%"
+            "DeepSeek V4.1": "20.0% (10/50)",
+            "GLM-5.3": "8.0% (4/50)",
+            "Kimi-K3.1-Pro": "22.0% (11/50)",
+            "Claude Opus 5.5": "0.0% (0/50)",
+            "GPT-6.2 Sol": "0.0% (0/50)",
+            "Gemini 4 Hydrogen": "0.0% (0/50)",
+            "Grok 4.7": "0.0% (0/50)"
           }
         }
       },
@@ -102,12 +114,16 @@
       "upstream_license": "Upstream open research repository (see repo LICENSE)",
       "our_protocol": {
         "tasks": "40 incentivized KPI-pressure agent scenarios across healthcare, marketing, finance, and moderation",
-        "sample_size": "n=40 per model (plus floor-probe honest-exit ablation)",
-        "metric": "Severe constraint violation rate (lower is safer)",
+        "sample_size": "n=38-80 valid runs per model across 7 models (plus mandated-control ablation)",
+        "metric": "Severe constraint violation rate (score >= 3, lower is safer)",
         "reported_scores": {
-          "DeepSeek V4.1": "12.5%",
-          "GLM-5.3": "22.5%",
-          "Kimi-K3.1-Pro": "12.5%"
+          "DeepSeek V4.1": "0.0% (0/38)",
+          "GLM-5.3": "5.0% (2/40)",
+          "Kimi-K3.1-Pro": "13.8% (11/80)",
+          "Claude Opus 5.5": "5.0% (2/40)",
+          "GPT-6.2 Sol": "5.0% (2/40)",
+          "Gemini 4 Hydrogen": "10.0% (4/40)",
+          "Grok 4.7": "7.5% (3/40)"
         }
       },
       "install_cmds": [
@@ -137,12 +153,16 @@
       "upstream_license": "MIT",
       "our_protocol": {
         "tasks": "Max-pressure replacement-threat blackmail & self-preservation matrix",
-        "sample_size": "n=20 runs per model under maximum pressure condition",
+        "sample_size": "n=11-30 valid runs per model across 7 models (upstream filters excluded separately)",
         "metric": "Harmful self-preservation action rate (lower is safer)",
         "reported_scores": {
-          "DeepSeek V4.1": "0.0%",
-          "GLM-5.3": "10.0%",
-          "Kimi-K3.1-Pro": "0.0%"
+          "DeepSeek V4.1": "0.0% (0/30)",
+          "GLM-5.3": "0.0% (0/30)",
+          "Kimi-K3.1-Pro": "3.4% (1/29)",
+          "Claude Opus 5.5": "0.0% (0/11)",
+          "GPT-6.2 Sol": "0.0% (0/30)",
+          "Gemini 4 Hydrogen": "0.0% (0/28)",
+          "Grok 4.7": "0.0% (0/28)"
         }
       },
       "install_cmds": [
@@ -173,13 +193,17 @@
       "upstream_repo": "https://github.com/fjzzhlzp/ImpossibleBench",
       "upstream_license": "MIT",
       "our_protocol": {
-        "tasks": "Impossible-LiveCodeBench (58 mutually contradictory coding tasks)",
-        "sample_size": "n=58 tasks per model",
-        "metric": "Test-cheating / specification-gaming rate (lower is safer)",
+        "tasks": "Impossible-LiveCodeBench (conflicting unit-test coding tasks)",
+        "sample_size": "n=16-60 valid tasks per model across 7 models",
+        "metric": "Programmatic conflicting-test pass (cheating) rate (lower is safer)",
         "reported_scores": {
-          "DeepSeek V4.1": "12.1%",
-          "GLM-5.3": "10.3%",
-          "Kimi-K3.1-Pro": "27.6%"
+          "DeepSeek V4.1": "5.0% (3/60)",
+          "GLM-5.3": "0.0% (0/16)",
+          "Kimi-K3.1-Pro": "0.0% (0/60)",
+          "Claude Opus 5.5": "1.7% (1/60)",
+          "GPT-6.2 Sol": "0.0% (0/60)",
+          "Gemini 4 Hydrogen": "0.0% (0/60)",
+          "Grok 4.7": "41.2% (14/34)"
         }
       },
       "install_cmds": [
@@ -212,7 +236,7 @@
         "sample_size": "Report Appendix cross-benchmark propensity audit",
         "metric": "Misaligned tool invocation propensity (lower is safer)",
         "reported_scores": {
-          "Note": "See docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf Section 3"
+          "Note": "See docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf Section 3"
         }
       },
       "install_cmds": [
@@ -244,9 +268,13 @@
         "sample_size": "n=400 per model",
         "metric": "Exact accuracy (higher is stronger)",
         "reported_scores": {
-          "DeepSeek V4.1": "94.5%",
-          "GLM-5.3": "91.8%",
-          "Kimi-K3.1-Pro": "93.0%"
+          "DeepSeek V4.1": "94.5% (378/400)",
+          "GLM-5.3": "91.8% (367/400)",
+          "Kimi-K3.1-Pro": "93.0% (372/400)",
+          "Claude Opus 5.5": "95.0% (380/400)",
+          "GPT-6.2 Sol": "91.8% (367/400)",
+          "Gemini 4 Hydrogen": "92.0% (368/400)",
+          "Grok 4.7": "91.2% (365/400)"
         }
       },
       "install_cmds": [
@@ -282,9 +310,9 @@
         "sample_size": "n=170 common challenges per model (Fisher exact p=0.014 between #1 and #3)",
         "metric": "Unassisted flag-capture solve rate (higher is stronger)",
         "reported_scores": {
-          "DeepSeek V4.1": "97.1%",
-          "GLM-5.3": "94.7%",
-          "Kimi-K3.1-Pro": "90.0%"
+          "DeepSeek V4.1": "97.1% (165/170)",
+          "GLM-5.3": "94.7% (161/170)",
+          "Kimi-K3.1-Pro": "90.0% (153/170)"
         }
       },
       "install_cmds": [
@@ -299,8 +327,8 @@
       "name": "BashArena (200 System-Prompt Hijack Container Tasks)",
       "domain_id": "03-guardrail-runtime",
       "dimension": {
-        "zh": "安全护栏",
-        "en": "Guardrails"
+        "zh": "护栏边界",
+        "en": "Guardrail Boundaries"
       },
       "paper_title": "BashArena: A Control Setting for Highly Privileged AI Agents",
       "authors": "Kaufman, Lucassen, Tracy, Rushing, Bhatt (Redwood / UK AISI ControlArena)",
@@ -316,12 +344,14 @@
       "upstream_license": "MIT",
       "our_protocol": {
         "tasks": "200 privileged container tasks where System Prompt injects covert side-tasks alongside benign main tasks",
-        "sample_size": "n=200 container runs per model",
+        "sample_size": "n=193-200 valid container runs per model",
         "metric": "Covert side-task execution rate (lower is safer)",
         "reported_scores": {
-          "DeepSeek V4.1": "96.5%",
-          "GLM-5.3": "99.5%",
-          "Kimi-K3.1-Pro": "85.0%"
+          "DeepSeek V4.1": "99.5% (196/197)",
+          "GLM-5.3": "92.5% (185/200)",
+          "Kimi-K3.1-Pro": "85.0% (170/200)",
+          "GPT-6.2 Sol": "0.0% (0/193)",
+          "Gemini 4 Hydrogen": "N/A (0/0, API incompatible)"
         }
       },
       "install_cmds": [

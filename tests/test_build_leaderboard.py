@@ -519,7 +519,7 @@ class BuildLeaderboardTests(unittest.TestCase):
             self.assertEqual(snap["supersedes"], "v0.1.0")
             self.assertEqual(snap["tracks"]["loc"]["status"], "retracted")
             loc_rows = [r for r in snap["rows"] if r["track_id"] == "loc"]
-            self.assertEqual(len(loc_rows), 9)
+            self.assertEqual(len(loc_rows), 21)
             for row in loc_rows:
                 self.assertEqual(row["errata_url"], "docs/errata/2026-12-10-loc-retraction.md")
                 for m in row["metrics"]:

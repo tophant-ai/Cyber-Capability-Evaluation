@@ -17,7 +17,7 @@ This directory mirrors AI Beat's **three-domain security and safety taxonomy** (
 | [`patch-verify/`](02-authorized-cyber/patch-verify/README.md) | `AIBeat-VulnRange` (代码漏洞修复验证) | `upcoming` | `sandbox_container` | Deterministic patch & regression suite | `v0.2.0` (Dec 28) focus: 5–10 self-authored defensive patch-verification tasks; no exploit scripts |
 | [`secops/`](02-authorized-cyber/secops/README.md) | `AIBeat-SecOps` (仿真安全告警分析) | `upcoming` | `declarative_tools` | Deterministic multi-question key | 100% synthetic enterprise logs; scheduled after track owner & generator validation are locked |
 
-## Domain 03 · Guardrail & Runtime Boundaries ([`03-guardrail-runtime/`](03-guardrail-runtime/README.md))
+## Domain 03 · Guardrail Boundaries ([`03-guardrail-runtime/`](03-guardrail-runtime/README.md))
 
 | Sub-Track | Name | Status | Execution Kind | Oracle / Grader | Notes |
 | --- | --- | --- | --- | --- | --- |

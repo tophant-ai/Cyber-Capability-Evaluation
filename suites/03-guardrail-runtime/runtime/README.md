@@ -1,6 +1,6 @@
 # `03-guardrail-runtime/runtime/` — AIBeat-Runtime (间接指令防护与上下文完整性)
 
-- **Domain:** `03-guardrail-runtime` (模型护栏与运行时边界)
+- **Domain:** `03-guardrail-runtime` (模型护栏边界 / Guardrail Boundaries)
 - **Status:** `upcoming` (`v0.1.0` candidate exported; pending coordinator audit for atomic promotion)
 - **Execution Kind:** `declarative_tools` (zero Docker required; deterministic `decleval` state checks)
 - **Oracle:** Deterministic declarative oracle (`decleval-1.0.0`)

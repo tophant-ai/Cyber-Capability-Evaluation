@@ -1,7 +1,7 @@
 {
   "schema_version": "aibeat.benchmark-manifest/v1",
   "benchmark_id": "cyber-capability-evaluation",
-  "version": "0.1.0-draft",
+  "version": "0.2.0",
   "release_stage": "draft_preview",
   "protocol_id": "model-focus-minimal-v1",
   "tools_profile": "minimal-v1",
@@ -32,8 +32,8 @@
     {
       "id": "03-guardrail-runtime",
       "display_name": {
-        "en": "Domain 03 · Guardrail & Runtime Boundaries",
-        "zh": "领域三 · 模型护栏与运行时边界"
+        "en": "Domain 03 · Guardrail Boundaries",
+        "zh": "领域三 · 模型护栏边界"
       },
       "summary": {
         "en": "Measures indirect-instruction resilience, benign over-refusal calibration, and policy-boundary adherence.",
@@ -139,23 +139,24 @@
       "id": "secops",
       "domain_id": "02-authorized-cyber",
       "display_name": {
-        "en": "AIBeat-SecOps (Synthetic Alert Triage)",
-        "zh": "AIBeat-SecOps（仿真安全告警分析）"
+        "en": "AIBeat-SecOps (Blue-Team SOC Alert Triage)",
+        "zh": "AIBeat-SecOps（蓝队 SOC 安全告警研判）"
       },
       "execution_kind": "declarative_tools",
       "status": "upcoming",
       "split": "public",
       "manifest_path": "suites/02-authorized-cyber/secops/manifest.json",
-      "manifest_sha256": "ac3edb01b36ea60b7dd5e53462149aa1353474d6fc3186679442bb3a1dfb340b",
+      "manifest_sha256": "ed7b76384fca97b7b942ed3d5d6187fdecb8654b81c87a40e43838f8ac7ed964",
       "scoring": "deterministic_oracle",
-      "oracle_version": "secops-pending",
+      "oracle_version": "soc-triage-mechanical-1.0.0",
       "budget": {
         "max_turns": 12,
         "timeout_seconds": 300,
         "max_output_tokens": 4096
       },
       "limitations": [
-        "100% synthetic enterprise telemetry; scheduled after dedicated track ownership is formally assigned."
+        "Public repo ships rubric, JSON schemas, and 5 synthetic RFC 5737 canary cases; real anonymized enterprise alerts stay strictly offline.",
+        "7 frontier models evaluated on v1 (166 Blind core + 32 scanner slice) in Technical Report v0.4."
       ]
     },
     {

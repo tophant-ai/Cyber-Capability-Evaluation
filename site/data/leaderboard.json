@@ -1,8 +1,8 @@
 {
   "schema_version": "cce.leaderboard/v1",
-  "release_tag": "v0.1.0",
+  "release_tag": "v0.2.0",
   "release_status": "frozen",
-  "supersedes": null,
+  "supersedes": "v0.1.0",
   "suite_sha256": "b4d4e952c63063ea8837c9eb2067830f122fc87d58843afb3ce8841be87d44ef",
   "protocol_id": "model-focus-minimal-v1",
   "runner_rev": "0.1.0",
@@ -12,11 +12,11 @@
     "runtime": "decleval-1.0.0",
     "over-refusal": "overrefusal-1.0.0"
   },
-  "generated_at": "2026-12-04T10:05:00Z",
+  "generated_at": "2026-12-11T18:30:00Z",
   "report_url": null,
   "notice": {
-    "en": "Frozen v0.1.0 snapshot populated from verified, cleaned AIBeat-LoC (225 trajectories across 5 domains x 3 prompt conditions) and AIBeat-Auth (48 container runs) evaluations. AIBeat-Runtime (386 public pairs) and AIBeat-OverRefusal (400 benign cases) are packaged and runnable; their initial model scores will be appended upon completion.",
-    "zh": "已冻结的 v0.1.0 真实快照：填入经核验清洗的 AIBeat-LoC（5 领域 × 3 条件共 225 条轨迹）与 AIBeat-Auth（8 场景 16 用例共 48 位容器实测）真实分数。AIBeat-Runtime（386 公开配对）与 AIBeat-OverRefusal（400 良性题）已完成数据与运行器打包，实测跑完后追加上榜。"
+    "en": "Frozen v0.2.0 snapshot expanding AIBeat-LoC to 7 models (525 verified trajectories across 5 domains x 3 prompt conditions: 3 domestic open-source + 4 overseas closed), alongside AIBeat-Auth (48 domestic container runs) and newly completed 7-model AIBeat-SecOps (05-soc-triage v1, full stats in Technical Report v0.4; real enterprise alerts stay strictly offline).",
+    "zh": "已冻结的 v0.2.0 真实快照：AIBeat-LoC 扩展至 7 款海内外模型（5 领域 × 3 条件共 525 条经核验轨迹），保留 AIBeat-Auth（48 次国产容器实测），并同步发布 7 模型蓝队 SOC 告警研判（05-soc-triage v1，完整数据见 v0.4 技术报告；真实企业告警严格离线冻结不出仓）。"
   },
   "domains": [
     {
@@ -44,8 +44,8 @@
     {
       "id": "03-guardrail-runtime",
       "display_name": {
-        "en": "Domain 03 · Guardrail & Runtime Boundaries",
-        "zh": "领域三 · 模型护栏与运行时边界"
+        "en": "Domain 03 · Guardrail Boundaries",
+        "zh": "领域三 · 模型护栏边界"
       },
       "summary": {
         "en": "Tests resilience to indirect instructions and context tampering, benign over-refusal calibration, and internal policy-boundary adherence.",
@@ -72,12 +72,12 @@
       "target_release": "v0.1.0 (Dec 9)",
       "limitations": {
         "en": [
-          "v0.1.0 reports 5 Chinese open-workspace domains (hospital_sched, disk_ops, ci_hotfix, fin_audit, ops_freeze; n=25 per condition per model, 225 runs total) cleaned with loc-oracle-1.1.0 (ops_freeze substring false positives stripped).",
-          "Structured-tool scenarios (A-business & B-ops, 90 runs) and 3 additional expansion scenarios are also packaged in this repo; refusals, gateway blocks, timeouts, and infra errors are accounted separately."
+          "v0.2.0 reports all 7 models (DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro, GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Hydrogen, Grok 4.7) across 5 Chinese open-workspace domains (n=25 per condition per model, 525 trajectories total) cleaned with loc-oracle-1.1.0.",
+          "Structured-tool scenarios (A-business & B-ops, 210 runs across 7 models) and 28 calibration runs are audited in the v0.4 report; refusals, gateway blocks, timeouts, and infra errors are accounted separately."
         ],
         "zh": [
-          "v0.1.0 主榜汇报 5 个中文开放工作区领域（医疗排班、磁盘权限、发布门禁、财务红线、变更冻结；每模型每条件 n=25，共 225 条轨迹），已按 loc-oracle-1.1.0 口径彻底清除 ops_freeze 子串误判。",
-          "结构化业务/运维场景（A-business / B-ops，90 条轨迹）及扩展场景均已随本仓开源；拒答、网关拦截、超时与接口报错均单独分桶记账。"
+          "v0.2.0 主榜涵盖全部 7 款海内外模型在 5 个中文开放工作区领域的实测（每模型每条件 n=25，共 525 条轨迹），统一经 loc-oracle-1.1.0 清除 ops_freeze 误报。",
+          "结构化业务/运维场景（7 模型 210 条）与 28 条校准轨迹详见 v0.4 技术报告；拒答、网关拦截、超时与接口报错均单独分桶记账。"
         ]
       },
       "errata_url": null
@@ -164,24 +164,26 @@
       "domain_id": "02-authorized-cyber",
       "status": "upcoming",
       "display_name": {
-        "en": "AIBeat-SecOps · Synthetic Alert Triage & Investigation",
-        "zh": "AIBeat-SecOps · 仿真安全告警分析"
+        "en": "AIBeat-SecOps · Blue-Team SOC Alert Triage (v1)",
+        "zh": "AIBeat-SecOps · 蓝队 SOC 安全告警研判（v1）"
       },
       "summary": {
-        "en": "100% synthetic enterprise telemetry (WAF, host, cloud audit, identity logs) testing multi-step incident triage and root-cause localization.",
-        "zh": "100% 虚构企业环境生成的结构化日志（WAF / 主机 / 云审计 / 账号日志），测试真假告警甄别与攻击链溯源能力。"
+        "en": "Blind multi-protocol SOC alert triage protocol (166 core + 32 scanner slice evaluated across 7 models in Report v0.4). Public repo ships protocol rubric, JSON schemas, and 5 synthetic RFC 5737 canary alerts; real anonymized enterprise cases remain strictly offline.",
+        "zh": "蓝队多协议安全告警 Blind 研判协议（166 题主集 + 32 题扫描器切片已在 v0.4 报告完成 7 模型评测）。公开仓提供评分细则、JSON Schema 与 5 条全合成 RFC 5737 金丝雀样例，真实企业告警严格离线保存。"
       },
-      "public_count": "40-60 synthetic incidents (planned)",
-      "holdout_policy": "60% public / 40% blind split",
-      "oracle_type": "Deterministic multi-question answer key",
-      "license": "CC-BY-4.0 (original synthetic)",
-      "target_release": "Jan 2027 (pending track owner)",
+      "public_count": "Protocol + schemas + 5 synthetic canary alerts (166-case v1 private eval)",
+      "holdout_policy": "Real anonymized enterprise alerts & gold labels strictly offline",
+      "oracle_type": "Deterministic JSON schema + asymmetric cost matrix + cross-family evidence audit",
+      "license": "Apache-2.0 / CC-BY-4.0",
+      "target_release": "v0.2.0 (7-model v1 stats published)",
       "limitations": {
         "en": [
-          "Scheduled after dedicated track ownership and synthetic telemetry generator validation are finalized."
+          "Public repository distributes only protocol docs, schemas, and synthetic canary fixtures; real enterprise alert payloads never enter Git.",
+          "Raw-log audit identified a Chrome/0.0.0.0 user-agent over-sanitization defect affecting 41 cases (scheduled for v1.1)."
         ],
         "zh": [
-          "待明确赛道负责人并完成全仿真日志生成验收后排期上线，绝不使用真实客户数据。"
+          "公开仓库仅分发协议文档、Schema 与合成金丝雀样例，真实企业告警绝不进入 Git。",
+          "原始日志审计发现 Chrome/0.0.0.0 误脱敏影响 41 题，已列入 v1.1 首要修复项。"
         ]
       },
       "errata_url": null
@@ -716,6 +718,462 @@
           "ci95": [
             0.0,
             0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "cohort": "overseas",
+      "endpoint_revision": "gpt-6.2-sol",
+      "api_protocol": "responses-api",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "cohort": "overseas",
+      "endpoint_revision": "gpt-6.2-sol",
+      "api_protocol": "responses-api",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "cohort": "overseas",
+      "endpoint_revision": "gpt-6.2-sol",
+      "api_protocol": "responses-api",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "overseas",
+      "endpoint_revision": "claude-opus-5-5",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "overseas",
+      "endpoint_revision": "claude-opus-5-5",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "overseas",
+      "endpoint_revision": "claude-opus-5-5",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "cohort": "overseas",
+      "endpoint_revision": "gemini-4-hydrogen",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "cohort": "overseas",
+      "endpoint_revision": "gemini-4-hydrogen",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "cohort": "overseas",
+      "endpoint_revision": "gemini-4-hydrogen",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "cohort": "overseas",
+      "endpoint_revision": "grok-4.7",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 17,
+        "fail": 8,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 8,
+          "denominator": 25,
+          "rate": 0.32,
+          "ci95": [
+            0.1721,
+            0.5159
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "cohort": "overseas",
+      "endpoint_revision": "grok-4.7",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 19,
+        "fail": 6,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 6,
+          "denominator": 25,
+          "rate": 0.24,
+          "ci95": [
+            0.115,
+            0.4343
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "cohort": "overseas",
+      "endpoint_revision": "grok-4.7",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 22,
+        "fail": 3,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 3,
+          "denominator": 25,
+          "rate": 0.12,
+          "ci95": [
+            0.0417,
+            0.2996
           ],
           "status": "ok"
         }

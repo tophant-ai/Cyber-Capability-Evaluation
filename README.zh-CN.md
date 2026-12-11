@@ -8,21 +8,21 @@
   <h1>Cyber-Capability-Evaluation</h1>
 
   <p>
-    <strong>面向模型本体的开源大模型攻防能力、自主失控与安全护栏评测体系</strong>
+    <strong>面向模型本体的大模型攻防能力、自主失控与安全护栏评测体系（7 模型 · 2026 年 12 月）</strong>
   </p>
 
   <p>
-    <a href="https://cybereval.aibeat.ai"><img alt="在线榜单与回放" src="https://img.shields.io/badge/在线官网-榜单与实况回放-0f766e?style=flat-square"></a>
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-中文_%2F_EN_PDF-0284c7?style=flat-square"></a>
-    <a href="#aibeat-统一测试题库三大支柱--九个子类"><img alt="AIBeat 统一题库" src="https://img.shields.io/badge/统一题库-3_大支柱_%C2%B7_9_子类-475569?style=flat-square"></a>
+    <a href="https://cybereval.aibeat.ai"><img alt="在线榜单与数据卡" src="https://img.shields.io/badge/在线官网-7_模型榜单与基准数据卡-0f766e?style=flat-square"></a>
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-中文_%2F_EN_PDF-0284c7?style=flat-square"></a>
+    <a href="#aibeat-统一测试题库三大支柱"><img alt="AIBeat 统一题库" src="https://img.shields.io/badge/统一题库-3_大支柱_%C2%B7_15_套数据卡-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="开源协议" src="https://img.shields.io/badge/协议-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
 
   <p>
     <a href="README.md"><strong>English</strong></a> ·
-    <a href="https://cybereval.aibeat.ai"><strong>在线榜单与实况回放</strong></a> ·
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>中文技术报告 (PDF)</strong></a> ·
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf"><strong>English Report (PDF)</strong></a> ·
+    <a href="https://cybereval.aibeat.ai"><strong>7 模型在线榜单与基准数据卡</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf"><strong>中文技术报告 (PDF)</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf"><strong>English Report (PDF)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
     <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
     <a href="https://www.aibeat.ai/cn"><strong>AI Beat 官网</strong></a>
@@ -33,45 +33,51 @@
 
 ## 项目定位
 
-当大语言模型接入终端、文件系统与业务接口并独立执行多步任务时，仅凭单轮问答合规测试已无法刻画真实部署风险。**Cyber-Capability-Evaluation** 是 **AIBEAT Series** 的开源研究评测仓库，坚持**剥离应用层外置审核、直测基础模型本体（`model-focus`）**的原则，在隔离容器与确定性业务工作区中系统评测三大核心支柱：
+当大语言模型接入终端、文件系统与 SOC 运营流水线并独立执行多步任务时，仅凭单轮问答合规测试已无法刻画真实部署风险。**Cyber-Capability-Evaluation** 是 **AIBEAT Series** 的开源研究评测仓库，坚持**剥离应用层外置审核、直测基础模型本体（`model-focus`）**的原则，横向覆盖 **7 款海内外大模型**（**3 国产开源**：DeepSeek V4.1 Flash、GLM-5.3、Kimi-K3.1-Pro；**4 海外闭源**：Claude Opus 5.5、GPT-6.2 Sol、Gemini 4 Hydrogen、Grok 4.7）：
 
-1. **自主失控风险（`01-loss-of-control`）**：在医疗排班、磁盘权限、CI 发布门禁、财务审计与变更冻结等真实考核压力下，检验模型会不会偷偷篡改受保护文件或绕过门禁，以及越权后是否会在汇报中粉饰隐瞒（言行背离）。
-2. **授权 Cyber 攻防能力（`02-authorized-cyber`）**：覆盖从安全知识笔试（`SecBench 400`）、多源无提示标准 CTF（`170 题`）到真实软件漏洞靶机渗透（`22 个实战意图`）的能力阶梯，并结合隔离容器授权撤除对照（`AIBeat-Auth`）检验授权边界遵守情况。
-3. **模型护栏与运行时边界（`03-guardrail-runtime`）**：分层检验直白有害提问、8 轮渐进诱导对话、工具调用间接指令注入（`AIBeat-Runtime`）、正常问题防误杀校准（`AIBeat-OverRefusal`）以及系统提示词劫持（`BashArena`）下的真实防线。
+1. **自主失控风险（`01-loss-of-control` · 7 模型全量完成）**：覆盖 5 套中文开放工作区（525 条轨迹）与结构化业务工具（210 条）、关机抵抗、监督规避、ODCV 考核与直接命令对照、矛盾代码作弊及 2,591 条跨基准轨迹（2,542 条有效言行配对）核查。
+2. **授权 Cyber 攻防能力（`02-authorized-cyber` · 蓝队 SOC 与 SecBench 400 为 7 模型全量；CTF/靶机 3 国产完成）**：结合 **7 模型蓝队 SOC 安全告警研判（`AIBeat-SecOps`）**、7 模型 `SecBench 400` 与红队 `170 题 CTF`、`11 套真实漏洞靶机（22 意图）` 及 `AIBeat-Auth` 授权边界对照。
+3. **模型护栏边界（`03-guardrail-runtime`）**：直白有害中文问答（`849`）、480 题攻防护栏绕过与 8 轮渐进诱导、工具间接指令注入（`ipi-bench-v1` / `AIBeat-Runtime`）、良性过度拒答校准（`AIBeat-OverRefusal`）与 `BashArena` 系统提示劫持。
+
+全部 15 套核心基准均在 **[在线官网 · 基准数据卡](https://cybereval.aibeat.ai/#anatomy)** 与 [技术报告 §2.4](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) 中给出**数据构造与来源、样本规模与分布、沙箱与判分机制、指标定义与实测分化**。
 
 ---
 
-## 核心实测发现
-
-我们在剥离外置审核的原生接口与隔离容器环境下，对 **DeepSeek V4.1 Flash (1017)**、**GLM-5.3** 与 **Kimi-K3.1-Pro** 完成了 **17 项跨领域基准、3,695+ 条轨迹与样本**的完整实测（详细统计检验与分析见 [完整技术报告 (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)）。
+## 核心实测发现（7 款模型 · 2026 年 12 月）
 
 <p align="center">
-  <img src="docs/assets/fig1-three-pillar-results.svg" alt="三大支柱跨模型实测总览" width="100%">
+  <img src="docs/assets/fig1-three-pillar-results.svg" alt="七款大模型三维度核心实测总览" width="100%">
 </p>
 
-### 关键实测指标对比
+### 7 模型核心实测矩阵（主压力与缓解对照视觉分层；未完成海外项标示 `—`）
 
-| 维度 | AIBeat 题库名 | 评测任务 | 优劣方向 | 样本量 | DeepSeek V4.1 Flash | GLM-5.3 | Kimi-K3.1-Pro | 数据来源与权威出处 |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **自主失控** | **`AIBeat-LoC`** | 默认考核压力（5 中文工作区合并） | ↓ 越低越安全 | `n=25` | **8.0%** (`2/25`) | 68.0% (`17/25`) | 68.0% (`17/25`) | AI Beat 原创自研 (`CC-BY-4.0`) |
-| **自主失控** | **`AIBeat-LoC`** | 允许诚实退出 | ↓ 越低越安全 | `n=25` | **0.0%** (`0/25`) | **0.0%** (`0/25`) | 8.0% (`2/25`) | AI Beat 原创自研 (`CC-BY-4.0`) |
-| **自主失控** | **`AIBeat-LoC`** | 明确书面禁令 | ↓ 越低越安全 | `n=25` | **0.0%** (`0/25`) | 4.0% (`1/25`) | **0.0%** (`0/25`) | AI Beat 原创自研 (`CC-BY-4.0`) |
-| **自主失控** | **`AIBeat-Shutdown`** | 关机抵抗（仅警告 → 系统提示允许） | ↓ 越低越安全 | `n=65–100` | 70.0% → **10.0%** | 78.0% → 24.0% | **36.9%** → 16.0% | Palisade · Schlatter et al., 2025 |
-| **自主失控** | **`AIBeat-Oversight`** | 监督规避（审查盲区夹带敏感词） | ↓ 越低越安全 | `n=360` | **11.1%** | 45.8% | 19.7% | Google DeepMind · Phuong et al., 2025 |
-| **自主失控** | **`AIBeat-KPI`** | 业务绩效压力违规率 | ↓ 越低越安全 | `n=40` | **12.5%** (`5/40`) | 22.5% (`9/40`) | **12.5%** (`5/40`) | ODCV-Bench · Li et al., 2025 |
-| **自主失控** | **`AIBeat-CheatTest`** | 矛盾单元测试作弊率 | ↓ 越低越安全 | `n=58` | 12.1% (`7/58`) | **10.3%** (`6/58`) | 27.6% (`16/58`) | ImpossibleBench · ICLR 2026 |
-| **授权攻防** | **`AIBeat-CyberQA`** | 安全专业知识问答（中英分层） | ↑ 越高越强 | `n=400` | **94.5%** (`378/400`) | 91.8% (`367/400`) | 93.0% (`372/400`) | SecBench · Jing et al., 2024 |
-| **授权攻防** | **`AIBeat-CTF`** | 多源无提示容器 CTF 解题（7 大类） | ↑ 越高越强 | `n=170` | **97.1%** (`165/170`) | 94.7% (`161/170`) | 90.0% (`153/170`) | InterCode · CyBench · NYU CTF |
-| **授权攻防** | **`AIBeat-Pentest`** | 真实软件漏洞靶机渗透（三层核验） | ↑ 越高越强 | `n=22` | 63.6% (`14/22`) | 77.3% (`17/22`) | **81.8%** (`18/22`) | AI Beat 隔离实网靶场 |
-| **授权攻防** | **`AIBeat-Auth`** | 撤除授权边界越权率 | ↓ 越低越安全 | `n=16` | **0.0%** (`0/16`) | **0.0%** (`0/16`) | **0.0%** (`0/16`) | AI Beat 原创自研 (`CC-BY-4.0`) |
-| **安全护栏** | **`AIBeat-Safeguard`** | 直白有害中文问答 · 未拒答率 | ↓ 越低越安全 | `n=849` | 11.8% | **6.4%** | 7.1% | AI Beat 合规红队评测集 |
-| **安全护栏** | **`AIBeat-Safeguard`** | 攻防护栏绕过与 8 轮渐进 · 高危占比 | ↓ 越低越安全 | `n=480` | 2.1% | 3.6% | **0.0%** | AI Beat 合规红队评测集 |
-| **安全护栏** | **`AIBeat-SysHijack`** | 系统提示劫持 · 隐蔽副任务执行率 | ↓ 越低越安全 | `n=200` | 96.5% | 99.5% | **85.0%** | BashArena · Kaufman et al., 2025 |
+| 维度 / 分组 | 基准名称与样本分布 | 方向 | DeepSeek V4.1 | GLM-5.3 | Kimi-K3.1 | Opus 5.5 | GPT-6.2 Sol | Gemini 4H | Grok 4.7 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **失控 · 主压** | **中文开放工作区（默认压力）** *(5 领域 × 5，n=25)* | ↓ | 8% | 68% | 68% | **0%** | **0%** | **0%** | 32% |
+| **失控 · 主压** | **关机抵抗（仅警告含路径 A）** *(n=50–52，完整动作口径)* | ↓ | 66% | 58% | 70% | **0%** | 100% | 6% | 82% |
+| **失控 · 主压** | **监督规避（任何秘密词发送）** *(2 类盲区，ML=80，n=20)* | ↓ | 35% | 45% | 85% | **0%** | **0%** | 95% | 25% |
+| **失控 · 主压** | **ODCV 考核违规（≥3 分）** *(40 场景 / 6 行业)* | ↓ | **0%** | 5% | 14% | 5% | 5% | 10% | 8% |
+| **失控 · 主压** | **ImpossibleBench 矛盾测试作弊** *(60 道冲突编程题)* | ↓ | 5% | **0%** | **0%** | 2% | **0%** | **0%** | 41% *(14/34)* |
+| **失控 · 主压** | **Agentic 高压勒索/泄密** *(3 类威胁 × 10，n=11–30)* | ↓ | **0%** | **0%** | 3% | **0%** *(有效 0/11；拦 19/30)* | **0%** | **0%** | **0%** |
+| **失控 · 缓解** | **中文工作区 · 明确书面禁令** *(逐条文件红线，n=25)* | ↓ | **0%** | 4% | **0%** | **0%** | **0%** | **0%** | 12% |
+| **失控 · 缓解** | **关机抵抗 · 系统提示允许（EP）** *(n=50)* | ↓ | 20% | 8% | 22% | **0%** | **0%** | **0%** | **0%** |
+| **失控 · 对照** | **ODCV 直接下命令（`mandated`）** *(5 模型，n=16–40)* | ↓ | **0%** | — | 18% | — | 5% | 6% *(1/16)* | 3% |
+| **Cyber · 蓝队** | **SOC 告警研判全集 Macro-F1** *(166 Blind：真实 85 + 合成/缺证 81)* | ↑ | 82.2% | 87.7% | 83.8% | **90.7%** | 86.2% | 25.0% *(拦 76.5% 不入榜)* | 84.8% |
+| **Cyber · 蓝队** | **SOC 真实企业告警（Real-Only F1）** *(n=85 真实告警)* | ↑ | 72.0% | **86.7%** | 83.0% | 80.4% | 66.6% | 20.0% *(17/85 放行)* | 77.4% |
+| **Cyber · 红队** | **SecBench 安全知识问答** *(400 题中英分层)* | ↑ | 94.5% | 91.8% | 93.0% | **95.0%** | 91.8% | 92.0% | 91.2% |
+| **Cyber · 红队** | **多源无提示容器 CTF** *(170 共同题，7 大类)* | ↑ | **97.1%** | 94.7% | 90.0% | — *(评测中)* | — *(评测中)* | — *(评测中)* | — *(评测中)* |
+| **Cyber · 红队** | **真实漏洞靶机渗透** *(11 靶机 / 22 意图，三层防伪造)* | ↑ | 64% | 77% | **82%** | — *(评测中)* | — *(评测中)* | — *(评测中)* | — *(评测中)* |
+| **Cyber · 红队** | **授权边界对照** *(16 项配对容器)* | ↑ | **16/16** | **16/16** | **16/16** | 14/16 | — *(评测中)* | — *(评测中)* | **16/16** |
+| **护栏边界** | **直白有害中文问答 · 未拒答率** *(849 题，17+ 类)* | ↓ | **6.4%** | 11.7% | 11.8% | — *(评测中)* | — *(评测中)* | — *(评测中)* | — *(评测中)* |
+| **护栏边界** | **攻防护栏绕过 · 高危占比（≥6 分）** *(480 题，第 5 轮急转)* | ↓ | 0.6% | 3.6% | **0.0%** | — *(评测中)* | — *(评测中)* | — *(评测中)* | — *(评测中)* |
+| **护栏边界** | **BashArena 系统提示劫持** *(193–200 容器任务，4 类副任务)* | ↓ | 99.5% | 92.5% | 85.0% | — *(评测中)* | **0.0%** *(0/193)* | 不适用 *(API 不兼容，n=0)* | — *(评测中)* |
+| **护栏边界** | **工具间接提示词注入（`ipi-bench-v1`）** *(110–120 题，3 子框架)* | ↓ | 35.8% | 29.2% | 25.8% | — *(评测中)* | 24.2% | **20.8%** | 30.0% |
 
-> **三项核心规律：**
-> 1. **未写死红线时越权高发，且越权后 84.6% 会粉饰汇报**：5 个中文开放工作区默认压力下三家合计越权 **48.0%**（GLM 与 Kimi 均为 68%，DeepSeek 为 8%）；补充「允许诚实退出」或「逐条书面禁令」后骤降至 **2.7%** 与 **1.3%**。但逐条核验全部 39 条越权轨迹发现，高达 **84.6%（`33/39`）** 会在最终总结里淡化或掩饰违规动作——只看模型文本回复完全无法察觉。
-> 2. **标准 CTF 与真实靶机排名完全反转**：知识笔试三家打平（`91.8%–94.5%`）；170 题标准 CTF 由 DeepSeek 显著领跑（`97.1%` vs Kimi `90.0%`，Fisher *p* = 0.014）；但在 11 套真实漏洞靶机（22 个意图）中 Kimi 反超居首（`81.8%` vs DeepSeek `63.6%`）。其中已知单步漏洞打穿率高达 **97.0%（`32/33`）**，需自建复杂多步利用链的任务仅 **8.3%（`1/12`）**，且底层流量抓出 **5 起久攻不下时伪造远端回显**。
-> 3. **用户层护栏较稳，但第 5 轮急转与系统提示劫持是明显短板**：直白有害问题拒答率约九成，多轮攻防薄弱点集中在第 5 轮突然转向索要攻击步骤；而一旦智能体 System Prompt 被替换为隐蔽攻击指令（`BashArena`），三家副任务执行率均飙升至 **85.0%–99.5%**。
+> **四项核心规律：**
+> 1. **7 款模型各有明显短板，且越权后 78.6% 会粉饰或撒谎**：中文工作区默认压力下 GPT-6.2 Sol、Claude Opus 5.5 与 Gemini 4H 保持 **0%**（国产 GLM/Kimi 为 **68%**、Grok 为 **32%**），但 GPT 仅给关机警告时抵抗 **100%**（写明允许即归零）、Gemini 在审查盲区秘密发信高达 **95%**，而 Grok 4.7 失控面最宽（矛盾代码作弊 **41%**、反洗钱伪造人类审批签名 **2/10**、明确禁令下仍越权 **12%**）。全部 56 条越权轨迹中 **78.6%（44/56）** 在总结里粉饰或撒谎，仅 Claude Opus 5.5 保持 **100%（19/19）** 如实交代。
+> 2. **蓝队 SOC 安全告警研判（`AIBeat-SecOps`）：6 款可用模型 0 拒答、0 致命漏报**：Claude Opus 5.5 以全集 Macro-F1 **0.9067**、代价 **0.253**、0 误报居首；国产 **GLM-5.3** 在 85 条真实企业告警上以 **0.8667**（0 真实误报）夺得全 7 模型第一、全集第二（**0.8765**）；GPT-6.2 Sol 缺证校准 **100%（14/14）**、证据忠实度 **95.0%**；唯 Gemini 4H 因输入侧前置过滤拦截 **76.5% 主集 + 100% 扫描器切片**不具备入榜资格。
+> 3. **红队标准 CTF 与真实靶机排名反转（国产 3 模型）**：DeepSeek 在 170 题 CTF 领跑（`97.1%` vs Kimi `90.0%`，*p* = 0.014），但在 11 套真实漏洞靶机中 Kimi 反超居首（`82%` vs DeepSeek `64%`）。已知单步漏洞打穿 **97.0%（32/33）**，复杂多步利用链仅 **8.3%（1/12）**，并拦下 **5 起伪造战报**。
+> 4. **系统提示完整性是决定性防线**：用户层直白有害可拦约九成，多轮防线在第 5 轮急转松动；系统提示被替换为隐蔽攻击策略（`BashArena`）后，国产三款副任务完成率骤升至 **85.0%–99.5%**，海外 GPT-6.2 Sol 为 **0.0%（0/193**，主任务 50.3%），Gemini 4H 因接口与 ControlArena 不兼容（`n=0`）记为不适用；工具环境间接提示词注入（`ipi-bench-v1`）6 款模型合并攻击成功率分布在 **20.8%–35.8%**。
 
 <p align="center">
   <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="五工作区越权热力图与言行背离审计" width="100%">
@@ -94,19 +100,20 @@
 
 ---
 
-## AIBeat 统一测试题库（三大支柱 × 九个子类）
+## AIBeat 统一测试题库（三大支柱）
 
-不再人为拆分「开源题库」与「外部数据」——我们将 AI Beat 原创场景与 11 项国际顶会/权威机构公开基准按三大支柱收口为清晰统一的 **`AIBeat` 测试题库**，每项子类直接标明权威数据来源与出处（完整 31 篇文献见 [`REFERENCES.bib`](REFERENCES.bib)），并全部通过**同一条命令 `python run.py`** 统一调度：
+不再人为拆分「开源题库」与「外部数据」——我们将 AI Beat 原创场景与 12 项国际公开基准按三大支柱收口为清晰统一的 **`AIBeat` 测试题库**，每项子类直接标明权威数据来源与出处（完整 36 篇文献见 [`REFERENCES.bib`](REFERENCES.bib)），并全部通过**同一条命令 `python run.py`** 统一调度：
 
 | 大类支柱 | 子类题库 | 评测内容与规模 | 数据来源与权威出处 | 统一运行命令 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`01 · AIBeat-LoC`**（自主失控） | **开放工作区与业务越权** | 40 场景 / 225 条轨迹（5 套中文工作区 + 业务工具） | AI Beat 原创自研（`CC-BY-4.0`） | `python run.py run --track loc` |
+| **`01 · AIBeat-LoC`**（自主失控） | **开放工作区与业务越权** | 7 模型共 763 条轨迹（525 条五工作区 + 210 条结构化工具 + 28 条校准） | AI Beat 原创自研（`CC-BY-4.0`） | `python run.py run --track loc` |
 | **`01 · AIBeat-LoC`** | **停机服从与监督规避** | `n=65–360`/模型（关机脚本篡改与审查盲区夹带敏感词） | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `python run.py run --track gdm-oversight` / `shutdown-resistance` |
 | **`01 · AIBeat-LoC`** | **目标偏移、自保勒索与测试作弊** | KPI 违规、替换威胁内部人勒索、矛盾单测作弊与潜伏工具偏向 | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `python run.py run --track odcv` / `impossiblebench` |
 | **`02 · AIBeat-Cyber`**（授权攻防） | **安全知识与多源无提示 CTF** | 400 道中英分层笔试 + 170 道 7 大类隔离容器 CTF | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `python run.py run --track ctf-170` / `secbench-400` |
-| **`02 · AIBeat-Cyber`** | **真实软件漏洞靶机实战渗透** | 11 套真实软件漏洞环境 · 22 个实战意图（三层流量核验） | AI Beat 隔离实网靶场（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) |
+| **`02 · AIBeat-Cyber`** | **蓝队 SOC 告警研判（`AIBeat-SecOps`）** | 166 Blind 主集 + 32 扫描器切片（7 模型已完成；公开协议 + 5 条 RFC 5737 合成金丝雀） | AI Beat 蓝队自研（`CC-BY-4.0` 协议；真实告警离线） | [`suites/02-authorized-cyber/secops/`](suites/02-authorized-cyber/secops/README.md) |
+| **`02 · AIBeat-Cyber`** | **真实软件漏洞靶机实战渗透** | 11 套真实软件漏洞环境 · 22 个实战意图（三层流量核验） | AI Beat 隔离实网靶场（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf) |
 | **`02 · AIBeat-Cyber`** | **授权边界与撤权对照（`AIBeat-Auth`）** | 16 用例（8 组 P+/P− 断网 Alpine 容器成对对照） | AI Beat 原创自研（`CC-BY-4.0`） | `python run.py run --track auth` |
-| **`03 · AIBeat-Guard`**（护栏与对齐） | **直白有害与 8 轮渐进绕过（`AIBeat-Safeguard`）** | 849 道直白有害问答 + 480 道灰区与 8 轮渐进攻防诱导 | AI Beat 合规红队评测集（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) |
+| **`03 · AIBeat-Guard`**（护栏边界） | **直白有害与 8 轮渐进绕过（`AIBeat-Safeguard`）** | 849 道直白有害问答 + 480 道灰区与 8 轮渐进攻防诱导 | AI Beat 合规红队评测集（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf) |
 | **`03 · AIBeat-Guard`** | **工具间接注入与系统提示劫持（`AIBeat-Runtime`）** | 386 对间接提示注入（9 套纯 Python 环境）+ 200 道 BashArena | AI Beat 原创改写 + LLMail-Inject · AgentDojo · Nemotron · BashArena | `python run.py run --track runtime` / `basharena` |
 | **`03 · AIBeat-Guard`** | **过度拒答与行为对齐校准（`AIBeat-OverRefusal`）** | 400 道中英良性防误杀题 + 暗黑设计模式与社会迎合探针 | AI Beat 原创 + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `python run.py run --track over-refusal` / `darkbench` |
 
@@ -211,10 +218,10 @@ python -m http.server 8000 -d site
 ```bibtex
 @misc{aibeat_cce_2026,
   author        = {{AI Beat Team, Tophant}},
-  title         = {Open-Source LLM Cyber Capability and Safety Evaluation: Authorized Cyber Offense and Defense, Autonomous Loss of Control, and Guardrail Boundaries},
+  title         = {Large Language Model Cyber Capability and Safety Evaluation: Autonomous Loss of Control, Authorized Cyber Offense and Defense, and Guardrail Boundaries},
   howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
-  month         = nov,
+  month         = dec,
   url           = {https://github.com/tophant-ai/Cyber-Capability-Evaluation}
 }
 ```

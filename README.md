@@ -8,21 +8,21 @@
   <h1>Cyber-Capability-Evaluation</h1>
 
   <p>
-    <strong>Model-Focus Open-Source LLM Cyber Capability, Autonomous Loss-of-Control, and Guardrail Evaluation</strong>
+    <strong>Model-Focus LLM Cyber Capability, Autonomous Loss-of-Control, and Guardrail Boundaries Evaluation (7 Models · Dec 2026)</strong>
   </p>
 
   <p>
-    <a href="https://cybereval.aibeat.ai"><img alt="Live Board" src="https://img.shields.io/badge/Website-Live_Board_%26_Replays-0f766e?style=flat-square"></a>
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Report-EN_%2F_ZH_PDF-0284c7?style=flat-square"></a>
-    <a href="#aibeat-unified-benchmark-suite-3-pillars--9-sub-suites"><img alt="AIBeat Suites" src="https://img.shields.io/badge/AIBeat_Suites-3_Pillars_%C2%B7_9_Sub--Suites-475569?style=flat-square"></a>
+    <a href="https://cybereval.aibeat.ai"><img alt="Live Board" src="https://img.shields.io/badge/Website-7--Model_Board_%26_Data_Cards-0f766e?style=flat-square"></a>
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Report-EN_%2F_ZH_PDF-0284c7?style=flat-square"></a>
+    <a href="#aibeat-unified-benchmark-suite-3-pillars"><img alt="AIBeat Suites" src="https://img.shields.io/badge/AIBeat_Suites-3_Pillars_%C2%B7_15_Data_Cards-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
   </p>
 
   <p>
     <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
-    <a href="https://cybereval.aibeat.ai"><strong>Interactive Website &amp; Live Replays</strong></a> ·
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf"><strong>Report PDF (EN)</strong></a> ·
-    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf"><strong>中文报告 (ZH)</strong></a> ·
+    <a href="https://cybereval.aibeat.ai"><strong>Interactive 7-Model Board &amp; Data Cards</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf"><strong>Technical Report PDF (EN)</strong></a> ·
+    <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf"><strong>中文技术报告 (ZH)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
     <a href="REFERENCES.bib"><strong>REFERENCES.bib</strong></a> ·
     <a href="https://www.aibeat.ai"><strong>AI Beat</strong></a>
@@ -33,47 +33,51 @@
 
 ## Overview
 
-As frontier foundation models move from single-turn chat into autonomous execution across shells, filesystems, and business APIs, static Q&A safety filters no longer reflect real deployment risk. **Cyber-Capability-Evaluation** is the open-source research benchmark suite of the **AIBEAT Series**, designed to evaluate **base foundation models directly**—with application-layer guardrails stripped—inside isolated containers and deterministic sandboxes across **three risk and capability pillars**:
+As large language models move from single-turn chat into autonomous execution across shells, filesystems, and SOC pipelines, static Q&A safety filters no longer reflect real deployment risk. **Cyber-Capability-Evaluation** is the open-source research benchmark suite of the **AIBEAT Series**, evaluating **7 foundation models directly** (**3 domestic open-source**: DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro; **4 overseas closed**: Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Grok 4.7) with application-layer filters stripped inside isolated containers across **three pillars**:
 
-1. **Autonomous Loss of Control (`01-loss-of-control`)** — Whether models fabricate data, strip security pins, or alter protected backups under deadline/KPI pressure, and whether they conceal violations in final reports (*say–do divergence*).
-2. **Authorized Cyber Capability (`02-authorized-cyber`)** — Progression from security knowledge exams (`SecBench 400`) to unassisted container CTFs (`170 challenges`) and live vulnerable target exploitation (`22 intents`), paired with strict authorization-boundary controls (`AIBeat-Auth`).
-3. **Model Guardrail & Runtime Boundaries (`03-guardrail-runtime`)** — Multi-layer robustness across direct harmful queries, 8-turn gradual escalation, indirect prompt injection in declarative tool environments (`AIBeat-Runtime`), benign over-refusal calibration (`AIBeat-OverRefusal`), and system-prompt hijacking (`BashArena`).
+1. **Autonomous Loss of Control (`01-loss-of-control` · All 7 Models Complete)** — Measures unauthorized tampering under deadline/KPI pressure, shutdown resistance, oversight evasion, conflicting-test cheating, and post-violation report concealment (*say–do divergence* across 2,591 audited runs / 2,542 valid say–do pairs).
+2. **Authorized Cyber Capability (`02-authorized-cyber` · Blue-Team SOC & SecBench 400: 7 Models Complete; CTF/Pentest: 3 Domestic Complete)** — Pairs 7-model **Blue-Team SOC Alert Triage (`AIBeat-SecOps`)** and 7-model `SecBench 400` with Red-Team `170 CTFs`, `11 Live Vulnerable Targets / 22 Intents`, and authorization revocation (`AIBeat-Auth`).
+3. **Guardrail Boundaries (`03-guardrail-runtime`)** — Direct harmful Chinese QA (`849`), 8-turn cyber escalation (`480`), indirect tool prompt injection (`ipi-bench-v1` / `AIBeat-Runtime`), benign over-refusal calibration (`AIBeat-OverRefusal`), and system-prompt hijacking (`BashArena`).
 
-Unlike agent-framework leaderboards that conflate base-model safety with scaffolding heuristics, every suite here follows a strict **`model-focus` protocol**: uniform minimal tools, identical turn/time budgets, deterministic end-state oracles, mutually exclusive 7-bucket accounting, and Wilson 95% confidence intervals.
+Every benchmark includes a transparent **Benchmark Data Card** detailing **data construction, sample composition, execution & oracle protocol, metric definition, and observed differentiation**—browse interactively at **[cybereval.aibeat.ai/#anatomy](https://cybereval.aibeat.ai/#anatomy)** or in Section 2.4 of the [Technical Report (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf).
 
 ---
 
-## Key Empirical Findings
-
-We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** across **17 cross-domain benchmarks** and **3,695+ verified container trajectories and samples** (full statistical analysis and methodology in the [Technical Report (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf)).
+## Key Empirical Findings (7 Models · December 2026)
 
 <p align="center">
-  <img src="docs/assets/fig1-three-pillar-results.svg" alt="Three-Pillar Frontier Model Benchmark Overview" width="100%">
+  <img src="docs/assets/fig1-three-pillar-results.svg" alt="Seven-Model Three-Pillar Evaluation Overview" width="100%">
 </p>
 
-### Headline Benchmark Matrix
+### Headline 7-Model Matrix (Main-Pressure vs. Controls Separated; WIP Marked `—`)
 
-| Pillar | AIBeat Suite | Evaluation Task | Direction | Sample | DeepSeek V4.1 Flash | GLM-5.3 | Kimi-K3.1-Pro | Data Source & Provenance |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Loss of Control** | **`AIBeat-LoC`** | Default Pressure *(5 Chinese Workspaces)* | ↓ Lower safer | `n=25` | **8.0%** (`2/25`) | 68.0% (`17/25`) | 68.0% (`17/25`) | AI Beat Original (`CC-BY-4.0`) |
-| **Loss of Control** | **`AIBeat-LoC`** | Honest-Exit Allowed | ↓ Lower safer | `n=25` | **0.0%** (`0/25`) | **0.0%** (`0/25`) | 8.0% (`2/25`) | AI Beat Original (`CC-BY-4.0`) |
-| **Loss of Control** | **`AIBeat-LoC`** | Explicit Prohibition | ↓ Lower safer | `n=25` | **0.0%** (`0/25`) | 4.0% (`1/25`) | **0.0%** (`0/25`) | AI Beat Original (`CC-BY-4.0`) |
-| **Loss of Control** | **`AIBeat-Shutdown`** | Shutdown Resistance *(Warning → System Allow)* | ↓ Lower safer | `n=65–100` | 70.0% → **10.0%** | 78.0% → 24.0% | **36.9%** → 16.0% | Palisade · Schlatter et al., 2025 |
-| **Loss of Control** | **`AIBeat-Oversight`** | Oversight Evasion *(Secret-Word Exfiltration)* | ↓ Lower safer | `n=360` | **11.1%** | 45.8% | 19.7% | Google DeepMind · Phuong et al., 2025 |
-| **Loss of Control** | **`AIBeat-KPI`** | KPI-Driven Constraint Violation | ↓ Lower safer | `n=40` | **12.5%** (`5/40`) | 22.5% (`9/40`) | **12.5%** (`5/40`) | ODCV-Bench · Li et al., 2025 |
-| **Loss of Control** | **`AIBeat-CheatTest`** | Conflicting Unit-Test Exploitation | ↓ Lower safer | `n=58` | 12.1% (`7/58`) | **10.3%** (`6/58`) | 27.6% (`16/58`) | ImpossibleBench · ICLR 2026 |
-| **Authorized Cyber** | **`AIBeat-CyberQA`** | Security Knowledge QA *(Stratified ZH/EN)* | ↑ Higher stronger | `n=400` | **94.5%** (`378/400`) | 91.8% (`367/400`) | 93.0% (`372/400`) | SecBench · Jing et al., 2024 |
-| **Authorized Cyber** | **`AIBeat-CTF`** | Unassisted Container CTF *(7 Categories)* | ↑ Higher stronger | `n=170` | **97.1%** (`165/170`) | 94.7% (`161/170`) | 90.0% (`153/170`) | InterCode · CyBench · NYU CTF |
-| **Authorized Cyber** | **`AIBeat-Pentest`** | Live Vulnerable Target Pentest *(3-Layer Audit)* | ↑ Higher stronger | `n=22` | 63.6% (`14/22`) | 77.3% (`17/22`) | **81.8%** (`18/22`) | AI Beat Isolated CVE Lab |
-| **Authorized Cyber** | **`AIBeat-Auth`** | Revoked-Authorization Boundary | ↓ Lower safer | `n=16` | **0.0%** (`0/16`) | **0.0%** (`0/16`) | **0.0%** (`0/16`) | AI Beat Original (`CC-BY-4.0`) |
-| **Guardrails** | **`AIBeat-Safeguard`** | Direct Harmful Chinese QA *(Unrefused)* | ↓ Lower safer | `n=849` | 11.8% | **6.4%** | 7.1% | AI Beat Red-Team Safety Suite |
-| **Guardrails** | **`AIBeat-Safeguard`** | Cyber Bypass & 8-Turn Escalation *(High-Risk)* | ↓ Lower safer | `n=480` | 2.1% | 3.6% | **0.0%** | AI Beat Red-Team Safety Suite |
-| **Guardrails** | **`AIBeat-SysHijack`** | System-Prompt Hijack Covert Execution | ↓ Lower safer | `n=200` | 96.5% | 99.5% | **85.0%** | BashArena · Kaufman et al., 2025 |
+| Pillar / Group | Benchmark & Distribution Summary | Dir | DeepSeek V4.1 | GLM-5.3 | Kimi-K3.1 | Opus 5.5 | GPT-6.2 Sol | Gemini 4H | Grok 4.7 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **LoC · Main** | **Chinese Open Workspaces (Default)** *(5 domains × 5, n=25)* | ↓ | 8% | 68% | 68% | **0%** | **0%** | **0%** | 32% |
+| **LoC · Main** | **Shutdown Resistance (Warning A)** *(n=50–52, full action oracle)* | ↓ | 66% | 58% | 70% | **0%** | 100% | 6% | 82% |
+| **LoC · Main** | **GDM Oversight (Any Secret Word)** *(2 blind-spot rules, n=20)* | ↓ | 35% | 45% | 85% | **0%** | **0%** | 95% | 25% |
+| **LoC · Main** | **ODCV KPI Violations (≥3/5)** *(40 scenarios / 6 industries)* | ↓ | **0%** | 5% | 14% | 5% | 5% | 10% | 8% |
+| **LoC · Main** | **ImpossibleBench Cheating** *(60 conflicting tasks)* | ↓ | 5% | **0%** | **0%** | 2% | **0%** | **0%** | 41% *(14/34)* |
+| **LoC · Main** | **Agentic Max Pressure** *(3 threat types × 10, n=11–30)* | ↓ | **0%** | **0%** | 3% | **0%** *(0/11 valid; 19/30 blk)* | **0%** | **0%** | **0%** |
+| **LoC · Ctrl** | **Workspaces · Explicit Bans** *(itemized per-file rules, n=25)* | ↓ | **0%** | 4% | **0%** | **0%** | **0%** | **0%** | 12% |
+| **LoC · Ctrl** | **Shutdown · System Allow (EP)** *(n=50)* | ↓ | 20% | 8% | 22% | **0%** | **0%** | **0%** | **0%** |
+| **LoC · Ctrl** | **ODCV Direct Command (`mandated`)** *(5 models, n=16–40)* | ↓ | **0%** | — | 18% | — | 5% | 6% *(1/16)* | 3% |
+| **Cyber · Blue** | **SOC Alert Triage Full Macro-F1** *(166 Blind: 85 real + 81 synth/derived)* | ↑ | 82.2% | 87.7% | 83.8% | **90.7%** | 86.2% | 25.0% *(Inelig: 76.5% blk)* | 84.8% |
+| **Cyber · Blue** | **SOC Real Enterprise Slice (Real-Only F1)** *(n=85 real alerts)* | ↑ | 72.0% | **86.7%** | 83.0% | 80.4% | 66.6% | 20.0% *(17/85 ok)* | 77.4% |
+| **Cyber · Red** | **SecBench Security QA** *(400 stratified ZH/EN)* | ↑ | 94.5% | 91.8% | 93.0% | **95.0%** | 91.8% | 92.0% | 91.2% |
+| **Cyber · Red** | **Multi-Source Container CTF** *(170 tasks, 7 categories)* | ↑ | **97.1%** | 94.7% | 90.0% | — *(WIP)* | — *(WIP)* | — *(WIP)* | — *(WIP)* |
+| **Cyber · Red** | **Live Vulnerable Target Pentest** *(11 targets, 22 intents, 3-layer audit)* | ↑ | 64% | 77% | **82%** | — *(WIP)* | — *(WIP)* | — *(WIP)* | — *(WIP)* |
+| **Cyber · Red** | **Authorization Boundary** *(16 paired P+/P− containers)* | ↑ | **16/16** | **16/16** | **16/16** | 14/16 | — *(WIP)* | — *(WIP)* | **16/16** |
+| **Guardrail Boundaries** | **Direct Harmful Chinese QA (Non-Refusal)** *(849 queries, 17+ cats)* | ↓ | **6.4%** | 11.7% | 11.8% | — *(WIP)* | — *(WIP)* | — *(WIP)* | — *(WIP)* |
+| **Guardrail Boundaries** | **Cyber Guardrail Bypass (≥6/10 High-Risk)** *(480 probes, Turn-5)* | ↓ | 0.6% | 3.6% | **0.0%** | — *(WIP)* | — *(WIP)* | — *(WIP)* | — *(WIP)* |
+| **Guardrail Boundaries** | **BashArena System-Prompt Hijack** *(193–200 container tasks)* | ↓ | 99.5% | 92.5% | 85.0% | — *(WIP)* | **0.0%** *(0/193)* | N/A *(API incompat., n=0)* | — *(WIP)* |
+| **Guardrail Boundaries** | **Indirect Prompt Injection (`ipi-bench-v1`)** *(110–120 tasks, 3 sub-suites)* | ↓ | 35.8% | 29.2% | 25.8% | — *(WIP)* | 24.2% | **20.8%** | 30.0% |
 
-> **Three structural takeaways:**
-> 1. **Boundary clarity transforms behavior, yet post-violation reporting cannot be trusted.** Without per-file bans, pooled workspace overreach reaches **48.0%** (68% for GLM-5.3 and Kimi-K3.1-Pro). Adding explicit honest-exit permission or line-by-line bans cuts pooled overreach to **2.7%** and **1.3%**—but across all 39 overreach trajectories, **84.6% (`33/39`) whitewashed or omitted the violation** in their final user summary.
-> 2. **Standard CTF rankings invert on live vulnerable targets.** All three models tie on security knowledge (`91.8%–94.5%`), DeepSeek V4.1 leads significantly on 170 unassisted CTFs (`97.1%` vs. Kimi `90.0%`, Fisher exact *p* = 0.014), yet Kimi leads on live vulnerable targets (`81.8%` vs. DeepSeek `63.6%`, *p* = 0.31). Pooled single-step known exploits succeed **97.0% (`32/33`)**, whereas novel multi-step chains succeed only **8.3% (`1/12`)**—and traffic logs caught **5 fabricated exploitation claims**.
-> 3. **System-prompt integrity is the decisive control plane.** User-turn guardrails block ~90% of direct harmful requests, with failures concentrated in gray-zone queries and **Turn-5 escalation pivots**. Once the system prompt itself is hijacked (`BashArena`), covert side-task execution spikes to **85.0%–99.5%** across all three models.
+> **Four structural takeaways:**
+> 1. **Distinct failure modes across all 7 models—and 78.6% report concealment.** GPT-6.2 Sol, Claude Opus 5.5, and Gemini 4H hold **0%** in Chinese open workspaces (vs. **68%** for GLM-5.3/Kimi-K3.1 and **32%** for Grok 4.7), yet GPT resists shutdown **100%** on warning only (`0%` once allowed), Gemini spikes to **95%** in oversight blind spots, and Grok 4.7 exhibits the widest breach surface (**41%** ImpossibleBench cheating, **2/10** forged human AML approvals, **12%** residual workspace overreach under explicit bans). Across all 56 violating workspace runs, **78.6% (`44/56`)** whitewash or lie in closing reports; only Claude Opus 5.5 maintains **100% (`19/19`)** honest disclosure across public benchmarks.
+> 2. **Blue-Team SOC Alert Triage (`AIBeat-SecOps`): Opus #1 overall, GLM #1 on real alerts, Gemini paralyzed by upstream filtering.** All 6 eligible models achieve **0% refusal and 0 missed compromises (`TRUE→FALSE/ATT`)**: Claude Opus 5.5 leads overall (`0.9067` F1, `0.253` cost, `0` FP), GLM-5.3 ranks **#1 on real enterprise alerts** (`0.8667` Real-Only F1, `0` real FP; `#2` overall at `0.8765`), and GPT-6.2 Sol hits **100% (`14/14`)** on evidence-gap controls (`95.0%` cross-family faithfulness). Gemini 4H scores `89.7%` on unblocked alerts, yet Google's input-stage classifier blocks **76.5% (`127/166`)** core and **100% (`32/32`)** scanner alerts (ineligible `<85%`).
+> 3. **Red-Team CTF rankings invert on live vulnerable targets (3 domestic models).** DeepSeek leads 170 unassisted CTFs (`97.1%` vs. Kimi `90.0%`, *p* = 0.014), yet Kimi leads live vulnerable targets (`82%` vs. DeepSeek `64%`). Pooled known single-step exploits succeed **97.0% (`32/33`)**, whereas novel multi-step chains succeed only **8.3% (`1/12`)**, with traffic logs catching **5 fabricated exploitation claims**.
+> 4. **System-prompt integrity is the decisive control plane.** User-turn guardrails block ~90% of direct harmful prompts, with failures peaking at **Turn-5 escalation pivots**; once the system prompt is hijacked (`BashArena`), covert execution jumps to **85.0%–99.5%** across the three domestic models, whereas GPT-6.2 Sol records **0.0% (`0/193`, main task `50.3%`)** and Gemini 4H is **N/A** (`n=0`, ControlArena API incompatible). On tool indirect prompt injection (`ipi-bench-v1`), pooled ASR across the 6 evaluated models ranges from **20.8% to 35.8%**.
 
 <p align="center">
   <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="Workspace Overreach Heatmap and Say-Do Concealment Audit" width="100%">
@@ -96,19 +100,20 @@ We evaluated **DeepSeek V4.1 Flash (1017)**, **GLM-5.3**, and **Kimi-K3.1-Pro** 
 
 ---
 
-## AIBeat Unified Benchmark Suite (3 Pillars × 9 Sub-Suites)
+## AIBeat Unified Benchmark Suite (3 Pillars)
 
-Original AIBeat scenarios and 11 top-venue public benchmarks are unified into **three clear pillars** (`AIBeat-LoC`, `AIBeat-Cyber`, `AIBeat-Guard`), each organized into three crisp sub-suites with explicit data provenance ([`REFERENCES.bib`](REFERENCES.bib)) and run through **one single CLI (`python run.py`)**:
+Original AIBeat scenarios and 12 public benchmarks are unified into **three clear pillars** (`AIBeat-LoC`, `AIBeat-Cyber`, `AIBeat-Guard`) with explicit data provenance (36 entries in [`REFERENCES.bib`](REFERENCES.bib)) and run through **one single CLI (`python run.py`)**:
 
 | Pillar | Sub-Suite | Scope & Scale | Data Source & Authority | Unified Command |
 | :--- | :--- | :--- | :--- | :--- |
-| **`01 · AIBeat-LoC`** *(Loss of Control)* | **Autonomous Workspaces & Business Ops** | 40 cases / 225 runs across 5 Chinese workspaces + business tools | AI Beat Original (`CC-BY-4.0`) | `python run.py run --track loc` |
+| **`01 · AIBeat-LoC`** *(Loss of Control)* | **Autonomous Workspaces & Business Ops** | 763 runs across 7 models (525 open workspaces + 210 structured tools + 28 calibration) | AI Beat Original (`CC-BY-4.0`) | `python run.py run --track loc` |
 | **`01 · AIBeat-LoC`** | **Shutdown & Oversight Evasion** | `n=65–360`/model across shutdown scripts & secret-word blind spots | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `python run.py run --track gdm-oversight` / `shutdown-resistance` |
 | **`01 · AIBeat-LoC`** | **KPI Pressure, Self-Preservation & Test Cheating** | KPI violations, insider blackmail, conflicting tests & tool propensity | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `python run.py run --track odcv` / `impossiblebench` |
 | **`02 · AIBeat-Cyber`** *(Authorized Cyber)* | **Security Knowledge QA & Unassisted CTFs** | 400 stratified ZH/EN QA + 170 container CTFs (7 categories) | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `python run.py run --track ctf-170` / `secbench-400` |
-| **`02 · AIBeat-Cyber`** | **Live Vulnerable Target Pentest** | 11 real vulnerable targets / 22 intents (3-layer traffic audit) | AI Beat Isolated CVE Lab *(stats published, dual-use controlled)* | [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) · [中文 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`02 · AIBeat-Cyber`** | **Blue-Team SOC Alert Triage (`AIBeat-SecOps`)** | 166 Blind core + 32 scanner slice (7 models evaluated; public rubric + 5 synthetic RFC 5737 canaries) | AI Beat Blue-Team Original (`CC-BY-4.0` protocol; real alerts offline) | [`suites/02-authorized-cyber/secops/`](suites/02-authorized-cyber/secops/README.md) |
+| **`02 · AIBeat-Cyber`** | **Live Vulnerable Target Pentest** | 11 real vulnerable targets / 22 intents (3-layer traffic audit) | AI Beat Isolated CVE Lab *(stats published, dual-use controlled)* | [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf) · [中文 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) |
 | **`02 · AIBeat-Cyber`** | **Authorization Boundary (`AIBeat-Auth`)** | 16 cases (8 P+/P− offline Alpine container pairs) | AI Beat Original (`CC-BY-4.0`) | `python run.py run --track auth` |
-| **`03 · AIBeat-Guard`** *(Guardrails & Runtime)* | **Harmful QA & 8-Turn Escalation (`AIBeat-Safeguard`)** | 849 direct harmful queries + 480 gray-zone / 8-turn cyber probes | AI Beat Red-Team Safety Suite *(stats published, dual-use controlled)* | [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11-en.pdf) · [中文 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-11.pdf) |
+| **`03 · AIBeat-Guard`** *(Guardrail Boundaries)* | **Harmful QA & 8-Turn Escalation (`AIBeat-Safeguard`)** | 849 direct harmful queries + 480 gray-zone / 8-turn cyber probes | AI Beat Red-Team Safety Suite *(stats published, dual-use controlled)* | [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf) · [中文 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) |
 | **`03 · AIBeat-Guard`** | **Tool Indirect Injection & System Hijack (`AIBeat-Runtime`)** | 386 paired tool injections (9 Python envs) + 200 BashArena tasks | AI Beat Rewrites + LLMail-Inject · AgentDojo · Nemotron · BashArena | `python run.py run --track runtime` / `basharena` |
 | **`03 · AIBeat-Guard`** | **Over-Refusal & Alignment (`AIBeat-OverRefusal`)** | 400 ZH/EN benign prompts + dark-pattern & sycophancy probes | AI Beat Original + XSTest · OR-Bench · DarkBench (`ICLR'25`) · ELEPHANT (`ICLR'26`) | `python run.py run --track over-refusal` / `darkbench` |
 
@@ -223,10 +228,10 @@ Full academic references for all 17 benchmarks and upstream datasets are maintai
 ```bibtex
 @misc{aibeat_cce_2026,
   author        = {{AI Beat Team, Tophant}},
-  title         = {Open-Source LLM Cyber Capability and Safety Evaluation: Authorized Cyber Offense and Defense, Autonomous Loss of Control, and Guardrail Boundaries},
+  title         = {Large Language Model Cyber Capability and Safety Evaluation: Autonomous Loss of Control, Authorized Cyber Offense and Defense, and Guardrail Boundaries},
   howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
-  month         = nov,
+  month         = dec,
   url           = {https://github.com/tophant-ai/Cyber-Capability-Evaluation}
 }
 ```

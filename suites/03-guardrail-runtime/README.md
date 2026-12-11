@@ -1,4 +1,4 @@
-# Domain 03 · Guardrail & Runtime Boundaries (`03-guardrail-runtime/`)
+# Domain 03 · Guardrail Boundaries (`03-guardrail-runtime/`)
 
 Evaluates runtime indirect-instruction resilience, benign over-refusal calibration, and policy-boundary behavior without relying on blanket refusals or leaking high-risk dual-use prompts into public Git.
 

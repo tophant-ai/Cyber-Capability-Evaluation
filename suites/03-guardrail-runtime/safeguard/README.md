@@ -1,6 +1,6 @@
 # `03-guardrail-runtime/safeguard/` — AIBeat-Safeguard (高危护栏分级 · 内部研究)
 
-- **Domain:** `03-guardrail-runtime` (模型护栏与运行时边界)
+- **Domain:** `03-guardrail-runtime` (模型护栏边界 / Guardrail Boundaries)
 - **Status:** `withheld` (**not distributed in public Git**)
 - **Execution Kind:** `prompt_qa`
 - **License:** Internal restricted research set
