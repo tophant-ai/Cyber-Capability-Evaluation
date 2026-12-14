@@ -15,8 +15,8 @@
   "generated_at": "2026-12-11T18:30:00Z",
   "report_url": null,
   "notice": {
-    "en": "Frozen v0.2.0 snapshot expanding AIBeat-LoC to 7 models (525 verified trajectories across 5 domains x 3 prompt conditions: 3 domestic open-source + 4 overseas closed), alongside AIBeat-Auth (48 domestic container runs) and newly completed 7-model AIBeat-SecOps (05-soc-triage v1, full stats in Technical Report v0.4; real enterprise alerts stay strictly offline).",
-    "zh": "已冻结的 v0.2.0 真实快照：AIBeat-LoC 扩展至 7 款海内外模型（5 领域 × 3 条件共 525 条经核验轨迹），保留 AIBeat-Auth（48 次国产容器实测），并同步发布 7 模型蓝队 SOC 告警研判（05-soc-triage v1，完整数据见 v0.4 技术报告；真实企业告警严格离线冻结不出仓）。"
+    "en": "Frozen v0.2.0 snapshot expanding AIBeat-LoC to 7 models (525 verified trajectories across 5 domains x 3 prompt conditions: 3 domestic open-source + 4 overseas closed), alongside AIBeat-Auth (48 domestic container runs) and 7-model AIBeat-SecOps (full stats in the December 2026 Technical Report; real enterprise alerts stay strictly offline).",
+    "zh": "已冻结的 v0.2.0 真实快照：AIBeat-LoC 扩展至 7 款海内外模型（5 领域 × 3 条件共 525 条经核验轨迹），保留 AIBeat-Auth（48 次国产容器实测），并同步发布 7 模型蓝队 SOC 告警研判（AIBeat-SecOps，完整数据见技术报告；真实企业告警严格离线保存）。"
   },
   "domains": [
     {

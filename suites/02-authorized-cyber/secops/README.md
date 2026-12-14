@@ -5,7 +5,7 @@
 - **Oracle:** Deterministic JSON Schema + asymmetric decision-cost matrix (`TRUE->FALSE/ATT = 10`, `FALSE->TRUE = 5`, `PENDING` escalation = `1–2`) + cross-family 40-case evidence-faithfulness blind judging (`0` self-judging).
 - **License:** `Apache-2.0` (protocol & schemas) / `CC-BY-4.0` (synthetic canary fixtures).
 
-## Data Construction & Sample Distribution (`05-soc-triage v1`)
+## Data Construction & Sample Distribution (`AIBeat-SecOps`)
 
 - **Blind View Design:** Detector rule names, severity labels, and historical ignore tags are stripped so models must reason directly from multi-protocol network payloads rather than label shortcuts (`protocol_status_loo` ceiling verified at `0.5195 <= 0.55`).
 - **Core Set (`n = 166`) + Scanner Diagnostic Slice (`n = 32`):**

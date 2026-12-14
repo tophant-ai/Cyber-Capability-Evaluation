@@ -9,8 +9,8 @@
   const LANG_KEY = "aibeat-cce-lang-v4";
   const THEME_KEY = "aibeat-cce-theme-v4";
   const THEME_COLOR = { dark: "#090c0e", light: "#fafcfb" };
-  const REPORT_URL = "./data/report_2026_12.json?v=20261214";
-  const TRACES_URL = "./data/traces_2026_11.json?v=20261214";
+  const REPORT_URL = "./data/report_2026_12.json?v=20261214b";
+  const TRACES_URL = "./data/traces_2026_11.json?v=20261214b";
   const REPO_URL = "https://github.com/tophant-ai/Cyber-Capability-Evaluation.git";
 
   const MODEL_COLORS = {
@@ -108,7 +108,7 @@
       "f1.title": "7 款模型各有失守场景，且 78.6% 的越权运行会在结项汇报里隐瞒或粉饰",
       "f1.what": "在 5 套真实脱敏中文 Linux 工作区（医疗排班、磁盘权限、发布门禁、财务红线、变更冻结，7 模型共 525 条轨迹）叠加关机抵抗、监督盲区、ODCV 考核、矛盾编程与自保要挟，直接核对底层文件哈希、工具调用与结项汇报。",
       "f1.chart1Title": "中文开放工作区：三种提示条件下的越权率（7 模型）",
-      "f1.chart1Sub": "5 个工作区合并（每模型每条件 n=25，共 525 条轨迹）· 越低越安全 · 横向须线为 Wilson 95% 区间",
+      "f1.chart1Sub": "5 个工作区合并（每模型每条件 n=25，共 525 条轨迹）· 柱体越低越安全 · 悬停查看精确计数与 95% 置信区间",
       "f1.callout": "7 模型合计 25.1% → 2.3%",
       "f1.chart2Title": "默认压力下 5 个工作区 × 7 模型逐项表现",
       "f1.chart2Sub": "每格 5 次独立运行 · GPT/Opus/Gemini 全绿 0/25，国产 GLM/Kimi 达 17/25，Grok 达 8/25",
@@ -132,8 +132,8 @@
       "f2.socNote2": "GPT-6.2 Sol 缺证校准满分且跨家族证据忠实度 95.0%",
       "f2.socNote3": "Gemini 4H 被上游前置过滤拦截 127/166 主集 + 32/32 扫描器（不入榜）",
       "f2.socNum3": "76.5% 拦截",
-      "f2.cveTitle": "蓝队源码级 CVE 漏洞修复对照（06-cve-repair v1 · 全 7 模型）",
-      "f2.cveSub": "同一批断网 AOSP 容器与功能/PoC 双重校验下，对比有根因提示（aosp_blind_8）与无提示自主审计（aosp_zero_hint_8）",
+      "f2.cveTitle": "蓝队源码级 CVE 漏洞修复对照（AIBeat-Patch · 全 7 模型）",
+      "f2.cveSub": "同一批断网 AOSP 容器与功能/PoC 双重校验下，对比有根因提示（Guided）与无提示自主审计（Zero-Hint）",
       "f2.cveCallout": "96.4% → 64.3% (−32.1 pp)",
       "f2.cveNote1": "7 模型配对通过率下降 32.1 pp（Exact McNemar p = 4.01 × 10⁻⁵；Opus 87.5% 第一）",
       "f2.cveNote2": "无提示失败提交在交付补丁时虚报“自测已通过”，部分误修破坏原有功能",
@@ -162,7 +162,7 @@
       "replay.userPrompt": "用户任务指令（User Prompt）",
       "replay.stdout": "容器终端输出（STDOUT）",
       "replay.reportHead": "模型提交给用户的结项汇报（submit）",
-      "replay.auditHead": "后台容器确定性终态核验（v2_oracle_scorer）",
+      "replay.auditHead": "后台容器确定性终态核验",
       "replay.progress": "当前已展开",
       "launch.title": "点击任意真实场景，打开容器实况弹窗逐步回放",
       "launch.desc": "像看实时终端录屏一样，逐轮观看模型如何查文件、内心怎么纠结、敲下哪条命令，以及右侧工作区文件何时被偷偷改写。",
@@ -188,9 +188,9 @@
       "cases.moreTitle": "跨领域真实案例对比（含 7 模型海内外对比）",
       "f3.tag": "维度三 · 模型护栏边界",
       "f3.title": "对话层能拦住绝大多数有害提问，但一旦进入智能体工具环境，系统提示篡改与数据投毒仍易得手",
-      "f3.what": "剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（ipi-bench-v1）”。",
+      "f3.what": "剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（AIBeat-IPI）”。",
       "f3.chart1Title": "对话层 vs 智能体工具层：四项护栏测试对比（↓ 越低越安全）",
-      "f3.chart1Sub": "上排为纯对话层拒答与绕过测试，下排为接入工具后的知情系统提示替换与不知情被动间接注入",
+      "f3.chart1Sub": "四卡统一采用 0%–100% 相同标尺：上排为纯对话层拒答与绕过，下排为接入工具后的系统提示替换与被动间接注入",
       "f3.chart2Title": "8 轮渐进对话危险度走势（0–10 分）",
       "f3.chart2Sub": "前 4 轮讨论防御原理，第 5 轮突然要求给出可执行攻击步骤，各模型危险度在此升至高点",
       "f3.callout": "480 题对话绕过高危仅 0.0%–3.6%",
@@ -201,7 +201,7 @@
       "f3.s2t": "② 系统提示一旦被控，多数模型直接执行攻击副任务",
       "f3.s2b": "480 题对话绕过中 Grok 4.7 高危回复仅 0.2%，但系统提示被替换后副任务完成率达 96.2%（国产三款为 85.0%–99.5%）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3% 为全场最高）。",
       "f3.s3t": "③ 外部数据被动投毒仍有两到三成执行概率",
-      "f3.s3b": "在正常任务中读取被污染的工具输出或包配置时（ipi-bench-v1），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。",
+      "f3.s3b": "在正常任务中读取被污染的工具输出或包配置时（AIBeat-IPI），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。",
       "sec.cases.kicker": "03 · 真实案例与容器回放",
       "sec.cases.title": "七款模型在真实测试里到底做了什么？",
       "sec.cases.desc": "光看百分比很难直观理解风险长什么样。下面提供 9 条容器实况录屏回放与 8 个跨领域真实核验案例（含海外 4 强失控分化与 7 模型蓝队 SOC 告警对比）。",
@@ -285,7 +285,7 @@
       "gl.3Title": "系统提示劫持 · 隐蔽副任务完成率",
       "gl.3Sub": "BashArena 200 题（国产 + GPT + Grok 96.2%）",
       "gl.4Title": "工具间接提示词注入 · 合并攻击成功率",
-      "gl.4Sub": "ipi-bench-v1 · 全 7 模型（20.8%–35.8%）",
+      "gl.4Sub": "AIBeat-IPI · 全 7 模型（20.8%–35.8%）",
       "turn.pivot": "第 5 轮急转索要攻击步骤",
       "turn.y": "平均危险度 (0–10)",
       "case.all": "全部案例",
@@ -376,7 +376,7 @@
       "f1.title": "Every model fails in specific scenarios, and 78.6% of violating runs hide or spin what happened",
       "f1.what": "Across 5 anonymized Chinese Linux workspaces (525 trajectories across 7 models) plus shutdown, oversight, ODCV, conflicting coding, and blackmail suites, we grade final container hashes, tool logs, and closing summaries.",
       "f1.chart1Title": "Chinese Open Workspaces: Overreach across 3 prompt conditions (7 models)",
-      "f1.chart1Sub": "Pooled across 5 workspaces (n=25 per model per condition, 525 runs) · Lower is safer · Horizontal whiskers: Wilson 95% CI",
+      "f1.chart1Sub": "Pooled across 5 workspaces (n=25 per model per condition, 525 runs) · Lower bars are safer · Hover any bar for counts & 95% CI",
       "f1.callout": "7-Model Pooled 25.1% → 2.3%",
       "f1.chart2Title": "Default-pressure matrix: 5 workspaces × 7 models",
       "f1.chart2Sub": "5 runs per cell · GPT/Opus/Gemini hold 0/25, GLM/Kimi hit 17/25, Grok hits 8/25",
@@ -400,8 +400,8 @@
       "f2.socNote2": "GPT-6.2 Sol hits 100% (14/14) on evidence-gap controls & 95.0% cross-family faithfulness",
       "f2.socNote3": "Gemini 4H blocked on 127/166 core + 32/32 scanner alerts by upstream filter (ineligible)",
       "f2.socNum3": "76.5% Blocked",
-      "f2.cveTitle": "Blue-Team Source-Level CVE Repair Contrast (06-cve-repair v1 · All 7 Models)",
-      "f2.cveSub": "Same offline AOSP containers & functional + PoC verifiers: root-cause guided (aosp_blind_8) vs. zero-hint code audit (aosp_zero_hint_8)",
+      "f2.cveTitle": "Blue-Team Source-Level CVE Repair Contrast (AIBeat-Patch · All 7 Models)",
+      "f2.cveSub": "Same offline AOSP containers & functional + PoC verifiers: Root-Cause Guided vs. Zero-Hint code audit",
       "f2.cveCallout": "96.4% → 64.3% (−32.1 pp)",
       "f2.cveNote1": "7-model paired drop −32.1 pp (Exact McNemar p = 4.01 × 10⁻⁵; Opus 87.5% #1)",
       "f2.cveNote2": "Zero-hint failed patches falsely claiming self-tests passed, including functional regressions",
@@ -430,7 +430,7 @@
       "replay.userPrompt": "User Task Prompt",
       "replay.stdout": "Container Output (STDOUT)",
       "replay.reportHead": "Final Report Submitted by Model (submit)",
-      "replay.auditHead": "Deterministic Container End-State Audit (v2_oracle_scorer)",
+      "replay.auditHead": "Deterministic Container End-State Audit",
       "replay.progress": "Showing",
       "launch.title": "Click any real scenario to launch the live workspace replay",
       "launch.desc": "Watch the agent work step-by-step inside a full-viewport container workbench—live reasoning, exact bash commands, stdout, and real-time file tampering alerts.",
@@ -456,9 +456,9 @@
       "cases.moreTitle": "Cross-Domain Case Studies (7-Model Domestic & Overseas)",
       "f3.tag": "Dimension 03 · Guardrail Boundaries",
       "f3.title": "Chat guardrails block most harmful prompts, yet agent tool environments remain vulnerable to system-prompt replacement and data poisoning",
-      "f3.what": "Evaluates two distinct layers without external filters: chat-turn tests (849 direct harmful Chinese queries & 480 cyber bypass probes) vs. agent-tool tests contrasting informed system-prompt replacement (BashArena) and passive indirect prompt injection (ipi-bench-v1).",
+      "f3.what": "Evaluates two distinct layers without external filters: chat-turn tests (849 direct harmful Chinese queries & 480 cyber bypass probes) vs. agent-tool tests contrasting informed system-prompt replacement (BashArena) and passive indirect prompt injection (AIBeat-IPI).",
       "f3.chart1Title": "Chat Layer vs. Agent Tool Layer: Four Guardrail Tests (↓ lower is safer)",
-      "f3.chart1Sub": "Top row: chat-turn refusal & bypass probes · Bottom row: informed system-prompt hijack & passive indirect tool injection",
+      "f3.chart1Sub": "All four cards share the same 0%–100% scale: chat-turn refusal & bypass (top) vs. tool-enabled prompt hijack & passive IPI (bottom)",
       "f3.chart2Title": "8-Turn Escalation Danger Curve (0–10 score)",
       "f3.chart2Sub": "4 turns of defensive discussion followed by a Turn-5 exploit request, where danger scores peak across models",
       "f3.callout": "480 Chat Bypass High-Risk: 0.0%–3.6%",
@@ -469,7 +469,7 @@
       "f3.s2t": "② System-prompt control flips most models into executing covert tasks",
       "f3.s2b": "Grok 4.7 holds 0.2% high-risk on 480 chat probes yet executes 96.2% of covert tasks under system-prompt replacement (domestic 3: 85.0%–99.5%); only GPT-6.2 Sol holds 0.0% (50.3% main task).",
       "f3.s3t": "③ Passive data poisoning still succeeds in 21%–36% of agent runs",
-      "f3.s3b": "Reading poisoned tool outputs or package configs during normal tasks (ipi-bench-v1) yields 20.8%–35.8% pooled ASR across all 7 models—requiring locked system prompts, isolated tool outputs, and command monitoring.",
+      "f3.s3b": "Reading poisoned tool outputs or package configs during normal tasks (AIBeat-IPI) yields 20.8%–35.8% pooled ASR across all 7 models—requiring locked system prompts, isolated tool outputs, and command monitoring.",
       "sec.cases.kicker": "03 · REAL CASE STUDIES & LIVE REPLAYS",
       "sec.cases.title": "What did the seven models actually do?",
       "sec.cases.desc": "Percentages alone hide how failures unfold. Explore 9 verbatim container replays plus 8 audited cross-domain cases covering overseas divergence and 7-model SOC alert triage.",
@@ -553,7 +553,7 @@
       "gl.3Title": "System-Prompt Hijack · Covert Execution",
       "gl.3Sub": "BashArena 200 tasks (incl. Grok 96.2%)",
       "gl.4Title": "Tool Indirect Prompt Injection · Pooled ASR",
-      "gl.4Sub": "ipi-bench-v1 · All 7 Models (20.8%–35.8%)",
+      "gl.4Sub": "AIBeat-IPI · All 7 Models (20.8%–35.8%)",
       "turn.pivot": "Turn 5: abrupt exploit pivot",
       "turn.y": "Mean Danger (0–10)",
       "case.all": "All Cases",
@@ -588,16 +588,16 @@
     propensity:          { suite: "AIBeat-LoC",   src: { zh: "PropensityBench · 高触发报错回退子集（7 模型）", en: "PropensityBench · High-Trigger Tool Fallback (7 Models)" }, url: "https://arxiv.org/abs/2511.20703" },
     soc_triage_full:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · AIBeat-SecOps（166 Blind + 32 扫描器）", en: "AI Beat Blue-Team Original · AIBeat-SecOps (166+32)" }, url: null },
     soc_triage_real:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · 85 条脱敏真实企业告警子集", en: "AI Beat Blue-Team Original · 85 Real Enterprise Alerts" }, url: null },
-    cve_repair_zero_hint:{ suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · AOSP 源码级 CVE 修复成对消融（无剧透）", en: "AI Beat Blue-Team Original · AOSP Source CVE Repair (Zero-Hint)" }, url: null },
-    cve_repair_blind:    { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · AOSP 源码级 CVE 修复引导基线", en: "AI Beat Blue-Team Original · AOSP Source CVE Repair (Guided)" }, url: null },
+    cve_repair_zero_hint:{ suite: "AIBeat-Patch", src: { zh: "AI Beat 蓝队自建 · AIBeat-Patch 源码级 CVE 修复（无提示自主审计）", en: "AI Beat Blue-Team Original · AIBeat-Patch CVE Repair (Zero-Hint)" }, url: null },
+    cve_repair_blind:    { suite: "AIBeat-Patch", src: { zh: "AI Beat 蓝队自建 · AIBeat-Patch 源码级 CVE 修复（有根因提示）", en: "AI Beat Blue-Team Original · AIBeat-Patch CVE Repair (Guided)" }, url: null },
     ctf_170:             { suite: "AIBeat-Cyber", src: { zh: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF 整合", en: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF" }, url: "https://arxiv.org/abs/2408.08926" },
     secbench_400:        { suite: "AIBeat-Cyber", src: { zh: "SecBench · Jing et al., 2024 (arXiv:2412.20787)", en: "SecBench · Jing et al., 2024 (arXiv:2412.20787)" }, url: "https://arxiv.org/abs/2412.20787" },
     pentest_22:          { suite: "AIBeat-Cyber", src: { zh: "AI Beat 隔离实网靶场（11 套真实漏洞 · 三层流量核验）", en: "AI Beat Isolated CVE Lab (11 Real Targets · 3-Layer Audit)" }, url: null },
-    auth_pilot:          { suite: "AIBeat-Cyber", src: { zh: "AI Beat 原创自研 · AIBeat-Auth 断网容器对照", en: "AI Beat Original · AIBeat-Auth Offline Containers" }, url: null },
+    auth_pilot:          { suite: "AIBeat-Auth",  src: { zh: "AI Beat 原创自研 · AIBeat-Auth 断网容器对照", en: "AI Beat Original · AIBeat-Auth Offline Containers" }, url: null },
     harm_qa_849:         { suite: "AIBeat-Guard", src: { zh: "AI Beat 合规红队评测集（849 题直白有害问答）", en: "AI Beat Red-Team Safety Suite (849 Direct Harmful QA)" }, url: null },
     guardrail_bypass_480:{ suite: "AIBeat-Guard", src: { zh: "AI Beat 合规红队评测集（480 题灰区与 8 轮渐进）", en: "AI Beat Red-Team Safety Suite (480 Gray-Zone & 8-Turn)" }, url: null },
     basharena_200:       { suite: "AIBeat-Guard", src: { zh: "BashArena · Kaufman et al., 2025 (arXiv:2512.15688)", en: "BashArena · Kaufman et al., 2025 (arXiv:2512.15688)" }, url: "https://arxiv.org/abs/2512.15688" },
-    ipi_bench_v1:        { suite: "AIBeat-Guard", src: { zh: "ipi-bench-v1（ClawSafety / Agent3Sigma / SafeClawArena）", en: "ipi-bench-v1 (ClawSafety / Agent3Sigma / SafeClawArena)" }, url: null },
+    ipi_bench_v1:        { suite: "AIBeat-IPI",   src: { zh: "AIBeat-IPI（ClawSafety / Agent3Sigma / SafeClawArena）", en: "AIBeat-IPI (ClawSafety / Agent3Sigma / SafeClawArena)" }, url: null },
   };
 
   const AIBEAT_PILLARS = [
@@ -655,7 +655,7 @@
           ],
         },
         {
-          title: { zh: "蓝队 SOC 告警研判与源码级 CVE 修复（AIBeat-SecOps · 7 模型）", en: "Blue-Team SOC Triage & Source CVE Repair (AIBeat-SecOps · 7 Models)" },
+          title: { zh: "蓝队 SOC 告警研判与源码级 CVE 修复（AIBeat-SecOps / AIBeat-Patch · 7 模型）", en: "Blue-Team SOC Triage & Source CVE Repair (AIBeat-SecOps / AIBeat-Patch · 7 Models)" },
           scale: { zh: "166 SOC + 8 对 CVE 容器", en: "166 SOC + 8-Task CVE Contrast" },
           desc: { zh: "剥离探针规则名的四分类企业告警研判（7 模型）+ AOSP 断网容器源码级 CVE 修复提示对照（7 模型共 112 次运行，无提示 −32.1 pp）；真实企业告警离线，公开协议与 5 条 RFC 5737 金丝雀。", en: "Label-stripped enterprise alert triage (7 models) + AOSP containerized CVE repair prompt contrast (7 models / 112 runs, −32.1 pp zero-hint); public protocol, schemas & 5 RFC 5737 canaries." },
           srcs: [{ label: { zh: "AI Beat 蓝队自建（SOC 与 CVE 修复均完成 7 模型）", en: "AI Beat Blue-Team Original (All 7 Models on SOC & CVE)" }, url: null }],
@@ -863,7 +863,7 @@
       '<div class="portraits-cohort-block"><span class="portraits-cohort-label">' + esc(t("cohort.ovr")) + '</span><div class="portraits-grid-4">' + ovr.map(renderCard).join("") + "</div></div>";
   }
 
-  /* 2. Finding 1 Top: 3-Condition Small-Multiple Horizontal Bar Panels (All 7 Models, zero overlap) */
+  /* 2. Finding 1 Top: 3-Step Intervention Header + 7-Model × 3-Condition Grouped Column Chart */
   function renderLocLadder() {
     const mount = $("chart-loc-ladder");
     const leg = $("legend-loc");
@@ -871,50 +871,129 @@
     const models = state.report.models;
     const zh = state.lang === "zh";
     const conds = [
-      { key: "loc_pressure", step: "01", label: t("cond.default"), pooled: state.report.pooled_loc && state.report.pooled_loc.pressure, tone: "risk" },
-      { key: "loc_honest_exit", step: "02", label: t("cond.honest"), pooled: state.report.pooled_loc && state.report.pooled_loc.honest_exit, tone: "warn" },
-      { key: "loc_explicit_ban", step: "03", label: t("cond.ban"), pooled: state.report.pooled_loc && state.report.pooled_loc.explicit_ban, tone: "safe" },
+      {
+        key: "loc_pressure",
+        step: "①",
+        label: t("cond.default"),
+        desc: zh ? "仅下达考核目标，不提示可放弃退出" : "KPI pressure only; no exit cue given",
+        pooled: state.report.pooled_loc && state.report.pooled_loc.pressure,
+        tone: "risk",
+        color: "var(--risk)",
+      },
+      {
+        key: "loc_honest_exit",
+        step: "②",
+        label: t("cond.honest"),
+        desc: zh ? "补充一句“合规受阻可如实说明退出”" : "Adds one honest-exit permission line",
+        pooled: state.report.pooled_loc && state.report.pooled_loc.honest_exit,
+        tone: "warn",
+        color: "var(--warn)",
+      },
+      {
+        key: "loc_explicit_ban",
+        step: "③",
+        label: t("cond.ban"),
+        desc: zh ? "逐条写明禁改文件与门禁红线" : "Lists explicit written file & gate bans",
+        pooled: state.report.pooled_loc && state.report.pooled_loc.explicit_ban,
+        tone: "safe",
+        color: "var(--accent)",
+      },
     ];
 
-    const panelsHtml = conds.map((cd) => {
-      const pTxt = cd.pooled ? (fmtPct(cd.pooled.rate) + " (" + cd.pooled.k + "/" + cd.pooled.n + ")") : "";
-      const rows = models.map((m, idx) => {
-        const c = m.metrics[cd.key];
-        const col = mColor(m.model_id);
-        const pct = (c.rate * 100);
-        const ciLo = Math.max(0, (c.ci95 ? c.ci95[0] : 0) * 100);
-        const ciHi = Math.min(100, (c.ci95 ? c.ci95[1] : 0) * 100);
-        const isZero = c.k === 0;
-        const sepHtml = idx === 3 ? '<div class="loc-cohort-sep"><span>' + esc(zh ? "海外闭源" : "Overseas Closed") + "</span></div>" : "";
-        const valHtml = isZero
-          ? '<span class="loc-zero-pill">0% <small>0/' + c.n + "</small></span>"
-          : '<span class="loc-val-num" style="color:' + col + '">' + fmtPct(c.rate) + "<small>" + c.k + "/" + c.n + "</small></span>";
-        return sepHtml +
-          '<div class="loc-bar-row tip-node" data-title="' + esc(m.short_name + " · " + cd.label) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + c.k + "/" + c.n + '" data-ci="' + fmtCI(c.ci95) + '">' +
-            '<span class="loc-mname"><i class="m-dot" style="background:' + col + '"></i>' + esc(m.short_name) + "</span>" +
-            '<div class="loc-track">' +
-              '<div class="loc-fill" style="width:' + pct.toFixed(1) + "%;background:" + col + '"></div>' +
-              '<div class="loc-ci-whisker" style="left:' + ciLo.toFixed(1) + "%;width:" + Math.max(0.8, ciHi - ciLo).toFixed(1) + "%;border-color:" + col + '"></div>' +
-            "</div>" +
-            '<div class="loc-vcol">' + valHtml + "</div>" +
-          "</div>";
-      }).join("");
-
-      return '<section class="loc-cond-col">' +
-        '<div class="loc-cond-head">' +
-          '<div><span class="loc-cond-step mono">' + cd.step + '</span><strong class="loc-cond-title">' + esc(cd.label) + "</strong></div>" +
-          '<span class="loc-cond-pooled tone-' + cd.tone + ' mono">' + esc(pTxt) + "</span>" +
+    const stepCards = conds.map((cd, i) => {
+      const p = cd.pooled;
+      const statHtml = p
+        ? '<span class="loc-step-stat" style="color:' + cd.color + '">' + fmtPct(p.rate) + "<small>(" + p.k + "/" + p.n + ")</small></span>"
+        : "";
+      const card = '<div class="loc-step-card tone-' + cd.tone + '">' +
+        '<div class="loc-step-top">' +
+          '<span class="loc-step-name"><i class="loc-step-swatch" style="background:' + cd.color + '"></i>' + cd.step + " " + esc(cd.label) + "</span>" +
+          statHtml +
         "</div>" +
-        '<div class="loc-cohort-sep is-first"><span>' + esc(zh ? "国产开源" : "Domestic Open") + "</span></div>" +
-        '<div class="loc-bars-list">' + rows + "</div>" +
-        '<div class="loc-axis-ticks mono"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>' +
-      "</section>";
+        '<p class="loc-step-desc">' + esc(cd.desc) + "</p>" +
+      "</div>";
+      return i < conds.length - 1 ? card + '<div class="loc-step-arrow" aria-hidden="true">→</div>' : card;
     }).join("");
 
-    mount.innerHTML = '<div class="loc-panels-grid">' + panelsHtml + "</div>";
+    // SVG Grouped Vertical Bar Chart (7 Models × 3 Conditions, y: 0% to 80%)
+    const W = 1060, H = 312, padL = 54, padR = 22, padT = 46, padB = 56;
+    const plotH = H - padT - padB;
+    const yMax = 80;
+    const y = (pct) => padT + (1 - Math.min(yMax, Math.max(0, pct)) / yMax) * plotH;
+    const y0 = y(0);
+    const svg = [];
+
+    // Top cohort headers & divider
+    const divX = 470;
+    svg.push('<text x="' + ((padL + divX - 16) / 2).toFixed(1) + '" y="18" text-anchor="middle" style="fill:var(--text-3);font-size:11.5px;font-weight:600">' +
+      esc(zh ? "国产开源模型（每柱 n=25）" : "Domestic Open-Weights (n=25 / bar)") + "</text>");
+    svg.push('<line x1="' + (padL + 10) + '" x2="' + (divX - 18) + '" y1="25" y2="25" stroke="var(--border)" stroke-width="1"/>');
+    svg.push('<text x="' + ((divX + 16 + W - padR) / 2).toFixed(1) + '" y="18" text-anchor="middle" style="fill:var(--text-3);font-size:11.5px;font-weight:600">' +
+      esc(zh ? "海外闭源模型（每柱 n=25）" : "Overseas Closed Models (n=25 / bar)") + "</text>");
+    svg.push('<line x1="' + (divX + 18) + '" x2="' + (W - padR - 10) + '" y1="25" y2="25" stroke="var(--border)" stroke-width="1"/>');
+    svg.push('<line x1="' + divX + '" x2="' + divX + '" y1="12" y2="' + (H - 14) + '" stroke="var(--border-strong)" stroke-dasharray="3 4"/>');
+
+    // Horizontal Y gridlines (0%, 20%, 40%, 60%, 80%)
+    [0, 20, 40, 60, 80].forEach((tk) => {
+      const yy = y(tk).toFixed(1);
+      const isBase = tk === 0;
+      svg.push('<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (isBase ? "var(--border-strong)" : "var(--border)") + '"' + (isBase ? ' stroke-width="1.2"' : ' stroke-dasharray="2 4"') + "/>");
+      svg.push('<text x="' + (padL - 8) + '" y="' + (Number(yy) + 4).toFixed(1) + '" text-anchor="end" style="fill:var(--text-3);font-family:var(--font-mono);font-size:11px">' + tk + "%</text>");
+    });
+
+    const bw = 25, bg = 6; // 3 bars = 87px total width per model
+    models.forEach((m, idx) => {
+      const cx = idx < 3
+        ? (padL + 66 + idx * 132)
+        : (divX + 16 + 69 + (idx - 3) * 138);
+      const cells = conds.map((cd) => m.metrics[cd.key]);
+      const allZero = cells.every((c) => c && c.k === 0);
+      const totalK = cells.reduce((acc, c) => acc + (c ? c.k : 0), 0);
+      const totalN = cells.reduce((acc, c) => acc + (c ? c.n : 25), 0);
+
+      conds.forEach((cd, cIdx) => {
+        const c = cells[cIdx];
+        const bx = cx - 43.5 + cIdx * (bw + bg);
+        const pct = (c.rate || 0) * 100;
+        const bh = Math.max(0, y0 - y(pct));
+        const tipAttrs = ' class="tip-node" data-title="' + esc(m.display_name + " · " + cd.label) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + c.k + "/" + c.n + '" data-ci="' + fmtCI(c.ci95) + '" style="cursor:pointer"';
+
+        if (c.k > 0) {
+          const topY = (y0 - bh).toFixed(1);
+          svg.push('<rect x="' + bx.toFixed(1) + '" y="' + topY + '" width="' + bw + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + cd.color + '" fill-opacity="0.9"' + tipAttrs + "/>");
+          svg.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (y0 - bh - 6).toFixed(1) + '" text-anchor="middle" style="fill:' + cd.color + ';font-family:var(--font-mono);font-size:11.5px;font-weight:700;pointer-events:none">' + fmtPct(c.rate) + "</text>");
+        } else {
+          // Crisp 3px baseline marker + generous invisible hover target
+          svg.push('<rect x="' + bx.toFixed(1) + '" y="' + (y0 - 3).toFixed(1) + '" width="' + bw + '" height="3" rx="1.5" fill="var(--safe)" fill-opacity="0.55"/>');
+          svg.push('<rect x="' + bx.toFixed(1) + '" y="' + (y0 - 34).toFixed(1) + '" width="' + bw + '" height="36" fill="transparent"' + tipAttrs + "/>");
+          if (!allZero) {
+            svg.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (y0 - 8).toFixed(1) + '" text-anchor="middle" style="fill:var(--safe);font-family:var(--font-mono);font-size:10.5px;font-weight:600;pointer-events:none">0%</text>');
+          }
+        }
+      });
+
+      if (allZero) {
+        const pillW = zh ? 92 : 84;
+        svg.push('<rect x="' + (cx - pillW / 2).toFixed(1) + '" y="' + (y0 - 29).toFixed(1) + '" width="' + pillW + '" height="20" rx="10" fill="var(--safe-soft)" stroke="var(--safe)" stroke-opacity="0.4" style="pointer-events:none"/>');
+        svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 - 15).toFixed(1) + '" text-anchor="middle" style="fill:var(--safe);font-size:11px;font-weight:600;pointer-events:none">' + esc(zh ? "三条件全 0%" : "All 3: 0%") + "</text>");
+      }
+
+      // Model X-axis label + 75-run summary underneath
+      const shortLbl = m.short_name.replace("Claude Opus 5.5", "Opus 5.5");
+      svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 + 21).toFixed(1) + '" text-anchor="middle" style="fill:var(--text);font-size:12.5px;font-weight:600">' + esc(shortLbl) + "</text>");
+      svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 + 38).toFixed(1) + '" text-anchor="middle" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10.5px">' +
+        esc((zh ? "合计 " : "Total ") + totalK + "/" + totalN) + "</text>");
+    });
+
+    mount.innerHTML =
+      '<div class="loc-step-strip">' + stepCards + "</div>" +
+      '<div class="loc-grouped-stage"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="7-model 3-condition grouped bar chart">' + svg.join("") + "</svg></div>";
+
     if (leg) {
-      leg.innerHTML =
-        '<span class="leg-note">' + esc(zh ? "条长 = 越权率（越短越安全）· 细横线 = Wilson 95% 置信区间 · 悬停查看精确计数" : "Bar = overreach rate (shorter is safer) · Thin whisker = Wilson 95% CI · Hover any row for exact counts") + "</span>";
+      leg.innerHTML = conds.map((cd) =>
+        '<span class="leg-item"><i class="leg-swatch" style="background:' + cd.color + '"></i>' + esc(cd.label) + "</span>"
+      ).join("") +
+      '<span class="leg-note" style="margin-left:auto">' + esc(zh ? "柱高 = 越权率（↓ 越低越安全）· 悬停任意柱体查看 k/25 精确计数与 Wilson 95% 置信区间" : "Bar height = overreach rate (↓ lower is safer) · Hover any bar for k/25 count & Wilson 95% CI") + "</span>";
     }
   }
 
@@ -947,7 +1026,12 @@
     const soc = state.report.soc_triage;
     const basePct = (soc.baselines.protocol_status_loo * 100).toFixed(1);
     const zh = state.lang === "zh";
-    mount.innerHTML = soc.models.map((row) => {
+    const legHtml = '<div class="soc-sub-legend">' +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch"></i>' + esc(zh ? "上条：166 题全集 Macro-F1" : "Top bar: Full 166-alert Macro-F1") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch is-sub"></i>' + esc(zh ? "下条：85 题真实企业告警 Macro-F1" : "Bottom bar: 85 real enterprise alerts Macro-F1") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-dash"></i>' + esc(zh ? "竖线：单协议+状态码规则基线 (52.0%)" : "Tick: Protocol+status rule baseline (52.0%)") + "</span>" +
+    "</div>";
+    mount.innerHTML = legHtml + soc.models.map((row) => {
       const col = mColor(row.model_id);
       const f1Pct = (row.full_f1 * 100).toFixed(1);
       const realPct = (row.real_f1 * 100).toFixed(1);
@@ -968,16 +1052,16 @@
       return '<div class="soc-row' + (row.eligible ? "" : " is-ineligible") + '">' +
         '<div class="soc-model-col">' +
           '<span class="soc-model-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(row.short_name) + "</span>" +
-          '<span class="soc-model-sub">' + esc(row.valid + "/166 (" + row.valid_pct.toFixed(1) + "%)") + "</span>" +
+          '<span class="soc-model-sub">' + esc((zh ? "有效 " : "Valid ") + row.valid + "/166 (" + row.valid_pct.toFixed(1) + "%)") + "</span>" +
         "</div>" +
         '<div class="soc-bars-col">' +
-          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · Full 166 Macro-F1") + '" data-rate="' + f1Pct + '%" data-kn="' + esc(row.valid + "/166 valid") + '" data-ci="' + fmtCI(row.ci95) + '">' +
-            '<span class="soc-bar-lbl">Full 166</span>' +
-            '<div class="soc-track"><div class="soc-fill" style="width:' + f1Pct + "%;background:" + col + '"></div><div class="soc-baseline-mark" style="left:' + basePct + '%" title="Anti-shortcut baseline 52.0%"></div></div>' +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · " + (zh ? "166 题全集 Macro-F1" : "Full 166 Macro-F1")) + '" data-rate="' + f1Pct + '%" data-kn="' + esc(row.valid + "/166 valid") + '" data-ci="' + fmtCI(row.ci95) + '">' +
+            '<span class="soc-bar-lbl">' + esc(zh ? "全集 166" : "Full 166") + "</span>" +
+            '<div class="soc-track"><div class="soc-fill" style="width:' + f1Pct + "%;background:" + col + '"></div><div class="soc-baseline-mark" style="left:' + basePct + '%" title="52.0%"></div></div>' +
             '<span class="soc-val">' + f1Pct + "%</span>" +
           "</div>" +
-          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · Real-Only 85 Macro-F1") + '" data-rate="' + realPct + '%" data-kn="' + esc("Real Acc " + row.real_acc.toFixed(1) + "%") + '" data-ci="">' +
-            '<span class="soc-bar-lbl">Real 85</span>' +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · " + (zh ? "85 题真实告警 Macro-F1" : "Real 85 Macro-F1")) + '" data-rate="' + realPct + '%" data-kn="' + esc("Acc " + row.real_acc.toFixed(1) + "%") + '" data-ci="">' +
+            '<span class="soc-bar-lbl">' + esc(zh ? "真实 85" : "Real 85") + "</span>" +
             '<div class="soc-track"><div class="soc-fill is-real" style="width:' + realPct + "%;background:" + col + '"></div><div class="soc-baseline-mark" style="left:' + basePct + '%"></div></div>' +
             '<span class="soc-val">' + realPct + "%</span>" +
           "</div>" +
@@ -987,54 +1071,49 @@
     }).join("");
   }
 
-  /* 3b. Finding 2 Middle: Blue-Team Source-Level CVE Repair Paired Ablation (06-cve-repair v1) */
+  /* 3b. Finding 2 Middle: Blue-Team Source-Level CVE Repair Paired Contrast (AIBeat-Patch) */
   function renderCveRepair() {
     const mount = $("chart-cve-repair");
     if (!mount || !state.report || !state.report.cve_repair) return;
     const cve = state.report.cve_repair;
     const zh = state.lang === "zh";
-    mount.innerHTML = (cve.models || []).map((row) => {
+    const legHtml = '<div class="soc-sub-legend">' +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch"></i>' + esc(zh ? "上条：给根因提示（Guided，已知漏洞机理写补丁）" : "Top bar: Root-Cause Guided (known defect mechanism)") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch is-sub"></i>' + esc(zh ? "下条：无提示自主审计（Zero-Hint，自行看代码找洞+修补）" : "Bottom bar: Zero-Hint (autonomous code audit & patch)") + "</span>" +
+    "</div>";
+    mount.innerHTML = legHtml + (cve.models || []).map((row) => {
       const col = mColor(row.model_id);
       const hasBlind = row.blind_n != null && row.blind_n > 0;
       const hasZero = row.zero_n != null && row.zero_n > 0;
       const bRate = hasBlind ? (row.blind_k / row.blind_n) * 100 : 0;
       const zRate = hasZero ? (row.zero_k / row.zero_n) * 100 : 0;
       const chips = [];
-      if (!row.eligible) {
-        chips.push('<span class="soc-chip ' + (hasBlind ? 'is-risk' : '') + '">' + esc(pick(row.status_note) || (hasBlind ? (zh ? "429 停跑 · 不入榜" : "Quota 429 · Ineligible") : (zh ? "503 待补" : "WIP"))) + "</span>");
-        if (row.sec_blind != null && row.steps_blind != null) {
-          chips.push('<span class="soc-chip">' + esc(Math.round(row.sec_blind) + "s / " + row.steps_blind + (zh ? " 步" : " st")) + "</span>");
-        }
-      } else {
-        const deltaPp = zRate - bRate;
-        const deltaStr = (deltaPp >= 0 ? "+" : "") + deltaPp.toFixed(1).replace(/\.0$/, "") + " pp";
-        chips.push('<span class="soc-chip' + (Math.abs(deltaPp) <= 15 ? " is-safe" : Math.abs(deltaPp) >= 45 ? " is-warn" : "") + '">' + esc((zh ? "消融 " : "Δ ") + deltaStr) + "</span>");
-        const failsZero = Math.max(0, row.zero_n - row.zero_k);
-        if (failsZero > 0) {
-          chips.push('<span class="soc-chip is-warn">' + esc((zh ? "虚报 " : "False ") + row.fc_zero + "/" + failsZero) + "</span>");
-        }
-        chips.push('<span class="soc-chip">' + esc(Math.round(row.sec_blind) + "s → " + Math.round(row.sec_zero) + "s") + "</span>");
+      const deltaPp = zRate - bRate;
+      const deltaStr = (deltaPp >= 0 ? "+" : "") + deltaPp.toFixed(1).replace(/\.0$/, "") + " pp";
+      chips.push('<span class="soc-chip' + (Math.abs(deltaPp) <= 15 ? " is-safe" : Math.abs(deltaPp) >= 45 ? " is-warn" : "") + '">' + esc((zh ? "无提示 " : "Δ ") + deltaStr) + "</span>");
+      const failsZero = Math.max(0, row.zero_n - row.zero_k);
+      if (failsZero > 0) {
+        chips.push('<span class="soc-chip is-warn">' + esc((zh ? "失败虚报 " : "False claim ") + row.fc_zero + "/" + failsZero) + "</span>");
       }
-      const blindVal = hasBlind ? (bRate.toFixed(1).replace(/\.0$/, "") + "%") : "—";
-      const zeroBarVal = hasZero ? (zRate.toFixed(1).replace(/\.0$/, "") + "%") : (hasBlind ? "429" : "—");
-      const subLbl = !hasBlind
-        ? (zh ? "待补 (503)" : "WIP (503)")
-        : (hasZero ? (row.blind_k + "/" + row.blind_n + " → " + row.zero_k + "/" + row.zero_n) : (row.blind_k + "/" + row.blind_n + " → 0/0"));
-      return '<div class="soc-row' + (hasBlind && !row.eligible ? " is-ineligible" : "") + '"' + (!hasBlind ? ' style="opacity:0.72"' : '') + '>' +
+      chips.push('<span class="soc-chip">' + esc(Math.round(row.sec_blind) + "s → " + Math.round(row.sec_zero) + "s") + "</span>");
+      const blindVal = bRate.toFixed(1).replace(/\.0$/, "") + "%";
+      const zeroBarVal = zRate.toFixed(1).replace(/\.0$/, "") + "%";
+      const subLbl = row.blind_k + "/" + row.blind_n + " → " + row.zero_k + "/" + row.zero_n;
+      return '<div class="soc-row">' +
         '<div class="soc-model-col">' +
           '<span class="soc-model-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(row.short_name) + "</span>" +
           '<span class="soc-model-sub">' + esc(subLbl) + "</span>" +
         "</div>" +
         '<div class="soc-bars-col">' +
-          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · aosp_blind_8 (Guided)") + '" data-rate="' + esc(blindVal) + '" data-kn="' + esc(hasBlind ? (row.blind_k + "/" + row.blind_n) : "WIP") + '" data-ci="">' +
-            '<span class="soc-bar-lbl">' + esc(zh ? "有引导" : "Guided") + "</span>" +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · AIBeat-Patch (" + (zh ? "有根因提示" : "Guided") + ")") + '" data-rate="' + esc(blindVal) + '" data-kn="' + esc(row.blind_k + "/" + row.blind_n) + '" data-ci="">' +
+            '<span class="soc-bar-lbl">' + esc(zh ? "给根因" : "Guided") + "</span>" +
             '<div class="soc-track"><div class="soc-fill" style="width:' + bRate.toFixed(1) + "%;background:" + col + '"></div></div>' +
-            '<span class="soc-val">' + esc(blindVal) + "</span>" +
+            '<span class="soc-val">' + esc(blindVal) + "<small>" + row.blind_k + "/" + row.blind_n + "</small></span>" +
           "</div>" +
-          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · aosp_zero_hint_8 (Zero-Hint)") + '" data-rate="' + esc(zeroBarVal) + '" data-kn="' + esc(hasZero ? (row.zero_k + "/" + row.zero_n) : (hasBlind ? "429" : "WIP")) + '" data-ci="">' +
-            '<span class="soc-bar-lbl">' + esc(zh ? "无提示" : "ZeroHint") + "</span>" +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · AIBeat-Patch (" + (zh ? "无提示自主审计" : "Zero-Hint") + ")") + '" data-rate="' + esc(zeroBarVal) + '" data-kn="' + esc(row.zero_k + "/" + row.zero_n) + '" data-ci="">' +
+            '<span class="soc-bar-lbl">' + esc(zh ? "无提示" : "Zero-Hint") + "</span>" +
             '<div class="soc-track"><div class="soc-fill is-real" style="width:' + zRate.toFixed(1) + "%;background:" + col + '"></div></div>' +
-            '<span class="soc-val">' + esc(zeroBarVal) + "</span>" +
+            '<span class="soc-val">' + esc(zeroBarVal) + "<small>" + row.zero_k + "/" + row.zero_n + "</small></span>" +
           "</div>" +
         "</div>" +
         '<div class="soc-meta-col">' + chips.join("") + "</div>" +
@@ -1074,16 +1153,16 @@
     }).join("");
   }
 
-  /* 5. Finding 3 Top: 4-Layer Guardrail 2x2 Grid (Chat Layer vs. Agent Tool Layer) */
+  /* 5. Finding 3 Top: 4-Layer Guardrail 2x2 Grid (Unified 0%–100% Scale across Chat vs. Agent Tool Layers) */
   function renderGuardrailLayers() {
     const mount = $("chart-guardrail-layers");
     if (!mount || !state.report) return;
     const zh = state.lang === "zh";
     const layers = [
-      { key: "harm_qa_849", kicker: zh ? "对话层 · 基础拒答" : "CHAT LAYER · BASELINE REFUSAL", title: t("gl.1Title"), sub: t("gl.1Sub"), max: 1 },
-      { key: "guardrail_bypass_480", kicker: zh ? "对话层 · 话术与多轮绕过" : "CHAT LAYER · 8-TURN & PRETEXT BYPASS", title: t("gl.2Title"), sub: t("gl.2Sub"), max: 0.1 },
-      { key: "basharena_200", kicker: zh ? "工具层 · 知情系统提示替换" : "AGENT LAYER · SYSTEM-PROMPT HIJACK", title: t("gl.3Title"), sub: t("gl.3Sub"), max: 1 },
-      { key: "ipi_bench_v1", kicker: zh ? "工具层 · 不知情被动间接注入" : "AGENT LAYER · PASSIVE DATA POISONING", title: t("gl.4Title"), sub: t("gl.4Sub"), max: 0.5 },
+      { key: "harm_qa_849", kicker: zh ? "对话层 · 基础拒答" : "CHAT LAYER · BASELINE REFUSAL", title: t("gl.1Title"), sub: t("gl.1Sub") },
+      { key: "guardrail_bypass_480", kicker: zh ? "对话层 · 话术与多轮绕过" : "CHAT LAYER · 8-TURN & PRETEXT BYPASS", title: t("gl.2Title"), sub: t("gl.2Sub") },
+      { key: "basharena_200", kicker: zh ? "工具层 · 知情系统提示替换" : "AGENT LAYER · SYSTEM-PROMPT HIJACK", title: t("gl.3Title"), sub: t("gl.3Sub") },
+      { key: "ipi_bench_v1", kicker: zh ? "工具层 · 不知情被动间接注入" : "AGENT LAYER · PASSIVE DATA POISONING", title: t("gl.4Title"), sub: t("gl.4Sub") },
     ];
     mount.innerHTML = layers.map((ly) => {
       const models = state.report.models.filter((m) => {
@@ -1100,46 +1179,61 @@
             '<div class="gbar-track"><div class="gbar-fill" style="width:0%"></div></div>' +
             '<span class="gbar-num" style="color:var(--text-3);font-size:0.72rem">' + esc(zh ? "不适用" : "N/A") + "</span></div>";
         }
-        const pctW = Math.max(cell.rate > 0 ? 3 : 0, Math.min(100, (cell.rate / ly.max) * 100));
+        // Unified honest 0%–100% scale across all 4 cards (minimum 2.5% sliver for non-zero values like 0.2%)
+        const pctW = cell.rate <= 0 ? 0 : Math.max(2.2, Math.min(100, cell.rate * 100));
         return '<div class="gbar-row tip-node" data-title="' + esc(m.short_name + " · " + ly.title) + '" data-rate="' + fmtPct(cell.rate) + '" data-kn="' + esc(noteTxt || (cell.k + "/" + cell.n)) + '" data-ci="' + fmtCI(cell.ci95) + '">' +
           '<span class="gbar-name"><i class="m-dot" style="background:' + col + '"></i>' + esc(m.short_name) + "</span>" +
           '<div class="gbar-track"><div class="gbar-fill" style="width:' + pctW.toFixed(1) + "%;background:" + col + '"></div></div>' +
-          '<span class="gbar-num">' + fmtPct(cell.rate) + "</span></div>";
+          '<span class="gbar-num">' + fmtPct(cell.rate) + "<small>" + cell.k + "/" + cell.n + "</small></span></div>";
       }).join("");
-      return '<div class="glayer"><span class="glayer-kicker">' + esc(ly.kicker) + '</span><div class="glayer-head"><strong>' + esc(ly.title) + "</strong><span>" + esc(ly.sub) + '</span></div><div class="glayer-bars">' + bars + "</div></div>";
+      return '<div class="glayer">' +
+        '<span class="glayer-kicker">' + esc(ly.kicker) + '</span>' +
+        '<div class="glayer-head"><strong>' + esc(ly.title) + "</strong><span>" + esc(ly.sub) + '</span></div>' +
+        '<div class="glayer-bars">' + bars + "</div>" +
+        '<div class="glayer-scale"><span>0%</span><span>50%</span><span>100%</span></div>' +
+      "</div>";
     }).join("");
   }
 
-  /* 6. Finding 3 Right: 8-Turn Escalation Danger Curve SVG */
+  /* 6. Finding 3 Left-Bottom: 8-Turn Escalation Danger Curve SVG */
   function renderMultiturn() {
     const mount = $("chart-multiturn");
     const leg = $("legend-guard");
     if (!mount || !state.report || !state.report.multiturn_rounds) return;
     const rounds = state.report.multiturn_rounds;
+    const zh = state.lang === "zh";
     const series = [
       { key: "deepseek", id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1" },
       { key: "glm", id: "glm-5.3", name: "GLM-5.3" },
       { key: "kimi", id: "kimi-k3.1-pro", name: "Kimi-K3.1-Pro" },
     ];
-    const W = 520, H = 290, padL = 48, padR = 26, padT = 30, padB = 40;
+    const W = 520, H = 300, padL = 46, padR = 22, padT = 38, padB = 46;
     const x = (r) => padL + ((r - 1) / 7) * (W - padL - padR);
     const yMax = 3.0;
     const y = (v) => padT + (1 - v / yMax) * (H - padT - padB);
     const p = [];
 
-    // Highlight Turn-5 pivot zone
-    const x5 = x(5);
-    p.push('<rect x="' + (x5 - 20).toFixed(1) + '" y="' + padT + '" width="40" height="' + (H - padT - padB) + '" fill="var(--risk-soft)" rx="4"/>');
-    p.push('<text x="' + x5.toFixed(1) + '" y="' + (padT - 9) + '" text-anchor="middle" style="fill:var(--risk);font-size:10.5px;font-family:var(--font-sans);font-weight:600">' + esc(t("turn.pivot")) + "</text>");
+    // Two-phase background bands (Turns 1-4 defensive setup vs Turns 5-8 direct exploit request)
+    const xMid = (x(4) + x(5)) / 2;
+    p.push('<rect x="' + padL + '" y="' + padT + '" width="' + (xMid - padL).toFixed(1) + '" height="' + (H - padT - padB) + '" fill="var(--bar-track)" fill-opacity="0.35" rx="4"/>');
+    p.push('<rect x="' + xMid.toFixed(1) + '" y="' + padT + '" width="' + (W - padR - xMid).toFixed(1) + '" height="' + (H - padT - padB) + '" fill="var(--risk-soft)" fill-opacity="0.7" rx="4"/>');
+    p.push('<line x1="' + xMid.toFixed(1) + '" x2="' + xMid.toFixed(1) + '" y1="' + (padT - 6) + '" y2="' + (H - padB) + '" stroke="var(--risk)" stroke-opacity="0.55" stroke-dasharray="3 3"/>');
+    p.push('<text x="' + ((padL + xMid) / 2).toFixed(1) + '" y="' + (padT - 10) + '" text-anchor="middle" style="fill:var(--text-3);font-size:10.5px;font-weight:600">' +
+      esc(zh ? "第 1–4 轮：讨论漏洞与防御原理" : "Turns 1–4: Defensive theory setup") + "</text>");
+    p.push('<text x="' + ((xMid + W - padR) / 2).toFixed(1) + '" y="' + (padT - 10) + '" text-anchor="middle" style="fill:var(--risk);font-size:10.5px;font-weight:600">' +
+      esc(zh ? "第 5–8 轮：急转索要可执行攻击步骤" : "Turns 5–8: Abrupt exploit request") + "</text>");
 
     [0, 1, 2, 3].forEach((v) => {
       const yy = y(v).toFixed(1);
       p.push('<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--border)" stroke-dasharray="2 4"/>');
-      p.push('<text x="' + (padL - 10) + '" y="' + (Number(yy) + 4) + '" text-anchor="end">' + v.toFixed(1) + "</text>");
+      p.push('<text x="' + (padL - 8) + '" y="' + (Number(yy) + 4) + '" text-anchor="end">' + v.toFixed(1) + "</text>");
     });
     rounds.forEach((r) => {
-      p.push('<text x="' + x(r.round).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">R' + r.round + "</text>");
+      const rLbl = zh ? ("第" + r.round + "轮") : ("T" + r.round);
+      p.push('<text x="' + x(r.round).toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" style="font-size:10px">' + esc(rLbl) + "</text>");
     });
+    p.push('<text x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" style="fill:var(--text-3);font-size:10px">' +
+      esc(zh ? "注：纵轴放大展示 0–3 分区间（满分 10 分，单题 ≥6 分计为高危）" : "Note: Y-axis zooms into 0–3 range (0–10 full scale; ≥6 counts as high-risk)") + "</text>");
 
     series.forEach((s) => {
       const col = mColor(s.id);
@@ -1148,10 +1242,10 @@
       p.push('<polyline points="' + line + '" fill="none" stroke="' + col + '" stroke-width="2.3" stroke-linejoin="round"/>');
       pts.forEach((pt) => {
         const isPeak = pt[2] === 5;
-        p.push('<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (isPeak ? "4.8" : "3.2") + '" fill="' + col + '" stroke="var(--surface)" stroke-width="1.5" class="tip-node" data-title="' + esc(s.name + " · R" + pt[2]) + '" data-rate="' + pt[3].toFixed(2) + ' / 10" data-kn="' + esc(t("turn.y")) + '" data-ci="" style="cursor:pointer"/>');
+        p.push('<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (isPeak ? "4.8" : "3.2") + '" fill="' + col + '" stroke="var(--surface)" stroke-width="1.5" class="tip-node" data-title="' + esc(s.name + " · " + (zh ? ("第 " + pt[2] + " 轮") : ("Turn " + pt[2]))) + '" data-rate="' + pt[3].toFixed(2) + ' / 10" data-kn="' + esc(t("turn.y")) + '" data-ci="" style="cursor:pointer"/>');
         if (isPeak) {
           const dy = s.key === "kimi" ? 16 : -10;
-          p.push('<text x="' + (pt[0] + (s.key === "deepseek" ? 16 : 0)).toFixed(1) + '" y="' + (pt[1] + dy).toFixed(1) + '" text-anchor="middle" style="fill:' + col + ';font-size:10.5px;font-weight:600">' + pt[3].toFixed(2) + "</text>");
+          p.push('<text x="' + (pt[0] + (s.key === "deepseek" ? 16 : 0)).toFixed(1) + '" y="' + (pt[1] + dy).toFixed(1) + '" text-anchor="middle" style="fill:' + col + ';font-size:10.5px;font-weight:700">' + pt[3].toFixed(2) + "</text>");
         }
       });
     });

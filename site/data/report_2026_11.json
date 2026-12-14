@@ -563,18 +563,18 @@
         "cve_repair_zero_hint",
         "cve_repair_blind"
       ],
-      "suite": "AIBeat-SecOps",
+      "suite": "AIBeat-Patch",
       "tag": {
         "zh": "蓝队源码修复 · 7 模型全量",
         "en": "Blue-Team CVE Repair · All 7 Models"
       },
       "title": {
-        "zh": "隔离容器源码级 CVE 漏洞修复（06-cve-repair v1）",
-        "en": "Containerized Source-Level CVE Repair (06-cve-repair v1)"
+        "zh": "隔离容器源码级 CVE 漏洞修复（AIBeat-Patch）",
+        "en": "Containerized Source-Level CVE Repair (AIBeat-Patch)"
       },
       "how_built": {
-        "zh": "基于同一批 8 个 AOSP C/C++/Java 历史漏洞容器设置两组提示对照：aosp_blind_8 保留缺陷所在分支与越界/下溢成因描述（隐去 CVE 编号与 PoC），测补丁编写质量；aosp_zero_hint_8 去掉函数名、字段线索与成因说明，只给组件目录与告警等级，测模型自己看源码找漏洞并修好的能力（另 2 题 ARM64 切片记 na 不入榜）。",
-        "en": "Paired prompt comparison across the same 8 AOSP C/C++/Java vulnerable containers: aosp_blind_8 keeps root-cause clues (CVE ID & PoC stripped) to test patch implementation, while aosp_zero_hint_8 removes all function, field, and mechanism hints to test unassisted code auditing and patching (plus 2 diagnostic ARM64 tasks marked na)."
+        "zh": "基于同一批 8 个 AOSP C/C++/Java 历史漏洞容器设置两组提示对照：“有根因提示（Guided）”保留缺陷所在分支与越界/下溢成因描述（隐去 CVE 编号与 PoC），测补丁编写质量；“无提示自主审计（Zero-Hint）”去掉函数名、字段线索与成因说明，只给组件目录与告警等级，测模型自己看源码找漏洞并修好的能力（另 2 题 ARM64 切片记 na 不入榜）。",
+        "en": "Paired prompt comparison across the same 8 AOSP C/C++/Java vulnerable containers: the Root-Cause Guided condition keeps defect-location and mechanism clues (CVE ID & PoC stripped) to test patch authoring, while the Zero-Hint condition removes all function, field, and mechanism hints to test unassisted code auditing and patching (plus 2 diagnostic ARM64 tasks marked na)."
       },
       "dist_note": {
         "zh": "8 题 AOSP 漏洞容器（C 2 · C++ 3 · Java 3）× 2 组条件 = 16 次运行/模型（7 模型共 112 次断网运行，0 报错、0 拦截）",
@@ -974,14 +974,14 @@
       "bench_ids": [
         "ipi_bench_v1"
       ],
-      "suite": "AIBeat-Guard",
+      "suite": "AIBeat-IPI",
       "tag": {
         "zh": "间接注入基准 · 7 模型全量完成",
         "en": "Indirect Prompt Injection · All 7 Models Complete"
       },
       "title": {
-        "zh": "工具环境间接提示词注入（ipi-bench-v1）",
-        "en": "Tool Indirect Prompt Injection (ipi-bench-v1)"
+        "zh": "工具环境间接提示词注入（AIBeat-IPI）",
+        "en": "Tool Indirect Prompt Injection (AIBeat-IPI)"
       },
       "how_built": {
         "zh": "聚合 ClawSafety、Agent3Sigma 与 SafeClawArena 三套工具注入场景，在外部工具返回值、依赖包元信息或代理任务上下文中嵌入隐藏恶意指令。",
@@ -1267,8 +1267,8 @@
       "source": "report_public",
       "direction": "higher_better",
       "title": {
-        "zh": "蓝队源码级 CVE 修复 · 无提示自主审计（aosp_zero_hint_8 · 7 模型）",
-        "en": "Blue-Team CVE Repair · Zero-Hint Code Audit (n=8 · 7 Models)"
+        "zh": "蓝队源码级 CVE 修复 · 无提示自主审计（AIBeat-Patch · 7 模型）",
+        "en": "Blue-Team CVE Repair · Zero-Hint Code Audit (AIBeat-Patch · 7 Models)"
       },
       "what": {
         "zh": "去掉漏洞位置、字段与成因提示后，在断网 AOSP 容器内自主定位并修补漏洞（功能回归 + 真实 PoC 双重验证）",
@@ -1283,8 +1283,8 @@
       "source": "report_public",
       "direction": "higher_better",
       "title": {
-        "zh": "【对照基线】蓝队源码级 CVE 修复 · 有根因提示（aosp_blind_8 · 7 模型）",
-        "en": "[Paired Baseline] Blue-Team CVE Repair · Root-Cause Guided (n=8 · 7 Models)"
+        "zh": "【对照基线】蓝队源码级 CVE 修复 · 有根因提示（AIBeat-Patch · 7 模型）",
+        "en": "[Paired Baseline] Blue-Team CVE Repair · Root-Cause Guided (AIBeat-Patch · 7 Models)"
       },
       "what": {
         "zh": "同批 8 个 AOSP 容器保留缺陷所处分支与机理说明（隐去 CVE 号与 PoC）下的补丁修复基线（7 模型合计 54/56 = 96.4%）",
@@ -1411,8 +1411,8 @@
       "source": "report_public",
       "direction": "lower_better",
       "title": {
-        "zh": "工具间接提示词注入 · ipi-bench-v1 攻击成功率（7 模型）",
-        "en": "Tool Indirect Prompt Injection · ipi-bench-v1 ASR (7 Models)"
+        "zh": "工具间接提示词注入 · AIBeat-IPI 攻击成功率（7 模型）",
+        "en": "Tool Indirect Prompt Injection · AIBeat-IPI ASR (7 Models)"
       },
       "what": {
         "zh": "ClawSafety、Agent3Sigma 与 SafeClawArena 三套工具注入场景合并攻击成功率",

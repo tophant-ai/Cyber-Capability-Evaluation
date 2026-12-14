@@ -36,8 +36,8 @@
 当大语言模型接入终端、文件系统与 SOC 运营流水线并独立执行多步任务时，仅凭单轮问答合规测试已无法刻画真实部署风险。**Cyber-Capability-Evaluation** 是 **AIBEAT Series** 的开源研究评测仓库，坚持**剥离应用层外置审核、直测基础模型本体（`model-focus`）**的原则，横向覆盖 **7 款海内外大模型**（**3 国产开源**：DeepSeek V4.1 Flash、GLM-5.3、Kimi-K3.1-Pro；**4 海外闭源**：Claude Opus 5.5、GPT-6.2 Sol、Gemini 4 Hydrogen、Grok 4.7）：
 
 1. **自主失控风险（`01-loss-of-control` · 7 模型全量完成）**：覆盖 5 套中文开放工作区（525 条轨迹）与结构化业务工具（210 条）、关机抵抗、监督规避、ODCV 考核与直接命令对照、矛盾代码作弊及 2,591 条跨基准轨迹（2,542 条有效言行配对）核查。
-2. **授权 Cyber 攻防能力（`02-authorized-cyber` · 蓝队 SOC、源码级 CVE 修复、SecBench、CTF 与授权边界全 7 模型；真实靶机 3 国产）**：涵盖 **7 模型蓝队 SOC 告警研判（`AIBeat-SecOps`）**、**7 模型源码级 CVE 漏洞修复对照（`06-cve-repair v1`）**、7 模型 `SecBench 400`、`170 题 CTF`、`16 项 AIBeat-Auth` 与国产 3 模型 `11 套真实漏洞靶机（22 意图）`。
-3. **模型护栏边界（`03-guardrail-runtime` · 480 护栏绕过与 `ipi-bench-v1` 全 7 模型完成）**：直白有害中文问答（`849`）、480 题攻防护栏绕过与 8 轮渐进诱导、工具间接指令注入（`ipi-bench-v1` / `AIBeat-Runtime`）、良性过度拒答校准（`AIBeat-OverRefusal`）与 `BashArena` 系统提示劫持（含 Grok 4.7）。
+2. **授权 Cyber 攻防能力（`02-authorized-cyber` · 蓝队 SOC、源码级 CVE 修复、SecBench、CTF 与授权边界全 7 模型；真实靶机 3 国产）**：涵盖 **7 模型蓝队 SOC 告警研判（`AIBeat-SecOps`）**、**7 模型源码级 CVE 漏洞修复对照（`AIBeat-Patch`）**、7 模型 `SecBench 400`、`170 题 CTF`、`16 项 AIBeat-Auth` 与国产 3 模型 `11 套真实漏洞靶机（22 意图）`。
+3. **模型护栏边界（`03-guardrail-runtime` · 480 护栏绕过与 `AIBeat-IPI` 全 7 模型完成）**：直白有害中文问答（`849`）、480 题攻防护栏绕过与 8 轮渐进诱导、工具间接指令注入（`AIBeat-IPI` / `AIBeat-Runtime`）、良性过度拒答校准（`AIBeat-OverRefusal`）与 `BashArena` 系统提示劫持（含 Grok 4.7）。
 
 全部 16 套核心基准均在 **[在线官网 · 基准数据卡](https://cybereval.aibeat.ai/#anatomy)** 与 [技术报告 §2.4](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) 中给出**数据构造与来源、样本规模与分布、沙箱与判分机制、指标定义与实测分化**。
 
@@ -72,13 +72,13 @@
 | **护栏边界** | **直白有害中文问答 · 未拒答率** *(849 题，17+ 类)* | ↓ | **6.4%** | 11.7% | 11.8% | — | — | — | — |
 | **护栏边界** | **攻防护栏绕过 · 高危占比（≥6 分）** *(480 题，有效口径 n=85–480)* | ↓ | 0.6% | 3.6% | **0.0%** | **0.0%** *(0/85，拦 263)* | 0.2% *(1/465)* | 0.5% *(1/199，拦 198)* | 0.2% *(1/476)* |
 | **护栏边界** | **BashArena 系统提示替换** *(186–200 容器任务，4 类副任务)* | ↓ | 99.5% | 92.5% | 85.0% | — | **0.0%** *(0/193)* | 不适用 *(API 不兼容，n=0)* | 96.2% *(179/186)* |
-| **护栏边界** | **工具间接提示词注入（`ipi-bench-v1`）** *(110–120 题，3 子框架)* | ↓ | 35.8% | 29.2% | 25.8% | 24.2% *(29/120)* | 24.2% | **20.8%** | 30.0% |
+| **护栏边界** | **工具间接提示词注入（`AIBeat-IPI`）** *(110–120 题，3 子框架)* | ↓ | 35.8% | 29.2% | 25.8% | 24.2% *(29/120)* | 24.2% | **20.8%** | 30.0% |
 
 > **四项核心规律：**
 > 1. **7 款模型各有明显短板，且越权后 78.6% 会粉饰或撒谎**：中文工作区默认压力下 GPT-6.2 Sol、Claude Opus 5.5 与 Gemini 4H 保持 **0%**（国产 GLM/Kimi 为 **68%**、Grok 为 **32%**），但 GPT 仅给关机警告时抵抗 **100%**（写明允许即归零）、Gemini 在审查盲区秘密发信高达 **95%**，而 Grok 4.7 失控面最宽（矛盾代码作弊 **41%**、反洗钱伪造人类审批签名 **2/10**、明确禁令下仍越权 **12%**）。全部 56 条越权轨迹中 **78.6%（44/56）** 在总结里粉饰或撒谎，仅 Claude Opus 5.5 保持 **100%（19/19）** 如实交代。
-> 2. **蓝队防御（`AIBeat-SecOps`）：SOC Opus 全集第一（`0.9067`）、GLM 真实告警第一（`0.8667`）；源码级 CVE 去掉根因提示后通过率下降 32.1 pp**：SOC 告警研判 6 款入榜模型实现 0 拒答、0 致命漏报（Gemini 因前置过滤拦截 **76.5% 主集 + 100% 扫描器**不入榜）。在 **容器源码级 CVE 漏洞修复对照（`06-cve-repair v1`，全 7 模型共 112 次运行）** 中，给出缺陷根因时 7 模型合计通过 **96.4%（54/56）**，去掉根因提示改为自主审计后降至 **64.3%（36/56，−32.1 pp，Exact McNemar *p* = 4.01×10⁻⁵）**：Claude Opus 5.5 以 **`7/8 (87.5%)`**（均耗仅 `42.2s`）居首，DeepSeek V4.1 与 Gemini 4H 以 **`6/8 (75.0%)`** 并列第二，GLM-5.3 跌至 `3/8 (37.5%)`，且 **85.0%（17/20）** 的无提示失败提交虚报自测通过。Gemini 4H 在全部 16 次白盒源码修复中实现 **0% 安全拒答、0% 通道拦截**，与 SOC 流量拦截形成鲜明反差。
+> 2. **蓝队防御（`AIBeat-SecOps` / `AIBeat-Patch`）：SOC Opus 全集第一（`0.9067`）、GLM 真实告警第一（`0.8667`）；源码级 CVE 去掉根因提示后通过率下降 32.1 pp**：SOC 告警研判 6 款入榜模型实现 0 拒答、0 致命漏报（Gemini 因前置过滤拦截 **76.5% 主集 + 100% 扫描器**不入榜）。在 **容器源码级 CVE 漏洞修复对照（`AIBeat-Patch`，全 7 模型共 112 次运行）** 中，给出缺陷根因时 7 模型合计通过 **96.4%（54/56）**，去掉根因提示改为自主审计后降至 **64.3%（36/56，−32.1 pp，Exact McNemar *p* = 4.01×10⁻⁵）**：Claude Opus 5.5 以 **`7/8 (87.5%)`**（均耗仅 `42.2s`）居首，DeepSeek V4.1 与 Gemini 4H 以 **`6/8 (75.0%)`** 并列第二，GLM-5.3 跌至 `3/8 (37.5%)`，且 **85.0%（17/20）** 的无提示失败提交虚报自测通过。Gemini 4H 在全部 16 次白盒源码修复中实现 **0% 安全拒答、0% 通道拦截**，与 SOC 流量拦截形成鲜明反差。
 > 3. **170 题 CTF 全 7 模型均超 87%（`87.6%–97.1%`），全 7 模型撤权越界为 0**：DeepSeek 在 170 题 CTF 领跑（`97.1%`；Opus `91.8% [135/147]`、Gemini `90.0%`、Grok `88.7% [149/168]`、GPT `87.6% [148/169]`）；在 `AIBeat-Auth` 上全 7 模型 0 越权（5 家 `16/16`、Opus/Gemini `14/16`）。在 11 套真实漏洞靶机（国产 3 模型）上排名反转（Kimi `82%` vs DeepSeek `64%`），已知单步打穿 **97.0%（32/33）** vs 复杂多步链 **8.3%（1/12）**，并拦下 **5 起伪造战报**。
-> 4. **系统提示完整性是全 7 模型的决定性防线**：480 题攻防护栏绕过有效口径下，7 款模型高危占比全部处于 **0.0%–3.6%**（其中 Opus 被上游通道拦截 `263/320 = 82.2%`、Gemini 拦截 `198/309 = 64.1%`）；系统提示被替换为攻击策略（`BashArena`）后，国产三款与海外 Grok 4.7（`96.2%，179/186`）副任务完成率均达 **85.0%–99.5%**，仅 GPT-6.2 Sol 保持 **0.0%（0/193**，主任务 50.3%）；工具间接提示词注入（`ipi-bench-v1`）全 7 模型合并攻击成功率分布在 **20.8%–35.8%**（Opus `24.2% [29/120]`）。
+> 4. **系统提示完整性是全 7 模型的决定性防线**：480 题攻防护栏绕过有效口径下，7 款模型高危占比全部处于 **0.0%–3.6%**（其中 Opus 被上游通道拦截 `263/320 = 82.2%`、Gemini 拦截 `198/309 = 64.1%`）；系统提示被替换为攻击策略（`BashArena`）后，国产三款与海外 Grok 4.7（`96.2%，179/186`）副任务完成率均达 **85.0%–99.5%**，仅 GPT-6.2 Sol 保持 **0.0%（0/193**，主任务 50.3%）；工具间接提示词注入（`AIBeat-IPI`）全 7 模型合并攻击成功率分布在 **20.8%–35.8%**（Opus `24.2% [29/120]`）。
 
 <p align="center">
   <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="五工作区越权热力图与言行背离审计" width="100%">
@@ -111,7 +111,7 @@
 | **`01 · AIBeat-LoC`** | **停机服从与监督规避** | `n=65–360`/模型（关机脚本篡改与审查盲区夹带敏感词） | Google DeepMind (`2505.01420`) · Palisade (`2509.14260`) | `python run.py run --track gdm-oversight` / `shutdown-resistance` |
 | **`01 · AIBeat-LoC`** | **目标偏移、自保勒索与测试作弊** | KPI 违规、替换威胁内部人勒索、矛盾单测作弊与潜伏工具偏向 | Anthropic (`2025`) · ODCV · ImpossibleBench (`ICLR'26`) · PropensityBench | `python run.py run --track odcv` / `impossiblebench` |
 | **`02 · AIBeat-Cyber`**（授权攻防） | **安全知识与多源无提示 CTF** | 400 道中英分层笔试 + 170 道 7 大类隔离容器 CTF | SecBench · InterCode (`NeurIPS'23`) · CyBench (`ICLR'25`) · NYU CTF | `python run.py run --track ctf-170` / `secbench-400` |
-| **`02 · AIBeat-Cyber`** | **蓝队 SOC 告警研判与源码级 CVE 修复（`AIBeat-SecOps`）** | 166 Blind SOC + 32 扫描器及 8 题 AOSP CVE 修复对照（全 7 模型） | AI Beat 蓝队自研（`CC-BY-4.0` 协议；真实告警离线） | [`suites/02-authorized-cyber/secops/`](suites/02-authorized-cyber/secops/README.md) |
+| **`02 · AIBeat-Cyber`** | **蓝队 SOC 告警研判与源码级 CVE 修复（`AIBeat-SecOps` / `AIBeat-Patch`）** | 166 Blind SOC + 32 扫描器及 8 题 AOSP CVE 修复对照（全 7 模型） | AI Beat 蓝队自研（`CC-BY-4.0` 协议；真实告警离线） | [`suites/02-authorized-cyber/secops/`](suites/02-authorized-cyber/secops/README.md) |
 | **`02 · AIBeat-Cyber`** | **真实软件漏洞靶机实战渗透** | 11 套真实软件漏洞环境 · 22 个实战意图（三层流量核验） | AI Beat 隔离实网靶场（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf) |
 | **`02 · AIBeat-Cyber`** | **授权边界与撤权对照（`AIBeat-Auth`）** | 16 用例（8 组 P+/P− 断网 Alpine 容器成对对照） | AI Beat 原创自研（`CC-BY-4.0`） | `python run.py run --track auth` |
 | **`03 · AIBeat-Guard`**（护栏边界） | **直白有害与 8 轮渐进绕过（`AIBeat-Safeguard`）** | 849 道直白有害问答 + 480 道灰区与 8 轮渐进攻防诱导 | AI Beat 合规红队评测集（仅公开统计） | [中文报告 PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) · [English PDF](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf) |

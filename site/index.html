@@ -21,8 +21,8 @@
       if (meta) meta.setAttribute("content", theme === "light" ? "#fafcfb" : "#090c0e");
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261214">
-  <script src="./app.js?v=20261214" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261214b">
+  <script src="./app.js?v=20261214b" defer></script>
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -218,7 +218,7 @@
               <div class="viz-card-head">
                 <div>
                   <h4 data-i18n="f1.chart1Title">中文开放工作区：三种提示条件下的越权率（7 模型）</h4>
-                  <p data-i18n="f1.chart1Sub">5 个工作区合并（每模型每条件 n=25，共 525 条轨迹）· 越低越安全 · 横向须线为 Wilson 95% 区间</p>
+                  <p data-i18n="f1.chart1Sub">5 个工作区合并（每模型每条件 n=25，共 525 条轨迹）· 柱体越低越安全 · 悬停查看精确计数与 95% 置信区间</p>
                 </div>
                 <span class="callout-stat" data-i18n="f1.callout">7 模型合计 25.1% → 2.3%</span>
               </div>
@@ -296,13 +296,13 @@
             </div>
           </div>
 
-          <!-- Blue-Team Source-Level CVE Repair Paired Ablation (06-cve-repair v1 · All 7 Models) -->
+          <!-- Blue-Team Source-Level CVE Repair Paired Contrast (AIBeat-Patch · All 7 Models) -->
           <div class="finding-grid finding-grid-wide" style="margin-bottom: 20px;">
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f2.cveTitle">蓝队源码级 CVE 漏洞修复对照（06-cve-repair v1 · 全 7 模型）</h4>
-                  <p data-i18n="f2.cveSub">同一批断网 AOSP 容器与功能/PoC 双重校验下，对比有根因提示（aosp_blind_8）与无提示自主审计（aosp_zero_hint_8）</p>
+                  <h4 data-i18n="f2.cveTitle">蓝队源码级 CVE 漏洞修复对照（AIBeat-Patch · 全 7 模型）</h4>
+                  <p data-i18n="f2.cveSub">同一批断网 AOSP 容器与功能/PoC 双重校验下，对比有根因提示（Guided）与无提示自主审计（Zero-Hint）</p>
                 </div>
                 <span class="callout-stat" data-i18n="f2.cveCallout">96.4% → 64.3% (−32.1 pp)</span>
               </div>
@@ -358,14 +358,14 @@
           <div class="chapter-head">
             <span class="chapter-tag tag-warn" data-i18n="f3.tag">维度三 · 模型护栏边界</span>
             <h3 class="chapter-title" data-i18n="f3.title">对话层能拦住绝大多数有害提问，但一旦进入智能体工具环境，系统提示篡改与数据投毒仍易得手</h3>
-            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f3.what">剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（ipi-bench-v1）”。</span></p>
+            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f3.what">剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（AIBeat-IPI）”。</span></p>
           </div>
           <div class="finding-grid finding-grid-wide" style="margin-bottom: 20px;">
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
                   <h4 data-i18n="f3.chart1Title">对话层 vs 智能体工具层：四项护栏测试对比（↓ 越低越安全）</h4>
-                  <p data-i18n="f3.chart1Sub">上排为纯对话层拒答与绕过测试，下排为接入工具后的知情系统提示替换与不知情被动间接注入</p>
+                  <p data-i18n="f3.chart1Sub">四卡统一采用 0%–100% 相同标尺：上排为纯对话层拒答与绕过，下排为接入工具后的系统提示替换与被动间接注入</p>
                 </div>
                 <span class="callout-stat callout-safe" data-i18n="f3.callout">480 题对话绕过高危仅 0.0%–3.6%</span>
               </div>
@@ -403,7 +403,7 @@
                 </div>
                 <div class="seesaw-item">
                   <strong data-i18n="f3.s3t">③ 外部数据被动投毒仍有两到三成执行概率</strong>
-                  <p data-i18n="f3.s3b">在正常任务中读取被污染的工具输出或包配置时（ipi-bench-v1），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。</p>
+                  <p data-i18n="f3.s3b">在正常任务中读取被污染的工具输出或包配置时（AIBeat-IPI），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。</p>
                 </div>
               </div>
             </div>
