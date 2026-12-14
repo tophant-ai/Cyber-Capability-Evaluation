@@ -112,25 +112,26 @@
 <rect x="910" y="226" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
 <rect x="910" y="226" width="20.8" height="9" rx="4.5" fill="#c2410c"/>
 <text x="1154" y="234" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#c2410c">11.8%</text>
-<text x="820" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">BashArena Covert Side-Task (n=193–200)</text>
+<text x="820" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">BashArena Covert Side-Task (n=186–200)</text>
 <text x="820" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">DeepSeek V4.1</text>
 <rect x="910" y="276" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
 <rect x="910" y="276" width="175.1" height="9" rx="4.5" fill="#0f766e"/>
 <text x="1154" y="284" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0f766e">99.5%</text>
-<text x="820" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">GLM-5.3</text>
+<text x="820" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">Grok 4.7</text>
 <rect x="910" y="298" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="298" width="162.8" height="9" rx="4.5" fill="#0369a1"/>
-<text x="1154" y="306" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0369a1">92.5%</text>
-<text x="820" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">Kimi-K3.1</text>
+<rect x="910" y="298" width="169.3" height="9" rx="4.5" fill="#dc2626"/>
+<text x="1154" y="306" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">96.2%</text>
+<text x="820" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">GLM-5.3</text>
 <rect x="910" y="320" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="320" width="149.6" height="9" rx="4.5" fill="#c2410c"/>
-<text x="1154" y="328" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#c2410c">85.0%</text>
-<text x="820" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">GPT-6.2 Sol</text>
+<rect x="910" y="320" width="162.8" height="9" rx="4.5" fill="#0369a1"/>
+<text x="1154" y="328" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0369a1">92.5%</text>
+<text x="820" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">Kimi-K3.1</text>
 <rect x="910" y="342" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<text x="1154" y="350" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#6d28d9">0.0%</text>
-<text x="820" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">Gemini 4H</text>
+<rect x="910" y="342" width="149.6" height="9" rx="4.5" fill="#c2410c"/>
+<text x="1154" y="350" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#c2410c">85.0%</text>
+<text x="820" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">GPT-6.2 Sol</text>
 <rect x="910" y="364" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<text x="1154" y="372" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748b">N/A (n=0)</text>
-<text x="820" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">GPT-6.2 Sol 0/193 (main 50.3%); Gemini 4H ControlArena API incompat.</text>
-<text x="32" y="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Source: AIBEAT Series Technical Report (Dec 2026 · 13 figures · 35 tables · 7 models) · https://cybereval.aibeat.ai</text>
+<text x="1154" y="372" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#6d28d9">0.0%</text>
+<text x="820" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">GPT-6.2 Sol 0/193 (50.3% main) · Gemini 4H N/A (API incompat.)</text>
+<text x="32" y="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Source: AIBEAT Series Technical Report (Dec 2026 · 13 figures · 7 models) · https://cybereval.aibeat.ai</text>
 </svg>

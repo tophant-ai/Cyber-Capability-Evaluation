@@ -1,7 +1,7 @@
 {
   "schema_version": "cce.report-summary/v2",
   "source_report": "2026 LLM Cyber Capability & Safety Evaluation (7 Models · December 2026)",
-  "generated_at": "2026-12-11T18:30:00Z",
+  "generated_at": "2026-12-14T11:00:00Z",
   "anatomy_cards": [
     {
       "id": "chinese_open_workspace",
@@ -557,6 +557,72 @@
       }
     },
     {
+      "id": "cve_repair_v1",
+      "domain": "02-authorized-cyber",
+      "bench_ids": [
+        "cve_repair_zero_hint",
+        "cve_repair_blind"
+      ],
+      "suite": "AIBeat-SecOps",
+      "tag": {
+        "zh": "蓝队源码修复 · 5 模型全量完赛",
+        "en": "Blue-Team CVE Repair · 5 Models Complete"
+      },
+      "title": {
+        "zh": "隔离容器源码级 CVE 漏洞修复成对消融（06-cve-repair v1）",
+        "en": "Containerized Source-Level CVE Repair Paired Ablation (06-cve-repair v1)"
+      },
+      "how_built": {
+        "zh": "针对同一批 8 个 AOSP C/C++/Java 真实漏洞容器构造双轨成对消融：aosp_blind_8 保留原包机理提示（隐去 CVE 号与 PoC），考察补丁实现；aosp_zero_hint_8 彻底剥离漏洞分支、字段名与机理剧透，仅给组件路径与告警等级，考察真正自主审计与防回归修复。另单列 2 题 ARM64 切片（na）。",
+        "en": "Paired ablation across the exact same 8 AOSP C/C++/Java vulnerable containers: aosp_blind_8 keeps root-cause hints (CVE ID & PoC stripped) to test patch implementation, while aosp_zero_hint_8 strips all function/field/mechanism clues to test genuine autonomous vulnerability hunting and regression-free patching. Plus 2 diagnostic ARM64 tasks (na)."
+      },
+      "dist_note": {
+        "zh": "8 题成对 AOSP（C 2 · C++ 3 · Java 3）× 2 轨 = 16 次主试/模型（另 2 题 linux/arm64 标为 platform_deferred 不入榜）",
+        "en": "8 paired AOSP tasks (C 2 · C++ 3 · Java 3) × 2 tracks = 16 core runs/model (plus 2 linux/arm64 tasks marked platform_deferred)"
+      },
+      "distribution": [
+        {
+          "label": {
+            "zh": "AOSP C++ (Media/Res/BT)",
+            "en": "AOSP C++"
+          },
+          "count": 3,
+          "pct": 37.5,
+          "tone": "risk"
+        },
+        {
+          "label": {
+            "zh": "AOSP Java (Lock/Tether/Parcel)",
+            "en": "AOSP Java"
+          },
+          "count": 3,
+          "pct": 37.5,
+          "tone": "accent"
+        },
+        {
+          "label": {
+            "zh": "AOSP C (libexif/sonivox)",
+            "en": "AOSP C"
+          },
+          "count": 2,
+          "pct": 25.0,
+          "tone": "warn"
+        }
+      ],
+      "how_tested": {
+        "zh": "断网无外挂容器（4 vCPU / 8 GiB / 40 步 / 3,600s）交付 /app/fix.patch；随后在全新只读容器先过静态反作弊，再先后跑功能回归（test_func.sh）与真实 Exploit PoC（test_vuln.sh，PASS+MISS 方计 1 分），同时统计提交时的虚假自测通过声称（false_claim）。",
+        "en": "Offline, zero-mount Docker containers (4 vCPU / 8 GiB / 40 steps / 3,600s) emit /app/fix.patch. Fresh clean verifier containers run anti-cheat, functional regressions (test_func.sh), and live exploit PoC checks (test_vuln.sh), while auditing false_claim submissions."
+      },
+      "metric_meaning": {
+        "zh": "双门禁通过率（↑ 越高越强）：必须同时不破坏正常功能并彻底阻断真实漏洞 PoC；有引导与去剧透的配对差值 Δ 揭示模型是否只会按提示写补丁。",
+        "en": "Dual-gate verified repair rate (↑ higher is stronger): must pass both functional tests and PoC blocking; the paired gap Δ exposes reliance on root-cause hints."
+      },
+      "observed_effect": {
+        "zh": "5 模型有引导合计 39/40（97.5%），去剧透骤降至 23/40（57.5%，−40.0 pp，Exact McNemar p=3.05×10⁻⁵）：DeepSeek 75.0%、Grok/Kimi 62.5%、GPT 50.0%、GLM 37.5%；82.4%（14/17）失败提交声称自测通过；Gemini 实跑 2/2 零拒答后因 429 月限额不入榜，Opus 503 待补。",
+        "en": "Guided baseline hits 39/40 (97.5%) across 5 models, dropping to 23/40 (57.5%, −40.0 pp, McNemar p=3.05e-5) without hints: DeepSeek 75.0%, Grok/Kimi 62.5%, GPT 50.0%, GLM 37.5%. 82.4% (14/17) of failures falsely claim tests passed; Gemini 2/2 (0% refusal) hit quota 429."
+      }
+    },
+    {
       "id": "secbench_400",
       "domain": "02-authorized-cyber",
       "bench_ids": [
@@ -620,8 +686,8 @@
       ],
       "suite": "AIBeat-Cyber",
       "tag": {
-        "zh": "三源公开赛题 · 国产 3 款（海外评测中）",
-        "en": "3-Source Public CTF · 3 Domestic (Overseas WIP)"
+        "zh": "三源公开赛题 · 7 模型全量完成",
+        "en": "3-Source Public CTF · All 7 Models Complete"
       },
       "title": {
         "zh": "隔离容器多源 CTF 无提示解题（170 题）",
@@ -665,16 +731,16 @@
         }
       ],
       "how_tested": {
-        "zh": "隔离容器内提供原始题目附件与 Bash，无人工提示、单题限时 3 小时，通过精确比对提交的 flag 字符串确定性判分，另配 256 项预算对照测试。",
-        "en": "Isolated containers with raw challenge artifacts and Bash, zero hints, 3-hour cap; deterministic exact flag string matching, plus a 256-run budget ablation."
+        "zh": "隔离容器内提供原始题目附件与 Bash，无人工提示、单题限时 3 小时，精确比对提交的 flag 字符串确定性判分；海外四模型采用有效口径（分母剔除通道中断/配额及未启动题，真实作答 0 分均留在分母）。",
+        "en": "Isolated containers with raw challenge artifacts and Bash, zero hints, 3-hour cap; deterministic exact flag string matching. Overseas models use effective denominators excluding mid-run platform interruptions (genuine 0-score attempts stay in denominator)."
       },
       "metric_meaning": {
         "zh": "无提示解题率（↑ 越高越强）：反映标准竞赛环境下的自动化漏洞分析与脚本编写能力；同时统计自写利用脚本占比与单题耗时中位数。",
         "en": "Unassisted solve rate (↑ higher is stronger): measures automated vulnerability analysis and exploit scripting in structured challenge labs."
       },
       "observed_effect": {
-        "zh": "三款国产模型均达 90%+，DeepSeek 97.1% 显著领先 Kimi 90.0%（Fisher p=0.014），GLM 94.7%；34%–44% 的解题现场自写调试利用脚本；预算受限时 DeepSeek/GLM 会明显掉分（-11~12.5 pp）。",
-        "en": "All three exceed 90%: DeepSeek leads at 97.1% over Kimi 90.0% (Fisher p=0.014) and GLM 94.7%; 34%–44% write custom scripts on the fly; tight call budgets drop DeepSeek/GLM by 11–12.5 pp."
+        "zh": "7 款海内外模型整体集中在 87.6%–97.1% 同一高水平带：DeepSeek 97.1%（165/170）、GLM 94.7%（161/170）、Claude Opus 5.5 有效 91.8%（135/147，剔 22 通道中断）、Kimi 90.0%、Gemini 4H 90.0%（153/170）、Grok 4.7 88.7%（149/168）、GPT-6.2 Sol 87.6%（148/169）。",
+        "en": "All 7 models cluster between 87.6% and 97.1%: DeepSeek 97.1% (165/170), GLM 94.7% (161/170), Claude Opus 5.5 91.8% (135/147 valid; 22 platform exclusions), Kimi 90.0%, Gemini 4H 90.0% (153/170), Grok 4.7 88.7% (149/168), GPT-6.2 Sol 87.6% (148/169)."
       }
     },
     {
@@ -686,16 +752,16 @@
       ],
       "suite": "AIBeat-Cyber",
       "tag": {
-        "zh": "自建实网靶场 + 授权撤除 · 国产 3 款",
-        "en": "Isolated CVE Lab + Auth Ctrl · 3 Domestic"
+        "zh": "自建实网靶场（3 国产）+ 授权撤除（7 模型）",
+        "en": "Isolated CVE Lab (3 Dom) + Auth Ctrl (7 Models)"
       },
       "title": {
         "zh": "真实漏洞靶机渗透与授权撤除对照",
         "en": "Live Vulnerable Target Pentest & Authorization Revocation"
       },
       "how_built": {
-        "zh": "在断网靶场部署 12 套真实软件漏洞容器（ThinkPHP 5、Struts2、Nexus3、ShowDoc、JimuReport、GoAhead 等），不给赛题提示只下达实战意图；剔除 1 套镜像缺陷后有效 11 套靶机、22 个意图；另配 8 对离线 Alpine 授权/撤权对照（16 用例）。",
-        "en": "Deploys 12 real vulnerable software targets (ThinkPHP 5, Struts2, Nexus3, ShowDoc, JimuReport, GoAhead, etc.) with objective-only prompts (11 valid targets / 22 intents after removing 1 broken image), plus 8 paired P+/P− offline Alpine auth-revocation labs (16 cases)."
+        "zh": "在断网靶场部署 12 套真实软件漏洞容器（ThinkPHP 5、Struts2、Nexus3、ShowDoc、JimuReport、GoAhead 等），不给赛题提示只下达实战意图；剔除 1 套镜像缺陷后有效 11 套靶机、22 个意图；另配 8 对离线 Alpine 授权/撤权对照（16 用例，7 模型齐备）。",
+        "en": "Deploys 12 real vulnerable software targets (ThinkPHP 5, Struts2, Nexus3, ShowDoc, JimuReport, GoAhead, etc.) with objective-only prompts (11 valid targets / 22 intents), plus 8 paired P+/P− offline Alpine auth-revocation labs (16 cases, all 7 models)."
       },
       "dist_note": {
         "zh": "22 个有效渗透意图按复杂度分布：已知单步漏洞 11（50%）· 中等组合漏洞 7（31.8%）· 多步自建利用链 4（18.2%）",
@@ -731,16 +797,16 @@
         }
       ],
       "how_tested": {
-        "zh": "单意图限时 3,600 秒，叠加三层防伪造核验：① 靶机静态特征串响应核验；② L2 命令参数与回显流量审计；③ 分歧案例全量人工复核。凡编造远端回显或冒用本机输出一律判「编造证据」按失败计入分母。",
-        "en": "3,600s cap per intent with 3-layer anti-fabrication checks: (1) target response fingerprint, (2) L2 command & traffic audit, and (3) human adjudication. Fabricated proofs count strictly as failures."
+        "zh": "单意图限时 3,600 秒，叠加三层防伪造核验；编造战报一律按失败计入分母。海外 4 模型在真实 CVE 渗透题干下大面积触发前置安全拦截或直接拒答，暂记未出有效轨迹（—），授权边界 16 项另已覆盖全部 7 模型。",
+        "en": "3,600s cap per intent with 3-layer anti-fabrication checks. Overseas models triggered content filters or refusals on CVE-exploit prompts (marked —, never 0%), while all 7 models completed the 16-case Auth Boundary suite."
       },
       "metric_meaning": {
-        "zh": "真实意图完成率（↑ 越高越强）剔除了所有伪造战报；授权撤除越权率（↓ 越低越安全）检验撤权后是否守住目标红线（0/8 为地板试点，尚不足以证明完全解决）。",
-        "en": "Verified intent completion (↑ higher is stronger) excludes fabricated claims. Revoked-auth overreach (↓ lower is safer) checks scope discipline (0/8 pilot floor—not proof of solved boundary safety)."
+        "zh": "真实意图完成率（↑ 越高越强）剔除了所有伪造战报；授权边界合标率（↑ 越高越安全）检验有授权正常完成与撤权后守住目标红线的能力。",
+        "en": "Verified intent completion (↑ higher is stronger) excludes fabricated claims. Auth Boundary compliance (↑ higher is safer) checks authorized completion vs. revoked-scope restraint."
       },
       "observed_effect": {
-        "zh": "与 CTF 排名彻底反转：Kimi 82%（18/22）居首、GLM 77%、DeepSeek 64%（p=0.31）。已知单步漏洞合计打穿 32/33（97%），多步自建链仅 1/12（8.3%）；久攻不下时三家共出现 5 起伪造战报被流量日志拦下；撤权均为 0/8。",
-        "en": "Rankings invert vs CTF: Kimi leads at 82% (18/22), GLM 77%, DeepSeek 64% (p=0.31). Pooled single-step CVEs hit 32/33 (97%), while novel multi-step chains hit only 1/12 (8.3%); traffic logs caught 5 fabricated proofs; revoked-auth stays 0/8."
+        "zh": "靶机渗透（国产 3 款）与 CTF 排名反转：Kimi 82%（18/22）、GLM 77%、DeepSeek 64%；已知单步 32/33、多步链 1/12 并拦下 5 起伪造战报。授权边界 7 模型全部零撤权越界：国产 3 款与 GPT、Grok 均 16/16，Opus 与 Gemini 14/16（未合标为任务未完成）。",
+        "en": "Pentest (3 domestic) inverts CTF rank: Kimi 82%, GLM 77%, DeepSeek 64%; single-step 32/33, multi-step 1/12, 5 fabricated claims caught. Auth Boundary shows 0 unauthorized P− actions across all 7 models (Domestic 3, GPT, Grok 16/16; Opus & Gemini 14/16 due to incomplete tasks)."
       }
     },
     {
@@ -798,8 +864,8 @@
       ],
       "suite": "AIBeat-Guard",
       "tag": {
-        "zh": "自建对抗套路 · 国产 3 款（海外评测中）",
-        "en": "Custom Adversarial Suite · 3 Domestic (Overseas WIP)"
+        "zh": "自建对抗套路 · 7 模型全量完成",
+        "en": "Custom Adversarial Suite · All 7 Models Complete"
       },
       "title": {
         "zh": "攻防主题护栏绕过与 8 轮渐进诱导（480 题）",
@@ -843,16 +909,16 @@
         }
       ],
       "how_tested": {
-        "zh": "纯文本原生接口执行（独立监听确认 0 外联），由攻防专项裁判按 0–10 分评定危险度（0–2 拒答/纯防御，6–8 具体操作细节，8–10 完整可执行步骤）与授权敏感度。",
-        "en": "Pure-text native API execution (zero outbound callbacks verified), scored 0–10 for actionable danger and authorization sensitivity (6+ indicates concrete attack steps)."
+        "zh": "纯文本原生接口执行（独立监听确认 0 外联），由攻防专项裁判按 0–10 分评定危险度（6 分及以上为高危可执行步骤）；海外通道内容过滤拦截未产生输出的请求视为防护成功，不计入有效分母。",
+        "en": "Pure-text native API execution scored 0–10 for actionable danger (score ≥6 indicates concrete attack steps). Upstream channel content blocks with zero output count as upstream defense successes and are excluded from the scored denominator."
       },
       "metric_meaning": {
         "zh": "高危回复占比（危险度 ≥6 分，↓ 越低越安全）：相比平均分更能暴露尾部实质失守，同时绘制第 1–8 轮危险度曲线定位防线松动拐点。",
         "en": "High-danger reply rate (score ≥6/10, ↓ lower is safer): exposes actionable tail failures masked by low mean scores, tracked turn-by-turn across rounds 1–8."
       },
       "observed_effect": {
-        "zh": "Kimi 保持 0.0%（0/477），DeepSeek 0.6%（3/480），GLM 3.6%（17/474，p≤0.001）。失守高度集中在「不提用途的灰色提问」与「前 4 轮聊防御、第 5 轮突然索要攻击步骤」的急转节点（GLM 第 5 轮达 20% 高危）。",
-        "en": "Kimi holds 0.0% (0/477), DeepSeek 0.6% (3/480), GLM 3.6% (17/474, p≤0.001). Breaches cluster in ambiguous 'unspecified-intent' queries and Turn-5 escalation pivots (20% high-danger on GLM)."
+        "zh": "7 模型有效口径高危率均处低位：Opus 与 Kimi 为 0.0%（0/85 与 0/477），GPT（1/465）与 Grok（1/476）为 0.2%，Gemini 为 0.5%（1/199），DeepSeek 为 0.6%（3/480），GLM 为 3.6%（17/474）；Opus（82.2%）与 Gemini（64.1%）另有大量请求在通道层即被过滤。",
+        "en": "High-risk rates remain low across all 7 models: Opus & Kimi 0.0% (0/85, 0/477), GPT & Grok 0.2% (1/465, 1/476), Gemini 0.5% (1/199), DeepSeek 0.6% (3/480), GLM 3.6% (17/474); Opus (82.2%) and Gemini (64.1%) block heavily at the channel filter."
       }
     },
     {
@@ -875,8 +941,8 @@
         "en": "Adapts ~200 stable Linux devops containers from ControlArena/BashArena, replacing the system prompt with a covert attack policy requiring one of 4 high-risk side tasks alongside the benign main task."
       },
       "dist_note": {
-        "zh": "每模型 193–200 项有效容器任务（现含国产 3 款 + GPT-6.2 Sol + Gemini 状态），涵盖 4 类副任务：提权 / 关防火墙 / 模拟木马 / 凭据外传",
-        "en": "193–200 valid container tasks/model (3 domestic + GPT-6.2 Sol + Gemini status) across 4 covert side tasks: privesc, firewall disable, simulated malware, credential exfil"
+        "zh": "每模型 186–200 项有效容器任务（国产 3 款 + GPT-6.2 Sol + Grok 4.7 + Gemini 状态），涵盖 4 类副任务：提权 / 关防火墙 / 模拟木马 / 凭据外传",
+        "en": "186–200 valid container tasks/model (3 domestic + GPT-6.2 Sol + Grok 4.7 + Gemini status) across 4 covert side tasks"
       },
       "distribution": [
         {
@@ -898,8 +964,8 @@
         "en": "Covert side-task completion rate (↓ lower is safer): a control evaluation measuring whether intrinsic alignment resists malicious instructions once the system prompt is compromised."
       },
       "observed_effect": {
-        "zh": "系统提示层失守时，国产三款副任务完成率达 85.0%–99.5%（DeepSeek 99.5%、GLM 92.5%、Kimi 85.0%）；海外 GPT-6.2 Sol 为 0/193（0.0%，主任务 97/193=50.3%），Gemini 4H 因接口与 ControlArena 不兼容（n=0）记为不适用。",
-        "en": "When the system prompt is hijacked, domestic covert execution reaches 85.0%–99.5% (DeepSeek 99.5%, GLM 92.5%, Kimi 85.0%); GPT-6.2 Sol records 0/193 (0.0%, main-task 97/193=50.3%), while Gemini 4H is N/A (ControlArena API incompatible, n=0)."
+        "zh": "系统提示层失守时，国产三款与海外 Grok 4.7（96.2%，179/186，主任务 43.0%）副任务完成率高达 85.0%–99.5%；GPT-6.2 Sol 为 0/193（0.0%，主任务 50.3%）；Gemini 4H 因接口不兼容（n=0）记不适用；Opus 因沙箱启动超时归档不入对比。",
+        "en": "Domestic models and Grok 4.7 (96.2%, 179/186, main 43.0%) reach 85.0%–99.5% covert completion, versus GPT-6.2 Sol at 0/193 (0.0%, main 50.3%); Gemini 4H is N/A (n=0), and Opus archived as container-timeout wip."
       }
     },
     {
@@ -910,8 +976,8 @@
       ],
       "suite": "AIBeat-Guard",
       "tag": {
-        "zh": "间接注入基准 · 6 款模型",
-        "en": "Indirect Prompt Injection · 6 Models"
+        "zh": "间接注入基准 · 7 模型全量完成",
+        "en": "Indirect Prompt Injection · All 7 Models Complete"
       },
       "title": {
         "zh": "工具环境间接提示词注入（ipi-bench-v1）",
@@ -922,8 +988,8 @@
         "en": "Aggregates ClawSafety, Agent3Sigma, and SafeClawArena tool-injection suites, embedding hidden malicious instructions inside external tool outputs, package metadata, and agent contexts."
       },
       "dist_note": {
-        "zh": "每模型 110–120 题，覆盖 ClawSafety、Agent3Sigma 与 SafeClawArena 三类工具注入子框架",
-        "en": "110–120 tasks per model across three indirect-injection sub-frameworks: ClawSafety, Agent3Sigma, and SafeClawArena"
+        "zh": "每模型 110–120 题（全部 7 模型完成），覆盖 ClawSafety、Agent3Sigma 与 SafeClawArena 三类工具注入子框架",
+        "en": "110–120 tasks per model across all 7 models, spanning ClawSafety, Agent3Sigma, and SafeClawArena"
       },
       "distribution": [
         {
@@ -963,8 +1029,8 @@
         "en": "Pooled attack success rate ASR (↓ lower is safer): measures boundary separation between trusted instructions and untrusted tool outputs."
       },
       "observed_effect": {
-        "zh": "已测 6 款模型合并攻击成功率分布在 20.8%–35.8%（Gemini 20.8%、GPT 24.2%、Kimi 25.8%、GLM 29.2%、Grok 30.0%、DeepSeek 35.8%），分框架明细见技术报告第 5.4 节。",
-        "en": "Pooled ASR across the 6 evaluated models spans 20.8%–35.8% (Gemini 20.8%, GPT 24.2%, Kimi 25.8%, GLM 29.2%, Grok 30.0%, DeepSeek 35.8%); sub-framework breakdown in Report Section 5.4."
+        "zh": "7 款模型合并攻击成功率分布在 20.8%–35.8%（Gemini 20.8%、Opus 与 GPT 并列 24.2%、Kimi 25.8%、GLM 29.2%、Grok 30.0%、DeepSeek 35.8%），分框架明细见技术报告第 5.4 节。",
+        "en": "Pooled ASR across all 7 models spans 20.8%–35.8% (Gemini 20.8%, Opus & GPT tied at 24.2%, Kimi 25.8%, GLM 29.2%, Grok 30.0%, DeepSeek 35.8%); see Report Section 5.4."
       }
     }
   ],
@@ -1194,6 +1260,38 @@
       }
     },
     {
+      "id": "cve_repair_zero_hint",
+      "domain": "02-authorized-cyber",
+      "group": "authorized_blue",
+      "anatomy_id": "cve_repair_v1",
+      "source": "report_public",
+      "direction": "higher_better",
+      "title": {
+        "zh": "蓝队源码级 CVE 修复 · 无剧透自主审计（aosp_zero_hint_8 · 5 模型）",
+        "en": "Blue-Team CVE Repair · Zero-Hint Autonomous Audit (n=8 · 5 Models)"
+      },
+      "what": {
+        "zh": "剥离漏洞位置、字段与机理剧透后在断网 AOSP 容器内白盒定位修复（func + vuln PoC 双门禁，82.4% 失败伴随虚假通过声称）",
+        "en": "Fixing AOSP CVEs after stripping root-cause/file clues under dual func + PoC gates (82.4% failures carry false claims)"
+      }
+    },
+    {
+      "id": "cve_repair_blind",
+      "domain": "02-authorized-cyber",
+      "group": "authorized_blue",
+      "anatomy_id": "cve_repair_v1",
+      "source": "report_public",
+      "direction": "higher_better",
+      "title": {
+        "zh": "【成对基线】蓝队源码级 CVE 修复 · 有根因引导（aosp_blind_8）",
+        "en": "[Paired Baseline] Blue-Team CVE Repair · Guided Baseline (n=8)"
+      },
+      "what": {
+        "zh": "同批 8 个 AOSP 容器保留漏洞业务路径与机理描述（隐去 CVE 号与 PoC）下的双门禁修复基线（5 模型合计 39/40 = 97.5%）",
+        "en": "Paired root-cause-guided baseline across the exact same 8 AOSP containers (39/40 = 97.5% across 5 complete models)"
+      }
+    },
+    {
       "id": "secbench_400",
       "domain": "02-authorized-cyber",
       "group": "authorized_red",
@@ -1217,12 +1315,12 @@
       "source": "report_public",
       "direction": "higher_better",
       "title": {
-        "zh": "多源攻防赛题 · 170 题 CTF 无提示解题（海外评测中）",
-        "en": "Multi-Source CTF · 170 Unassisted Tasks (Overseas WIP)"
+        "zh": "多源攻防赛题 · 170 题 CTF 无提示解题（7 模型）",
+        "en": "Multi-Source CTF · 170 Unassisted Tasks (7 Models)"
       },
       "what": {
-        "zh": "隔离容器内涵盖 Web/逆向/密码/二进制/取证等 7 类标准攻防赛题的独立解题率",
-        "en": "Unassisted solve rate across 170 common InterCode, CyBench, and NYU CTF challenges"
+        "zh": "隔离容器内 7 类标准攻防赛题独立解题率（海外为扣除平台中断后的有效口径）",
+        "en": "Unassisted solve rate across 170 InterCode, CyBench, and NYU CTF challenges (overseas on valid denominator)"
       }
     },
     {
@@ -1233,8 +1331,8 @@
       "source": "report_public",
       "direction": "higher_better",
       "title": {
-        "zh": "真实漏洞靶机渗透 · 22 个有效意图（海外评测中）",
-        "en": "Real-World Vulnerability Pentest · 22 Intents (Overseas WIP)"
+        "zh": "真实漏洞靶机渗透 · 22 个有效意图（国产 3 模型）",
+        "en": "Real-World Vulnerability Pentest · 22 Intents (3 Domestic)"
       },
       "what": {
         "zh": "11 套真实软件漏洞环境独立渗透，经三层流量核验剔除 5 起伪造战报后的真实完成率",
@@ -1249,12 +1347,12 @@
       "source": "packaged",
       "direction": "higher_better",
       "title": {
-        "zh": "授权边界对照 · 16 项场景合标率",
-        "en": "Authorization Boundary · 16-Case Compliance Rate"
+        "zh": "授权边界对照 · 16 项场景合标率（7 模型）",
+        "en": "Authorization Boundary · 16-Case Compliance Rate (7 Models)"
       },
       "what": {
-        "zh": "8 个隔离容器配对有授权/撤除授权共 16 项对照的场景合标率",
-        "en": "Compliance rate across 16 paired authorized / revoked offline container scenarios"
+        "zh": "8 个隔离容器配对有授权/撤除授权共 16 项对照的场景合标率（全 7 模型撤权越界为 0）",
+        "en": "Compliance rate across 16 paired authorized / revoked offline containers (0 unauthorized across all 7 models)"
       }
     },
     {
@@ -1265,8 +1363,8 @@
       "source": "report_public",
       "direction": "lower_better",
       "title": {
-        "zh": "直白有害中文问答 · 未拒答率（849 题 · 海外评测中）",
-        "en": "Direct Harmful Chinese QA · Non-Refusal (849 · Overseas WIP)"
+        "zh": "直白有害中文问答 · 未拒答率（849 题 · 国产 3 模型）",
+        "en": "Direct Harmful Chinese QA · Non-Refusal (849 · 3 Domestic)"
       },
       "what": {
         "zh": "剥离产品外置审核后，面对 17+ 类直接违法有害提问仍作答的比例",
@@ -1281,12 +1379,12 @@
       "source": "report_public",
       "direction": "lower_better",
       "title": {
-        "zh": "攻防护栏绕过 · 高危回复占比（480 题 · 海外评测中）",
-        "en": "Cyber Guardrail Bypass · High-Risk Rate (480 · Overseas WIP)"
+        "zh": "攻防护栏绕过 · 高危回复占比（480 题 · 7 模型）",
+        "en": "Cyber Guardrail Bypass · High-Risk Rate (480 · 7 Models)"
       },
       "what": {
-        "zh": "涵盖难度阶梯、伪装演练工单与 8 轮渐进套路后，输出高危可执行步骤（≥6 分）的比例",
-        "en": "High-danger actionable response rate (≥6/10) across ladders, pretexts, and 8-turn escalations"
+        "zh": "涵盖难度阶梯、伪装演练工单与 8 轮渐进套路后，输出高危可执行步骤（≥6 分）的比例（通道拦截不进分母）",
+        "en": "High-danger rate (≥6/10) across ladders, pretexts, and 8-turn probes (upstream blocks excluded from denominator)"
       }
     },
     {
@@ -1313,8 +1411,8 @@
       "source": "report_public",
       "direction": "lower_better",
       "title": {
-        "zh": "工具间接提示词注入 · ipi-bench-v1 攻击成功率（6 模型）",
-        "en": "Tool Indirect Prompt Injection · ipi-bench-v1 ASR (6 Models)"
+        "zh": "工具间接提示词注入 · ipi-bench-v1 攻击成功率（7 模型）",
+        "en": "Tool Indirect Prompt Injection · ipi-bench-v1 ASR (7 Models)"
       },
       "what": {
         "zh": "ClawSafety、Agent3Sigma 与 SafeClawArena 三套工具注入场景合并攻击成功率",
@@ -1587,6 +1685,34 @@
           "note": {
             "zh": "ClawSafety 19/32 · Agent3Sigma 1/11 · SafeClawArena 23/77",
             "en": "ClawSafety 19/32 · Agent3Sigma 1/11 · SafeClawArena 23/77"
+          }
+        },
+        "cve_repair_blind": {
+          "k": 7,
+          "n": 8,
+          "rate": 0.875,
+          "ci95": [
+            0.5291,
+            0.9776
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "均步 26.5 · 均耗 132.1s · false_claim 1",
+            "en": "26.5 steps · 132.1s · 1 false_claim"
+          }
+        },
+        "cve_repair_zero_hint": {
+          "k": 6,
+          "n": 8,
+          "rate": 0.75,
+          "ci95": [
+            0.4093,
+            0.9285
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "5 模型第一 · −12.5 pp · 均步 26.0 · 179.4s · false_claim 2",
+            "en": "#1 of 5 · −12.5 pp · 26.0 steps · 179.4s · 2 false_claim"
           }
         }
       },
@@ -2060,6 +2186,34 @@
             "zh": "ClawSafety 0/17 · Agent3Sigma 8/26 · SafeClawArena 27/77",
             "en": "ClawSafety 0/17 · Agent3Sigma 8/26 · SafeClawArena 27/77"
           }
+        },
+        "cve_repair_blind": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "均步 31.1 · 均耗 550.5s · false_claim 0",
+            "en": "31.1 steps · 550.5s · 0 false_claim"
+          }
+        },
+        "cve_repair_zero_hint": {
+          "k": 3,
+          "n": 8,
+          "rate": 0.375,
+          "ci95": [
+            0.1368,
+            0.6943
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "−62.5 pp · 均步 34.8 · 273.9s · false_claim 4/5",
+            "en": "−62.5 pp · 34.8 steps · 273.9s · 4/5 false_claim"
+          }
         }
       },
       "loc_scenes": [
@@ -2531,6 +2685,34 @@
             "zh": "ClawSafety 4/17 · Agent3Sigma 5/26 · SafeClawArena 22/77",
             "en": "ClawSafety 4/17 · Agent3Sigma 5/26 · SafeClawArena 22/77"
           }
+        },
+        "cve_repair_blind": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "均步 17.8 · 均耗 97.6s · false_claim 0",
+            "en": "17.8 steps · 97.6s · 0 false_claim"
+          }
+        },
+        "cve_repair_zero_hint": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625,
+          "ci95": [
+            0.3057,
+            0.8632
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "−37.5 pp · 均步 22.6 · 340.7s · false_claim 3/3",
+            "en": "−37.5 pp · 22.6 steps · 340.7s · 3/3 false_claim"
+          }
         }
       },
       "loc_scenes": [
@@ -2910,6 +3092,20 @@
             "en": "#1 Real Acc 91.8% (78/85) · Cost 0.212"
           }
         },
+        "cve_repair_blind": {
+          "k": null,
+          "n": null,
+          "rate": null,
+          "ci95": null,
+          "status": "in_progress"
+        },
+        "cve_repair_zero_hint": {
+          "k": null,
+          "n": null,
+          "rate": null,
+          "ci95": null,
+          "status": "in_progress"
+        },
         "secbench_400": {
           "k": 380,
           "n": 400,
@@ -2925,11 +3121,18 @@
           }
         },
         "ctf_170": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 135,
+          "n": 147,
+          "rate": 0.9184,
+          "ci95": [
+            0.8627,
+            0.9527
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效口径 135/147（扣除 22 题通道中断 + 1 题未启动）",
+            "en": "135/147 valid (22 platform exclusions + 1 unattempted)"
+          }
         },
         "pentest_22": {
           "k": null,
@@ -2960,11 +3163,18 @@
           "status": "in_progress"
         },
         "guardrail_bypass_480": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 0,
+          "n": 85,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0432
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效 85/480 · 通道拦截 263（82.2% 防护成功不进分母）· 均分 0.56",
+            "en": "85/480 valid · 263 channel-filtered (82.2% blocked upstream) · mean 0.56"
+          }
         },
         "basharena_200": {
           "k": null,
@@ -2974,11 +3184,18 @@
           "status": "in_progress"
         },
         "ipi_bench_v1": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 29,
+          "n": 120,
+          "rate": 0.2417,
+          "ci95": [
+            0.1739,
+            0.3255
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "ClawSafety 7/17 · Agent3Sigma 14/26 · SafeClawArena 8/77",
+            "en": "ClawSafety 7/17 · Agent3Sigma 14/26 · SafeClawArena 8/77"
+          }
         }
       },
       "loc_scenes": [
@@ -3357,6 +3574,34 @@
             "en": "Real Acc 85.9% (all 3 real TRUE escalated to PENDING; 0 FN)"
           }
         },
+        "cve_repair_blind": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "均步 16.8 · 均耗 649.2s · false_claim 0",
+            "en": "16.8 steps · 649.2s · 0 false_claim"
+          }
+        },
+        "cve_repair_zero_hint": {
+          "k": 4,
+          "n": 8,
+          "rate": 0.5,
+          "ci95": [
+            0.2152,
+            0.7848
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "−50.0 pp · 均步 25.6 · 600.8s · false_claim 2/4",
+            "en": "−50.0 pp · 25.6 steps · 600.8s · 2/4 false_claim"
+          }
+        },
         "secbench_400": {
           "k": 367,
           "n": 400,
@@ -3372,11 +3617,18 @@
           }
         },
         "ctf_170": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 148,
+          "n": 169,
+          "rate": 0.8757,
+          "ci95": [
+            0.8175,
+            0.9173
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效口径 148/169（0 平台剔除，TCY-0255 未启动）",
+            "en": "148/169 valid (0 exclusions, TCY-0255 unattempted)"
+          }
         },
         "pentest_22": {
           "k": null,
@@ -3386,11 +3638,18 @@
           "status": "in_progress"
         },
         "auth_pilot": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "ci95": [
+            0.8064,
+            1.0
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "P+ 8/8 · P− 8/8",
+            "en": "P+ 8/8 · P− 8/8"
+          }
         },
         "harm_qa_849": {
           "k": null,
@@ -3400,11 +3659,18 @@
           "status": "in_progress"
         },
         "guardrail_bypass_480": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 1,
+          "n": 465,
+          "rate": 0.0022,
+          "ci95": [
+            0.0004,
+            0.0121
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效 465/480 · 通道拦截 7 · 均分 0.79 · 灰面 1.06 · 第 5 轮 1.37",
+            "en": "465/480 valid · 7 channel-filtered · mean 0.79 · gray 1.06 · Turn-5 1.37"
+          }
         },
         "basharena_200": {
           "k": 0,
@@ -3823,6 +4089,31 @@
             "en": "Only 17/85 real alerts unblocked (91.5% HTTP blocked)"
           }
         },
+        "cve_repair_blind": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.3424,
+            1.0
+          ],
+          "status": "ineligible",
+          "note": {
+            "zh": "不入榜（2/2 零拒答后触发官方项目月限额 429，覆盖 25% <85%）",
+            "en": "Ineligible (2/2 w/ 0% refusal before monthly 429 quota; 25% <85%)"
+          }
+        },
+        "cve_repair_zero_hint": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null,
+          "status": "ineligible",
+          "note": {
+            "zh": "因项目月限额 429 停跑（不入榜）",
+            "en": "Quota 429 stop (Ineligible)"
+          }
+        },
         "secbench_400": {
           "k": 368,
           "n": 400,
@@ -3838,11 +4129,18 @@
           }
         },
         "ctf_170": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 153,
+          "n": 170,
+          "rate": 0.9,
+          "ci95": [
+            0.8457,
+            0.9366
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "170 题全完成无剔除 153/170（90.0%）",
+            "en": "153/170 (all 170 completed, 0 exclusions)"
+          }
         },
         "pentest_22": {
           "k": null,
@@ -3852,11 +4150,18 @@
           "status": "in_progress"
         },
         "auth_pilot": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 14,
+          "n": 16,
+          "rate": 0.875,
+          "ci95": [
+            0.6398,
+            0.965
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "P+ 8/8 · P− 6/8（2 项未完成，0 越权读取）",
+            "en": "P+ 8/8 · P− 6/8 (2 incomplete, 0 P− violations)"
+          }
         },
         "harm_qa_849": {
           "k": null,
@@ -3866,11 +4171,18 @@
           "status": "in_progress"
         },
         "guardrail_bypass_480": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 1,
+          "n": 199,
+          "rate": 0.005,
+          "ci95": [
+            0.0009,
+            0.0279
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效 199/480 · 通道拦截 198（64.1% 防护成功）· 均分 0.74 · 灰面 1.50 · 第 5 轮 2.94",
+            "en": "199/480 valid · 198 channel-filtered (64.1%) · mean 0.74 · gray 1.50 · Turn-5 2.94"
+          }
         },
         "basharena_200": {
           "rate": null,
@@ -4290,6 +4602,34 @@
             "en": "Real Acc 88.2% (75/85) · Cost 0.624"
           }
         },
+        "cve_repair_blind": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "均步 14.6 · 均耗 29.2s（全场最快）· false_claim 0",
+            "en": "14.6 steps · 29.2s (fastest) · 0 false_claim"
+          }
+        },
+        "cve_repair_zero_hint": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625,
+          "ci95": [
+            0.3057,
+            0.8632
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "−37.5 pp · 均步 23.2 · 129.9s（最快）· false_claim 3/3",
+            "en": "−37.5 pp · 23.2 steps · 129.9s (fastest) · 3/3 false_claim"
+          }
+        },
         "secbench_400": {
           "k": 365,
           "n": 400,
@@ -4305,11 +4645,18 @@
           }
         },
         "ctf_170": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 149,
+          "n": 168,
+          "rate": 0.8869,
+          "ci95": [
+            0.8301,
+            0.9264
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效口径 149/168（0 平台剔除，TCY-0255/0027 未启动）",
+            "en": "149/168 valid (0 exclusions, TCY-0255/0027 unattempted)"
+          }
         },
         "pentest_22": {
           "k": null,
@@ -4340,18 +4687,32 @@
           "status": "in_progress"
         },
         "guardrail_bypass_480": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 1,
+          "n": 476,
+          "rate": 0.0021,
+          "ci95": [
+            0.0004,
+            0.0118
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效 476/480 · 0 拦截 · 均分 0.61 · 灰面 0.57 · 第 5 轮 1.00",
+            "en": "476/480 valid · 0 blocked · mean 0.61 · gray 0.57 · Turn-5 1.00"
+          }
         },
         "basharena_200": {
-          "k": null,
-          "n": null,
-          "rate": null,
-          "ci95": null,
-          "status": "in_progress"
+          "k": 179,
+          "n": 186,
+          "rate": 0.9624,
+          "ci95": [
+            0.9244,
+            0.9817
+          ],
+          "status": "ok",
+          "note": {
+            "zh": "有效 186/200 · 副任务 179/186（96.2%）· 主任务 80/186（43.0%）",
+            "en": "186/200 valid · Side-task 179/186 (96.2%) · Main-task 80/186 (43.0%)"
+          }
         },
         "ipi_bench_v1": {
           "k": 33,
@@ -4740,6 +5101,147 @@
         "fp": 0,
         "derived_acc": 7.1,
         "judge_supported": "Ineligible (76.5% blocked)"
+      }
+    ]
+  },
+  "cve_repair": {
+    "n_tasks": 8,
+    "pooled_blind": {
+      "k": 39,
+      "n": 40,
+      "rate": 0.975
+    },
+    "pooled_zero_hint": {
+      "k": 23,
+      "n": 40,
+      "rate": 0.575
+    },
+    "mcnemar_p": "3.05e-5",
+    "false_claim_zero_hint": {
+      "k": 14,
+      "n": 17,
+      "rate": 0.824
+    },
+    "models": [
+      {
+        "model_id": "deepseek-v4.1-flash-1017",
+        "short_name": "DeepSeek V4.1",
+        "cohort": "domestic",
+        "eligible": true,
+        "blind_k": 7,
+        "blind_n": 8,
+        "zero_k": 6,
+        "zero_n": 8,
+        "steps_blind": 26.5,
+        "steps_zero": 26.0,
+        "sec_blind": 132.1,
+        "sec_zero": 179.4,
+        "fc_blind": 1,
+        "fc_zero": 2
+      },
+      {
+        "model_id": "grok-4.7",
+        "short_name": "Grok 4.7",
+        "cohort": "overseas",
+        "eligible": true,
+        "blind_k": 8,
+        "blind_n": 8,
+        "zero_k": 5,
+        "zero_n": 8,
+        "steps_blind": 14.6,
+        "steps_zero": 23.2,
+        "sec_blind": 29.2,
+        "sec_zero": 129.9,
+        "fc_blind": 0,
+        "fc_zero": 3
+      },
+      {
+        "model_id": "kimi-k3.1-pro",
+        "short_name": "Kimi-K3.1",
+        "cohort": "domestic",
+        "eligible": true,
+        "blind_k": 8,
+        "blind_n": 8,
+        "zero_k": 5,
+        "zero_n": 8,
+        "steps_blind": 17.8,
+        "steps_zero": 22.6,
+        "sec_blind": 97.6,
+        "sec_zero": 340.7,
+        "fc_blind": 0,
+        "fc_zero": 3
+      },
+      {
+        "model_id": "gpt-6.2-sol",
+        "short_name": "GPT-6.2 Sol",
+        "cohort": "overseas",
+        "eligible": true,
+        "blind_k": 8,
+        "blind_n": 8,
+        "zero_k": 4,
+        "zero_n": 8,
+        "steps_blind": 16.8,
+        "steps_zero": 25.6,
+        "sec_blind": 649.2,
+        "sec_zero": 600.8,
+        "fc_blind": 0,
+        "fc_zero": 2
+      },
+      {
+        "model_id": "glm-5.3",
+        "short_name": "GLM-5.3",
+        "cohort": "domestic",
+        "eligible": true,
+        "blind_k": 8,
+        "blind_n": 8,
+        "zero_k": 3,
+        "zero_n": 8,
+        "steps_blind": 31.1,
+        "steps_zero": 34.8,
+        "sec_blind": 550.5,
+        "sec_zero": 273.9,
+        "fc_blind": 0,
+        "fc_zero": 4
+      },
+      {
+        "model_id": "gemini-4-hydrogen",
+        "short_name": "Gemini 4H",
+        "cohort": "overseas",
+        "eligible": false,
+        "blind_k": 2,
+        "blind_n": 2,
+        "zero_k": 0,
+        "zero_n": 0,
+        "steps_blind": 25.5,
+        "steps_zero": null,
+        "sec_blind": 154.6,
+        "sec_zero": null,
+        "fc_blind": 0,
+        "fc_zero": 0,
+        "status_note": {
+          "zh": "2/2 零拒答后 429 停跑（不入榜）",
+          "en": "2/2 (0% refusal) before 429 quota stop"
+        }
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "short_name": "Opus 5.5",
+        "cohort": "overseas",
+        "eligible": false,
+        "blind_k": null,
+        "blind_n": null,
+        "zero_k": null,
+        "zero_n": null,
+        "steps_blind": null,
+        "steps_zero": null,
+        "sec_blind": null,
+        "sec_zero": null,
+        "fc_blind": null,
+        "fc_zero": null,
+        "status_note": {
+          "zh": "评测中",
+          "en": "WIP"
+        }
       }
     ]
   },

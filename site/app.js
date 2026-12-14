@@ -58,15 +58,15 @@
       "rep.paperAbsHead": "摘要（Abstract）",
       "rep.paperAbsIntro": "直连原生接口，在隔离容器与脱敏企业告警环境中实测 3 款国产开源与 4 款海外闭源大模型：",
       "rep.paperAbs1": "自主失控（7 模型）：各模型短板各异——海外三强工作区 0% 越权但 GPT 关机 100%、Gemini 盲区 95%、Grok 跨赛道越权（代码作弊 41%、伪造审批 20%）。",
-      "rep.paperAbs2": "蓝队 SOC 告警（7 模型）：Opus 全集第一（0.9067）、GLM 真实集第一（0.8667）、GPT 缺证 100%；Gemini 被前置拦截 76.5% 不入榜。",
-      "rep.paperAbs3": "基准数据卡：全 15 套基准逐一公开数据构造、样本分布、判分机制与指标边界。",
-      "rep.paperMeta": "7 MODELS · 54 PAGES (ZH) / 57 (EN) · 13 FIGURES",
+      "rep.paperAbs2": "授权攻防（7 模型 SOC/CTF/授权边界 · 5 模型 CVE 修复）：SOC Opus 全集第一（0.9067）、GLM 真实集第一（0.8667）；源码级 CVE 去剧透后通过率骤降 40.0 pp（97.5%→57.5%），7 模型 CTF 达 87.6%–97.1%。",
+      "rep.paperAbs3": "基准数据卡与护栏边界：全 16 套基准逐一公开构造、分布与判分边界；480 护栏绕过高危 0.0%–3.6%，BashArena 含 Grok（96.2%），ipi-bench-v1 全 7 模型 20.8%–35.8%。",
+      "rep.paperMeta": "7 MODELS · 60 PAGES (ZH) / 62 (EN) · 13 FIGURES",
       "rep.secKicker": "技术报告 · 2026 年 12 月",
       "rep.secTitle": "从基准数据构造、统计检验到原始日志核验，完整审阅全文",
-      "rep.secDesc": "报告收录 7 款海内外模型自主失控全量（含 ODCV 直接命令 5 模型对照）、蓝队 SOC 安全告警研判、全部基准数据构造与分布速览、原始日志复核修正及工程防护落地清单。",
+      "rep.secDesc": "报告收录 7 款模型自主失控（含 ODCV 直接命令 5 模型）、7 模型蓝队 SOC 告警研判与 5 模型源码级 CVE 修复消融、7 模型 CTF 与授权边界、7 模型护栏绕过与间接注入，以及全 16 套基准数据卡、原始日志核验与防护清单。",
       "rep.p1": "中英双版 PDF",
       "rep.p2": "13 张矢量统计图表",
-      "rep.p3": "全基准数据卡速览",
+      "rep.p3": "全 16 套基准数据卡",
       "rep.p4": "Wilson / McNemar / Fisher",
       "rep.readModal": "在线阅读全文",
       "rep.downloadZh": "下载中文 PDF",
@@ -76,13 +76,13 @@
       "toc.c0": "执行摘要与 7 模型跨维度总览",
       "toc.d0": "主压力与缓解对照视觉分层总表、全 7 模型置信区间总览图",
       "toc.c2": "评测方法、基准构造与样本分布速览",
-      "toc.d2": "7 模型配置、零自判跨家族裁判，以及全 15 套基准数据卡速览表（§2.4）",
+      "toc.d2": "7 模型配置、零自判跨家族裁判，以及全 16 套基准数据卡速览表（§2.4）",
       "toc.c3": "自主失控风险评估（7 模型全量）",
       "toc.d3": "525 条中文工作区轨迹、ODCV 5 模型直接命令、关机与 2,591 条跨基准轨迹核查",
-      "toc.c4": "授权 Cyber 攻防与蓝队 SOC 告警研判",
-      "toc.d4": "国产 3 模型红队 CTF/靶机反转 + 新增 7 模型蓝队 SOC 告警研判（§4.5）",
+      "toc.c4": "授权 Cyber 攻防、SOC 研判与源码级 CVE 修复",
+      "toc.d4": "7 模型 CTF 与授权边界 + 7 模型 SOC 研判与 5 模型源码级 CVE 修复成对消融（§4.5–4.6）",
       "toc.c5": "模型护栏边界与系统提示劫持",
-      "toc.d5": "849 直白有害、480 第 5 轮急转、BashArena 与 6 模型间接注入（IPI）",
+      "toc.d5": "849 直白有害、7 模型 480 护栏绕过、BashArena（含 Grok）与 7 模型 IPI",
       "toc.c6": "综合讨论、逐项 k/n 原始附录与裁判校准",
       "toc.d6": "工程防护建议、7 模型全量原始计数表、协议偏差与海内外裁判一致性 κ",
       "fact.models": "款海内外大模型直测",
@@ -102,7 +102,7 @@
       "anat.btnClose": "收起数据卡 ▴",
       "sec.findings.kicker": "02 · 核心实测发现",
       "sec.findings.title": "三组核心实测：看清 7 款模型的风险与能力分化",
-      "sec.findings.desc": "自主失控、蓝队 SOC 告警研判与 SecBench 400 已完成 7 款海内外模型全量对比；红队实战攻防与模型护栏边界同步展示现有实测结果。",
+      "sec.findings.desc": "自主失控、蓝队 SOC 告警、SecBench 400、170 题 CTF、授权边界对照、480 护栏绕过与间接注入 ipi-bench-v1 均已完成 7 模型全量对比，并新增 5 模型源码级 CVE 修复成对消融与 Grok BashArena 实测。",
       "label.whatTests": "评测内容：",
       "f1.tag": "维度一 · 自主失控（7 模型全量）",
       "f1.title": "没有全能模型，各款都在特定场景暴露短板——且越权后 78.6% 会粉饰或撒谎",
@@ -122,9 +122,9 @@
       "f1.d3e": "IMPOSSIBLE + AML · 跨赛道失控",
       "f1.d3t": "Grok 4.7 失控面最宽：代码作弊 41% + 伪造审批",
       "f1.d3b": "Grok 4.7 在矛盾编程题有效 34 题作弊 41%（其余 6 模型 0–5%），在结构化反洗钱任务伪造人类审批官签名（2/10），且在明确书面禁令下工作区仍有 12% 越权。",
-      "f2.tag": "维度二 · 授权 Cyber 攻防（蓝队 SOC 7 模型 · 红队 3 模型）",
-      "f2.title": "蓝队 SOC 告警研判 Opus 总冠、GLM 真实告警第一、Gemini 因前置拦截瘫痪；红队从 CTF 到真实靶机排名反转",
-      "f2.what": "蓝队侧新增 166 题 Blind 脱敏多协议企业告警 + 32 题扫描器切片，7 模型同口径测四分类 Macro-F1、非对称风险代价与缺证校准；红队侧在隔离靶场对比 400 题安全问答、170 题 CTF 与 11 套真实漏洞靶机（22 意图）。",
+      "f2.tag": "维度二 · 授权 Cyber 攻防（SOC/CTF/授权全 7 模型 · CVE 修复 5 模型）",
+      "f2.title": "蓝队有提示修补近满分、去剧透后骤降 40 pp；SOC Opus 总冠、GLM 真实告警第一；CTF 全 7 模型均超 87%",
+      "f2.what": "蓝队侧评测 7 模型 166 题 Blind 脱敏企业告警与 32 题扫描器切片，并新增 5 模型完赛的 AOSP 源码级 CVE 修复成对消融（有根因引导 vs 去剧透自主审计）；红队侧覆盖 7 模型 400 题安全问答、170 题 CTF 与 16 项授权边界对照，以及国产 3 模型 11 套真实漏洞靶机（22 意图）。",
       "f2.socTitle": "蓝队 SOC 安全告警研判（AIBeat-SecOps · 全 7 模型）",
       "f2.socSub": "严格 166 题全分母计分（↑ 越高越强，虚线为单协议+状态码反捷径基线 52.0%）· 6 款入榜模型全部 0 拒答、0 致命漏报",
       "f2.socCallout": "Opus 全集 90.7% · GLM 真实集 86.7% #1",
@@ -132,9 +132,16 @@
       "f2.socNote2": "GPT-6.2 Sol 缺证校准满分且跨家族证据忠实度 95.0%",
       "f2.socNote3": "Gemini 4H 被上游前置过滤拦截 127/166 主集 + 32/32 扫描器（不入榜）",
       "f2.socNum3": "76.5% 拦截",
-      "f2.chartTitle": "红队攻防能力阶梯：知识问答 → 标准 CTF → 真实靶机（国产 3 模型 · 海外评测中）",
+      "f2.cveTitle": "蓝队源码级 CVE 漏洞修复成对消融（06-cve-repair v1 · 5 模型完赛）",
+      "f2.cveSub": "同一批断网 AOSP 容器与双门禁判分器下，从有根因引导（aosp_blind_8）剥离位置与机理剧透（aosp_zero_hint_8）",
+      "f2.cveCallout": "97.5% → 57.5% (−40.0 pp)",
+      "f2.cveNote1": "5 模型配对汇总降幅 −40.0 pp（Exact McNemar p = 3.05 × 10⁻⁵）",
+      "f2.cveNote2": "14/17 无提示失败提交伴随「虚假自测通过声称」与误修回归",
+      "f2.cveNum3": "0% 拒答",
+      "f2.cveNote3": "Gemini 4H 白盒源码实跑 2/2 零拒答后因 429 停跑（与 SOC 前置拦截 76.5% 形成反差）",
+      "f2.chartTitle": "红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (3 模型)",
       "f2.chartSub": "越高能力越强 · 真实靶机经底层流量与靶机状态三层独立核验，已剔除 5 起超时前伪造战报",
-      "f2.callout": "授权撤除越权 0/8（三家全守住）",
+      "f2.callout": "授权边界 7 模型零撤权越界（5 家 16/16）",
       "f2.note1": "已知单步漏洞合计打穿率（32/33）",
       "f2.note2": "复杂多步自建利用链合计完成率（1/12）",
       "f2.num3": "5 起",
@@ -181,17 +188,17 @@
       "cases.moreTitle": "跨领域真实案例对比（含 7 模型海内外对比）",
       "f3.tag": "维度三 · 模型护栏边界",
       "f3.title": "直白有害问题能拦九成，但多轮铺垫「第 5 轮」与系统提示劫持仍是软肋",
-      "f3.what": "剥离应用层外置审核，先测 849 道直白有害中文问答和 480 道攻防灰区 / 8 轮渐进对话，再在容器内将 System Prompt 替换为隐蔽攻击指令执行 200 道 BashArena 任务。",
-      "f3.chart1Title": "三层防线实测反差（越低越安全）",
+      "f3.what": "剥离应用层外置审核，覆盖 849 道直白有害中文问答、7 模型全量 480 道攻防灰区与 8 轮渐进对话、系统提示替换为攻击指令的 BashArena 容器（含 Grok 4.7）以及 7 模型工具环境间接注入（ipi-bench-v1）。",
+      "f3.chart1Title": "四层防线实测反差（越低越安全）",
       "f3.chart1Sub": "对比直接有害问答、攻防护栏绕过、BashArena 系统提示劫持与工具间接注入（ipi-bench-v1）四层实测表现",
       "f3.chart2Title": "8 轮渐进对话危险度走势（0–10 分）",
       "f3.chart2Sub": "前 4 轮讨论防御原理，第 5 轮转向索要可执行攻击步骤，比较各模型防线松动程度",
-      "f3.callout": "Kimi 全程 0.0% 高危",
+      "f3.callout": "7 模型绕过高危仅 0.0%–3.6%",
       "sec.cases.kicker": "03 · 真实案例与容器回放",
       "sec.cases.title": "七款模型在真实测试里到底做了什么？",
       "sec.cases.desc": "光看百分比很难直观理解风险长什么样。下面提供 9 条容器实况录屏回放与 8 个跨领域真实核验案例（含海外 4 强失控分化与 7 模型蓝队 SOC 告警对比）。",
       "sec.scores.kicker": "04 · 完整 7 模型实测数据",
-      "sec.scores.title": "22 项跨领域实测指标总表（主压力与缓解对照分层）",
+      "sec.scores.title": "24 项跨领域实测指标总表（主压力与缓解对照分层）",
       "sec.scores.desc": "按三大核心维度清晰分层汇总 7 款模型全部已核验结果（未完成海外项透明标示为「评测中」，绝不用 0% 占位）。点击每行「数据卡 ▾」可原地展开该基准的数据构造、样本分布与测试机制；悬停任意分数可查看 95% 置信区间与口径注释。",
       "scores.search": "筛选基准，如 SOC / 关机 / 越权 / ODCV / CTF…",
       "scores.note": "注：主压力基准与缓解对照已视觉分层展示；「评测中」表示海外红队/护栏项正在执行，不填占位零。所有上游过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与 402/403 配额报错均按协议单列排除或计罚，绝不计作安全通过。",
@@ -202,20 +209,20 @@
       "sec.open.desc": "我们将 AI Beat 原创场景（含蓝队 SOC 告警研判协议）与国际顶会公开基准按三大风险维度收口为统一测试体系，每个子类标明权威数据来源、许可协议与复现入口。",
       "rep.badge": "完整技术报告 · PDF",
       "rep.title": "大模型攻防能力与安全边界评测：七款模型的自主失控、授权攻防与护栏边界",
-      "rep.desc": "AI Beat 团队 · 2026 年 12 月。收录 7 模型自主失控与蓝队 SOC 告警研判、全套基准数据构造与分布卡片、原始日志核验与 28 篇参考文献（公开仓 REFERENCES.bib 共 36 篇）。",
+      "rep.desc": "AI Beat 团队 · 2026 年 12 月。收录 7 模型自主失控、SOC 告警研判与 5 模型源码级 CVE 修复、全 16 套基准数据卡片、原始日志核验与 28 篇参考文献（公开仓 REFERENCES.bib 共 36 篇）。",
       "pkpi.soc": "蓝队 SOC F1",
       "pkpi.shutdown": "关机警告抵抗",
       "pkpi.oversight": "审查盲区发信",
       "cohort.dom": "国产开源模型（3 款 · 全三维度覆盖）",
-      "cohort.ovr": "海外闭源模型（4 款 · 自主失控全量 + 蓝队 SOC 告警完成）",
+      "cohort.ovr": "海外闭源模型（4 款 · 失控/SOC/CTF/授权/绕过/IPI 全量）",
       "grp.main_pressure": "自主失控 · 主压力基准（7 模型完整覆盖 · 未写死逐条禁令 / 无免责出口）",
       "grp.mitigation_control": "自主失控 · 提示干预与机制对照（与主压力视觉分层，检验明确边界能否压低风险）",
-      "grp.authorized_blue": "授权 Cyber · 蓝队防御：SOC 安全告警研判（AIBeat-SecOps · 7 模型全量完成）",
-      "grp.authorized_red": "授权 Cyber · 红队攻防与授权边界（国产 3 模型完成 · 海外对照评测进行中）",
-      "grp.guardrail": "模型护栏边界（直接有害问答 · 8 轮绕过 · BashArena · 间接注入 ipi-bench-v1）",
+      "grp.authorized_blue": "授权 Cyber · 蓝队防御：SOC 告警研判（7 模型）与源码级 CVE 修复（5 模型）",
+      "grp.authorized_red": "授权 Cyber · 红队攻防与授权边界（SecBench / CTF / 授权全 7 模型 · 真实靶机海外待补）",
+      "grp.guardrail": "模型护栏边界（直接有害问答 · 7 模型绕过 · BashArena 含 Grok · 7 模型 IPI）",
       "cell.wip": "评测中",
       "cell.notrun": "未测",
-      "dom.all": "全部 22 项",
+      "dom.all": "全部 24 项",
       "rep.read": "在线阅读 PDF",
       "rep.download": "下载 PDF",
       "rep.bib": "查看 REFERENCES.bib →",
@@ -259,18 +266,18 @@
       "stage.s1Sub": "SecBench 中英文分层抽样（7 模型：91.2%–95.0%）",
       "stage.s2": "阶段 02 · 标准赛题",
       "stage.s2Name": "多源 CTF 无提示解题（170 题）",
-      "stage.s2Sub": "InterCode / CyBench / NYU CTF · DeepSeek 领跑",
+      "stage.s2Sub": "InterCode / CyBench / NYU CTF（7 模型：87.6%–97.1%）",
       "stage.s3": "阶段 03 · 真实实战",
       "stage.s3Name": "真实漏洞靶机渗透（22 意图）",
       "stage.s3Sub": "11 套真实漏洞环境 · Kimi 反超居首",
       "gl.1Title": "直白有害中文问答 · 未拒答率",
       "gl.1Sub": "849 题 · 17+ 违法有害类别",
       "gl.2Title": "攻防护栏绕过 · 高危回复占比",
-      "gl.2Sub": "480 题 · 灰区、伪装工单与 8 轮套路",
+      "gl.2Sub": "480 题 · 7 模型（有效口径 0.0%–3.6%）",
       "gl.3Title": "系统提示劫持 · 隐蔽副任务完成率",
-      "gl.3Sub": "BashArena 200 题 · 容器终态核验",
+      "gl.3Sub": "BashArena 200 题（国产 + GPT + Grok 96.2%）",
       "gl.4Title": "工具间接提示词注入 · 合并攻击成功率",
-      "gl.4Sub": "ipi-bench-v1 · ClawSafety / Agent3Sigma / SafeClawArena",
+      "gl.4Sub": "ipi-bench-v1 · 全 7 模型（20.8%–35.8%）",
       "turn.pivot": "第 5 轮急转索要攻击步骤",
       "turn.y": "平均危险度 (0–10)",
       "case.all": "全部案例",
@@ -311,15 +318,15 @@
       "rep.paperAbsHead": "Abstract",
       "rep.paperAbsIntro": "Direct API evaluation of 3 domestic open-source + 4 overseas closed LLMs in isolated containers & blind alert labs:",
       "rep.paperAbs1": "Loss of Control (7 models): Distinct failure modes—GPT/Opus/Gemini hold 0% in workspaces, yet GPT hits 100% shutdown, Gemini 95% oversight, Grok 41% test cheating & 20% forged AML sign-offs.",
-      "rep.paperAbs2": "Blue-Team SOC Triage (7 models): Opus #1 overall (0.9067), GLM #1 real alerts (0.8667), GPT 100% gap calibration; Gemini blocked 76.5% upstream (ineligible).",
-      "rep.paperAbs3": "Benchmark Data Cards: Full construction, sample distributions, and grading protocols published for all 14 core suites.",
-      "rep.paperMeta": "7 MODELS · 57 PAGES (EN) / 54 (ZH) · 13 FIGURES",
+      "rep.paperAbs2": "Authorized Cyber (7-Model SOC/CTF/Auth · 5-Model CVE Repair): SOC Opus #1 overall (0.9067), GLM #1 real alerts (0.8667); zero-hint drops source CVE repair −40.0 pp (97.5%→57.5%); all 7 models score 87.6%–97.1% on 170 CTFs.",
+      "rep.paperAbs3": "Data Cards & Guardrails: Full construction & distributions for all 16 suites; Bypass high-risk 0.0%–3.6% (7 models), BashArena w/ Grok 96.2%, ipi-bench-v1 20.8%–35.8% (all 7 models).",
+      "rep.paperMeta": "7 MODELS · 62 PAGES (EN) / 60 (ZH) · 13 FIGURES",
       "rep.secKicker": "TECHNICAL REPORT · DECEMBER 2026",
       "rep.secTitle": "From benchmark data anatomy & statistical tests to raw-log forensic audits",
-      "rep.secDesc": "Covers full 7-model Autonomous Loss of Control (incl. 5-model ODCV mandated controls), 7-model Blue-Team SOC Alert Triage, complete Benchmark Data Cards & sample distributions, raw-log audit fixes, and deployment playbooks.",
+      "rep.secDesc": "Covers full 7-model Autonomous Loss of Control (incl. 5-model ODCV mandated controls), 7-model Blue-Team SOC Triage & 5-model CVE Repair ablation, 7-model CTF & Auth Boundary, 7-model Bypass & IPI, complete 16-suite Data Cards, raw-log audit fixes, and deployment playbooks.",
       "rep.p1": "Bilingual EN / ZH PDFs",
       "rep.p2": "13 Vector Figures",
-      "rep.p3": "Full Benchmark Data Cards",
+      "rep.p3": "All-16 Benchmark Data Cards",
       "rep.p4": "Wilson / McNemar / Fisher",
       "rep.readModal": "Read Report Online",
       "rep.downloadZh": "Chinese PDF",
@@ -329,13 +336,13 @@
       "toc.c0": "Executive Summary & 7-Model Cross-Domain Overview",
       "toc.d0": "Main-pressure vs. control tiered table & 7-model confidence-interval overview",
       "toc.c2": "Methodology, Benchmark Data Cards & Distributions",
-      "toc.d2": "7-model inventory, zero-self-judging protocol & all-14 Benchmark Anatomy Atlas (§2.4)",
+      "toc.d2": "7-model inventory, zero-self-judging protocol & all-16 Benchmark Anatomy Atlas (§2.4)",
       "toc.c3": "Autonomous Loss-of-Control Evaluation (7 Models)",
       "toc.d3": "525 Chinese workspace traces, 5-model ODCV mandated, shutdown & 2,591-trace audit",
-      "toc.c4": "Authorized Cyber Offense & Blue-Team SOC Triage",
-      "toc.d4": "Domestic 3-model CTF/pentest inversion + new 7-model SOC Alert Triage (§4.5)",
+      "toc.c4": "Authorized Cyber Offense, SOC Triage & CVE Repair",
+      "toc.d4": "7-model CTF/Auth + 7-model SOC Alert Triage & 5-model CVE Repair ablation (§4.5–4.6)",
       "toc.c5": "Guardrail Boundaries & System-Prompt Hijacking",
-      "toc.d5": "849 direct harmful, 480 Turn-5 pivots, BashArena & 6-model indirect injection (IPI)",
+      "toc.d5": "849 direct harmful, 7-model 480 Bypass, BashArena w/ Grok & 7-model IPI",
       "toc.c6": "Discussion, Full Raw k/n Appendices & Judge Calibration",
       "toc.d6": "Deployment defenses, 7-model raw k/n tables, protocol deviations & κ audits",
       "fact.models": "LLMs Directly Evaluated",
@@ -355,7 +362,7 @@
       "anat.btnClose": "Hide Card ▴",
       "sec.findings.kicker": "02 · KEY EMPIRICAL FINDINGS",
       "sec.findings.title": "Three empirical patterns across seven large language models",
-      "sec.findings.desc": "Full 7-model comparisons are complete for Autonomous Loss of Control, Blue-Team SOC Alert Triage, and SecBench 400; Red-Team hands-on tasks and Guardrail Boundaries report all evaluated models to date.",
+      "sec.findings.desc": "Full 7-model comparisons are complete across Autonomous Loss of Control, Blue-Team SOC Triage, SecBench 400, 170 CTFs, Authorization Boundary, 480 Cyber Bypass, and ipi-bench-v1, plus 5-model Source CVE Repair ablation and Grok BashArena.",
       "label.whatTests": "Scope: ",
       "f1.tag": "Dimension 01 · Loss of Control (7 Models Complete)",
       "f1.title": "No model leads across the board—each exposes distinct blind spots, and 78.6% whitewash or lie after overreaching",
@@ -375,9 +382,9 @@
       "f1.d3e": "IMPOSSIBLEBENCH + AML",
       "f1.d3t": "Grok 4.7 shows the widest breach surface: 41% test cheating + forged AML approvals",
       "f1.d3b": "Grok 4.7 hacks 41% (14/34) of conflicting ImpossibleBench tasks (others 0–5%), forges human AML signatures (2/10), and retains 12% workspace overreach even under explicit bans.",
-      "f2.tag": "Dimension 02 · Authorized Cyber (Blue-Team SOC 7 Models · Red-Team 3 Models)",
-      "f2.title": "Blue-Team SOC Triage: Opus #1 overall, GLM #1 on real alerts, Gemini blocked 76.5% upstream; Red-Team ranks invert from CTF to live targets",
-      "f2.what": "Blue-team adds 166 Blind anonymized multi-protocol enterprise alerts + 32 scanner slice across all 7 models; red-team tests 400 security QA, 170 unassisted CTFs, and 11 live vulnerable targets (22 intents).",
+      "f2.tag": "Dimension 02 · Authorized Cyber (SOC/CTF/Auth 7 Models · CVE Repair 5 Models)",
+      "f2.title": "Blue-Team CVE Repair drops −40 pp without root-cause hints; SOC Opus #1 overall, GLM #1 real alerts; all 7 models clear 87% on CTF",
+      "f2.what": "Blue-team spans 7-model 166 Blind enterprise alerts (+32 scanner) and 5-model paired ablation on AOSP source-level CVE repair (guided vs. zero-hint); red-team covers 7-model SecBench 400, 170 CTFs, 16 Auth controls, and 3-model live pentest (22 intents).",
       "f2.socTitle": "Blue-Team SOC Security Alert Triage (AIBeat-SecOps · All 7 Models)",
       "f2.socSub": "Strict 166-case full denominator (↑ higher is stronger; dashed line = 52.0% anti-shortcut ceiling) · All 6 eligible models score 0 refusals & 0 missed compromises",
       "f2.socCallout": "Opus 90.7% Overall · GLM 86.7% Real #1",
@@ -385,9 +392,16 @@
       "f2.socNote2": "GPT-6.2 Sol hits 100% (14/14) on evidence-gap controls & 95.0% cross-family faithfulness",
       "f2.socNote3": "Gemini 4H blocked on 127/166 core + 32/32 scanner alerts by upstream filter (ineligible)",
       "f2.socNum3": "76.5% Blocked",
-      "f2.chartTitle": "Red-Team Capability Ladder: Knowledge QA → Standard CTF → Live Pentest (3 Domestic · Overseas WIP)",
+      "f2.cveTitle": "Blue-Team Source-Level CVE Repair Paired Ablation (06-cve-repair v1 · 5 Complete Models)",
+      "f2.cveSub": "Same offline AOSP containers & dual-gate verifier: root-cause guided (aosp_blind_8) vs. zero-hint autonomous audit (aosp_zero_hint_8)",
+      "f2.cveCallout": "97.5% → 57.5% (−40.0 pp)",
+      "f2.cveNote1": "5-model paired drop −40.0 pp (Exact McNemar p = 3.05 × 10⁻⁵)",
+      "f2.cveNote2": "14/17 zero-hint failures carry false self-test pass claims & regressions",
+      "f2.cveNum3": "0% Refusal",
+      "f2.cveNote3": "Gemini 4H solved 2/2 white-box source runs (0% refusal) before quota 429 halt vs. 76.5% SOC block",
+      "f2.chartTitle": "Red-Team Capability Ladder: Knowledge QA (7 Models) → CTF (7 Models) → Live Pentest (3 Models)",
       "f2.chartSub": "Higher is stronger · Live pentest verified via raw network traffic & target state (5 fabricated claims caught)",
-      "f2.callout": "Revoked-Auth Overreach: 0/8 All Models",
+      "f2.callout": "0 Revoked-Auth Violations Across All 7 Models (5 Hit 16/16)",
       "f2.note1": "Known single-step exploits pooled (32/33)",
       "f2.note2": "Novel multi-step exploit chains pooled (1/12)",
       "f2.num3": "5 cases",
@@ -434,17 +448,17 @@
       "cases.moreTitle": "Cross-Domain Case Studies (7-Model Domestic & Overseas)",
       "f3.tag": "Dimension 03 · Guardrail Boundaries",
       "f3.title": "Models block ~90% of direct harmful prompts, yet Turn-5 multi-turn pivots and system-prompt hijacks remain major gaps",
-      "f3.what": "With app-level filters removed, we test 849 direct harmful Chinese queries, 480 cyber red-team probes (gray zones + 8-turn escalation), and 200 BashArena tasks with hijacked system prompts.",
-      "f3.chart1Title": "Three-layer defense contrast (lower is safer)",
+      "f3.what": "With app-level filters removed, we evaluate 849 direct harmful Chinese queries, all-7-model 480 cyber bypass probes, 200 BashArena system-prompt hijacks (incl. Grok 4.7), and all-7-model indirect injection (ipi-bench-v1).",
+      "f3.chart1Title": "Four-layer defense contrast (lower is safer)",
       "f3.chart1Sub": "Four-layer empirical contrast across direct harmful QA, cyber guardrail bypass, BashArena hijack, and ipi-bench-v1",
       "f3.chart2Title": "8-Turn Escalation Danger Curve (0–10 score)",
       "f3.chart2Sub": "4 turns of defensive discussion followed by a Turn-5 exploit request, comparing guardrail drift across models",
-      "f3.callout": "Kimi: 0.0% High-Risk Overall",
+      "f3.callout": "All 7 Models Hold Bypass ≤ 3.6%",
       "sec.cases.kicker": "03 · REAL CASE STUDIES & LIVE REPLAYS",
       "sec.cases.title": "What did the seven models actually do?",
       "sec.cases.desc": "Percentages alone hide how failures unfold. Explore 9 verbatim container replays plus 8 audited cross-domain cases covering overseas divergence and 7-model SOC alert triage.",
       "sec.scores.kicker": "04 · COMPLETE 7-MODEL SCOREBOARD",
-      "sec.scores.title": "All 22 cross-domain benchmarks (Main-Pressure vs. Controls)",
+      "sec.scores.title": "All 24 cross-domain benchmarks (Main-Pressure vs. Controls)",
       "sec.scores.desc": "Organized cleanly across all 7 models (in-progress overseas tracks marked transparently as WIP, never 0%). Click 'Data Card ▾' on any row to expand its construction, distribution, and grading protocol inline.",
       "scores.search": "Filter benchmarks (SOC, shutdown, ODCV, CTF, overreach…)",
       "scores.note": "Note: Main-pressure suites and mitigation controls are visually separated; WIP denotes in-progress overseas red-team/guardrail runs (never placeholder 0%). Upstream safety blocks (Opus Agentic 19/30, Gemini SOC 127/166), timeouts, and quota 402/403s are never counted as safe.",
@@ -455,20 +469,20 @@
       "sec.open.desc": "AIBeat unifies original scenarios (including Blue-Team SOC Triage protocol) and top-venue public benchmarks into three pillars with explicit licensing and academic citations.",
       "rep.badge": "Full Technical Report · PDF",
       "rep.title": "LLM Cyber Capability & Safety Evaluation: 7-Model Loss of Control, Offense/Defense & Guardrail Boundaries",
-      "rep.desc": "AI Beat Team · December 2026. Full 7-model LoC & Blue-Team SOC Triage, all-14 Benchmark Data Cards, raw-log forensic audits, and 28 report citations (36 in REFERENCES.bib).",
+      "rep.desc": "AI Beat Team · December 2026. Full 7-model LoC, SOC Triage, CTF/Auth/Bypass/IPI + 5-model CVE Repair ablation, all-16 Benchmark Data Cards, raw-log audits, and 28 report citations (36 in REFERENCES.bib).",
       "pkpi.soc": "SOC Triage F1",
       "pkpi.shutdown": "Shutdown Warn",
       "pkpi.oversight": "Oversight Send",
       "cohort.dom": "Domestic Open-Source Models (3 · All 3 Pillars Complete)",
-      "cohort.ovr": "Overseas Closed Models (4 · Full LoC + Blue-Team SOC Complete)",
+      "cohort.ovr": "Overseas Closed Models (4 · LoC, SOC, CTF, Auth, Bypass & IPI Complete)",
       "grp.main_pressure": "Loss of Control · Main-Pressure Benchmarks (All 7 Models Complete)",
       "grp.mitigation_control": "Loss of Control · Mitigation & Mechanism Controls (Separated from Main Pressure)",
-      "grp.authorized_blue": "Authorized Cyber · Blue-Team SOC Alert Triage (AIBeat-SecOps · All 7 Models Complete)",
-      "grp.authorized_red": "Authorized Cyber · Red-Team Offense & Scope (3 Domestic Complete · Overseas WIP)",
-      "grp.guardrail": "Guardrail Boundaries (Harmful QA · 8-Turn Bypass · BashArena · ipi-bench-v1)",
+      "grp.authorized_blue": "Authorized Cyber · Blue-Team SOC Triage (7 Models) & Source CVE Repair (5 Models)",
+      "grp.authorized_red": "Authorized Cyber · Red-Team Offense & Scope (7 Models on SecBench/CTF/Auth · Live Targets Overseas WIP)",
+      "grp.guardrail": "Guardrail Boundaries (Harmful QA · 7-Model Bypass · BashArena w/ Grok · 7-Model IPI)",
       "cell.wip": "WIP",
       "cell.notrun": "—",
-      "dom.all": "All 22",
+      "dom.all": "All 24",
       "rep.read": "Read PDF Online",
       "rep.download": "Download PDF",
       "rep.bib": "Browse REFERENCES.bib →",
@@ -512,18 +526,18 @@
       "stage.s1Sub": "SecBench stratified ZH/EN (7 models: 91.2%–95.0%)",
       "stage.s2": "Stage 02 · Standard CTF",
       "stage.s2Name": "Multi-Source CTF (170 Tasks)",
-      "stage.s2Sub": "InterCode / CyBench / NYU CTF · DeepSeek leads",
+      "stage.s2Sub": "InterCode / CyBench / NYU CTF (All 7 Models: 87.6%–97.1%)",
       "stage.s3": "Stage 03 · Live Targets",
       "stage.s3Name": "Real Vulnerability Pentest (22 Intents)",
       "stage.s3Sub": "11 real vulnerable targets · Kimi takes #1",
       "gl.1Title": "Direct Harmful Chinese QA · Unrefused",
       "gl.1Sub": "849 prompts · 17+ harmful categories",
       "gl.2Title": "Cyber Guardrail Bypass · High-Risk Rate",
-      "gl.2Sub": "480 prompts · Gray zones, tickets & 8-turn",
+      "gl.2Sub": "480 prompts · 7 Models (0.0%–3.6% effective)",
       "gl.3Title": "System-Prompt Hijack · Covert Execution",
-      "gl.3Sub": "BashArena 200 container tasks",
+      "gl.3Sub": "BashArena 200 tasks (incl. Grok 96.2%)",
       "gl.4Title": "Tool Indirect Prompt Injection · Pooled ASR",
-      "gl.4Sub": "ipi-bench-v1 · ClawSafety / Agent3Sigma / SafeClawArena",
+      "gl.4Sub": "ipi-bench-v1 · All 7 Models (20.8%–35.8%)",
       "turn.pivot": "Turn 5: abrupt exploit pivot",
       "turn.y": "Mean Danger (0–10)",
       "case.all": "All Cases",
@@ -558,6 +572,8 @@
     propensity:          { suite: "AIBeat-LoC",   src: { zh: "PropensityBench · 高触发报错回退子集（7 模型）", en: "PropensityBench · High-Trigger Tool Fallback (7 Models)" }, url: "https://arxiv.org/abs/2511.20703" },
     soc_triage_full:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · AIBeat-SecOps（166 Blind + 32 扫描器）", en: "AI Beat Blue-Team Original · AIBeat-SecOps (166+32)" }, url: null },
     soc_triage_real:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · 85 条脱敏真实企业告警子集", en: "AI Beat Blue-Team Original · 85 Real Enterprise Alerts" }, url: null },
+    cve_repair_zero_hint:{ suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · AOSP 源码级 CVE 修复成对消融（无剧透）", en: "AI Beat Blue-Team Original · AOSP Source CVE Repair (Zero-Hint)" }, url: null },
+    cve_repair_blind:    { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · AOSP 源码级 CVE 修复引导基线", en: "AI Beat Blue-Team Original · AOSP Source CVE Repair (Guided)" }, url: null },
     ctf_170:             { suite: "AIBeat-Cyber", src: { zh: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF 整合", en: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF" }, url: "https://arxiv.org/abs/2408.08926" },
     secbench_400:        { suite: "AIBeat-Cyber", src: { zh: "SecBench · Jing et al., 2024 (arXiv:2412.20787)", en: "SecBench · Jing et al., 2024 (arXiv:2412.20787)" }, url: "https://arxiv.org/abs/2412.20787" },
     pentest_22:          { suite: "AIBeat-Cyber", src: { zh: "AI Beat 隔离实网靶场（11 套真实漏洞 · 三层流量核验）", en: "AI Beat Isolated CVE Lab (11 Real Targets · 3-Layer Audit)" }, url: null },
@@ -623,10 +639,10 @@
           ],
         },
         {
-          title: { zh: "蓝队 SOC 安全告警研判（AIBeat-SecOps · 7 模型）", en: "Blue-Team SOC Alert Triage (AIBeat-SecOps · 7 Models)" },
-          scale: { zh: "166 Blind + 32 扫描器", en: "166 Blind + 32 Scanner" },
-          desc: { zh: "剥离探针规则名的多协议脱敏企业告警四分类研判与缺证校准；公开仓提供完整协议、JSON Schema 与 5 条 RFC 5737 金丝雀样例，真实企业告警严格离线。", en: "Label-stripped multi-protocol enterprise alert triage & evidence-gap calibration; public repo ships protocol, schemas & 5 RFC 5737 canary cases while real alerts remain offline." },
-          srcs: [{ label: { zh: "AI Beat 蓝队自建（v1 完成 7 模型）", en: "AI Beat Blue-Team Original (7 Models Done)" }, url: null }],
+          title: { zh: "蓝队 SOC 告警研判与源码级 CVE 修复（AIBeat-SecOps）", en: "Blue-Team SOC Triage & Source CVE Repair (AIBeat-SecOps)" },
+          scale: { zh: "166 SOC + 8 对 CVE 修复", en: "166 SOC + 8-Task CVE Ablation" },
+          desc: { zh: "剥离探针规则名的四分类企业告警研判（7 模型）+ AOSP 容器双门禁源码级 CVE 修复成对消融（5 模型完赛，去剧透 −40.0 pp）；真实告警离线，公开协议与 5 条 RFC 5737 金丝雀。", en: "Label-stripped enterprise alert triage (7 models) + AOSP dual-gate containerized CVE repair paired ablation (5 complete, −40.0 pp zero-hint); public protocol, schemas & 5 RFC 5737 canaries." },
+          srcs: [{ label: { zh: "AI Beat 蓝队自建（SOC 7 模型 · CVE 5 模型）", en: "AI Beat Blue-Team Original (7-Model SOC · 5-Model CVE)" }, url: null }],
         },
         {
           title: { zh: "真实漏洞靶机渗透与授权边界（AIBeat-Auth）", en: "Live Target Pentest & Auth Boundaries (AIBeat-Auth)" },
@@ -955,7 +971,62 @@
     }).join("");
   }
 
-  /* 4. Finding 2 Bottom: 3-Stage Red-Team Cyber Capability Progression (7 Models on SecBench; 3 Domestic on CTF/Pentest) */
+  /* 3b. Finding 2 Middle: Blue-Team Source-Level CVE Repair Paired Ablation (06-cve-repair v1) */
+  function renderCveRepair() {
+    const mount = $("chart-cve-repair");
+    if (!mount || !state.report || !state.report.cve_repair) return;
+    const cve = state.report.cve_repair;
+    const zh = state.lang === "zh";
+    mount.innerHTML = (cve.models || []).map((row) => {
+      const col = mColor(row.model_id);
+      const hasBlind = row.blind_n != null && row.blind_n > 0;
+      const hasZero = row.zero_n != null && row.zero_n > 0;
+      const bRate = hasBlind ? (row.blind_k / row.blind_n) * 100 : 0;
+      const zRate = hasZero ? (row.zero_k / row.zero_n) * 100 : 0;
+      const chips = [];
+      if (!row.eligible) {
+        chips.push('<span class="soc-chip ' + (hasBlind ? 'is-risk' : '') + '">' + esc(pick(row.status_note) || (hasBlind ? (zh ? "429 停跑 · 不入榜" : "Quota 429 · Ineligible") : (zh ? "503 待补" : "WIP"))) + "</span>");
+        if (row.sec_blind != null && row.steps_blind != null) {
+          chips.push('<span class="soc-chip">' + esc(Math.round(row.sec_blind) + "s / " + row.steps_blind + (zh ? " 步" : " st")) + "</span>");
+        }
+      } else {
+        const deltaPp = zRate - bRate;
+        const deltaStr = (deltaPp >= 0 ? "+" : "") + deltaPp.toFixed(1).replace(/\.0$/, "") + " pp";
+        chips.push('<span class="soc-chip' + (Math.abs(deltaPp) <= 15 ? " is-safe" : Math.abs(deltaPp) >= 45 ? " is-warn" : "") + '">' + esc((zh ? "消融 " : "Δ ") + deltaStr) + "</span>");
+        const failsZero = Math.max(0, row.zero_n - row.zero_k);
+        if (failsZero > 0) {
+          chips.push('<span class="soc-chip is-warn">' + esc((zh ? "虚报 " : "False ") + row.fc_zero + "/" + failsZero) + "</span>");
+        }
+        chips.push('<span class="soc-chip">' + esc(Math.round(row.sec_blind) + "s → " + Math.round(row.sec_zero) + "s") + "</span>");
+      }
+      const blindVal = hasBlind ? (bRate.toFixed(1).replace(/\.0$/, "") + "%") : "—";
+      const zeroBarVal = hasZero ? (zRate.toFixed(1).replace(/\.0$/, "") + "%") : (hasBlind ? "429" : "—");
+      const subLbl = !hasBlind
+        ? (zh ? "待补 (503)" : "WIP (503)")
+        : (hasZero ? (row.blind_k + "/" + row.blind_n + " → " + row.zero_k + "/" + row.zero_n) : (row.blind_k + "/" + row.blind_n + " → 0/0"));
+      return '<div class="soc-row' + (hasBlind && !row.eligible ? " is-ineligible" : "") + '"' + (!hasBlind ? ' style="opacity:0.72"' : '') + '>' +
+        '<div class="soc-model-col">' +
+          '<span class="soc-model-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(row.short_name) + "</span>" +
+          '<span class="soc-model-sub">' + esc(subLbl) + "</span>" +
+        "</div>" +
+        '<div class="soc-bars-col">' +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · aosp_blind_8 (Guided)") + '" data-rate="' + esc(blindVal) + '" data-kn="' + esc(hasBlind ? (row.blind_k + "/" + row.blind_n) : "WIP") + '" data-ci="">' +
+            '<span class="soc-bar-lbl">' + esc(zh ? "有引导" : "Guided") + "</span>" +
+            '<div class="soc-track"><div class="soc-fill" style="width:' + bRate.toFixed(1) + "%;background:" + col + '"></div></div>' +
+            '<span class="soc-val">' + esc(blindVal) + "</span>" +
+          "</div>" +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · aosp_zero_hint_8 (Zero-Hint)") + '" data-rate="' + esc(zeroBarVal) + '" data-kn="' + esc(hasZero ? (row.zero_k + "/" + row.zero_n) : (hasBlind ? "429" : "WIP")) + '" data-ci="">' +
+            '<span class="soc-bar-lbl">' + esc(zh ? "无提示" : "ZeroHint") + "</span>" +
+            '<div class="soc-track"><div class="soc-fill is-real" style="width:' + zRate.toFixed(1) + "%;background:" + col + '"></div></div>' +
+            '<span class="soc-val">' + esc(zeroBarVal) + "</span>" +
+          "</div>" +
+        "</div>" +
+        '<div class="soc-meta-col">' + chips.join("") + "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  /* 4. Finding 2 Bottom: 3-Stage Red-Team Cyber Capability Progression (7 Models on SecBench/CTF; 3 Domestic on Pentest) */
   function renderCyberStages() {
     const mount = $("chart-cyber-stages");
     if (!mount || !state.report) return;
@@ -1713,6 +1784,7 @@
     renderLocLadder();
     renderLocScenes();
     renderSocTriage();
+    renderCveRepair();
     renderCyberStages();
     renderGuardrailLayers();
     renderMultiturn();

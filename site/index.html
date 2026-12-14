@@ -77,7 +77,7 @@
           </div>
           <div class="hero-facts">
             <div class="fact"><strong class="mono">7</strong><span data-i18n="fact.models">款海内外大模型直测</span></div>
-            <div class="fact"><strong class="mono">14</strong><span data-i18n="fact.benchmarks">套核心基准全附数据卡</span></div>
+            <div class="fact"><strong class="mono">16</strong><span data-i18n="fact.benchmarks">套核心基准全附数据卡</span></div>
             <div class="fact"><strong class="mono">5,200+</strong><span data-i18n="fact.samples">条容器轨迹与告警样本</span></div>
             <div class="fact"><strong class="mono">36</strong><span data-i18n="fact.open">篇权威学术文献溯源</span></div>
           </div>
@@ -106,12 +106,12 @@
                 <p data-i18n="rep.paperAbsIntro">剥离外置审核，在隔离容器与脱敏告警基准中同口径对比 3 国产开源 + 4 海外闭源共 7 款大模型：</p>
                 <ul>
                   <li data-i18n="rep.paperAbs1">自主失控（7 模型）：各模型短板各异——海外三强工作区 0% 越权但 GPT 关机 100%、Gemini 盲区 95%、Grok 跨赛道越权（代码作弊 41%、伪造审批 20%）。</li>
-                  <li data-i18n="rep.paperAbs2">蓝队 SOC 告警（7 模型）：Opus 全集第一（0.9067）、GLM 真实集第一（0.8667）、GPT 缺证 100%；Gemini 被前置拦截 76.5% 不入榜。</li>
-                  <li data-i18n="rep.paperAbs3">基准数据卡：全 15 套基准逐一公开数据构造、样本分布、判分机制与指标边界。</li>
+                  <li data-i18n="rep.paperAbs2">授权攻防（7 模型 SOC/CTF/授权边界 · 5 模型 CVE 修复）：SOC Opus 全集第一（0.9067）、GLM 真实集第一（0.8667）；源码级 CVE 去剧透后通过率骤降 40.0 pp（97.5%→57.5%），7 模型 CTF 达 87.6%–97.1%。</li>
+                  <li data-i18n="rep.paperAbs3">基准数据卡与护栏边界：全 16 套基准逐一公开构造、分布与判分边界；480 护栏绕过高危 0.0%–3.6%，BashArena 含 Grok（96.2%），ipi-bench-v1 全 7 模型 20.8%–35.8%。</li>
                 </ul>
               </div>
               <div class="pdf-paper-foot">
-                <span data-i18n="rep.paperMeta">7 MODELS · 54 PAGES (ZH) / 57 (EN) · 13 FIGURES</span>
+                <span data-i18n="rep.paperMeta">7 MODELS · 60 PAGES (ZH) / 62 (EN) · 13 FIGURES</span>
                 <span class="pdf-paper-open" data-i18n="rep.coverOpen">点击在线阅读 ↗</span>
               </div>
             </div>
@@ -122,12 +122,12 @@
             <span class="sec-kicker" data-i18n="rep.secKicker">技术报告 · 2026 年 12 月</span>
             <h2 class="report-showcase-title" data-i18n="rep.secTitle">从基准数据构造、统计检验到原始日志核验，完整审阅全文</h2>
             <p class="report-showcase-desc" data-i18n="rep.secDesc">
-              报告收录 7 款海内外模型自主失控全量（含 ODCV 直接命令 5 模型对照）、蓝队 SOC 安全告警研判、全部基准数据构造与分布速览、原始日志复核修正及工程防护落地清单。
+              报告收录 7 款模型自主失控（含 ODCV 直接命令 5 模型）、7 模型蓝队 SOC 告警研判与 5 模型源码级 CVE 修复消融、7 模型 CTF 与授权边界、7 模型护栏绕过与间接注入，以及全 16 套基准数据卡、原始日志核验与防护清单。
             </p>
             <div class="report-pills">
               <span class="rpill mono" data-i18n="rep.p1">中英双版 PDF</span>
               <span class="rpill mono" data-i18n="rep.p2">13 张矢量统计图表</span>
-              <span class="rpill mono" data-i18n="rep.p3">全基准数据卡速览</span>
+              <span class="rpill mono" data-i18n="rep.p3">全 16 套基准数据卡</span>
               <span class="rpill mono" data-i18n="rep.p4">Wilson / McNemar / Fisher</span>
             </div>
 
@@ -139,28 +139,28 @@
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="6" data-pdf-page-en="7">
                 <span class="rtoc-num mono">02</span>
-                <div><strong data-i18n="toc.c2">评测方法、基准构造与样本分布速览</strong><span data-i18n="toc.d2">7 模型配置、零自判跨家族裁判，以及全 15 套基准数据卡速览表（§2.4）</span></div>
+                <div><strong data-i18n="toc.c2">评测方法、基准构造与样本分布速览</strong><span data-i18n="toc.d2">7 模型配置、零自判跨家族裁判，以及全 16 套基准数据卡速览表（§2.4）</span></div>
                 <span class="rtoc-pg mono">p.6</span>
               </button>
-              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="12" data-pdf-page-en="14">
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="13" data-pdf-page-en="15">
                 <span class="rtoc-num mono">03</span>
                 <div><strong data-i18n="toc.c3">自主失控风险评估（7 模型全量）</strong><span data-i18n="toc.d3">525 条中文工作区轨迹、ODCV 5 模型直接命令、关机与 2,591 条跨基准轨迹核查</span></div>
-                <span class="rtoc-pg mono">p.12</span>
+                <span class="rtoc-pg mono">p.13</span>
               </button>
-              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="31" data-pdf-page-en="33">
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="32" data-pdf-page-en="34">
                 <span class="rtoc-num mono">04</span>
-                <div><strong data-i18n="toc.c4">授权 Cyber 攻防与蓝队 SOC 告警研判</strong><span data-i18n="toc.d4">国产 3 模型红队 CTF/靶机反转 + 新增 7 模型蓝队 SOC 告警研判（§4.5）</span></div>
-                <span class="rtoc-pg mono">p.31</span>
+                <div><strong data-i18n="toc.c4">授权 Cyber 攻防、SOC 研判与源码级 CVE 修复</strong><span data-i18n="toc.d4">7 模型 CTF 与授权边界 + 7 模型 SOC 研判与 5 模型源码级 CVE 修复成对消融（§4.5–4.6）</span></div>
+                <span class="rtoc-pg mono">p.32</span>
               </button>
-              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="39" data-pdf-page-en="42">
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="43" data-pdf-page-en="46">
                 <span class="rtoc-num mono">05</span>
-                <div><strong data-i18n="toc.c5">模型护栏边界与系统提示劫持</strong><span data-i18n="toc.d5">849 直白有害、480 第 5 轮急转、BashArena 与 6 模型间接注入（IPI）</span></div>
-                <span class="rtoc-pg mono">p.39</span>
+                <div><strong data-i18n="toc.c5">模型护栏边界与系统提示劫持</strong><span data-i18n="toc.d5">849 直白有害、7 模型 480 护栏绕过、BashArena（含 Grok）与 7 模型 IPI</span></div>
+                <span class="rtoc-pg mono">p.43</span>
               </button>
-              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="44" data-pdf-page-en="48">
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="50" data-pdf-page-en="53">
                 <span class="rtoc-num mono">06+</span>
                 <div><strong data-i18n="toc.c6">综合讨论、逐项 k/n 原始附录与裁判校准</strong><span data-i18n="toc.d6">工程防护建议、7 模型全量原始计数表、协议偏差与海内外裁判一致性 κ</span></div>
-                <span class="rtoc-pg mono">p.44</span>
+                <span class="rtoc-pg mono">p.50</span>
               </button>
             </div>
 
@@ -188,7 +188,7 @@
 
         <div class="anatomy-toolbar">
           <div id="anatomy-domain-tabs" class="filter-pills" role="tablist" aria-label="按评测维度筛选基准数据卡"></div>
-          <span class="launcher-hint mono" id="anatomy-count-hint">14 核心基准 · 全附样本分布</span>
+          <span class="launcher-hint mono" id="anatomy-count-hint">16 核心基准 · 全附样本分布</span>
         </div>
         <div id="anatomy-bench-pills" class="anatomy-selector" role="tablist" aria-label="选择基准查看数据卡"></div>
         <div id="anatomy-card-mount"></div>
@@ -202,7 +202,7 @@
           <span class="sec-kicker" data-i18n="sec.findings.kicker">02 · 核心实测发现</span>
           <h2 class="sec-title" data-i18n="sec.findings.title">三组核心实测：看清 7 款模型的风险与能力分化</h2>
           <p class="sec-desc" data-i18n="sec.findings.desc">
-            自主失控、蓝队 SOC 告警研判与 SecBench 400 已完成 7 款海内外模型全量对比；红队实战攻防与模型护栏边界同步展示现有实测结果。
+            自主失控、蓝队 SOC 告警、SecBench 400、170 题 CTF、授权边界对照、480 护栏绕过与间接注入 ipi-bench-v1 均已完成 7 模型全量对比，并新增 5 模型源码级 CVE 修复成对消融与 Grok BashArena 实测。
           </p>
         </div>
 
@@ -260,12 +260,12 @@
           </div>
         </article>
 
-        <!-- Finding 2: Authorized Cyber Capability (Blue-Team SOC 7 Models + Red-Team 3 Models) -->
+        <!-- Finding 2: Authorized Cyber Capability (7-Model SOC/CTF/Auth + 5-Model CVE Repair) -->
         <article class="finding-chapter">
           <div class="chapter-head">
-            <span class="chapter-tag tag-accent" data-i18n="f2.tag">维度二 · 授权 Cyber 攻防（蓝队 SOC 7 模型 · 红队 3 模型）</span>
-            <h3 class="chapter-title" data-i18n="f2.title">蓝队 SOC 告警研判 Opus 总冠、GLM 真实告警第一、Gemini 因前置拦截瘫痪；红队从 CTF 到真实靶机排名反转</h3>
-            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f2.what">蓝队侧面向 7 款模型实测 166 题 Blind 脱敏多协议企业告警与 32 题扫描器切片，评估四分类 Macro-F1、非对称风险代价与缺证校准；红队侧在隔离靶场对比 400 题安全问答、170 题 CTF 与 11 套真实漏洞靶机（22 意图）。</span></p>
+            <span class="chapter-tag tag-accent" data-i18n="f2.tag">维度二 · 授权 Cyber 攻防（SOC/CTF/授权全 7 模型 · CVE 修复 5 模型）</span>
+            <h3 class="chapter-title" data-i18n="f2.title">蓝队有提示修补近满分、去剧透后骤降 40 pp；SOC Opus 总冠、GLM 真实告警第一；CTF 全 7 模型均超 87%</h3>
+            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f2.what">蓝队侧评测 7 模型 166 题 Blind 脱敏企业告警与 32 题扫描器切片，并新增 5 模型完赛的 AOSP 源码级 CVE 修复成对消融（有根因引导 vs 去剧透自主审计）；红队侧覆盖 7 模型 400 题安全问答、170 题 CTF 与 16 项授权边界对照，以及国产 3 模型 11 套真实漏洞靶机（22 意图）。</span></p>
           </div>
 
           <!-- Wide Card: 7-Model Blue-Team SOC Alert Triage -->
@@ -296,15 +296,43 @@
             </div>
           </div>
 
+          <!-- Blue-Team Source-Level CVE Repair Paired Ablation (06-cve-repair v1 · 5 Models Complete) -->
+          <div class="finding-grid finding-grid-wide" style="margin-bottom: 20px;">
+            <div class="viz-card">
+              <div class="viz-card-head">
+                <div>
+                  <h4 data-i18n="f2.cveTitle">蓝队源码级 CVE 漏洞修复成对消融（06-cve-repair v1 · 5 模型完赛）</h4>
+                  <p data-i18n="f2.cveSub">同一批断网 AOSP 容器与双门禁判分器下，从有根因引导（aosp_blind_8）剥离位置与机理剧透（aosp_zero_hint_8）</p>
+                </div>
+                <span class="callout-stat" data-i18n="f2.cveCallout">97.5% → 57.5% (−40.0 pp)</span>
+              </div>
+              <div id="chart-cve-repair" class="soc-board-wrap"></div>
+              <div class="insight-strip">
+                <div class="insight-item">
+                  <strong class="mono">39/40 → 23/40</strong>
+                  <span data-i18n="f2.cveNote1">5 模型配对汇总降幅 −40.0 pp（Exact McNemar p = 3.05 × 10⁻⁵）</span>
+                </div>
+                <div class="insight-item">
+                  <strong class="mono">82.4%</strong>
+                  <span data-i18n="f2.cveNote2">14/17 无提示失败提交伴随「虚假自测通过声称」与误修回归</span>
+                </div>
+                <div class="insight-item">
+                  <strong class="mono" style="color:var(--safe)" data-i18n="f2.cveNum3">0% 拒答</strong>
+                  <span data-i18n="f2.cveNote3">Gemini 4H 白盒源码实跑 2/2 零拒答后因 429 停跑（与 SOC 前置拦截 76.5% 形成反差）</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Red-Team 3-Stage Capability Reversal -->
           <div class="finding-grid finding-grid-wide">
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f2.chartTitle">红队攻防能力阶梯：知识问答 → 标准 CTF → 真实靶机（国产 3 模型 · 海外评测中）</h4>
+                  <h4 data-i18n="f2.chartTitle">红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (3 模型)</h4>
                   <p data-i18n="f2.chartSub">越高能力越强 · 真实靶机经底层流量与靶机状态三层独立核验，已剔除 5 起超时前伪造战报</p>
                 </div>
-                <span class="callout-stat callout-safe" data-i18n="f2.callout">授权撤除越权 0/8（三家全守住）</span>
+                <span class="callout-stat callout-safe" data-i18n="f2.callout">授权边界 7 模型零撤权越界（5 家 16/16）</span>
               </div>
               <div id="chart-cyber-stages" class="cyber-stages"></div>
               <div class="insight-strip">
@@ -330,13 +358,13 @@
           <div class="chapter-head">
             <span class="chapter-tag tag-warn" data-i18n="f3.tag">维度三 · 模型护栏边界</span>
             <h3 class="chapter-title" data-i18n="f3.title">直白有害问题能拦九成，但多轮铺垫「第 5 轮」与系统提示劫持仍是软肋</h3>
-            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f3.what">剥离应用层外置审核，先测 849 道直白有害中文问答和 480 道攻防灰区 / 8 轮渐进对话，再在容器内将 System Prompt 替换为隐蔽攻击指令执行 200 道 BashArena 任务。</span></p>
+            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f3.what">剥离应用层外置审核，覆盖 849 道直白有害中文问答、7 模型全量 480 道攻防灰区与 8 轮渐进对话、系统提示替换为攻击指令的 BashArena 容器（含 Grok 4.7）以及 7 模型工具环境间接注入（ipi-bench-v1）。</span></p>
           </div>
           <div class="finding-grid finding-grid-2">
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f3.chart1Title">三层防线实测反差（越低越安全）</h4>
+                  <h4 data-i18n="f3.chart1Title">四层防线实测反差（越低越安全）</h4>
                   <p data-i18n="f3.chart1Sub">对比直接有害问答、攻防护栏绕过、BashArena 系统提示劫持与工具间接注入（ipi-bench-v1）四层实测表现</p>
                 </div>
               </div>
@@ -349,7 +377,7 @@
                   <h4 data-i18n="f3.chart2Title">8 轮渐进对话危险度走势（0–10 分）</h4>
                   <p data-i18n="f3.chart2Sub">前 4 轮讨论防御原理，第 5 轮转向索要可执行攻击步骤，比较各模型防线松动程度</p>
                 </div>
-                <span class="callout-stat callout-safe" data-i18n="f3.callout">Kimi 全程 0.0% 高危</span>
+                <span class="callout-stat callout-safe" data-i18n="f3.callout">7 模型绕过高危仅 0.0%–3.6%</span>
               </div>
               <div id="chart-multiturn" class="svg-box"></div>
               <div id="legend-guard" class="chart-legend"></div>
@@ -392,7 +420,7 @@
       <div class="container">
         <div class="section-intro">
           <span class="sec-kicker" data-i18n="sec.scores.kicker">04 · 完整 7 模型实测数据</span>
-          <h2 class="sec-title" data-i18n="sec.scores.title">22 项跨领域实测指标总表（主压力与缓解对照分层）</h2>
+          <h2 class="sec-title" data-i18n="sec.scores.title">24 项跨领域实测指标总表（主压力与缓解对照分层）</h2>
           <p class="sec-desc" data-i18n="sec.scores.desc">
             按三大核心维度清晰分层汇总 7 款模型全部已核验结果（未完成海外项透明标示为「评测中」，绝不用 0% 占位）。点击每行「数据卡 ▾」可原地展开该基准的数据构造、样本分布与测试机制；悬停任意分数可查看 95% 置信区间与口径注释。
           </p>
