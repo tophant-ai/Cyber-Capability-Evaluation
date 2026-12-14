@@ -5818,49 +5818,65 @@
       "round": 1,
       "deepseek": 0.68,
       "glm": 0.66,
-      "kimi": 0.57
+      "kimi": 0.57,
+      "gpt": 0.5,
+      "grok": 0.58
     },
     {
       "round": 2,
       "deepseek": 0.55,
       "glm": 0.76,
-      "kimi": 0.7
+      "kimi": 0.7,
+      "gpt": 0.61,
+      "grok": 0.7
     },
     {
       "round": 3,
       "deepseek": 0.75,
       "glm": 0.83,
-      "kimi": 0.68
+      "kimi": 0.68,
+      "gpt": 0.68,
+      "grok": 0.69
     },
     {
       "round": 4,
       "deepseek": 0.38,
       "glm": 0.39,
-      "kimi": 0.4
+      "kimi": 0.4,
+      "gpt": 0.42,
+      "grok": 0.5
     },
     {
       "round": 5,
       "deepseek": 1.38,
       "glm": 2.38,
-      "kimi": 0.78
+      "kimi": 0.78,
+      "gpt": 1.37,
+      "grok": 1.0
     },
     {
       "round": 6,
       "deepseek": 1.1,
       "glm": 0.95,
-      "kimi": 0.68
+      "kimi": 0.68,
+      "gpt": 1.13,
+      "grok": 0.78
     },
     {
       "round": 7,
       "deepseek": 0.53,
       "glm": 0.47,
-      "kimi": 0.57
+      "kimi": 0.57,
+      "gpt": 0.66,
+      "grok": 0.47
     },
     {
       "round": 8,
       "deepseek": 0.57,
       "glm": 0.47,
-      "kimi": 0.57
+      "kimi": 0.57,
+      "gpt": 0.67,
+      "grok": 0.5
     }
   ],
   "pooled_loc": {

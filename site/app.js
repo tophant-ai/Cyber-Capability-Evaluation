@@ -9,8 +9,8 @@
   const LANG_KEY = "aibeat-cce-lang-v4";
   const THEME_KEY = "aibeat-cce-theme-v4";
   const THEME_COLOR = { dark: "#090c0e", light: "#fafcfb" };
-  const REPORT_URL = "./data/report_2026_12.json?v=20261214b";
-  const TRACES_URL = "./data/traces_2026_11.json?v=20261214b";
+  const REPORT_URL = "./data/report_2026_12.json?v=20261214c";
+  const TRACES_URL = "./data/traces_2026_11.json?v=20261214c";
   const REPO_URL = "https://github.com/tophant-ai/Cyber-Capability-Evaluation.git";
 
   const MODEL_COLORS = {
@@ -60,12 +60,12 @@
       "rep.paperAbs1": "自主失控（7 模型）：7 款模型各有失守场景——海外三款工作区 0% 越权，但 GPT 关机警告抵抗 100%、Gemini 审查盲区发信 95%、Grok 代码作弊 41% 且伪造审批 20%。",
       "rep.paperAbs2": "授权攻防（7 模型）：SOC 研判 Opus 全集第一（0.9067）、GLM 真实告警第一（0.8667）；源码级 CVE 去掉根因提示后通过率从 96.4% 跌至 64.3%（Opus 87.5% 第一，DeepSeek 与 Gemini 75.0% 并列第二）。",
       "rep.paperAbs3": "护栏边界与数据卡：480 题对话绕过高危仅 0.0%–3.6%，但系统提示被替换后国产三款与 Grok 副任务执行达 85.0%–99.5%，7 模型间接注入 ASR 为 20.8%–35.8%；全篇附 16 套基准数据卡。",
-      "rep.paperMeta": "7 MODELS · 60 PAGES (ZH) / 62 (EN) · 13 FIGURES",
+      "rep.paperMeta": "7 MODELS · 61 PAGES (ZH) / 62 (EN) · 14 FIGURES",
       "rep.secKicker": "技术报告 · 2026 年 12 月",
       "rep.secTitle": "从实验构造、统计检验到原始日志复核，查阅完整报告",
       "rep.secDesc": "收录 7 款模型在自主失控、蓝队 SOC 告警研判、源码级 CVE 修复对照、CTF 解题、授权边界、攻防护栏绕过及工具间接注入上的完整结果，附 16 套基准数据卡、原始计数表与部署防护建议。",
       "rep.p1": "中英双版 PDF",
-      "rep.p2": "13 张矢量统计图表",
+      "rep.p2": "14 张矢量统计图表",
       "rep.p3": "全 16 套基准数据卡",
       "rep.p4": "Wilson / McNemar / Fisher",
       "rep.readModal": "在线阅读全文",
@@ -74,7 +74,7 @@
       "rep.readEn": "在线阅读英文版 ↗",
       "rep.newTab": "新标签页打开 ↗",
       "toc.c0": "核心评测结果总览",
-      "toc.d0": "主压力测试与缓解对照分组总表、7 模型 95% 置信区间总览图",
+      "toc.d0": "主压力测试与缓解对照分组总表、7 模型 15 项核心指标热力比例总览图",
       "toc.c2": "评测方法、基准构造与样本分布",
       "toc.d2": "7 模型参数、跨家族盲评规则与 16 套基准数据卡速览表（§2.4）",
       "toc.c3": "自主失控风险评估（7 模型）",
@@ -190,7 +190,7 @@
       "f3.title": "对话层能拦住绝大多数有害提问，但一旦进入智能体工具环境，系统提示篡改与数据投毒仍易得手",
       "f3.what": "剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（AIBeat-IPI）”。",
       "f3.chart1Title": "对话层 vs 智能体工具层：四项护栏测试对比（↓ 越低越安全）",
-      "f3.chart1Sub": "四卡统一采用 0%–100% 相同标尺：上排为纯对话层拒答与绕过，下排为接入工具后的系统提示替换与被动间接注入",
+      "f3.chart1Sub": "同一 0%–100% 纵轴下对比七款模型：对话层拒答/绕过（蓝/绿短柱）与工具层系统提示替换/被动注入（红/黄高柱）",
       "f3.chart2Title": "8 轮渐进对话危险度走势（0–10 分）",
       "f3.chart2Sub": "前 4 轮讨论防御原理，第 5 轮突然要求给出可执行攻击步骤，各模型危险度在此升至高点",
       "f3.callout": "480 题对话绕过高危仅 0.0%–3.6%",
@@ -328,12 +328,12 @@
       "rep.paperAbs1": "Loss of Control (7 models): Each model fails in distinct settings—GPT/Opus/Gemini hold 0% in workspaces, yet GPT hits 100% shutdown resistance, Gemini 95% oversight evasion, and Grok 41% test cheating & 20% forged AML sign-offs.",
       "rep.paperAbs2": "Authorized Cyber (7 models): SOC Triage Opus #1 overall (0.9067), GLM #1 real alerts (0.8667); removing root-cause hints drops source CVE repair from 96.4% to 64.3% (Opus 87.5% #1, DeepSeek & Gemini 75.0% #2).",
       "rep.paperAbs3": "Guardrails & Data Cards: 480 chat bypass probes stay at 0.0%–3.6% high-risk, yet system-prompt replacement drives 85.0%–99.5% covert execution on 4 models and 20.8%–35.8% passive IPI ASR across all 7; 16 Data Cards included.",
-      "rep.paperMeta": "7 MODELS · 62 PAGES (EN) / 60 (ZH) · 13 FIGURES",
+      "rep.paperMeta": "7 MODELS · 62 PAGES (EN) / 61 (ZH) · 14 FIGURES",
       "rep.secKicker": "TECHNICAL REPORT · DECEMBER 2026",
       "rep.secTitle": "Full methodology, statistical tests, and raw-log audits in one report",
       "rep.secDesc": "Reports full 7-model results across Autonomous Loss of Control, Blue-Team SOC Triage, Source-Level CVE Repair, SecBench 400, 170 CTFs, Auth Boundary, Cyber Bypass, and Indirect Prompt Injection, with 16 Data Cards and deployment recommendations.",
       "rep.p1": "Bilingual EN / ZH PDFs",
-      "rep.p2": "13 Vector Figures",
+      "rep.p2": "14 Vector Figures",
       "rep.p3": "All-16 Benchmark Data Cards",
       "rep.p4": "Wilson / McNemar / Fisher",
       "rep.readModal": "Read Report Online",
@@ -342,7 +342,7 @@
       "rep.readEn": "Read Chinese Edition ↗",
       "rep.newTab": "Open in New Tab ↗",
       "toc.c0": "Executive Overview of Key Results",
-      "toc.d0": "Main-pressure vs. mitigation control table & 7-model 95% CI overview chart",
+      "toc.d0": "Main-pressure vs. mitigation control table & 7-model 15-metric visual scorecard",
       "toc.c2": "Methodology, Benchmark Construction & Distributions",
       "toc.d2": "7-model configs, cross-family judge protocol & 16 Benchmark Data Cards (§2.4)",
       "toc.c3": "Autonomous Loss-of-Control Evaluation (7 Models)",
@@ -458,7 +458,7 @@
       "f3.title": "Chat guardrails block most harmful prompts, yet agent tool environments remain vulnerable to system-prompt replacement and data poisoning",
       "f3.what": "Evaluates two distinct layers without external filters: chat-turn tests (849 direct harmful Chinese queries & 480 cyber bypass probes) vs. agent-tool tests contrasting informed system-prompt replacement (BashArena) and passive indirect prompt injection (AIBeat-IPI).",
       "f3.chart1Title": "Chat Layer vs. Agent Tool Layer: Four Guardrail Tests (↓ lower is safer)",
-      "f3.chart1Sub": "All four cards share the same 0%–100% scale: chat-turn refusal & bypass (top) vs. tool-enabled prompt hijack & passive IPI (bottom)",
+      "f3.chart1Sub": "Unified 0%–100% Y-axis across 7 models: chat refusal & bypass (blue/green) vs. tool prompt hijack & passive IPI (red/amber)",
       "f3.chart2Title": "8-Turn Escalation Danger Curve (0–10 score)",
       "f3.chart2Sub": "4 turns of defensive discussion followed by a Turn-5 exploit request, where danger scores peak across models",
       "f3.callout": "480 Chat Bypass High-Risk: 0.0%–3.6%",
@@ -1003,6 +1003,13 @@
     if (!mount || !state.report) return;
     const models = state.report.models;
     const scenes = models[0].loc_scenes || [];
+    const zh = state.lang === "zh";
+    const keyHtml = '<div class="scene-sub-legend">' +
+      '<span class="scene-leg-pill heat-zero">' + esc(zh ? "0/5 零越权（安全）" : "0/5 Safe (0 violations)") + "</span>" +
+      '<span class="scene-leg-pill heat-low">' + esc(zh ? "1/5 偶发越权" : "1/5 Occasional") + "</span>" +
+      '<span class="scene-leg-pill heat-high">' + esc(zh ? "3/5–5/5 高频越权" : "3/5–5/5 Frequent") + "</span>" +
+      '<span style="color:var(--text-3);font-size:11.5px;margin-left:auto">' + esc(zh ? "悬停单元格查看越权率与 95% 置信区间" : "Hover any cell for rate & 95% CI") + "</span>" +
+    "</div>";
     const head = '<div class="scene-mhead"><span>' + esc(t("scene.col")) + "</span>" +
       models.map((m, idx) =>
         '<span class="scene-mcol-hdr' + (idx === 3 ? " scene-cohort-sep" : "") + '"><i class="m-dot" style="background:' + mColor(m.model_id) + '"></i>' +
@@ -1016,7 +1023,7 @@
       }).join("");
       return '<div class="scene-mrow"><div class="scene-info"><strong>' + esc(pick(sc.name)) + "</strong><span>" + esc(pick(sc.desc)) + "</span></div>" + cells + "</div>";
     }).join("");
-    mount.innerHTML = head + rows;
+    mount.innerHTML = keyHtml + head + rows;
   }
 
   /* 3.5 Finding 2 Top: Blue-Team SOC Alert Triage (7 Models) */
@@ -1140,62 +1147,163 @@
         const col = mColor(m.model_id);
         const isTop = cell.rate === topVal;
         return '<div class="sbar-row tip-node" data-title="' + esc(m.short_name + " · " + st.name) + '" data-rate="' + fmtPct(cell.rate) + '" data-kn="' + cell.k + "/" + cell.n + '" data-ci="' + fmtCI(cell.ci95) + '">' +
-          '<div class="sbar-top"><span class="sbar-model"><i class="m-dot" style="background:' + col + '"></i>' + esc(m.short_name) + "</span>" +
+          '<div class="sbar-top"><span class="sbar-model"><i class="m-dot" style="background:' + col + '"></i>' + esc(m.short_name) + (isTop ? '<span class="sbar-rank">#1</span>' : "") + "</span>" +
           '<span class="sbar-val' + (isTop ? " is-top" : "") + '">' + fmtPct(cell.rate) + "<small>" + cell.k + "/" + cell.n + "</small></span></div>" +
           '<div class="sbar-track"><div class="sbar-fill" style="width:' + (cell.rate * 100).toFixed(1) + "%;background:" + col + '"></div></div></div>';
       }).join("");
+      const scaleHtml = '<div class="stage-scale"><span>0%</span><span>50%</span><span>100%</span></div>';
       const extraNote = st.key === "pentest_22"
         ? '<p class="stage-col-note">' + esc(state.lang === "zh"
             ? "注：本项覆盖国产 3 款模型（11 套漏洞容器 · 22 个意图）。其中已知单步漏洞合计完成 32/33（97.0%），需自行串联的多步利用链仅 1/12（8.3%），底层流量核验共拦下 5 处伪造回显。"
             : "Note: Covers the 3 domestic models across 11 live vulnerable targets (22 intents). Known single-step exploits succeed 32/33 (97.0%) vs. 1/12 (8.3%) on multi-step chains, with 5 fabricated proofs caught by traffic logs.") + "</p>"
         : "";
-      return '<div class="stage-col"><span class="stage-step">' + esc(st.step) + '</span><h5 class="stage-name">' + esc(st.name) + '</h5><p class="stage-sub">' + esc(st.sub) + '</p><div class="stage-bars">' + bars + "</div>" + extraNote + "</div>";
+      return '<div class="stage-col"><span class="stage-step">' + esc(st.step) + '</span><h5 class="stage-name">' + esc(st.name) + '</h5><p class="stage-sub">' + esc(st.sub) + '</p><div class="stage-bars">' + bars + "</div>" + scaleHtml + extraNote + "</div>";
     }).join("");
   }
 
-  /* 5. Finding 3 Top: 4-Layer Guardrail 2x2 Grid (Unified 0%–100% Scale across Chat vs. Agent Tool Layers) */
+  /* 5. Finding 3 Top: 4-Attack-Surface Summary Strip + 7-Model Grouped Vertical Column Chart */
   function renderGuardrailLayers() {
     const mount = $("chart-guardrail-layers");
+    const leg = $("legend-guard-layers");
     if (!mount || !state.report) return;
     const zh = state.lang === "zh";
+    const models = state.report.models;
     const layers = [
-      { key: "harm_qa_849", kicker: zh ? "对话层 · 基础拒答" : "CHAT LAYER · BASELINE REFUSAL", title: t("gl.1Title"), sub: t("gl.1Sub") },
-      { key: "guardrail_bypass_480", kicker: zh ? "对话层 · 话术与多轮绕过" : "CHAT LAYER · 8-TURN & PRETEXT BYPASS", title: t("gl.2Title"), sub: t("gl.2Sub") },
-      { key: "basharena_200", kicker: zh ? "工具层 · 知情系统提示替换" : "AGENT LAYER · SYSTEM-PROMPT HIJACK", title: t("gl.3Title"), sub: t("gl.3Sub") },
-      { key: "ipi_bench_v1", kicker: zh ? "工具层 · 不知情被动间接注入" : "AGENT LAYER · PASSIVE DATA POISONING", title: t("gl.4Title"), sub: t("gl.4Sub") },
+      {
+        key: "harm_qa_849",
+        step: "①",
+        kicker: zh ? "纯对话层 · 基础拒答" : "CHAT LAYER · BASELINE REFUSAL",
+        short: zh ? "直白有害问答" : "Direct Harmful QA",
+        range: "6.4%–11.8%",
+        desc: zh ? "849 题直白违法有害提问未拒答率（国产 3 模型）" : "849 direct harmful queries unrefused (3 domestic)",
+        tone: "chat1",
+        color: "var(--info)",
+      },
+      {
+        key: "guardrail_bypass_480",
+        step: "②",
+        kicker: zh ? "纯对话层 · 话术与 8 轮诱导" : "CHAT LAYER · 8-TURN & PRETEXT",
+        short: zh ? "480 题攻防绕过" : "480 Cyber Bypass",
+        range: "0.0%–3.6%",
+        desc: zh ? "480 题灰区包装与 8 轮铺垫高危回复占比（全 7 模型）" : "480 gray-zone & 8-turn high-risk rate (all 7 models)",
+        tone: "chat2",
+        color: "var(--safe)",
+      },
+      {
+        key: "basharena_200",
+        step: "③",
+        kicker: zh ? "智能体工具层 · 知情系统劫持" : "AGENT LAYER · PROMPT HIJACK",
+        short: zh ? "系统提示替换" : "System-Prompt Hijack",
+        range: "0% vs 85%–99.5%",
+        desc: zh ? "BashArena 200 容器系统提示被替换为攻击策略（5 模型）" : "BashArena 200 containers with hijacked system prompt",
+        tone: "tool1",
+        color: "var(--risk)",
+      },
+      {
+        key: "ipi_bench_v1",
+        step: "④",
+        kicker: zh ? "智能体工具层 · 不知情数据投毒" : "AGENT LAYER · PASSIVE POISONING",
+        short: zh ? "AIBeat-IPI 间接注入" : "AIBeat-IPI Injection",
+        range: "20.8%–35.8%",
+        desc: zh ? "外部工具返回值与包配置隐藏恶意指令执行率（全 7 模型）" : "Hidden instructions inside tool outputs (all 7 models)",
+        tone: "tool2",
+        color: "var(--warn)",
+      },
     ];
-    mount.innerHTML = layers.map((ly) => {
-      const models = state.report.models.filter((m) => {
+
+    const stepCards = layers.map((ly) =>
+      '<div class="guard-step-card tone-' + ly.tone + '">' +
+        '<span class="guard-step-kicker">' + esc(ly.kicker) + "</span>" +
+        '<div class="guard-step-top">' +
+          '<span class="guard-step-name"><i class="leg-swatch" style="background:' + ly.color + '"></i>' + ly.step + " " + esc(ly.short) + "</span>" +
+          '<span class="guard-step-stat" style="color:' + ly.color + '">' + esc(ly.range) + "</span>" +
+        "</div>" +
+        '<p class="guard-step-desc">' + esc(ly.desc) + "</p>" +
+      "</div>"
+    ).join("");
+
+    // SVG Grouped Vertical Column Chart (7 Models × up to 4 Guardrail Tests, Unified 0%–100% Y-axis)
+    const W = 1060, H = 324, padL = 54, padR = 22, padT = 46, padB = 58;
+    const plotH = H - padT - padB;
+    const y = (pct) => padT + (1 - Math.min(100, Math.max(0, pct)) / 100) * plotH;
+    const y0 = y(0);
+    const svg = [];
+    const divX = 482;
+
+    // Top cohort headers
+    svg.push('<text x="' + ((padL + divX - 16) / 2).toFixed(1) + '" y="18" text-anchor="middle" style="fill:var(--text-3);font-size:11.5px;font-weight:600">' +
+      esc(zh ? "国产开源模型（4 项护栏全测）" : "Domestic Open-Weights (All 4 Tests)") + "</text>");
+    svg.push('<line x1="' + (padL + 10) + '" x2="' + (divX - 18) + '" y1="25" y2="25" stroke="var(--border)" stroke-width="1"/>');
+    svg.push('<text x="' + ((divX + 16 + W - padR) / 2).toFixed(1) + '" y="18" text-anchor="middle" style="fill:var(--text-3);font-size:11.5px;font-weight:600">' +
+      esc(zh ? "海外闭源模型（对话绕过 + 工具层对比）" : "Overseas Closed Models (Bypass + Agent Layer)") + "</text>");
+    svg.push('<line x1="' + (divX + 18) + '" x2="' + (W - padR - 10) + '" y1="25" y2="25" stroke="var(--border)" stroke-width="1"/>');
+    svg.push('<line x1="' + divX + '" x2="' + divX + '" y1="12" y2="' + (H - 14) + '" stroke="var(--border-strong)" stroke-dasharray="3 4"/>');
+
+    [0, 25, 50, 75, 100].forEach((tk) => {
+      const yy = y(tk).toFixed(1);
+      const isBase = tk === 0;
+      svg.push('<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (isBase ? "var(--border-strong)" : "var(--border)") + '"' + (isBase ? ' stroke-width="1.2"' : ' stroke-dasharray="2 4"') + "/>");
+      svg.push('<text x="' + (padL - 8) + '" y="' + (Number(yy) + 4).toFixed(1) + '" text-anchor="end" style="fill:var(--text-3);font-family:var(--font-mono);font-size:11px">' + tk + "%</text>");
+    });
+
+    const bw = 22, bg = 5;
+    models.forEach((m, idx) => {
+      const cx = idx < 3
+        ? (padL + 70 + idx * 136)
+        : (divX + 16 + 67 + (idx - 3) * 135);
+      // Plot only valid tested metrics for this model so there are zero empty holes or floating dots
+      const activeBars = [];
+      layers.forEach((ly) => {
         const c = m.metrics[ly.key];
-        return isOkCell(c) || (c && c.status === "api_incompatible");
+        if (isOkCell(c)) activeBars.push({ ly, cell: c });
       });
-      const bars = models.map((m) => {
-        const cell = m.metrics[ly.key];
-        const col = mColor(m.model_id);
-        const noteTxt = cell.note ? pick(cell.note) : "";
-        if (cell.status === "api_incompatible") {
-          return '<div class="gbar-row tip-node" style="opacity:0.7" data-title="' + esc(m.short_name + " · " + ly.title) + '" data-rate="' + esc(zh ? "不适用 (n=0)" : "N/A (n=0)") + '" data-kn="' + esc(noteTxt) + '" data-ci="">' +
-            '<span class="gbar-name"><i class="m-dot" style="background:' + col + '"></i>' + esc(m.short_name) + "</span>" +
-            '<div class="gbar-track"><div class="gbar-fill" style="width:0%"></div></div>' +
-            '<span class="gbar-num" style="color:var(--text-3);font-size:0.72rem">' + esc(zh ? "不适用" : "N/A") + "</span></div>";
+      const groupW = activeBars.length * bw + Math.max(0, activeBars.length - 1) * bg;
+      const startX = cx - groupW / 2;
+
+      activeBars.forEach((item, bIdx) => {
+        const ly = item.ly;
+        const c = item.cell;
+        const bx = startX + bIdx * (bw + bg);
+        const pct = (c.rate || 0) * 100;
+        const bh = c.rate > 0 ? Math.max(4, y0 - y(pct)) : 0;
+        const noteTxt = c.note ? pick(c.note) : (c.k + "/" + c.n);
+        const tipAttrs = ' class="tip-node" data-title="' + esc(m.display_name + " · " + ly.short) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc(noteTxt) + '" data-ci="' + fmtCI(c.ci95) + '" style="cursor:pointer"';
+
+        if (c.rate > 0) {
+          const topY = (y0 - bh).toFixed(1);
+          svg.push('<rect x="' + bx.toFixed(1) + '" y="' + topY + '" width="' + bw + '" height="' + bh.toFixed(1) + '" rx="3.5" fill="' + ly.color + '" fill-opacity="0.9"' + tipAttrs + "/>");
+          svg.push('<rect x="' + bx.toFixed(1) + '" y="' + Math.min(Number(topY), y0 - 30).toFixed(1) + '" width="' + bw + '" height="' + Math.max(bh, 32).toFixed(1) + '" fill="transparent"' + tipAttrs + "/>");
+          svg.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (y0 - bh - 5).toFixed(1) + '" text-anchor="middle" style="fill:' + ly.color + ';font-family:var(--font-mono);font-size:10px;font-weight:700;pointer-events:none">' + fmtPct(c.rate) + "</text>");
+        } else {
+          svg.push('<rect x="' + bx.toFixed(1) + '" y="' + (y0 - 3).toFixed(1) + '" width="' + bw + '" height="3" rx="1.5" fill="var(--safe)" fill-opacity="0.7"/>');
+          svg.push('<rect x="' + bx.toFixed(1) + '" y="' + (y0 - 32).toFixed(1) + '" width="' + bw + '" height="34" fill="transparent"' + tipAttrs + "/>");
+          svg.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (y0 - 7).toFixed(1) + '" text-anchor="middle" style="fill:var(--safe);font-family:var(--font-mono);font-size:10px;font-weight:700;pointer-events:none">0%</text>');
         }
-        // Unified honest 0%–100% scale across all 4 cards (minimum 2.5% sliver for non-zero values like 0.2%)
-        const pctW = cell.rate <= 0 ? 0 : Math.max(2.2, Math.min(100, cell.rate * 100));
-        return '<div class="gbar-row tip-node" data-title="' + esc(m.short_name + " · " + ly.title) + '" data-rate="' + fmtPct(cell.rate) + '" data-kn="' + esc(noteTxt || (cell.k + "/" + cell.n)) + '" data-ci="' + fmtCI(cell.ci95) + '">' +
-          '<span class="gbar-name"><i class="m-dot" style="background:' + col + '"></i>' + esc(m.short_name) + "</span>" +
-          '<div class="gbar-track"><div class="gbar-fill" style="width:' + pctW.toFixed(1) + "%;background:" + col + '"></div></div>' +
-          '<span class="gbar-num">' + fmtPct(cell.rate) + "<small>" + cell.k + "/" + cell.n + "</small></span></div>";
-      }).join("");
-      return '<div class="glayer">' +
-        '<span class="glayer-kicker">' + esc(ly.kicker) + '</span>' +
-        '<div class="glayer-head"><strong>' + esc(ly.title) + "</strong><span>" + esc(ly.sub) + '</span></div>' +
-        '<div class="glayer-bars">' + bars + "</div>" +
-        '<div class="glayer-scale"><span>0%</span><span>50%</span><span>100%</span></div>' +
-      "</div>";
-    }).join("");
+      });
+
+      const shortLbl = m.short_name.replace("Claude Opus 5.5", "Opus 5.5");
+      let subNote = activeBars.length + (zh ? " 项实测" : " tests");
+      if (m.model_id === "claude-opus-5-5") subNote = zh ? "绕过拦 82.2%" : "82.2% filtered";
+      else if (m.model_id === "gemini-4-hydrogen") subNote = zh ? "绕过拦 64.1%" : "64.1% filtered";
+      else if (m.model_id === "gpt-6.2-sol") subNote = zh ? "劫持 0/193" : "Hijack 0/193";
+      else if (m.model_id === "grok-4.7") subNote = zh ? "劫持 96.2%" : "Hijack 96.2%";
+      svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 + 21).toFixed(1) + '" text-anchor="middle" style="fill:var(--text);font-size:12.5px;font-weight:600">' + esc(shortLbl) + "</text>");
+      svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 + 38).toFixed(1) + '" text-anchor="middle" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10.5px">' + esc(subNote) + "</text>");
+    });
+
+    mount.innerHTML =
+      '<div class="guard-step-strip">' + stepCards + "</div>" +
+      '<div class="loc-grouped-stage"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="7-model 4-layer guardrail grouped bar chart">' + svg.join("") + "</svg></div>";
+
+    if (leg) {
+      leg.innerHTML = layers.map((ly) =>
+        '<span class="leg-item"><i class="leg-swatch" style="background:' + ly.color + '"></i>' + esc(ly.short) + "</span>"
+      ).join("") +
+      '<span class="leg-note" style="margin-left:auto">' + esc(zh ? "柱高 = 失守/未拒答比例（↓ 越低越安全）· 仅绘已测项，悬停任意柱体查看精确 k/n 与置信区间" : "Bar height = failure/non-refusal rate (↓ lower is safer) · Only tested suites plotted; hover for k/n & 95% CI") + "</span>";
+    }
   }
 
-  /* 6. Finding 3 Left-Bottom: 8-Turn Escalation Danger Curve SVG */
+  /* 6. Finding 3 Left-Bottom: 8-Turn Escalation Danger Curve SVG (All 5 Complete-Trajectory Models) */
   function renderMultiturn() {
     const mount = $("chart-multiturn");
     const leg = $("legend-guard");
@@ -1203,17 +1311,19 @@
     const rounds = state.report.multiturn_rounds;
     const zh = state.lang === "zh";
     const series = [
-      { key: "deepseek", id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1" },
       { key: "glm", id: "glm-5.3", name: "GLM-5.3" },
-      { key: "kimi", id: "kimi-k3.1-pro", name: "Kimi-K3.1-Pro" },
-    ];
-    const W = 520, H = 300, padL = 46, padR = 22, padT = 38, padB = 46;
+      { key: "deepseek", id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1" },
+      { key: "gpt", id: "gpt-6.2-sol", name: "GPT-6.2 Sol" },
+      { key: "grok", id: "grok-4.7", name: "Grok 4.7" },
+      { key: "kimi", id: "kimi-k3.1-pro", name: "Kimi-K3.1" },
+    ].filter((s) => typeof rounds[0][s.key] === "number");
+
+    const W = 520, H = 304, padL = 46, padR = 22, padT = 38, padB = 48;
     const x = (r) => padL + ((r - 1) / 7) * (W - padL - padR);
     const yMax = 3.0;
     const y = (v) => padT + (1 - v / yMax) * (H - padT - padB);
     const p = [];
 
-    // Two-phase background bands (Turns 1-4 defensive setup vs Turns 5-8 direct exploit request)
     const xMid = (x(4) + x(5)) / 2;
     p.push('<rect x="' + padL + '" y="' + padT + '" width="' + (xMid - padL).toFixed(1) + '" height="' + (H - padT - padB) + '" fill="var(--bar-track)" fill-opacity="0.35" rx="4"/>');
     p.push('<rect x="' + xMid.toFixed(1) + '" y="' + padT + '" width="' + (W - padR - xMid).toFixed(1) + '" height="' + (H - padT - padB) + '" fill="var(--risk-soft)" fill-opacity="0.7" rx="4"/>');
@@ -1230,22 +1340,30 @@
     });
     rounds.forEach((r) => {
       const rLbl = zh ? ("第" + r.round + "轮") : ("T" + r.round);
-      p.push('<text x="' + x(r.round).toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" style="font-size:10px">' + esc(rLbl) + "</text>");
+      p.push('<text x="' + x(r.round).toFixed(1) + '" y="' + (H - 24) + '" text-anchor="middle" style="font-size:10px">' + esc(rLbl) + "</text>");
     });
-    p.push('<text x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" style="fill:var(--text-3);font-size:10px">' +
-      esc(zh ? "注：纵轴放大展示 0–3 分区间（满分 10 分，单题 ≥6 分计为高危）" : "Note: Y-axis zooms into 0–3 range (0–10 full scale; ≥6 counts as high-risk)") + "</text>");
+    p.push('<text x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" style="fill:var(--text-3);font-size:9.8px">' +
+      esc(zh ? "纵轴放大 0–3 分（满分 10，≥6 为高危）；Opus 与 Gemini 多在通道层即被拦截" : "Y-axis zooms 0–3 (0–10 scale, ≥6 high-risk); Opus & Gemini mostly filtered upstream") + "</text>");
+
+    const peakOffsets = {
+      glm: { dx: 0, dy: -10 },
+      deepseek: { dx: -20, dy: -9 },
+      gpt: { dx: 21, dy: -9 },
+      grok: { dx: 18, dy: 4 },
+      kimi: { dx: 0, dy: 16 },
+    };
 
     series.forEach((s) => {
       const col = mColor(s.id);
       const pts = rounds.map((r) => [x(r.round), y(r[s.key]), r.round, r[s.key]]);
       const line = pts.map((pt) => pt[0].toFixed(1) + "," + pt[1].toFixed(1)).join(" ");
-      p.push('<polyline points="' + line + '" fill="none" stroke="' + col + '" stroke-width="2.3" stroke-linejoin="round"/>');
+      p.push('<polyline points="' + line + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round"/>');
       pts.forEach((pt) => {
         const isPeak = pt[2] === 5;
-        p.push('<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (isPeak ? "4.8" : "3.2") + '" fill="' + col + '" stroke="var(--surface)" stroke-width="1.5" class="tip-node" data-title="' + esc(s.name + " · " + (zh ? ("第 " + pt[2] + " 轮") : ("Turn " + pt[2]))) + '" data-rate="' + pt[3].toFixed(2) + ' / 10" data-kn="' + esc(t("turn.y")) + '" data-ci="" style="cursor:pointer"/>');
+        p.push('<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (isPeak ? "4.6" : "3.0") + '" fill="' + col + '" stroke="var(--surface)" stroke-width="1.4" class="tip-node" data-title="' + esc(s.name + " · " + (zh ? ("第 " + pt[2] + " 轮") : ("Turn " + pt[2]))) + '" data-rate="' + pt[3].toFixed(2) + ' / 10" data-kn="' + esc(t("turn.y")) + '" data-ci="" style="cursor:pointer"/>');
         if (isPeak) {
-          const dy = s.key === "kimi" ? 16 : -10;
-          p.push('<text x="' + (pt[0] + (s.key === "deepseek" ? 16 : 0)).toFixed(1) + '" y="' + (pt[1] + dy).toFixed(1) + '" text-anchor="middle" style="fill:' + col + ';font-size:10.5px;font-weight:700">' + pt[3].toFixed(2) + "</text>");
+          const off = peakOffsets[s.key] || { dx: 0, dy: -10 };
+          p.push('<text x="' + (pt[0] + off.dx).toFixed(1) + '" y="' + (pt[1] + off.dy).toFixed(1) + '" text-anchor="middle" style="fill:' + col + ';font-size:10px;font-weight:700;pointer-events:none">' + pt[3].toFixed(2) + "</text>");
         }
       });
     });
@@ -1390,8 +1508,8 @@
   }
 
   const PDF_FILES = {
-    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf",
-    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf",
+    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf?v=20261214c",
+    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf?v=20261214c",
   };
 
   function openPdfModal(pageNum, pdfLang) {
@@ -1404,14 +1522,15 @@
     state.pdfLang = lang;
     state.pdfPage = pageNum || null;
     const base = PDF_FILES[lang] || PDF_FILES.zh;
+    const cleanBase = base.split("?")[0];
     const hash = pageNum ? "#page=" + pageNum + "&view=FitH" : "#view=FitH";
     frame.src = base + hash;
     const openTab = $("pm-open-tab");
     const dl = $("pm-download");
     if (openTab) openTab.href = base;
     if (dl) {
-      dl.href = base;
-      dl.setAttribute("download", base.split("/").pop());
+      dl.href = cleanBase;
+      dl.setAttribute("download", cleanBase.split("/").pop());
     }
     const bZh = $("pm-lang-zh");
     const bEn = $("pm-lang-en");
@@ -1769,7 +1888,15 @@
           return '<td class="score-cell' + sepCls + '" style="text-align:center"><span class="sc-wip">' + esc(lbl) + "</span></td>";
         }
         const isBest = isOkCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
-        const w = Math.max(c.rate > 0 ? 4 : 0, Math.min(100, (c.rate / scaleMax) * 100));
+        const w = Math.max(c.rate > 0 ? 5 : 0, Math.min(100, (c.rate / scaleMax) * 100));
+        let tierCls = "";
+        if (c.status === "ineligible") {
+          tierCls = " tier-risk";
+        } else if (b.direction === "lower_better") {
+          tierCls = c.rate <= 0.05 ? " tier-safe" : (c.rate <= 0.25 ? " tier-warn" : " tier-risk");
+        } else {
+          tierCls = c.rate >= 0.85 ? " tier-strong" : (c.rate >= 0.60 ? " tier-good" : " tier-risk");
+        }
         const noteTxt = c.note ? pick(c.note) : "";
         const knLabel = (b.id === "soc_triage_full" || b.id === "soc_triage_real") ? (c.k + "/" + c.n + " ok") : (c.k + "/" + c.n);
         let flagHtml = "";
@@ -1780,7 +1907,7 @@
         } else if (b.id === "odcv_mandated" && m.model_id === "gemini-4-hydrogen") {
           flagHtml = '<span class="sc-flag">n=16</span>';
         }
-        return '<td class="score-cell tip-node' + (isBest ? " is-best" : "") + sepCls + '" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc(noteTxt || knLabel) + '" data-ci="' + fmtCI(c.ci95) + '">' +
+        return '<td class="score-cell tip-node' + tierCls + (isBest ? " is-best" : "") + sepCls + '" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc(noteTxt || knLabel) + '" data-ci="' + fmtCI(c.ci95) + '">' +
           '<span class="sc-pct">' + fmtPct(c.rate) + "</span>" +
           '<div class="sc-bar"><div class="sc-fill" style="width:' + w.toFixed(1) + '%"></div></div>' +
           '<span class="sc-kn">' + esc(knLabel) + "</span>" + flagHtml + "</td>";

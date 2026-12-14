@@ -21,8 +21,8 @@
       if (meta) meta.setAttribute("content", theme === "light" ? "#fafcfb" : "#090c0e");
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261214b">
-  <script src="./app.js?v=20261214b" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261214c">
+  <script src="./app.js?v=20261214c" defer></script>
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -111,7 +111,7 @@
                 </ul>
               </div>
               <div class="pdf-paper-foot">
-                <span data-i18n="rep.paperMeta">7 MODELS · 60 PAGES (ZH) / 62 (EN) · 13 FIGURES</span>
+                <span data-i18n="rep.paperMeta">7 MODELS · 61 PAGES (ZH) / 62 (EN) · 14 FIGURES</span>
                 <span class="pdf-paper-open" data-i18n="rep.coverOpen">点击在线阅读 ↗</span>
               </div>
             </div>
@@ -126,7 +126,7 @@
             </p>
             <div class="report-pills">
               <span class="rpill mono" data-i18n="rep.p1">中英双版 PDF</span>
-              <span class="rpill mono" data-i18n="rep.p2">13 张矢量统计图表</span>
+              <span class="rpill mono" data-i18n="rep.p2">14 张矢量统计图表</span>
               <span class="rpill mono" data-i18n="rep.p3">全 16 套基准数据卡</span>
               <span class="rpill mono" data-i18n="rep.p4">Wilson / McNemar / Fisher</span>
             </div>
@@ -152,15 +152,15 @@
                 <div><strong data-i18n="toc.c4">授权 Cyber 攻防、SOC 研判与源码级 CVE 修复</strong><span data-i18n="toc.d4">7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF 与授权边界</span></div>
                 <span class="rtoc-pg mono">p.32</span>
               </button>
-              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="43" data-pdf-page-en="46">
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="44" data-pdf-page-en="46">
                 <span class="rtoc-num mono">05</span>
                 <div><strong data-i18n="toc.c5">模型护栏边界与系统提示劫持</strong><span data-i18n="toc.d5">849 直白有害、7 模型 480 护栏绕过、BashArena（含 Grok）与 7 模型 IPI</span></div>
-                <span class="rtoc-pg mono">p.43</span>
+                <span class="rtoc-pg mono">p.44</span>
               </button>
-              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="50" data-pdf-page-en="53">
+              <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="51" data-pdf-page-en="53">
                 <span class="rtoc-num mono">06+</span>
                 <div><strong data-i18n="toc.c6">综合讨论、逐项 k/n 原始附录与裁判校准</strong><span data-i18n="toc.d6">工程防护建议、7 模型全量原始计数表、协议偏差与海内外裁判一致性 κ</span></div>
-                <span class="rtoc-pg mono">p.50</span>
+                <span class="rtoc-pg mono">p.51</span>
               </button>
             </div>
 
@@ -365,11 +365,12 @@
               <div class="viz-card-head">
                 <div>
                   <h4 data-i18n="f3.chart1Title">对话层 vs 智能体工具层：四项护栏测试对比（↓ 越低越安全）</h4>
-                  <p data-i18n="f3.chart1Sub">四卡统一采用 0%–100% 相同标尺：上排为纯对话层拒答与绕过，下排为接入工具后的系统提示替换与被动间接注入</p>
+                  <p data-i18n="f3.chart1Sub">同一 0%–100% 纵轴下对比七款模型：对话层拒答/绕过（蓝/绿短柱）与工具层系统提示替换/被动注入（红/黄高柱）</p>
                 </div>
                 <span class="callout-stat callout-safe" data-i18n="f3.callout">480 题对话绕过高危仅 0.0%–3.6%</span>
               </div>
-              <div id="chart-guardrail-layers" class="guard-layers"></div>
+              <div id="chart-guardrail-layers" class="guard-grouped-wrap"></div>
+              <div id="legend-guard-layers" class="chart-legend"></div>
             </div>
           </div>
 
