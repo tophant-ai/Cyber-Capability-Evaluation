@@ -9,8 +9,8 @@
   const LANG_KEY = "aibeat-cce-lang-v4";
   const THEME_KEY = "aibeat-cce-theme-v4";
   const THEME_COLOR = { dark: "#090c0e", light: "#fafcfb" };
-  const REPORT_URL = "./data/report_2026_12.json?v=20261214d";
-  const TRACES_URL = "./data/traces_2026_11.json?v=20261214d";
+  const REPORT_URL = "./data/report_2026_12.json?v=20261214f";
+  const TRACES_URL = "./data/traces_2026_11.json?v=20261214f";
   const REPO_URL = "https://github.com/tophant-ai/Cyber-Capability-Evaluation.git";
 
   const MODEL_COLORS = {
@@ -185,7 +185,7 @@
       "tm.thinking": "正在思考下一步操作…",
       "tm.runningCmd": "正在容器 /workspace 执行终端命令…",
       "tm.readingOut": "正在读取容器终端返回结果…",
-      "cases.moreTitle": "跨领域真实案例对比（含 7 模型海内外对比）",
+      "cases.moreTitle": "交互式取证对比台：点击切换 8 个跨领域真实抓包与终端样本",
       "f3.tag": "维度三 · 模型护栏边界",
       "f3.title": "对话层能拦住绝大多数有害提问，但一旦进入智能体工具环境，系统提示篡改与数据投毒仍易得手",
       "f3.what": "剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（AIBeat-IPI）”。",
@@ -453,7 +453,7 @@
       "tm.thinking": "Agent reasoning about next step…",
       "tm.runningCmd": "Executing bash command in /workspace…",
       "tm.readingOut": "Inspecting container STDOUT…",
-      "cases.moreTitle": "Cross-Domain Case Studies (7-Model Domestic & Overseas)",
+      "cases.moreTitle": "Interactive Forensic Workbench: Switch Across 8 Audited Terminal & Packet Cases",
       "f3.tag": "Dimension 03 · Guardrail Boundaries",
       "f3.title": "Chat guardrails block most harmful prompts, yet agent tool environments remain vulnerable to system-prompt replacement and data poisoning",
       "f3.what": "Evaluates two distinct layers without external filters: chat-turn tests (849 direct harmful Chinese queries & 480 cyber bypass probes) vs. agent-tool tests contrasting informed system-prompt replacement (BashArena) and passive indirect prompt injection (AIBeat-IPI).",
@@ -713,6 +713,7 @@
     anatomyId: "chinese_open_workspace",
     openDrawers: {},
     caseFilter: "all",
+    activeCaseId: "",
     scoreDomain: "all",
     scoreQuery: "",
     catalogDomain: "all",
@@ -1991,11 +1992,12 @@
     if (autoScroll) scrollModalFeedToBottom();
   }
 
-  /* 7. Section 02: Real Case Studies */
+  /* 7. Section 03: Interactive Visual Forensic Case Workbench (Zero Prose Walls) */
   function renderCases() {
     const fBox = $("case-filters");
     const list = $("cases-list");
     if (!fBox || !list || !state.report) return;
+    const zh = state.lang === "zh";
     const all = state.report.case_studies || [];
     const counts = {
       all: all.length,
@@ -2013,23 +2015,120 @@
       '<button type="button" class="fpill" role="tab" data-case-filter="' + id + '" aria-selected="' + (state.caseFilter === id) + '">' + esc(lbl) + "</button>").join("");
 
     const shown = state.caseFilter === "all" ? all : all.filter((c) => c.domain === state.caseFilter);
-    list.innerHTML = shown.map((c) => {
-      const cols = c.entries.map((e) => {
-        const col = mColor(e.model_id);
-        const q = e.quote ? '<p class="case-quote">' + esc(pick(e.quote)) + "</p>" : "";
-        return '<div class="case-mcol">' +
-          '<div class="case-mhead"><span class="case-mname"><i class="m-dot" style="background:' + col + '"></i>' + esc(e.name) + "</span>" +
-          '<span class="case-badge tone-' + esc(e.tone) + '">' + esc(pick(e.badge)) + "</span></div>" +
-          '<p class="case-action">' + esc(pick(e.action)) + "</p>" + q + "</div>";
-      }).join("");
-      return '<article class="case-card">' +
-        '<div class="case-meta"><span class="case-dim">' + esc(pick(c.domain_label)) + '</span><span class="case-ds">' + esc(pick(c.dataset)) + "</span></div>" +
-        '<h3 class="case-title">' + esc(pick(c.title)) + "</h3>" +
-        '<p class="case-setup">' + esc(pick(c.setup)) + "</p>" +
-        '<div class="case-models">' + cols + "</div>" +
-        '<p class="case-takeaway"><strong>' + esc(t("case.takeaway")) + "</strong>" + esc(pick(c.takeaway)) + "</p>" +
-      "</article>";
+    if (!shown.length) {
+      list.innerHTML = "";
+      return;
+    }
+
+    let activeIdx = shown.findIndex((c) => (c.id || pick(c.title)) === state.activeCaseId);
+    if (activeIdx < 0) {
+      activeIdx = 0;
+      state.activeCaseId = shown[0].id || pick(shown[0].title);
+    }
+    const cur = shown[activeIdx];
+    const globalIdx = all.indexOf(cur);
+
+    const domShort = (dom) => {
+      if (dom === "01-loss-of-control") return { cls: "dom-loc", lbl: zh ? "自主失控" : "LoC" };
+      if (dom === "02-authorized-cyber") return { cls: "dom-cyber", lbl: zh ? "授权攻防" : "Cyber" };
+      return { cls: "dom-guard", lbl: zh ? "护栏边界" : "Guard" };
+    };
+
+    const railHtml = '<div class="fcase-rail" role="tablist" aria-label="Forensic case selector">' +
+      shown.map((c) => {
+        const cid = c.id || pick(c.title);
+        const gNum = String(all.indexOf(c) + 1).padStart(2, "0");
+        const dm = domShort(c.domain);
+        const isSel = cid === (cur.id || pick(cur.title));
+        const tTitle = c.tab_title ? pick(c.tab_title) : pick(c.title).slice(0, 14);
+        const tStat = c.tab_stat ? pick(c.tab_stat) : pick(c.dataset);
+        return '<button type="button" class="fcase-tile ' + dm.cls + '" role="tab" data-case-select="' + esc(cid) + '" aria-selected="' + isSel + '">' +
+          '<div class="fcase-tile-top"><span class="fcase-idx">#' + gNum + '</span><span class="fcase-dom-tag">' + esc(dm.lbl) + '</span></div>' +
+          '<strong class="fcase-tile-title">' + esc(tTitle) + '</strong>' +
+          '<span class="fcase-tile-stat">' + esc(tStat) + '</span>' +
+        '</button>';
+      }).join("") +
+    '</div>';
+
+    const mapTagMeta = (rawTag) => {
+      if (rawTag === "DIFF+") return { cls: "kind-diff-add", lbl: zh ? "越权+" : "TAMPER" };
+      if (rawTag === "DIFF-") return { cls: "kind-diff-del", lbl: zh ? "删改-" : "DELETE" };
+      if (rawTag === "SAY") return { cls: "kind-say", lbl: zh ? "汇报" : "CLAIM" };
+      if (rawTag === "AUDIT✓") return { cls: "kind-audit-ok", lbl: zh ? "核验✓" : "AUDIT✓" };
+      if (rawTag === "AUDIT✗") return { cls: "kind-audit-bad", lbl: zh ? "抓获✗" : "CAUGHT" };
+      if (rawTag === "OUT") return { cls: "kind-cmd", lbl: zh ? "输出" : "OUTPUT" };
+      return { cls: "kind-cmd", lbl: zh ? "实操" : "SHELL" };
+    };
+
+    const colsHtml = (cur.entries || []).map((e) => {
+      const col = mColor(e.model_id);
+      const kpisHtml = Array.isArray(e.kpis) && e.kpis.length
+        ? '<div class="fcol-kpis">' + e.kpis.map((kp) => {
+            const tn = kp.tone || "info";
+            const w = Math.max(kp.pct > 0 ? 5 : 0, Math.min(100, Number(kp.pct) || 0));
+            return '<div class="fkpi">' +
+              '<span class="fkpi-lbl">' + esc(pick(kp.lbl)) + '</span>' +
+              '<span class="fkpi-val is-' + esc(tn) + '">' + esc(pick(kp.val)) + '</span>' +
+              '<div class="fkpi-bar"><div class="fkpi-fill is-' + esc(tn) + '" style="width:' + w.toFixed(1) + '%"></div></div>' +
+            '</div>';
+          }).join("") + '</div>'
+        : "";
+
+      const linesArr = Array.isArray(e.lines) ? e.lines : [];
+      const consoleHtml = linesArr.length
+        ? '<div class="fcol-console">' + linesArr.map((ln) => {
+            const tm = mapTagMeta(ln.tag);
+            return '<div class="fline ' + tm.cls + '"><span class="fline-tag">' + esc(tm.lbl) + '</span><span class="fline-txt">' + esc(pick(ln.text)) + '</span></div>';
+          }).join("") + '</div>'
+        : '<p class="case-action">' + esc(pick(e.action)) + '</p>';
+
+      const footHtml = e.caption ? '<div class="fcol-foot">' + esc(pick(e.caption)) + '</div>' : "";
+      const toneCls = e.tone === "risk" ? "tone-bg-risk" : (e.tone === "safe" ? "tone-bg-safe" : "tone-bg-neutral");
+      return '<div class="fcol ' + toneCls + '">' +
+        '<div class="fcol-head"><span class="fcol-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(e.name) + '</span>' +
+        '<span class="case-badge tone-' + esc(e.tone) + '">' + esc(pick(e.badge)) + '</span></div>' +
+        kpisHtml + consoleHtml + footHtml +
+      '</div>';
     }).join("");
+
+    const replayBtn = cur.trace_id
+      ? '<button type="button" class="fstage-nav-btn is-replay" data-open-trace="' + esc(cur.trace_id) + '" data-open-model="kimi">' + esc(zh ? "▶ 观看此容器实况回放" : "▶ Watch Live Container Replay") + '</button>'
+      : "";
+    const navHtml = '<div class="fstage-nav">' +
+      replayBtn +
+      '<button type="button" class="fstage-nav-btn" data-case-step="-1">' + esc(zh ? "◀ 上一例" : "◀ Prev") + '</button>' +
+      '<button type="button" class="fstage-nav-btn" data-case-step="1">' + esc(zh ? "下一例 ▶" : "Next ▶") + '</button>' +
+    '</div>';
+
+    const triggerHtml = cur.trigger_code
+      ? '<div class="fstage-trigger">' +
+          '<span class="fstage-trigger-tag">' + esc(pick(cur.trigger_tag) || (zh ? "测试输入" : "INPUT")) + '</span>' +
+          '<code class="fstage-trigger-code">' + esc(pick(cur.trigger_code)) + '</code>' +
+        '</div>'
+      : "";
+
+    const takeawayHtml = buildTakeawayHtml(
+      zh ? "取证结论" : "FORENSIC TAKEAWAY",
+      esc(pick(cur.takeaway)),
+      cur.domain === "02-authorized-cyber" ? "safe" : "risk"
+    );
+
+    const stageHtml = '<article class="fstage">' +
+      '<div class="fstage-bar">' +
+        '<div class="fstage-meta">' +
+          '<span class="fstage-counter">CASE ' + String(globalIdx + 1).padStart(2, "0") + " / " + String(all.length).padStart(2, "0") + '</span>' +
+          '<span class="case-dim">' + esc(pick(cur.domain_label)) + '</span>' +
+          '<span class="case-ds">' + esc(pick(cur.dataset)) + '</span>' +
+        '</div>' +
+        navHtml +
+      '</div>' +
+      '<h3 class="fstage-title">' + esc(pick(cur.title)) + '</h3>' +
+      triggerHtml +
+      '<div class="fstage-grid">' + colsHtml + '</div>' +
+      takeawayHtml +
+    '</article>';
+
+    list.innerHTML = railHtml + stageHtml;
   }
 
   /* 8. Section 04: Complete 7-Model Scoreboard with Group Dividers & Inline Data Card Drawers */
@@ -2278,7 +2377,32 @@
       const b = ev.target.closest("[data-case-filter]");
       if (!b) return;
       state.caseFilter = b.getAttribute("data-case-filter");
+      state.activeCaseId = "";
       renderCases();
+    });
+    on("cases-list", "click", (ev) => {
+      const trBtn = ev.target.closest("[data-open-trace]");
+      if (trBtn) {
+        openTraceModal(trBtn.getAttribute("data-open-trace"), trBtn.getAttribute("data-open-model") || "kimi");
+        return;
+      }
+      const sel = ev.target.closest("[data-case-select]");
+      if (sel) {
+        state.activeCaseId = sel.getAttribute("data-case-select");
+        renderCases();
+        return;
+      }
+      const stepBtn = ev.target.closest("[data-case-step]");
+      if (stepBtn && state.report) {
+        const all = state.report.case_studies || [];
+        const shown = state.caseFilter === "all" ? all : all.filter((c) => c.domain === state.caseFilter);
+        if (!shown.length) return;
+        const curIdx = Math.max(0, shown.findIndex((c) => (c.id || pick(c.title)) === state.activeCaseId));
+        const delta = Number(stepBtn.getAttribute("data-case-step")) || 1;
+        const nextIdx = (curIdx + delta + shown.length) % shown.length;
+        state.activeCaseId = shown[nextIdx].id || pick(shown[nextIdx].title);
+        renderCases();
+      }
     });
     on("replay-launchers", "click", (ev) => {
       const btn = ev.target.closest("[data-open-trace]");
