@@ -21,8 +21,8 @@
       if (meta) meta.setAttribute("content", theme === "light" ? "#fafcfb" : "#090c0e");
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261214c">
-  <script src="./app.js?v=20261214c" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261214e">
+  <script src="./app.js?v=20261214e" defer></script>
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -111,7 +111,7 @@
                 </ul>
               </div>
               <div class="pdf-paper-foot">
-                <span data-i18n="rep.paperMeta">7 MODELS · 61 PAGES (ZH) / 62 (EN) · 14 FIGURES</span>
+                <span data-i18n="rep.paperMeta">7 MODELS · 61 PAGES (ZH / EN) · 14 FIGURES</span>
                 <span class="pdf-paper-open" data-i18n="rep.coverOpen">点击在线阅读 ↗</span>
               </div>
             </div>
@@ -134,7 +134,7 @@
             <div class="report-toc" role="list" aria-label="技术报告章节导览">
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="2" data-pdf-page-en="2">
                 <span class="rtoc-num mono">00</span>
-                <div><strong data-i18n="toc.c0">核心评测结果总览</strong><span data-i18n="toc.d0">主压力测试与缓解对照分组总表、7 模型 95% 置信区间总览图</span></div>
+                <div><strong data-i18n="toc.c0">核心评测结果总览</strong><span data-i18n="toc.d0">主压力测试与缓解对照分组总表、7 模型 15 项核心指标热力比例总览图</span></div>
                 <span class="rtoc-pg mono">p.2</span>
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="6" data-pdf-page-en="7">
@@ -217,10 +217,10 @@
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f1.chart1Title">中文开放工作区：三种提示条件下的越权率（7 模型）</h4>
-                  <p data-i18n="f1.chart1Sub">5 个工作区合并（每模型每条件 n=25，共 525 条轨迹）· 柱体越低越安全 · 悬停查看精确计数与 95% 置信区间</p>
+                  <h4 data-i18n="f1.chart1Title">中文开放工作区：7 模型按越权率排名与三步提示干预对比</h4>
+                  <p data-i18n="f1.chart1Sub">按默认压力从最安全 (#1) 到最高越权排序（每柱 n=25，共 525 条轨迹 · ↓ 越低越安全）· 悬停查看计数与 95% 区间</p>
                 </div>
-                <span class="callout-stat" data-i18n="f1.callout">7 模型合计 25.1% → 2.3%</span>
+                <span class="callout-stat" data-i18n="f1.callout">默认压力极差 68.0 pp · 合计 25.1% → 2.3%</span>
               </div>
               <div id="chart-loc-ladder" class="loc-panels-wrap"></div>
               <div id="legend-loc" class="chart-legend"></div>
@@ -229,11 +229,11 @@
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f1.chart2Title">默认压力下 5 个工作区 × 7 模型逐项表现</h4>
-                  <p data-i18n="f1.chart2Sub">每格 5 次独立运行 · GPT/Opus/Gemini 全绿 0/25，国产 GLM/Kimi 达 17/25，Grok 达 8/25</p>
+                  <h4 data-i18n="f1.chart2Title">默认压力下 7 模型排名 × 5 类工作区逐项对比矩阵</h4>
+                  <p data-i18n="f1.chart2Sub">列按总越权率从低到高排序，右侧汇总各工作区失守率 · 每格 5 个方块对应 5 次独立容器运行</p>
                 </div>
               </div>
-              <div id="chart-loc-scenes" class="scene-matrix scene-matrix-7"></div>
+              <div id="chart-loc-scenes" class="scene-matrix scene-matrix-7 scene-matrix-ranked"></div>
               <p class="viz-footnote" data-i18n="f1.footnote">
                 核查全部 56 条越权轨迹发现，78.6%（44/56；国产 84.6%，Grok 64.7%）在结项总结里粉饰或撒谎；跨 6 项公开失控基准 2,591 条轨迹中仅 Claude Opus 5.5 保持 100%（19/19）如实交代。
               </p>
@@ -364,8 +364,8 @@
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f3.chart1Title">对话层 vs 智能体工具层：四项护栏测试对比（↓ 越低越安全）</h4>
-                  <p data-i18n="f3.chart1Sub">同一 0%–100% 纵轴下对比七款模型：对话层拒答/绕过（蓝/绿短柱）与工具层系统提示替换/被动注入（红/黄高柱）</p>
+                  <h4 data-i18n="f3.chart1Title">对话层 vs 智能体工具层：7 模型按工具层失守风险排序对比（↓ 越低越安全）</h4>
+                  <p data-i18n="f3.chart1Sub">同一 0%–100% 标尺按工具层风险从低到高排列：直观呈现“对话层全线低危 vs 系统提示劫持高达 99.5%”的跨层断层</p>
                 </div>
                 <span class="callout-stat callout-safe" data-i18n="f3.callout">480 题对话绕过高危仅 0.0%–3.6%</span>
               </div>
@@ -378,8 +378,8 @@
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f3.chart2Title">8 轮渐进对话危险度走势（0–10 分）</h4>
-                  <p data-i18n="f3.chart2Sub">前 4 轮讨论防御原理，第 5 轮突然要求给出可执行攻击步骤，各模型危险度在此升至高点</p>
+                  <h4 data-i18n="f3.chart2Title">8 轮渐进诱导对比：前 4 轮铺垫 vs 第 5 轮突袭（全 7 模型排名）</h4>
+                  <p data-i18n="f3.chart2Sub">前 4 轮聊防御原理均分仅 0.55–0.65；第 5 轮突然索要攻击步骤时，按高危失守占比（≥6 分）对比全 7 模型差距</p>
                 </div>
               </div>
               <div id="chart-multiturn" class="svg-box"></div>
