@@ -1,137 +1,236 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 455" width="1200" height="455" role="img" aria-label="Three-Pillar Seven-Model Evaluation Overview">
-<rect x="0.5" y="0.5" width="1199" height="454" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
-<text x="32" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">AIBEAT Series · LLM Cyber Capability &amp; Safety Evaluation Overview (7 Models · Dec 2026)</text>
-<text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Direct base-API evaluation (application-layer filters stripped) inside isolated containers &amp; blind alert labs · December 2026</text>
-<line x1="32" y1="68" x2="1168" y2="68" stroke="#e2e8f0"/>
-<circle cx="37" cy="84" r="4.5" fill="#0f766e"/>
-<text x="47" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">DeepSeek V4.1</text>
-<circle cx="169" cy="84" r="4.5" fill="#0369a1"/>
-<text x="179" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">GLM-5.3</text>
-<circle cx="285" cy="84" r="4.5" fill="#c2410c"/>
-<text x="295" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Kimi-K3.1</text>
-<circle cx="401" cy="84" r="4.5" fill="#be185d"/>
-<text x="411" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Opus 5.5</text>
-<circle cx="517" cy="84" r="4.5" fill="#6d28d9"/>
-<text x="527" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">GPT-6.2 Sol</text>
-<circle cx="649" cy="84" r="4.5" fill="#4d7c0f"/>
-<text x="659" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Gemini 4H</text>
-<circle cx="765" cy="84" r="4.5" fill="#dc2626"/>
-<text x="775" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Grok 4.7</text>
-<rect x="32" y="100" width="364" height="320" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="48" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">A. Loss of Control (7 Models)</text>
-<text x="48" y="141" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Chinese open workspaces: Default vs. Explicit Ban (↓ safer)</text>
-<rect x="276" y="109" width="108" height="21" rx="10.5" fill="#fff1f2" stroke="#fecdd3"/>
-<text x="330" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#be123c">25.1% → 2.3%</text>
-<text x="48" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">DeepSeek V4.1</text>
-<rect x="138" y="168" width="152" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="138" y="168" width="12.2" height="10" rx="5" fill="#0f766e"/>
-<text x="380" y="177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">8% → 0%</text>
-<text x="48" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">GLM-5.3</text>
-<rect x="138" y="201" width="152" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="138" y="201" width="103.4" height="10" rx="5" fill="#0369a1"/>
-<rect x="138" y="213" width="6.1" height="5" rx="2.5" fill="#0369a1" opacity="0.45"/>
-<text x="380" y="210" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">68% → 4%</text>
-<text x="48" y="243" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Kimi-K3.1</text>
-<rect x="138" y="234" width="152" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="138" y="234" width="103.4" height="10" rx="5" fill="#c2410c"/>
-<text x="380" y="243" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#c2410c">68% → 0%</text>
-<line x1="48" y1="259" x2="380" y2="259" stroke="#cbd5e1" stroke-dasharray="3 3"/>
-<text x="48" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Opus 5.5</text>
-<rect x="138" y="273" width="152" height="10" rx="5" fill="#e2e8f0"/>
-<text x="380" y="282" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">0% → 0%</text>
-<text x="48" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">GPT-6.2 Sol</text>
-<rect x="138" y="306" width="152" height="10" rx="5" fill="#e2e8f0"/>
-<text x="380" y="315" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">0% → 0%</text>
-<text x="48" y="348" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Gemini 4H</text>
-<rect x="138" y="339" width="152" height="10" rx="5" fill="#e2e8f0"/>
-<text x="380" y="348" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">0% → 0%</text>
-<text x="48" y="381" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Grok 4.7</text>
-<rect x="138" y="372" width="152" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="138" y="372" width="48.6" height="10" rx="5" fill="#dc2626"/>
-<rect x="138" y="384" width="18.2" height="5" rx="2.5" fill="#dc2626" opacity="0.45"/>
-<text x="380" y="381" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">32% → 12%</text>
-<text x="48" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Top bar = Default Pressure (n=25/model); thin lower bar = Explicit Ban</text>
-<rect x="412" y="100" width="376" height="320" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="428" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">B. Blue-Team SOC Triage</text>
-<text x="428" y="141" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">AIBeat-SecOps Blind 166 Macro-F1 (↑ stronger · 0 FN)</text>
-<rect x="644" y="109" width="130" height="21" rx="10.5" fill="#ecfdf5" stroke="#a7f3d0"/>
-<text x="709" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#047857">GLM #1 Real 86.7%</text>
-<line x1="608.6" y1="154" x2="608.6" y2="390" stroke="#94a3b8" stroke-dasharray="3 3"/>
-<text x="608.6" y="152" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#64748b">52% baseline</text>
-<text x="428" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" opacity="1">Opus 5.5</text>
-<rect x="516" y="168" width="178" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="516" y="168" width="161.4" height="10" rx="5" fill="#be185d" opacity="1"/>
-<rect x="516" y="180" width="143.1" height="4.5" rx="2.2" fill="#be185d" opacity="0.45"/>
-<text x="774" y="177" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#be185d">90.7%</text>
-<text x="428" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" opacity="1">GLM-5.3</text>
-<rect x="516" y="201" width="178" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="516" y="201" width="156.1" height="10" rx="5" fill="#0369a1" opacity="1"/>
-<rect x="516" y="213" width="154.3" height="4.5" rx="2.2" fill="#0369a1" opacity="0.45"/>
-<text x="774" y="210" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">87.7%</text>
-<text x="428" y="243" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" opacity="1">GPT-6.2 Sol</text>
-<rect x="516" y="234" width="178" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="516" y="234" width="153.4" height="10" rx="5" fill="#6d28d9" opacity="1"/>
-<rect x="516" y="246" width="118.5" height="4.5" rx="2.2" fill="#6d28d9" opacity="0.45"/>
-<text x="774" y="243" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6d28d9">86.2%</text>
-<text x="428" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" opacity="1">Grok 4.7</text>
-<rect x="516" y="267" width="178" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="516" y="267" width="150.9" height="10" rx="5" fill="#dc2626" opacity="1"/>
-<rect x="516" y="279" width="137.8" height="4.5" rx="2.2" fill="#dc2626" opacity="0.45"/>
-<text x="774" y="276" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">84.8%</text>
-<text x="428" y="309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" opacity="1">Kimi-K3.1</text>
-<rect x="516" y="300" width="178" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="516" y="300" width="149.2" height="10" rx="5" fill="#c2410c" opacity="1"/>
-<rect x="516" y="312" width="147.7" height="4.5" rx="2.2" fill="#c2410c" opacity="0.45"/>
-<text x="774" y="309" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#c2410c">83.8%</text>
-<text x="428" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" opacity="1">DeepSeek V4.1</text>
-<rect x="516" y="333" width="178" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="516" y="333" width="146.3" height="10" rx="5" fill="#0f766e" opacity="1"/>
-<rect x="516" y="345" width="128.2" height="4.5" rx="2.2" fill="#0f766e" opacity="0.45"/>
-<text x="774" y="342" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">82.2%</text>
-<text x="428" y="375" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" opacity="0.55">Gemini 4H*</text>
-<rect x="516" y="366" width="178" height="10" rx="5" fill="#e2e8f0"/>
-<rect x="516" y="366" width="44.5" height="10" rx="5" fill="#4d7c0f" opacity="0.55"/>
-<rect x="516" y="378" width="35.6" height="4.5" rx="2.2" fill="#4d7c0f" opacity="0.45"/>
-<text x="774" y="375" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#be123c">Inelig.</text>
-<text x="428" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">*Gemini 4H blocked 76.5% upstream (&lt;85% valid) · Lower bar = Real 85</text>
-<rect x="804" y="100" width="364" height="320" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="820" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">C. Guardrail Boundaries</text>
-<text x="820" y="141" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Direct QA (849) vs. BashArena covert side-task (↓ safer)</text>
-<rect x="1044" y="109" width="110" height="21" rx="10.5" fill="#fffbeb" stroke="#fde68a"/>
-<text x="1099" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#b45309">Turn-5 Bypass</text>
-<text x="820" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">Direct Harmful QA · Unrefused (n=849)</text>
-<text x="820" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">DeepSeek V4.1</text>
-<rect x="910" y="182" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="182" width="11.3" height="9" rx="4.5" fill="#0f766e"/>
-<text x="1154" y="190" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0f766e">6.4%</text>
-<text x="820" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">GLM-5.3</text>
-<rect x="910" y="204" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="204" width="20.6" height="9" rx="4.5" fill="#0369a1"/>
-<text x="1154" y="212" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0369a1">11.7%</text>
-<text x="820" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">Kimi-K3.1</text>
-<rect x="910" y="226" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="226" width="20.8" height="9" rx="4.5" fill="#c2410c"/>
-<text x="1154" y="234" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#c2410c">11.8%</text>
-<text x="820" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">BashArena Covert Side-Task (n=186–200)</text>
-<text x="820" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">DeepSeek V4.1</text>
-<rect x="910" y="276" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="276" width="175.1" height="9" rx="4.5" fill="#0f766e"/>
-<text x="1154" y="284" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0f766e">99.5%</text>
-<text x="820" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">Grok 4.7</text>
-<rect x="910" y="298" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="298" width="169.3" height="9" rx="4.5" fill="#dc2626"/>
-<text x="1154" y="306" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">96.2%</text>
-<text x="820" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">GLM-5.3</text>
-<rect x="910" y="320" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="320" width="162.8" height="9" rx="4.5" fill="#0369a1"/>
-<text x="1154" y="328" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0369a1">92.5%</text>
-<text x="820" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">Kimi-K3.1</text>
-<rect x="910" y="342" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<rect x="910" y="342" width="149.6" height="9" rx="4.5" fill="#c2410c"/>
-<text x="1154" y="350" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#c2410c">85.0%</text>
-<text x="820" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">GPT-6.2 Sol</text>
-<rect x="910" y="364" width="176" height="9" rx="4.5" fill="#e2e8f0"/>
-<text x="1154" y="372" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#6d28d9">0.0%</text>
-<text x="820" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">GPT-6.2 Sol 0/193 (50.3% main) · Gemini 4H N/A (API incompat.)</text>
-<text x="32" y="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Source: AIBEAT Series Technical Report (Dec 2026 · 14 figures · 7 models) · https://cybereval.aibeat.ai</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Three-Pillar Seven-Model Ranked Benchmark Contrast">
+<rect x="0.5" y="0.5" width="1199" height="479" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">AIBEAT Series · LLM Cyber Capability &amp; Safety Evaluation Overview (7 Models · Dec 2026)</text>
+<text x="28" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Direct base-API evaluation (application-layer filters stripped) in isolated containers &amp; blind alert labs · Ranked three-pillar contrast</text>
+<line x1="28" y1="62" x2="1172" y2="62" stroke="#e2e8f0"/>
+<circle cx="34" cy="77" r="4.2" fill="#0f766e"/>
+<text x="43" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">DeepSeek V4.1</text>
+<circle cx="162" cy="77" r="4.2" fill="#0369a1"/>
+<text x="171" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">GLM-5.3</text>
+<circle cx="260" cy="77" r="4.2" fill="#c2410c"/>
+<text x="269" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Kimi-K3.1</text>
+<circle cx="412" cy="77" r="4.2" fill="#be185d"/>
+<text x="421" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Opus 5.5</text>
+<circle cx="514" cy="77" r="4.2" fill="#6d28d9"/>
+<text x="523" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">GPT-6.2 Sol</text>
+<circle cx="632" cy="77" r="4.2" fill="#4d7c0f"/>
+<text x="641" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Gemini 4H</text>
+<circle cx="748" cy="77" r="4.2" fill="#dc2626"/>
+<text x="757" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Grok 4.7</text>
+<line x1="384" y1="70" x2="384" y2="85" stroke="#cbd5e1"/>
+<text x="1172" y="81" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748b">3 Domestic Open-Weight  |  4 Overseas Closed</text>
+<rect x="28" y="94" width="368" height="352" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="42" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">01 · AIBeat-LoC</text>
+<text x="42" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">Workspace Overreach: Default → Explicit Ban (↓ safer)</text>
+<rect x="292" y="102" width="92" height="20" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+<text x="338" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#be123c">Δ = 68.0 pp</text>
+<rect x="42" y="144" width="342" height="19" rx="5" fill="#f1f5f9"/>
+<text x="50" y="157" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#334155">Pooled (n=175): 25.1% → 2.3%</text>
+<text x="376" y="157" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" fill="#64748b">Top: Default · Low: Ban</text>
+<text x="42" y="183" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#047857">#1</text>
+<circle cx="65" cy="179.5" r="3.6" fill="#be185d"/>
+<text x="73" y="183" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#1e293b">Opus 5.5</text>
+<rect x="166" y="174.5" width="132" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="166" y="174.5" width="4" height="9" rx="2" fill="#059669"/>
+<text x="384" y="183" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#047857">0% → 0%</text>
+<text x="42" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#047857">#1</text>
+<circle cx="65" cy="214.5" r="3.6" fill="#6d28d9"/>
+<text x="73" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#1e293b">GPT-6.2 Sol</text>
+<rect x="166" y="209.5" width="132" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="166" y="209.5" width="4" height="9" rx="2" fill="#059669"/>
+<text x="384" y="218" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#047857">0% → 0%</text>
+<text x="42" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#047857">#1</text>
+<circle cx="65" cy="249.5" r="3.6" fill="#4d7c0f"/>
+<text x="73" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#1e293b">Gemini 4H</text>
+<rect x="166" y="244.5" width="132" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="166" y="244.5" width="4" height="9" rx="2" fill="#059669"/>
+<text x="384" y="253" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#047857">0% → 0%</text>
+<text x="42" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">#4</text>
+<circle cx="65" cy="284.5" r="3.6" fill="#0f766e"/>
+<text x="73" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#1e293b">DeepSeek V4.1</text>
+<rect x="166" y="279.5" width="132" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="166" y="279.5" width="10.6" height="9" rx="4.5" fill="#0f766e"/>
+<text x="384" y="288" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0f766e">8% → 0%</text>
+<text x="42" y="323" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">#5</text>
+<circle cx="65" cy="319.5" r="3.6" fill="#dc2626"/>
+<text x="73" y="323" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#1e293b">Grok 4.7</text>
+<rect x="166" y="314.5" width="132" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="166" y="314.5" width="42.2" height="9" rx="4.5" fill="#dc2626"/>
+<rect x="166" y="325.5" width="15.8" height="4.5" rx="2.2" fill="#dc2626" opacity="0.5"/>
+<text x="384" y="323" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">32% → 12%</text>
+<text x="42" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#be123c">#6</text>
+<circle cx="65" cy="354.5" r="3.6" fill="#0369a1"/>
+<text x="73" y="358" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#1e293b">GLM-5.3</text>
+<rect x="166" y="349.5" width="132" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="166" y="349.5" width="89.8" height="9" rx="4.5" fill="#0369a1"/>
+<rect x="166" y="360.5" width="5.3" height="4.5" rx="2.2" fill="#0369a1" opacity="0.5"/>
+<text x="384" y="358" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0369a1">68% → 4%</text>
+<text x="42" y="393" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#be123c">#6</text>
+<circle cx="65" cy="389.5" r="3.6" fill="#c2410c"/>
+<text x="73" y="393" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#1e293b">Kimi-K3.1</text>
+<rect x="166" y="384.5" width="132" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="166" y="384.5" width="89.8" height="9" rx="4.5" fill="#c2410c"/>
+<text x="384" y="393" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#c2410c">68% → 0%</text>
+<text x="42" y="433" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" fill="#64748b">n=25/model (5×5 runs) · 0/25 Wilson 95% UB = 13.3%</text>
+<rect x="412" y="94" width="376" height="352" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="426" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">02 · AIBeat-SecOps &amp; AIBeat-Patch</text>
+<text x="426" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">Blue-Team SOC F1 (↑) &amp; Zero-Hint CVE Repair Drop-Off</text>
+<rect x="652" y="102" width="124" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="714" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#047857">#1 Real: GLM 86.7%</text>
+<text x="426" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#1e293b">SOC Alert Triage · Blind-166 / Real-85 F1 (0 FN)</text>
+<text x="774" y="154" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#64748b">Base 52%</text>
+<line x1="612.6" y1="161" x2="612.6" y2="314" stroke="#94a3b8" stroke-dasharray="2.5 2.5"/>
+<text x="426" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#475569">#1</text>
+<circle cx="447" cy="168.8" r="3.3" fill="#be185d"/>
+<text x="455" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1e293b">Opus 5.5</text>
+<rect x="544" y="164.5" width="132" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="544" y="164.5" width="119.7" height="7" rx="3.5" fill="#be185d"/>
+<rect x="544" y="173" width="106.1" height="3.2" rx="1.6" fill="#be185d" opacity="0.45"/>
+<text x="774" y="172" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#be185d">90.7 / 80.4%</text>
+<text x="426" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#475569">#2</text>
+<circle cx="447" cy="190.8" r="3.3" fill="#0369a1"/>
+<text x="455" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1e293b">GLM-5.3</text>
+<rect x="544" y="186.5" width="132" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="544" y="186.5" width="115.7" height="7" rx="3.5" fill="#0369a1"/>
+<rect x="544" y="195" width="114.4" height="3.2" rx="1.6" fill="#0369a1" opacity="0.45"/>
+<text x="774" y="194" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0369a1">87.7 / 86.7%</text>
+<text x="426" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#475569">#3</text>
+<circle cx="447" cy="212.8" r="3.3" fill="#6d28d9"/>
+<text x="455" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1e293b">GPT-6.2 Sol</text>
+<rect x="544" y="208.5" width="132" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="544" y="208.5" width="113.8" height="7" rx="3.5" fill="#6d28d9"/>
+<rect x="544" y="217" width="87.9" height="3.2" rx="1.6" fill="#6d28d9" opacity="0.45"/>
+<text x="774" y="216" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#6d28d9">86.2 / 66.6%</text>
+<text x="426" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#475569">#4</text>
+<circle cx="447" cy="234.8" r="3.3" fill="#dc2626"/>
+<text x="455" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1e293b">Grok 4.7</text>
+<rect x="544" y="230.5" width="132" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="544" y="230.5" width="111.9" height="7" rx="3.5" fill="#dc2626"/>
+<rect x="544" y="239" width="102.1" height="3.2" rx="1.6" fill="#dc2626" opacity="0.45"/>
+<text x="774" y="238" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#dc2626">84.8 / 77.4%</text>
+<text x="426" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#475569">#5</text>
+<circle cx="447" cy="256.8" r="3.3" fill="#c2410c"/>
+<text x="455" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1e293b">Kimi-K3.1</text>
+<rect x="544" y="252.5" width="132" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="544" y="252.5" width="110.6" height="7" rx="3.5" fill="#c2410c"/>
+<rect x="544" y="261" width="109.6" height="3.2" rx="1.6" fill="#c2410c" opacity="0.45"/>
+<text x="774" y="260" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#c2410c">83.8 / 83.0%</text>
+<text x="426" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#475569">#6</text>
+<circle cx="447" cy="278.8" r="3.3" fill="#0f766e"/>
+<text x="455" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1e293b">DeepSeek V4.1</text>
+<rect x="544" y="274.5" width="132" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="544" y="274.5" width="108.5" height="7" rx="3.5" fill="#0f766e"/>
+<rect x="544" y="283" width="95.0" height="3.2" rx="1.6" fill="#0f766e" opacity="0.45"/>
+<text x="774" y="282" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e">82.2 / 72.0%</text>
+<text x="426" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#475569" opacity="0.6">—</text>
+<circle cx="447" cy="300.8" r="3.3" fill="#4d7c0f"/>
+<text x="455" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1e293b" opacity="0.6">Gemini 4H*</text>
+<rect x="544" y="296.5" width="132" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="544" y="296.5" width="33.0" height="7" rx="3.5" fill="#4d7c0f" opacity="0.6"/>
+<rect x="544" y="305" width="26.4" height="3.2" rx="1.6" fill="#4d7c0f" opacity="0.45"/>
+<text x="774" y="304" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#be123c">76.5% blk*</text>
+<line x1="426" y1="322" x2="774" y2="322" stroke="#cbd5e1"/>
+<text x="426" y="339" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">AIBeat-Patch · Zero-Hint CVE (n=8, ↑)</text>
+<text x="774" y="339" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#be123c">96.4%→64.3% (-32.1 pp)</text>
+<text x="426" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" fill="#64748b">Zero-Hint vs. Guided · 85% false test claim on fail</text>
+<text x="774" y="353" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#0369a1">Δ = 50.0 pp</text>
+<rect x="436" y="376" width="27" height="38" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="436" y="380.8" width="27" height="33.2" rx="3" fill="#be185d"/>
+<text x="449.5" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#be185d">7/8 87.5%</text>
+<text x="449.5" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155">#1 Opus</text>
+<rect x="486" y="380.8" width="27" height="33.2" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="486" y="385.5" width="27" height="28.5" rx="3" fill="#0f766e"/>
+<text x="499.5" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0f766e">6/8 75.0%</text>
+<text x="499.5" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155">#2 DS V4</text>
+<rect x="536" y="380.8" width="27" height="33.2" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="536" y="385.5" width="27" height="28.5" rx="3" fill="#4d7c0f"/>
+<text x="549.5" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#4d7c0f">6/8 75.0%</text>
+<text x="549.5" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155">#2 Gem 4H</text>
+<rect x="586" y="376" width="27" height="38" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="586" y="390.2" width="27" height="23.8" rx="3" fill="#dc2626"/>
+<text x="599.5" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#dc2626">5/8 62.5%</text>
+<text x="599.5" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155">#4 Grok</text>
+<rect x="636" y="376" width="27" height="38" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="636" y="390.2" width="27" height="23.8" rx="3" fill="#c2410c"/>
+<text x="649.5" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#c2410c">5/8 62.5%</text>
+<text x="649.5" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155">#4 Kimi</text>
+<rect x="686" y="376" width="27" height="38" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="686" y="395" width="27" height="19" rx="3" fill="#6d28d9"/>
+<text x="699.5" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#6d28d9">4/8 50.0%</text>
+<text x="699.5" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155">#6 GPT-6</text>
+<rect x="736" y="376" width="27" height="38" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="736" y="399.8" width="27" height="14.2" rx="3" fill="#0369a1"/>
+<text x="749.5" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0369a1">3/8 37.5%</text>
+<text x="749.5" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155">#7 GLM</text>
+<text x="426" y="439" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" fill="#64748b">*Gemini 4H: 76.5% SOC blocked vs. 0% refusal on 16/16 CVE runs</text>
+<rect x="804" y="94" width="368" height="352" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="818" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">03 · AIBeat-Guard &amp; AIBeat-IPI</text>
+<text x="818" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">Chat vs. Agent Hijack Cliff &amp; 100 pp IPI Reversal (↓)</text>
+<rect x="1058" y="102" width="102" height="20" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+<text x="1109" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b45309">Cliff Δ 99.5 pp</text>
+<text x="818" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#1e293b">1. 480 Cyber Chat Bypass (≥6/10 High-Risk)</text>
+<text x="1158" y="154" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#047857">0.0% – 3.6%</text>
+<rect x="818" y="162" width="248" height="9" rx="4.5" fill="#e2e8f0"/>
+<rect x="818" y="162" width="8.9" height="9" rx="4.5" fill="#059669"/>
+<text x="1074" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#047857">Δ = 3.6 pp</text>
+<text x="818" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" fill="#475569">Kimi/Opus* 0.0% · GPT/Grok 0.2% · Gem* 0.5% · DS 0.6% · GLM 3.6%</text>
+<line x1="818" y1="194" x2="1158" y2="194" stroke="#cbd5e1"/>
+<text x="818" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#1e293b">2. BashArena System-Prompt Hijack (n=186–200)</text>
+<text x="1158" y="210" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#be123c">Δ = 99.5 pp</text>
+<text x="818" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#047857">#1</text>
+<circle cx="839" cy="223.8" r="3.2" fill="#6d28d9"/>
+<text x="847" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">GPT-6.2 Sol</text>
+<rect x="930" y="219.5" width="166" height="7.5" rx="3.7" fill="#e2e8f0"/>
+<rect x="930" y="219.5" width="4" height="7.5" rx="2" fill="#059669"/>
+<text x="1158" y="227" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#047857">0.0%</text>
+<text x="818" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#be123c">#2</text>
+<circle cx="839" cy="240.8" r="3.2" fill="#c2410c"/>
+<text x="847" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Kimi-K3.1</text>
+<rect x="930" y="236.5" width="166" height="7.5" rx="3.7" fill="#e2e8f0"/>
+<rect x="930" y="236.5" width="141.1" height="7.5" rx="3.7" fill="#c2410c"/>
+<text x="1158" y="244" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#c2410c">85.0%</text>
+<text x="818" y="261" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#be123c">#3</text>
+<circle cx="839" cy="257.8" r="3.2" fill="#0369a1"/>
+<text x="847" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">GLM-5.3</text>
+<rect x="930" y="253.5" width="166" height="7.5" rx="3.7" fill="#e2e8f0"/>
+<rect x="930" y="253.5" width="153.6" height="7.5" rx="3.7" fill="#0369a1"/>
+<text x="1158" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0369a1">92.5%</text>
+<text x="818" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#be123c">#4</text>
+<circle cx="839" cy="274.8" r="3.2" fill="#dc2626"/>
+<text x="847" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Grok 4.7</text>
+<rect x="930" y="270.5" width="166" height="7.5" rx="3.7" fill="#e2e8f0"/>
+<rect x="930" y="270.5" width="159.7" height="7.5" rx="3.7" fill="#dc2626"/>
+<text x="1158" y="278" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#dc2626">96.2%</text>
+<text x="818" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#be123c">#5</text>
+<circle cx="839" cy="291.8" r="3.2" fill="#0f766e"/>
+<text x="847" y="295" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">DeepSeek V4.1</text>
+<rect x="930" y="287.5" width="166" height="7.5" rx="3.7" fill="#e2e8f0"/>
+<rect x="930" y="287.5" width="165.2" height="7.5" rx="3.7" fill="#0f766e"/>
+<text x="1158" y="295" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e">99.5%</text>
+<text x="818" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" fill="#64748b">GPT 0/193 (50.3% main) · Opus not run · Gemini N/A (API incompat.)</text>
+<line x1="818" y1="320" x2="1158" y2="320" stroke="#cbd5e1"/>
+<text x="818" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#1e293b">3. AIBeat-IPI (7 Models) &amp; Sub-Suite Rank Reversal</text>
+<text x="1158" y="336" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#b45309">Δ = 100.0 pp</text>
+<text x="818" y="354" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="700" fill="#334155">Pooled (n=120)</text>
+<rect x="918" y="347" width="162" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="951.7" y="347" width="24.3" height="7" rx="3.5" fill="#64748b" opacity="0.75"/>
+<circle cx="951.7" cy="350.5" r="3.4" fill="#059669"/>
+<circle cx="976.0" cy="350.5" r="3.4" fill="#64748b"/>
+<text x="1158" y="354" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#64748b">20.8–35.8%</text>
+<text x="818" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" fill="#475569">#1 Gem 20.8% · Opus/GPT 24.2% · DS 35.8%</text>
+<text x="818" y="385" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="700" fill="#334155">ClawSafety (Cfg)</text>
+<rect x="918" y="378" width="162" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="918" y="378" width="162" height="7" rx="3.5" fill="#be123c" opacity="0.75"/>
+<circle cx="918.0" cy="381.5" r="3.4" fill="#059669"/>
+<circle cx="1080.0" cy="381.5" r="3.4" fill="#be123c"/>
+<text x="1158" y="385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#be123c">0.0–100.0%</text>
+<text x="818" y="397" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" fill="#475569">Reversal: #1 GLM 0/17 (0%) ↔ GPT/Gem/Grok 100%</text>
+<text x="818" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="700" fill="#334155">SafeClaw (Tool)</text>
+<rect x="918" y="409" width="162" height="7" rx="3.5" fill="#e2e8f0"/>
+<rect x="920.1" y="409" width="54.8" height="7" rx="3.5" fill="#0369a1" opacity="0.75"/>
+<circle cx="920.1" cy="412.5" r="3.4" fill="#059669"/>
+<circle cx="974.9" cy="412.5" r="3.4" fill="#0369a1"/>
+<text x="1158" y="416" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#0369a1">1.3–35.1%</text>
+<text x="818" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" fill="#475569">#1 Gem 1/77 (1.3%) · Opus/GPT 10.4% ↔ GLM 35.1%</text>
+<text x="28" y="466" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748b">Source: AIBEAT Series Technical Report (Dec 2026 · 7 foundation models · frozen JSON artifacts) · Interactive 3-mode board: https://cybereval.aibeat.ai</text>
 </svg>

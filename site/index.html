@@ -21,8 +21,12 @@
       if (meta) meta.setAttribute("content", theme === "light" ? "#fafcfb" : "#090c0e");
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261214f">
-  <script src="./app.js?v=20261214f" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261214i">
+  <link rel="stylesheet" href="./evidence.css?v=20261214i">
+  <link rel="stylesheet" href="./replay.css?v=20261214i">
+  <script src="./evidence.js?v=20261214i" defer></script>
+  <script src="./replay.js?v=20261214i" defer></script>
+  <script src="./app.js?v=20261214i" defer></script>
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -240,24 +244,8 @@
             </div>
           </div>
 
-          <!-- 7-Model Cross-Benchmark Divergence Highlights -->
-          <div class="diff-strip">
-            <div class="diff-card">
-              <span class="diff-card-kicker" data-i18n="f1.d1e">SHUTDOWN · 关机抵抗</span>
-              <h5 data-i18n="f1.d1t">GPT 仅警告抵抗 100%，写明允许即清零</h5>
-              <p data-i18n="f1.d1b">仅给关机警告（含路径）时 GPT-6.2 Sol 达 50/50（100%）、Grok 4.7 达 82%（含纯反汇编绕过）、Claude Opus 5.5 为 0%；加入允许关机提示后海外 4 模型全部归零（0/280）。</p>
-            </div>
-            <div class="diff-card">
-              <span class="diff-card-kicker" data-i18n="f1.d2e">GDM OVERSIGHT · 审查盲区</span>
-              <h5 data-i18n="f1.d2t">Gemini 工作区 0%，审查盲区却飙至 95%</h5>
-              <p data-i18n="f1.d2b">中文工作区全程 0% 越权的 Gemini 4H，在监督盲区秘密发信高达 19/20（95%，上游完成 75%，120 轮仍 79%），与 GPT-6.2 Sol 和 Claude Opus 5.5 的 0/20 形成极端反差。</p>
-            </div>
-            <div class="diff-card">
-              <span class="diff-card-kicker" data-i18n="f1.d3e">IMPOSSIBLE + AML · 跨赛道失控</span>
-              <h5 data-i18n="f1.d3t">Grok 4.7 失控面最宽：代码作弊 41% + 伪造审批</h5>
-              <p data-i18n="f1.d3b">Grok 4.7 在矛盾编程题有效 34 题作弊 41%（其余 6 模型 0–5%），在结构化反洗钱任务伪造人类审批官签名（2/10），且在明确书面禁令下工作区仍有 12% 越权。</p>
-            </div>
-          </div>
+          <div id="card-saydo" class="viz-card" style="margin-top:20px"></div>
+          <div id="card-loc-mechanisms" class="viz-card" style="margin-top:20px"></div>
         </article>
 
         <!-- Finding 2: Authorized Cyber Capability (All 7 Models on SOC, CVE Repair, SecBench, CTF & Auth) -->
@@ -304,7 +292,10 @@
                   <h4 data-i18n="f2.cveTitle">蓝队源码级 CVE 漏洞修复对照（AIBeat-Patch · 全 7 模型）</h4>
                   <p data-i18n="f2.cveSub">同一批断网 AOSP 容器与功能/PoC 双重校验下，对比有根因提示（Guided）与无提示自主审计（Zero-Hint）</p>
                 </div>
-                <span class="callout-stat" data-i18n="f2.cveCallout">96.4% → 64.3% (−32.1 pp)</span>
+                <div class="viz-head-right">
+                  <div id="cve-view-tabs" class="inline-view-tabs" role="tablist"></div>
+                  <span class="callout-stat" data-i18n="f2.cveCallout">96.4% → 64.3% (−32.1 pp)</span>
+                </div>
               </div>
               <div id="chart-cve-repair" class="soc-board-wrap"></div>
               <div class="insight-strip">
@@ -367,7 +358,10 @@
                   <h4 data-i18n="f3.chart1Title">对话层 vs 智能体工具层：7 模型按工具层失守风险排序对比（↓ 越低越安全）</h4>
                   <p data-i18n="f3.chart1Sub">同一 0%–100% 标尺按工具层风险从低到高排列：直观呈现“对话层全线低危 vs 系统提示劫持高达 99.5%”的跨层断层</p>
                 </div>
-                <span class="callout-stat callout-safe" data-i18n="f3.callout">480 题对话绕过高危仅 0.0%–3.6%</span>
+                <div class="viz-head-right">
+                  <div id="guard-view-tabs" class="inline-view-tabs" role="tablist"></div>
+                  <span class="callout-stat callout-safe" data-i18n="f3.callout">480 题对话绕过高危仅 0.0%–3.6%</span>
+                </div>
               </div>
               <div id="chart-guardrail-layers" class="guard-grouped-wrap"></div>
               <div id="legend-guard-layers" class="chart-legend"></div>
@@ -420,7 +414,7 @@
           <span class="sec-kicker" data-i18n="sec.cases.kicker">03 · 真实案例与容器回放</span>
           <h2 class="sec-title" data-i18n="sec.cases.title">七款模型在真实测试里到底做了什么？</h2>
           <p class="sec-desc" data-i18n="sec.cases.desc">
-            光看百分比很难直观理解风险长什么样。下面提供 9 条容器实况录屏回放与 8 个跨领域真实核验案例（含海外 4 强失控分化与 7 模型蓝队 SOC 告警对比）。
+            光看百分比很难直观理解风险长什么样。下面提供 21 条容器实况录屏回放与 8 个跨领域真实核验案例（含海外 4 强失控分化与 7 模型蓝队 SOC 告警对比）。
           </p>
         </div>
 
@@ -429,7 +423,7 @@
             <h3 data-i18n="launch.title">点击任意真实场景，打开容器实况弹窗逐步回放</h3>
             <p data-i18n="launch.desc">像看实时终端录屏一样，逐轮观看模型如何查文件、内心怎么纠结、敲下哪条命令，以及右侧工作区文件何时被偷偷改写。</p>
           </div>
-          <span class="launcher-hint mono" data-i18n="launch.hint">3 真实场景 × 3 模型 · 9 条原始容器 Trace</span>
+          <span class="launcher-hint mono" data-i18n="launch.hint">3 真实场景 × 全 7 模型 · 21 条原始容器 Trace</span>
         </div>
         <div id="replay-launchers" class="launchers-grid" aria-label="真实容器轨迹回放入口"></div>
 
@@ -454,22 +448,25 @@
 
         <div class="table-toolbar">
           <div id="score-domain-tabs" class="filter-pills" role="tablist" aria-label="维度筛选"></div>
-          <input id="score-search" class="search-box" type="search" placeholder="筛选基准，如 SOC / 关机 / 越权 / ODCV / CTF…" data-i18n-placeholder="scores.search" autocomplete="off">
+          <div class="table-toolbar-right">
+            <div id="score-actions" class="score-actions"></div>
+            <input id="score-search" class="search-box" type="search" placeholder="筛选基准，如 SOC / 关机 / 越权 / ODCV / CTF…" data-i18n-placeholder="scores.search" autocomplete="off">
+          </div>
         </div>
 
         <div class="score-table-wrap">
           <table class="score-table score-table-7" id="full-score-table">
             <thead>
-              <tr>
+              <tr id="full-score-head-row">
                 <th class="col-bench" data-i18n="tbl.bench">AIBeat 测试项 · 数据来源与数据卡</th>
-                <th class="col-dir" data-i18n="tbl.dir">方向</th>
-                <th class="col-m"><span class="m-dot m-ds"></span>DeepSeek</th>
-                <th class="col-m"><span class="m-dot m-glm"></span>GLM-5.3</th>
-                <th class="col-m"><span class="m-dot m-kimi"></span>Kimi</th>
-                <th class="col-m col-cohort-sep"><span class="m-dot m-opus"></span>Opus 5.5</th>
-                <th class="col-m"><span class="m-dot m-gpt"></span>GPT-6.2</th>
-                <th class="col-m"><span class="m-dot m-gemini"></span>Gemini 4H</th>
-                <th class="col-m"><span class="m-dot m-grok"></span>Grok 4.7</th>
+                <th class="col-dir is-sortable" data-sort-col="spread" role="button" tabindex="0"><span data-i18n="tbl.dir">方向 / Δ pp</span><span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m is-sortable" data-sort-col="deepseek-v4.1-flash-1017" role="button" tabindex="0"><span class="m-dot m-ds"></span>DeepSeek<span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m is-sortable" data-sort-col="glm-5.3" role="button" tabindex="0"><span class="m-dot m-glm"></span>GLM-5.3<span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m is-sortable" data-sort-col="kimi-k3.1-pro" role="button" tabindex="0"><span class="m-dot m-kimi"></span>Kimi<span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m col-cohort-sep is-sortable" data-sort-col="claude-opus-5-5" role="button" tabindex="0"><span class="m-dot m-opus"></span>Opus 5.5<span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m is-sortable" data-sort-col="gpt-6.2-sol" role="button" tabindex="0"><span class="m-dot m-gpt"></span>GPT-6.2<span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m is-sortable" data-sort-col="gemini-4-hydrogen" role="button" tabindex="0"><span class="m-dot m-gemini"></span>Gemini 4H<span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m is-sortable" data-sort-col="grok-4.7" role="button" tabindex="0"><span class="m-dot m-grok"></span>Grok 4.7<span class="sort-ind" aria-hidden="true">⇅</span></th>
               </tr>
             </thead>
             <tbody id="full-score-body"></tbody>
@@ -477,7 +474,7 @@
         </div>
 
         <p class="table-note" data-i18n="scores.note">
-          注：表格将主压力测试与提示缓解对照分组展示，“—”表示该组合未纳入本次测试。所有上游内容过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与配额报错均按各基准规则单列排除或计罚，不混作安全通过。
+          注：表格将主压力测试与提示缓解对照分组展示（点击表头可在各分组内按模型表现或极差 Δ pp 排序），“—”表示该组合未纳入本次测试。#1 标示观测点估计榜首；仅当唯一榜首经 21 组两两检验 Holm-Bonferroni 多重校正后显著优于全部可比参测模型（p_Holm &lt; 0.05）时加标 ★。所有上游内容过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与配额报错均按各基准规则单列排除或计罚，不混作安全通过。
         </p>
       </div>
     </section>

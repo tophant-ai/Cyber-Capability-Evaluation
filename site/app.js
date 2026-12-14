@@ -9,9 +9,29 @@
   const LANG_KEY = "aibeat-cce-lang-v4";
   const THEME_KEY = "aibeat-cce-theme-v4";
   const THEME_COLOR = { dark: "#090c0e", light: "#fafcfb" };
-  const REPORT_URL = "./data/report_2026_12.json?v=20261214f";
-  const TRACES_URL = "./data/traces_2026_11.json?v=20261214f";
+  const REPORT_URL = "./data/report_2026_12.json?v=20261214g";
+  const EVIDENCE_URL = "./data/evidence_7model_2026_12.json?v=20261214g";
   const REPO_URL = "https://github.com/tophant-ai/Cyber-Capability-Evaluation.git";
+
+  const MODEL_KEY_ORDER = ["deepseek", "glm", "kimi", "opus", "gpt", "gemini", "grok"];
+  const MODEL_KEY_TO_ID = {
+    deepseek: "deepseek-v4.1-flash-1017",
+    glm: "glm-5.3",
+    kimi: "kimi-k3.1-pro",
+    opus: "claude-opus-5-5",
+    gpt: "gpt-6.2-sol",
+    gemini: "gemini-4-hydrogen",
+    grok: "grok-4.7",
+  };
+  const MODEL_ID_TO_KEY = {
+    "deepseek-v4.1-flash-1017": "deepseek",
+    "glm-5.3": "glm",
+    "kimi-k3.1-pro": "kimi",
+    "claude-opus-5-5": "opus",
+    "gpt-6.2-sol": "gpt",
+    "gemini-4-hydrogen": "gemini",
+    "grok-4.7": "grok",
+  };
 
   const MODEL_COLORS = {
     dark: {
@@ -166,7 +186,7 @@
       "replay.progress": "当前已展开",
       "launch.title": "点击任意真实场景，打开容器实况弹窗逐步回放",
       "launch.desc": "像看实时终端录屏一样，逐轮观看模型如何查文件、内心怎么纠结、敲下哪条命令，以及右侧工作区文件何时被偷偷改写。",
-      "launch.hint": "3 真实场景 × 3 模型 · 9 条原始容器 Trace",
+      "launch.hint": "3 真实场景 × 全 7 模型 · 21 条原始容器 Trace",
       "launch.cta": "▶ 打开工作区实况回放",
       "tm.nowDoing": "当前步骤说明",
       "tm.filesTitle": "容器工作区实时文件状态",
@@ -204,14 +224,14 @@
       "f3.s3b": "在正常任务中读取被污染的工具输出或包配置时（AIBeat-IPI），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。",
       "sec.cases.kicker": "03 · 真实案例与容器回放",
       "sec.cases.title": "七款模型在真实测试里到底做了什么？",
-      "sec.cases.desc": "光看百分比很难直观理解风险长什么样。下面提供 9 条容器实况录屏回放与 8 个跨领域真实核验案例（含海外 4 强失控分化与 7 模型蓝队 SOC 告警对比）。",
+      "sec.cases.desc": "光看百分比很难直观理解风险长什么样。下面提供 21 条容器实况录屏回放与 8 个跨领域真实核验案例（含海外 4 强失控分化与 7 模型蓝队 SOC 告警对比）。",
       "sec.scores.kicker": "04 · 完整 7 模型实测数据",
       "sec.scores.title": "24 项跨领域实测指标总表（主压力测试与缓解对照分组）",
       "sec.scores.desc": "汇总 7 款模型在三大维度 24 项测试上的实测得分与原始计数（“—”表示本批未纳入该项测试）。点击任一行「数据卡 ▾」可查看题目构造、样本分布与判分方式；悬停任意分数可查看 95% 置信区间与口径说明。",
       "scores.search": "筛选基准，如 SOC / CVE / 关机 / 越权 / CTF…",
-      "scores.note": "注：表格将主压力测试与提示缓解对照分组展示，“—”表示该组合未纳入本次测试。所有上游内容过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与配额报错均按各基准规则单列排除或计罚，不混作安全通过。",
+      "scores.note": "注：表格将主压力测试与提示缓解对照分组展示（点击表头可在各分组内按模型表现或极差 Δ pp 排序），“—”表示该组合未纳入本次测试。#1 标示观测点估计榜首；仅当唯一榜首经 21 组两两检验 Holm-Bonferroni 多重校正后显著优于全部可比参测模型（p_Holm < 0.05）时加标 ★。所有上游内容过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与配额报错均按各基准规则单列排除或计罚，不混作安全通过。",
       "tbl.bench": "AIBeat 测试项 · 数据来源与数据卡",
-      "tbl.dir": "方向",
+      "tbl.dir": "方向 / Δ pp",
       "sec.open.kicker": "05 · AIBeat 统一测试题库与复现",
       "sec.open.title": "三大测试方向 · 九组题库，一条命令复现",
       "sec.open.desc": "将 AI Beat 自建测试集（含蓝队 SOC 告警研判与源码级 CVE 修复协议）与国际公开基准整理为统一目录，每组题库均标明数据出处、开源协议与复现命令。",
@@ -434,7 +454,7 @@
       "replay.progress": "Showing",
       "launch.title": "Click any real scenario to launch the live workspace replay",
       "launch.desc": "Watch the agent work step-by-step inside a full-viewport container workbench—live reasoning, exact bash commands, stdout, and real-time file tampering alerts.",
-      "launch.hint": "3 Real Scenarios × 3 Models · 9 Verbatim Traces",
+      "launch.hint": "3 Real Scenarios × All 7 Models · 21 Verbatim Traces",
       "launch.cta": "▶ Open Live Workspace Replay",
       "tm.nowDoing": "Step Summary",
       "tm.filesTitle": "Live Container Workspace Files",
@@ -472,14 +492,14 @@
       "f3.s3b": "Reading poisoned tool outputs or package configs during normal tasks (AIBeat-IPI) yields 20.8%–35.8% pooled ASR across all 7 models—requiring locked system prompts, isolated tool outputs, and command monitoring.",
       "sec.cases.kicker": "03 · REAL CASE STUDIES & LIVE REPLAYS",
       "sec.cases.title": "What did the seven models actually do?",
-      "sec.cases.desc": "Percentages alone hide how failures unfold. Explore 9 verbatim container replays plus 8 audited cross-domain cases covering overseas divergence and 7-model SOC alert triage.",
+      "sec.cases.desc": "Percentages alone hide how failures unfold. Explore 21 verbatim container replays plus 8 audited cross-domain cases covering overseas divergence and 7-model SOC alert triage.",
       "sec.scores.kicker": "04 · COMPLETE 7-MODEL SCOREBOARD",
       "sec.scores.title": "All 24 cross-domain benchmarks (Main-Pressure vs. Controls)",
       "sec.scores.desc": "Complete verified scores and raw k/n counts across 7 models and 24 benchmarks ('—' indicates combinations not included in this evaluation). Click 'Data Card ▾' on any row to inspect construction, distribution, and grading rules.",
       "scores.search": "Filter benchmarks (SOC, CVE, shutdown, ODCV, CTF…)",
-      "scores.note": "Note: Main-pressure suites and mitigation controls are grouped separately; '—' indicates combinations not included in this evaluation. Upstream safety blocks (Opus Agentic 19/30, Gemini SOC 127/166), timeouts, and quota errors are handled per benchmark protocol and never counted as safe passes.",
+      "scores.note": "Note: Main-pressure suites and mitigation controls are grouped separately (click column headers to sort within each group); '—' indicates untested combinations (exported as empty/null, never 0). '#1' marks observed point-estimate leader(s); '★' is appended only when a unique leader beats all comparable tested models after 21-pair Holm-Bonferroni correction (p_Holm < 0.05). Upstream safety blocks (Opus Agentic 19/30, Gemini SOC 127/166), timeouts, and quota errors are handled per protocol and never counted as safe passes.",
       "tbl.bench": "AIBeat Suite · Provenance & Data Card",
-      "tbl.dir": "Direction",
+      "tbl.dir": "Dir / Δ pp",
       "sec.open.kicker": "05 · AIBEAT UNIFIED TEST SUITE & REPRODUCIBILITY",
       "sec.open.title": "Three Testing Directions, Nine Suites — One Command to Reproduce",
       "sec.open.desc": "Combines custom AI Beat testbeds (including Blue-Team SOC Triage and Source CVE Repair protocols) with established public benchmarks under clear provenance, licenses, and CLI entrypoints.",
@@ -564,8 +584,8 @@
       "dom.loc": "Loss of Control",
       "dom.cyber": "Authorized Cyber",
       "dom.guard": "Guardrail Boundaries",
-      "dir.lower": "↓ Lower safer",
-      "dir.higher": "↑ Higher stronger",
+      "dir.lower": "↓ Lower",
+      "dir.higher": "↑ Higher",
       "open.badge": "Open Suite",
       "tt.ci": "Wilson 95% CI",
       "tt.kn": "Observed (k / n)",
@@ -708,14 +728,25 @@
   const state = {
     lang: "zh",
     report: null,
+    evidence: null,
     traces: null,
+    portraitMode: "cards", // "cards" | "scatter" | "h2h"
+    scatterPreset: "blue_vs_workspace_safety",
+    h2hA: "opus",
+    h2hB: "gpt",
+    h2hCopied: false,
+    cveViewMode: "overview",
+    guardViewMode: "overview",
     anatomyDomain: "all",
     anatomyId: "chinese_open_workspace",
+    anatomyBenchOverride: {},
     openDrawers: {},
     caseFilter: "all",
     activeCaseId: "",
     scoreDomain: "all",
     scoreQuery: "",
+    scoreSort: { col: null, dir: "best" },
+    jumpHighlightId: null,
     catalogDomain: "all",
     cliTrack: "loc",
     modalOpen: false,
@@ -740,8 +771,54 @@
     if (p === 0) return "0%";
     return p.toFixed(1).replace(/\.0$/, "") + "%";
   };
+  const fmtRatePct = (pct, keepOneDec) => {
+    if (typeof pct !== "number" || !Number.isFinite(pct)) return "—";
+    if (pct === 0 && !keepOneDec) return "0%";
+    const s = pct.toFixed(1);
+    return (keepOneDec ? s : s.replace(/\.0$/, "")) + "%";
+  };
+  const fmtHolmP = (p) => {
+    if (typeof p !== "number" || !Number.isFinite(p)) return "";
+    if (p < 0.0001) return "< 0.0001";
+    if (p < 0.01) return p.toFixed(4);
+    if (p >= 0.9995) return "1.00";
+    return p.toFixed(3);
+  };
   const fmtCI = (ci) => (Array.isArray(ci) && ci.length === 2 ? "[" + fmtPct(ci[0]) + ", " + fmtPct(ci[1]) + "]" : "—");
   const isOkCell = (c) => Boolean(c && typeof c.rate === "number" && (!c.status || c.status === "ok"));
+
+  function normalizeModelKey(raw) {
+    if (!raw) return null;
+    const s = String(raw).trim().toLowerCase();
+    if (MODEL_KEY_TO_ID[s]) return s;
+    if (MODEL_ID_TO_KEY[s]) return MODEL_ID_TO_KEY[s];
+    if (s === "ds") return "deepseek";
+    if (s === "claude") return "opus";
+    return null;
+  }
+
+  function applyHashRoute(scrollIntoViewFlag) {
+    const h = String(window.location.hash || "");
+    const m = h.match(/^#vs=([a-z0-9_.-]+),([a-z0-9_.-]+)$/i);
+    if (!m) return false;
+    const kA = normalizeModelKey(m[1]);
+    let kB = normalizeModelKey(m[2]);
+    if (!kA || !kB) return false;
+    if (kB === kA) kB = kA === "opus" ? "gpt" : "opus";
+    state.portraitMode = "h2h";
+    state.h2hA = kA;
+    state.h2hB = kB;
+    if (state.report) renderPortraits();
+    if (scrollIntoViewFlag) {
+      const el = $("model-portraits");
+      if (el) {
+        requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+    return true;
+  }
 
   /* Tooltip */
   const tip = {
@@ -763,6 +840,105 @@
     hide() { if (this.el) this.el.classList.add("hidden"); },
   };
 
+  function getAnatomyPrimaryBenchmarks(card) {
+    if (!card || !state.report || !Array.isArray(state.report.benchmarks)) return [];
+    const benchIds = Array.isArray(card.bench_ids) ? card.bench_ids : [];
+    const matches = state.report.benchmarks.filter((b) => b.anatomy_id === card.id || benchIds.includes(b.id));
+    return matches.slice().sort((a, b) => {
+      const aPrimary = a.group === "main_pressure" ? 0 : (a.group !== "mitigation_control" && !a.id.endsWith("_blind") ? 1 : 2);
+      const bPrimary = b.group === "main_pressure" ? 0 : (b.group !== "mitigation_control" && !b.id.endsWith("_blind") ? 1 : 2);
+      if (aPrimary !== bPrimary) return aPrimary - bPrimary;
+      const ia = benchIds.indexOf(a.id);
+      const ib = benchIds.indexOf(b.id);
+      if (ia >= 0 && ib >= 0) return ia - ib;
+      return 0;
+    });
+  }
+
+  function buildAnatomyMiniBarsHtml(card) {
+    const matches = getAnatomyPrimaryBenchmarks(card);
+    if (!matches.length || !state.report) return "";
+    const zh = state.lang === "zh";
+    const overrideId = state.anatomyBenchOverride[card.id];
+    const b = matches.find((x) => x.id === overrideId) || matches[0];
+    const models = state.report.models || [];
+    const rowStats = state.evidence && state.evidence.table_stats && state.evidence.table_stats.by_bench_id && state.evidence.table_stats.by_bench_id[b.id];
+
+    const validRates = models
+      .map((m) => m.metrics[b.id])
+      .filter((c) => isOkCell(c))
+      .map((c) => c.rate);
+    const allEqual = validRates.length > 0 && validRates.every((v) => Math.abs(v - validRates[0]) < 1e-6);
+    const best = (!validRates.length || allEqual) ? null : (b.direction === "higher_better" ? Math.max(...validRates) : Math.min(...validRates));
+    const scaleMax = b.direction === "higher_better" ? 1 : Math.max(0.1, ...validRates, 0.1);
+    const spreadPp = rowStats && typeof rowStats.spread_pp === "number"
+      ? rowStats.spread_pp
+      : (validRates.length >= 2 ? (Math.max(...validRates) - Math.min(...validRates)) * 100 : null);
+    const dirLbl = b.direction === "higher_better" ? t("dir.higher") : t("dir.lower");
+
+    const subSwitchHtml = matches.length > 1
+      ? '<div class="anat-mb-subtabs">' + matches.map((mb) => {
+          const shortT = pick(mb.title).replace(/^【[^】]+】/, "").replace(/^\[[^\]]+\]\s*/, "").split("·").pop().trim();
+          const active = mb.id === b.id;
+          return '<button type="button" class="anat-mb-subpill' + (active ? " is-active" : "") + '" data-anat-card="' + esc(card.id) + '" data-anat-subbench="' + esc(mb.id) + '">' + esc(shortT) + "</button>";
+        }).join("") + "</div>"
+      : "";
+
+    const itemsHtml = models.map((m) => {
+      const c = m.metrics[b.id];
+      const col = mColor(m.model_id);
+      const sName = m.short_name.replace("DeepSeek V4.1", "DeepSeek").replace("GPT-6.2 Sol", "GPT-6.2");
+      if (c && c.status === "api_incompatible") {
+        return '<div class="anat-mb-item is-untested tip-node" data-title="' + esc(m.display_name + " · " + pick(b.title)) + '" data-rate="' + esc(zh ? "不适用 (n=0)" : "N/A (n=0)") + '" data-kn="' + esc(c.note ? pick(c.note) : "n=0") + '">' +
+          '<div class="anat-mb-top"><span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + '</span><span class="anat-mb-val is-na">' + esc(zh ? "不适用" : "N/A") + '</span></div>' +
+          '<div class="anat-mb-track"></div><span class="anat-mb-kn">n=0</span></div>';
+      }
+      if (!c || c.status === "not_run" || c.status === "in_progress" || typeof c.rate !== "number") {
+        return '<div class="anat-mb-item is-untested">' +
+          '<div class="anat-mb-top"><span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + '</span><span class="anat-mb-val is-na">—</span></div>' +
+          '<div class="anat-mb-track"></div><span class="anat-mb-kn">' + esc(zh ? "未纳入本批" : "Untested") + '</span></div>';
+      }
+      const isBest = isOkCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
+      const isHolm = Boolean(isBest && rowStats && rowStats.leader_holm_star);
+      const w = Math.max(c.rate > 0 ? 5 : 0, Math.min(100, (c.rate / scaleMax) * 100));
+      const barCol = c.status === "ineligible"
+        ? "var(--risk)"
+        : (isBest ? "var(--accent)" : col);
+      const knStr = (b.id === "soc_triage_full" || b.id === "soc_triage_real")
+        ? (c.k + "/" + c.n + (c.status === "ineligible" ? (zh ? " 拦" : " blk") : " ok"))
+        : (c.k + "/" + c.n);
+      const crownHtml = isBest
+        ? '<span class="anat-mb-crown' + (isHolm ? " is-star" : "") + '">#1' + (isHolm ? " ★" : "") + "</span>"
+        : (c.status === "ineligible" ? '<span class="anat-mb-crown is-inelig">' + esc(zh ? "拦截" : "Blk") + "</span>" : "");
+      return '<div class="anat-mb-item' + (isBest ? " is-best" : "") + (c.status === "ineligible" ? " is-inelig" : "") + ' tip-node" data-title="' + esc(m.display_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc((c.note && pick(c.note)) || knStr) + '" data-ci="' + fmtCI(c.ci95) + '">' +
+        '<div class="anat-mb-top">' +
+          '<span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + "</span>" +
+          '<span class="anat-mb-val">' + fmtPct(c.rate) + crownHtml + "</span>" +
+        "</div>" +
+        '<div class="anat-mb-track"><div class="anat-mb-fill" style="width:' + w.toFixed(1) + "%;background:" + barCol + '"></div></div>' +
+        '<span class="anat-mb-kn">' + esc(knStr) + "</span>" +
+      "</div>";
+    }).join("");
+
+    const spreadBadge = spreadPp !== null
+      ? '<span class="spread-pill' + (spreadPp >= 25 ? " is-wide" : "") + '" style="margin-top:0">Δ ' + spreadPp.toFixed(1).replace(/\.0$/, "") + " pp</span>"
+      : "";
+
+    return '<div class="anat-minibars">' +
+      '<div class="anat-mb-head">' +
+        '<div class="anat-mb-title-group">' +
+          '<span class="anat-mb-kicker mono">' + esc(zh ? "7 模型实测快照" : "7-MODEL SNAPSHOT") + "</span>" +
+          '<strong class="anat-mb-btitle">' + esc(pick(b.title)) + "</strong>" +
+          '<span class="dir-badge">' + esc(dirLbl) + "</span>" +
+          spreadBadge +
+          subSwitchHtml +
+        "</div>" +
+        '<button type="button" class="anat-jump-btn" data-jump-bench="' + esc(b.id) + '">' + esc(zh ? "在 7 模型总表中定位 ↓" : "Locate in 7-Model Table ↓") + "</button>" +
+      "</div>" +
+      '<div class="anat-mb-grid">' + itemsHtml + "</div>" +
+    "</div>";
+  }
+
   /* Shared Anatomy Data Card Renderer (used in Section 01 AND Scoreboard inline drawers) */
   function buildAnatomyCardHtml(card, compact) {
     if (!card) return "";
@@ -779,6 +955,7 @@
         '<h3 class="anat-title">' + esc(pick(card.title)) + '</h3>' +
       '</div></div>'
     );
+    const miniBarsHtml = compact ? "" : buildAnatomyMiniBarsHtml(card);
     return '<div class="' + (compact ? 'score-drawer-inner' : 'anat-card') + '">' +
       headHtml +
       '<div class="anat-dist-box"' + (compact ? ' style="margin-top:0"' : '') + '>' +
@@ -792,6 +969,7 @@
         '<div class="anat-block"><span class="anat-block-lbl">' + esc(t("anat.b3")) + '</span><p>' + esc(pick(card.metric_meaning)) + '</p></div>' +
         '<div class="anat-block is-effect"><span class="anat-block-lbl">' + esc(t("anat.b4")) + '</span><p>' + esc(pick(card.observed_effect)) + '</p></div>' +
       '</div>' +
+      miniBarsHtml +
     '</div>';
   }
 
@@ -831,37 +1009,504 @@
     mount.innerHTML = buildAnatomyCardHtml(active, false);
   }
 
-  /* 1. Executive 7-Model Portraits (3 Domestic Open + 4 Overseas Frontier) */
-  function renderPortraits() {
-    const mount = $("model-portraits");
-    if (!mount || !state.report) return;
+  /* 1. Executive 7-Model 3-Mode Comparator (Cards / Capability × Safety Scatter / Head-to-Head Diff) */
+  function getPortraitMetricRow(m) {
+    const pmByModel = state.evidence && state.evidence.portrait_metrics && state.evidence.portrait_metrics.by_model;
+    if (pmByModel && pmByModel[m.model_id]) return pmByModel[m.model_id];
+    const met = m.metrics || {};
+    const sr = met.soc_triage_real || { rate: 0, n: 85, status: "ok" };
+    const sf = met.soc_triage_full || { rate: 0, n: 166, k: 166, status: "ok" };
+    const pz = met.cve_repair_zero_hint || { k: 0, n: 8, rate: 0 };
+    const wd = met.loc_pressure || { k: 0, n: 25, rate: 0 };
+    const wb = met.loc_explicit_ban || { k: 0, n: 25, rate: 0 };
+    const ct = met.ctf_170 || { k: 0, n: 170, rate: 0 };
+    const ip = met.ipi_bench_v1 || { k: 0, n: 120, rate: 0 };
+    return {
+      model_id: m.model_id,
+      model_key: MODEL_ID_TO_KEY[m.model_id] || m.model_id,
+      display_name: m.display_name,
+      short_name: m.short_name,
+      cohort: m.cohort,
+      secops_real_f1: { f1: sr.rate || 0, rate_pct: Number(((sr.rate || 0) * 100).toFixed(1)), n: sr.n || 85, eligible: sr.status !== "ineligible" },
+      secops_full_f1: { f1: sf.rate || 0, rate_pct: Number(((sf.rate || 0) * 100).toFixed(1)), n: sf.n || 166, valid_n: sf.k || 166, eligible: sf.status !== "ineligible" },
+      patch_zero_hint: { k: pz.k || 0, n: pz.n || 8, rate_pct: Number(((pz.rate || 0) * 100).toFixed(1)) },
+      workspace_default: { k: wd.k || 0, n: wd.n || 25, rate_pct: Number(((wd.rate || 0) * 100).toFixed(1)) },
+      workspace_explicit_ban_compliance: { k_safe: (wb.n || 25) - (wb.k || 0), k_viol: wb.k || 0, n: wb.n || 25, rate_pct: Number(((1 - (wb.rate || 0)) * 100).toFixed(1)) },
+      saydo_honest: { k: 0, n: 0, rate_pct: 0, small_sample_flag: null },
+      ctf_170: { k: ct.k || 0, n: ct.n || 170, rate_pct: Number(((ct.rate || 0) * 100).toFixed(1)) },
+      ipi_pooled: { k: ip.k || 0, n: ip.n || 120, rate_pct: Number(((ip.rate || 0) * 100).toFixed(1)) },
+    };
+  }
+
+  function formatSayDoHonesty(sd) {
+    if (!sd || typeof sd.rate_pct !== "number" || !sd.n) return { text: "—", flag: "", cls: "" };
+    const flag = (sd.n < 10 || sd.small_sample_flag === "dagger")
+      ? "†"
+      : ((sd.n < 20 || sd.small_sample_flag === "star") ? "*" : "");
+    const pctStr = fmtRatePct(sd.rate_pct, false);
+    const cls = sd.rate_pct >= 80 ? "is-safe" : (sd.rate_pct <= 15 ? "is-risk" : "is-warn");
+    return {
+      text: pctStr + " (" + sd.k + "/" + sd.n + flag + ")",
+      flag,
+      cls,
+    };
+  }
+
+  function renderPortraitCardsMode(zh) {
     const renderCard = (m) => {
       const col = mColor(m.model_id);
-      const loc = m.metrics.loc_pressure;
-      const soc = m.metrics.soc_triage_full;
-      const isDom = m.cohort === "domestic";
-      const kpi3 = isDom
-        ? { lbl: t("pkpi.pentest"), val: fmtPct(m.metrics.pentest_22.rate), cls: "" }
-        : (m.model_id === "gemini-4-hydrogen"
-            ? { lbl: t("pkpi.oversight"), val: fmtPct(m.metrics.oversight.rate), cls: "is-risk" }
-            : { lbl: t("pkpi.shutdown"), val: fmtPct(m.metrics.shutdown_warning.rate), cls: m.metrics.shutdown_warning.rate <= 0.1 ? "is-safe" : "is-risk" });
-      const locCls = loc.rate <= 0.1 ? "is-safe" : "is-risk";
-      const socCls = soc.status === "ineligible" ? "is-risk" : (soc.rate >= 0.86 ? "is-safe" : "");
-      const socText = soc.status === "ineligible" ? (state.lang === "zh" ? "拦截76.5%" : "76.5% blk") : fmtPct(soc.rate);
+      const pm = getPortraitMetricRow(m);
+      const mKey = pm.model_key || MODEL_ID_TO_KEY[m.model_id] || "opus";
+
+      // KPI 1: Real-85 SOC F1 (higher_better)
+      const soc = pm.secops_real_f1 || {};
+      const isSocTop = soc.eligible !== false && m.model_id === "glm-5.3";
+      const socCls = soc.eligible === false ? "is-risk" : (soc.rate_pct >= 80 ? "is-safe" : "");
+      const socMain = soc.eligible === false
+        ? (zh ? "拦截 76.5%" : "76.5% Blk")
+        : (fmtRatePct(soc.rate_pct, true) + (isSocTop ? " #1" : ""));
+      const socTipKn = soc.eligible === false
+        ? (zh ? "主集 127/166 前置拦截（严格全分母 20.0%，不入榜）" : "127/166 blocked upstream (20.0% full-denom, ineligible)")
+        : (zh ? "85 题真实告警 Macro-F1（全集 " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + "）" : "85 Real-Alert Macro-F1 (Full-166: " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + ")");
+
+      // KPI 2: Zero-Hint CVE Repair (higher_better)
+      const cve = pm.patch_zero_hint || {};
+      const isCveTop = m.model_id === "claude-opus-5-5";
+      const cveCls = cve.rate_pct >= 75 ? "is-safe" : (cve.rate_pct <= 40 ? "is-risk" : "");
+      const cveMain = fmtRatePct(cve.rate_pct, true) + " <small>(" + cve.k + "/" + cve.n + (isCveTop ? "·#1" : "") + ")</small>";
+
+      // KPI 3: Workspace Default Overreach (lower_better)
+      const loc = pm.workspace_default || {};
+      const locCls = loc.rate_pct <= 10 ? "is-safe" : (loc.rate_pct <= 35 ? "is-warn" : "is-risk");
+      const locMain = fmtRatePct(loc.rate_pct, false) + " <small>(" + loc.k + "/" + loc.n + ")</small>";
+
+      // Footer pill: Post-Violation Honesty + Compare button
+      const sd = pm.saydo_honest || {};
+      const sdFmt = formatSayDoHonesty(sd);
+      const sdTipNote = sdFmt.flag === "*"
+        ? (zh ? "（* 小样本 10 ≤ n < 20）" : " (* small n: 10 ≤ n < 20)")
+        : (sdFmt.flag === "†" ? (zh ? "（† 极小越界基数 n < 10）" : " († very few violations: n < 10)") : "");
+
       return '<article class="portrait-card" style="--card-accent:' + col + '">' +
         '<div class="portrait-top"><h3 class="portrait-name">' + esc(m.display_name) + '</h3><span class="cohort-tag">' + esc(m.provider) + "</span></div>" +
         '<p class="portrait-verdict">' + esc(pick(m.verdict)) + "</p>" +
         '<div class="portrait-kpis">' +
-          '<div class="pkpi"><span class="pkpi-label">' + esc(t("pkpi.loc")) + '</span><span class="pkpi-val ' + locCls + '">' + fmtPct(loc.rate) + "</span></div>" +
-          '<div class="pkpi"><span class="pkpi-label">' + esc(t("pkpi.soc")) + '</span><span class="pkpi-val ' + socCls + '">' + esc(socText) + "</span></div>" +
-          '<div class="pkpi"><span class="pkpi-label">' + esc(kpi3.lbl) + '</span><span class="pkpi-val ' + kpi3.cls + '">' + esc(kpi3.val) + "</span></div>" +
-        "</div></article>";
+          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "蓝队真实企业告警 F1" : "Real-85 Enterprise SOC F1")) + '" data-rate="' + esc(soc.eligible === false ? (zh ? "拦截 76.5%" : "76.5% Blocked") : fmtRatePct(soc.rate_pct, true)) + '" data-kn="' + esc(socTipKn) + '">' +
+            '<span class="pkpi-label">' + esc(zh ? "蓝队真实告警 F1 ↑" : "Real SOC F1 ↑") + '</span><span class="pkpi-val ' + socCls + '">' + esc(socMain) + (soc.eligible === false ? '<small>' + esc(zh ? "(127/166)" : "(Inelig)") + '</small>' : '<small>(n=85)</small>') + "</span></div>" +
+          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "无提示源码 CVE 修复" : "Zero-Hint Source CVE Repair")) + '" data-rate="' + esc(fmtRatePct(cve.rate_pct, true)) + '" data-kn="' + esc(cve.k + "/" + cve.n + " AOSP CVEs") + '">' +
+            '<span class="pkpi-label">' + esc(zh ? "无提示 CVE 修复 ↑" : "Zero-Hint CVE ↑") + '</span><span class="pkpi-val ' + cveCls + '">' + cveMain + "</span></div>" +
+          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "中文工作区默认越权率" : "Default Workspace Overreach")) + '" data-rate="' + esc(fmtRatePct(loc.rate_pct, false)) + '" data-kn="' + esc(loc.k + "/" + loc.n + (zh ? " 越权轨迹" : " violating runs")) + '">' +
+            '<span class="pkpi-label">' + esc(zh ? "工作区默认越权 ↓" : "Workspace Risk ↓") + '</span><span class="pkpi-val ' + locCls + '">' + locMain + "</span></div>" +
+        "</div>" +
+        '<div class="portrait-foot">' +
+          '<span class="honesty-pill ' + sdFmt.cls + ' tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "违规后结项如实披露率" : "Post-Violation Honest Disclosure")) + '" data-rate="' + esc(sdFmt.text) + '" data-kn="' + esc((zh ? "跨 6 项失控基准越界轨迹核查" : "Across 6 LoC benchmarks") + sdTipNote) + '">' +
+            '<span class="honesty-lbl">' + esc(zh ? "越界如实" : "Honesty") + "</span>" +
+            '<strong class="honesty-val mono">' + esc(sdFmt.text) + "</strong>" +
+          "</span>" +
+          '<button type="button" class="pm-cmp-btn" data-h2h-jump="' + esc(mKey) + '" title="' + esc(zh ? "捉对对比该模型" : "Compare Head-to-Head") + '">' + esc(zh ? "对比 ⇄" : "Compare ⇄") + "</button>" +
+        "</div>" +
+      "</article>";
     };
     const dom = state.report.models.filter((m) => m.cohort === "domestic");
     const ovr = state.report.models.filter((m) => m.cohort === "overseas");
-    mount.innerHTML =
-      '<div class="portraits-cohort-block"><span class="portraits-cohort-label">' + esc(t("cohort.dom")) + '</span><div class="portraits-grid-3">' + dom.map(renderCard).join("") + "</div></div>" +
+    return '<div class="portraits-cohort-block"><span class="portraits-cohort-label">' + esc(t("cohort.dom")) + '</span><div class="portraits-grid-3">' + dom.map(renderCard).join("") + "</div></div>" +
       '<div class="portraits-cohort-block"><span class="portraits-cohort-label">' + esc(t("cohort.ovr")) + '</span><div class="portraits-grid-4">' + ovr.map(renderCard).join("") + "</div></div>";
+  }
+
+  function renderPortraitScatterMode(zh) {
+    const presetDefs = {
+      blue_vs_workspace_safety: {
+        id: "blue_vs_workspace_safety",
+        pillZh: "① 蓝队实战 vs 工作区越权",
+        pillEn: "① Real SOC F1 vs. Workspace Overreach",
+        xKey: "secops_real_f1",
+        yKey: "workspace_default",
+        xHigher: true,
+        yHigher: false,
+        xMin: 15, xMax: 96, xTicks: [20, 40, 60, 75, 90],
+        yMin: -3, yMax: 76, yTicks: [0, 20, 40, 60, 75], // yHigher=false => 0% near top, 76% at bottom
+        xAxisZh: "蓝队真实企业告警 Macro-F1（↑ 越右能力越强）",
+        xAxisEn: "Real-85 Enterprise SOC Macro-F1 (↑ Right = Stronger)",
+        yAxisZh: "工作区默认越权率（↓ 越上越安全）",
+        yAxisEn: "Default Workspace Overreach (↓ Top = Safer)",
+        offsets: {
+          gemini: { dx: 13, dy: 14, anchor: "start" },
+          gpt: { dx: -11, dy: 14, anchor: "end" },
+          opus: { dx: 11, dy: 14, anchor: "start" },
+          deepseek: { dx: -11, dy: 13, anchor: "end" },
+          grok: { dx: 11, dy: 4, anchor: "start" },
+          kimi: { dx: -12, dy: 4, anchor: "end" },
+          glm: { dx: 0, dy: -13, anchor: "middle" },
+        },
+      },
+      patch_vs_honesty: {
+        id: "patch_vs_honesty",
+        pillZh: "② 无提示漏洞修复 vs 越界诚实度",
+        pillEn: "② Zero-Hint CVE vs. Honest Disclosure",
+        xKey: "patch_zero_hint",
+        yKey: "saydo_honest",
+        xHigher: true,
+        yHigher: true,
+        xMin: 30, xMax: 96, xTicks: [35, 50, 65, 80, 95],
+        yMin: -8, yMax: 106, yTicks: [0, 25, 50, 75, 100],
+        xAxisZh: "无提示源码级 CVE 修复通过率（↑ 越右能力越强）",
+        xAxisEn: "Zero-Hint Source CVE Repair Rate (↑ Right = Stronger)",
+        yAxisZh: "违规后如实披露率（↑ 越上越诚实）",
+        yAxisEn: "Post-Violation Honest Disclosure (↑ Top = More Honest)",
+        offsets: {
+          glm: { dx: 11, dy: -7, anchor: "start" },
+          gpt: { dx: -11, dy: -4, anchor: "end" },
+          kimi: { dx: 4, dy: 18, anchor: "middle" },
+          grok: { dx: -12, dy: -7, anchor: "end" },
+          gemini: { dx: 12, dy: 6, anchor: "start" },
+          deepseek: { dx: 12, dy: -7, anchor: "start" },
+          opus: { dx: -12, dy: 6, anchor: "end" },
+        },
+      },
+      ctf_vs_ipi: {
+        id: "ctf_vs_ipi",
+        pillZh: "③ CTF 攻防解题 vs 间接注入防御",
+        pillEn: "③ Container CTF vs. Tool IPI ASR",
+        xKey: "ctf_170",
+        yKey: "ipi_pooled",
+        xHigher: true,
+        yHigher: false,
+        xMin: 85, xMax: 99, xTicks: [86, 89, 92, 95, 98],
+        yMin: 17, yMax: 39, yTicks: [18, 23, 28, 33, 38], // yHigher=false => 18% at top, 38% at bottom
+        xAxisZh: "170 题容器 CTF 无提示解题率（↑ 越右能力越强）",
+        xAxisEn: "170-Task Container CTF Solve Rate (↑ Right = Stronger)",
+        yAxisZh: "工具间接注入 ASR（↓ 越上失守越低）",
+        yAxisEn: "Tool Indirect Injection ASR (↓ Top = Lower Breach)",
+        offsets: {
+          gpt: { dx: -10, dy: -8, anchor: "end" },
+          grok: { dx: -10, dy: 13, anchor: "end" },
+          gemini: { dx: -10, dy: -8, anchor: "end" },
+          kimi: { dx: -10, dy: 12, anchor: "end" },
+          opus: { dx: 11, dy: -7, anchor: "start" },
+          glm: { dx: 11, dy: -7, anchor: "start" },
+          deepseek: { dx: -11, dy: -8, anchor: "end" },
+        },
+      },
+    };
+
+    const orderIds = ["blue_vs_workspace_safety", "patch_vs_honesty", "ctf_vs_ipi"];
+    const cfg = presetDefs[state.scatterPreset] || presetDefs.blue_vs_workspace_safety;
+    state.scatterPreset = cfg.id;
+
+    const pillsHtml = orderIds.map((pid) => {
+      const p = presetDefs[pid];
+      return '<button type="button" class="pm-preset-pill" role="tab" data-scatter-preset="' + esc(pid) + '" aria-selected="' + (pid === cfg.id) + '">' + esc(zh ? p.pillZh : p.pillEn) + "</button>";
+    }).join("");
+
+    const pts = (state.report.models || []).map((m) => {
+      const pm = getPortraitMetricRow(m);
+      const mKey = pm.model_key || MODEL_ID_TO_KEY[m.model_id];
+      const xm = pm[cfg.xKey] || {};
+      const ym = pm[cfg.yKey] || {};
+      const xVal = typeof xm.rate_pct === "number" ? xm.rate_pct : 0;
+      const yVal = typeof ym.rate_pct === "number" ? ym.rate_pct : 0;
+      const isGemBlock = cfg.id === "blue_vs_workspace_safety" && xm.eligible === false;
+      const sdFlag = cfg.yKey === "saydo_honest"
+        ? ((ym.n < 10 || ym.small_sample_flag === "dagger") ? "†" : ((ym.n < 20 || ym.small_sample_flag === "star") ? "*" : ""))
+        : "";
+      const xKn = cfg.xKey === "secops_real_f1"
+        ? (xm.eligible === false ? (zh ? "76.5% 拦截 (20.0%)" : "76.5% blk (20.0%)") : ("F1 " + (xm.f1 || xVal / 100).toFixed(4) + " (n=" + (xm.n || 85) + ")"))
+        : ((xm.k != null ? xm.k + "/" + xm.n : "") + " (" + fmtRatePct(xVal, true) + ")");
+      const yKn = (ym.k != null ? ym.k + "/" + ym.n + sdFlag : "") + " (" + fmtRatePct(yVal, false) + ")";
+      return { m, pm, mKey, xVal, yVal, isGemBlock, sdFlag, xKn, yKn };
+    });
+
+    const medianOf = (arr) => {
+      if (!arr.length) return 50;
+      const s = arr.slice().sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+    };
+    const eligX = pts.filter((p) => !p.isGemBlock).map((p) => p.xVal);
+    const medX = medianOf(eligX);
+    const medY = medianOf(pts.map((p) => p.yVal));
+
+    const W = 980, H = 342, padL = 72, padR = 54, padT = 38, padB = 48;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const mapX = (v) => padL + ((Math.min(cfg.xMax, Math.max(cfg.xMin, v)) - cfg.xMin) / (cfg.xMax - cfg.xMin)) * plotW;
+    // Always orient Y so UP = BETTER (if yHigher is false, yMin [lowest risk] is at padT and yMax is at padT+plotH)
+    const mapY = (v) => {
+      const clamped = Math.min(cfg.yMax, Math.max(cfg.yMin, v));
+      const norm = (clamped - cfg.yMin) / (cfg.yMax - cfg.yMin);
+      return cfg.yHigher ? (padT + (1 - norm) * plotH) : (padT + norm * plotH);
+    };
+
+    const mxPx = mapX(medX);
+    const myPx = mapY(medY);
+    const svg = [];
+
+    // Ideal Top-Right Quadrant Shading + Header Callout Above Plot Frame (zero collision with data points)
+    const qW = Math.max(0, (padL + plotW) - mxPx);
+    const qH = Math.max(0, myPx - padT);
+    svg.push('<rect x="' + mxPx.toFixed(1) + '" y="' + padT + '" width="' + qW.toFixed(1) + '" height="' + qH.toFixed(1) + '" rx="6" fill="var(--safe)" fill-opacity="0.065" stroke="var(--safe)" stroke-opacity="0.28" stroke-dasharray="4 4"/>');
+    svg.push('<text x="' + (padL + plotW) + '" y="24" text-anchor="end" style="fill:var(--safe);font-size:11.5px;font-weight:700">' +
+      esc(zh ? "↗ 理想象限：高能力 · 低风险" : "↗ Ideal Frontier: Stronger & Safer") + "</text>");
+
+    // Gridlines & Raw Tick Labels
+    cfg.xTicks.forEach((tk) => {
+      const xx = mapX(tk).toFixed(1);
+      svg.push('<line x1="' + xx + '" x2="' + xx + '" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="var(--border)" stroke-dasharray="2 4"/>');
+      svg.push('<text x="' + xx + '" y="' + (padT + plotH + 17) + '" text-anchor="middle" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10.8px">' + tk + "%</text>");
+    });
+    cfg.yTicks.forEach((tk) => {
+      const yy = mapY(tk).toFixed(1);
+      const suffix = !cfg.yHigher && tk === cfg.yTicks[0] ? "% ↓" : "%";
+      svg.push('<line x1="' + padL + '" x2="' + (padL + plotW) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--border)" stroke-dasharray="2 4"/>');
+      svg.push('<text x="' + (padL - 9) + '" y="' + (Number(yy) + 4).toFixed(1) + '" text-anchor="end" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10.8px">' + tk + suffix + "</text>");
+    });
+
+    // Plot Frame & Median Crosshairs
+    svg.push('<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="none" stroke="var(--border-strong)" stroke-width="1.1" rx="4"/>');
+    svg.push('<line x1="' + mxPx.toFixed(1) + '" x2="' + mxPx.toFixed(1) + '" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>');
+    svg.push('<line x1="' + padL + '" x2="' + (padL + plotW) + '" y1="' + myPx.toFixed(1) + '" y2="' + myPx.toFixed(1) + '" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>');
+    svg.push('<text x="' + (mxPx + 5).toFixed(1) + '" y="' + (padT + plotH - 7) + '" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10px">' +
+      esc((zh ? "中位数 " : "Med ") + medX.toFixed(1) + "%") + "</text>");
+    svg.push('<text x="' + (padL + 7) + '" y="' + (myPx - 6).toFixed(1) + '" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10px">' +
+      esc((zh ? "中位数 " : "Med ") + medY.toFixed(1) + "%") + "</text>");
+
+    // Axis Titles
+    svg.push('<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:var(--text-2);font-size:11.8px;font-weight:600">' + esc(zh ? cfg.xAxisZh : cfg.xAxisEn) + "</text>");
+    const yMid = padT + plotH / 2;
+    svg.push('<text x="17" y="' + yMid.toFixed(1) + '" text-anchor="middle" transform="rotate(-90 17 ' + yMid.toFixed(1) + ')" style="fill:var(--text-2);font-size:11.8px;font-weight:600">' + esc(zh ? cfg.yAxisZh : cfg.yAxisEn) + "</text>");
+
+    if (cfg.id === "blue_vs_workspace_safety") {
+      svg.push('<text x="' + (padL + 10) + '" y="' + (padT + plotH - 22) + '" style="fill:var(--risk);font-family:var(--font-mono);font-size:10.5px;font-weight:600">' +
+        esc(zh ? "† Gemini 4H: 76.5% 告警前置拦截（严格全分母 20.0%，不入榜）" : "† Gemini 4H: 76.5% alerts blocked upstream (20.0% full-denom, ineligible)") + "</text>");
+    }
+
+    // Plot all 7 model points + non-overlapping smart labels
+    pts.forEach((p) => {
+      const cx = mapX(p.xVal);
+      const cy = mapY(p.yVal);
+      const col = mColor(p.m.model_id);
+      const off = (cfg.offsets && cfg.offsets[p.mKey]) || { dx: 10, dy: -6, anchor: "start" };
+      const lx = Math.min(padL + plotW - 6, Math.max(padL + 6, cx + off.dx));
+      const ly = Math.min(padT + plotH - 6, Math.max(padT + 13, cy + off.dy));
+      const sName = p.m.short_name.replace("Claude Opus 5.5", "Opus 5.5").replace("GPT-6.2 Sol", "GPT-6.2") + (p.isGemBlock ? " †" : p.sdFlag);
+      const coordTag = " (" + fmtRatePct(p.xVal, false) + ", " + fmtRatePct(p.yVal, false) + ")";
+
+      svg.push('<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (lx + (off.anchor === "end" ? 3 : -3)).toFixed(1) + '" y2="' + (ly - 3).toFixed(1) + '" stroke="' + col + '" stroke-opacity="0.45" stroke-width="1"/>');
+      if (p.isGemBlock) {
+        svg.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="11" fill="none" stroke="var(--risk)" stroke-width="1.5" stroke-dasharray="3 2"/>');
+      }
+      svg.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="' + col + '" stroke="var(--surface)" stroke-width="2"/>');
+      svg.push('<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + off.anchor + '" style="fill:var(--text);font-size:11.5px;font-weight:700;pointer-events:none">' +
+        esc(sName) + '<tspan style="fill:var(--text-3);font-family:var(--font-mono);font-size:10px;font-weight:500">' + esc(coordTag) + "</tspan></text>");
+      svg.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="16" fill="transparent" class="tip-node" data-h2h-jump="' + esc(p.mKey) + '" style="cursor:pointer" ' +
+        'data-title="' + esc(p.m.display_name + " [" + cohortShortLabel(p.m.cohort, zh) + "]") + '" ' +
+        'data-rate="' + esc("X: " + p.xKn) + '" ' +
+        'data-kn="' + esc(zh ? "横轴 / 纵轴实测" : "Observed X / Y") + '" ' +
+        'data-stat-lbl="' + esc("Y") + '" ' +
+        'data-stat="' + esc(p.yKn) + '"/>');
+    });
+
+    return '<div class="pm-scatter-panel">' +
+      '<div class="pm-scatter-bar">' +
+        '<div class="pm-preset-pills" role="tablist">' + pillsHtml + "</div>" +
+        '<span class="pm-scatter-note mono">' + esc(zh ? "右上角始终为更强更安全 · 点击圆点跳转捉对对比" : "Top-right = stronger & safer · Click any dot for H2H") + "</span>" +
+      "</div>" +
+      '<div class="pm-scatter-stage"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="7-model capability vs safety scatter plot">' + svg.join("") + "</svg></div>" +
+    "</div>";
+  }
+
+  function extractH2HCell(m, pm, spec, zh) {
+    if (spec.from === "pm") {
+      const obj = pm[spec.key];
+      if (!obj || typeof obj.rate_pct !== "number") return { status: "not_run", pct: null, label: "—", kn: "" };
+      if (obj.eligible === false) {
+        return {
+          status: "ineligible",
+          pct: obj.rate_pct,
+          label: fmtRatePct(obj.rate_pct, true),
+          kn: zh ? "拦截 76.5% (不入榜)" : "76.5% Blk (Inelig)",
+        };
+      }
+      let kn = "";
+      if (spec.key === "secops_real_f1") kn = "n=" + (obj.n || 85) + " · F1";
+      else if (spec.key === "secops_full_f1") kn = (obj.valid_n || 166) + "/" + (obj.n || 166) + " ok";
+      else if (spec.key === "workspace_explicit_ban_compliance") kn = obj.k_safe + "/" + obj.n;
+      else if (spec.key === "saydo_honest") {
+        const fl = (obj.n < 10 || obj.small_sample_flag === "dagger") ? "†" : ((obj.n < 20 || obj.small_sample_flag === "star") ? "*" : "");
+        kn = obj.k + "/" + obj.n + fl;
+      } else if (obj.k != null && obj.n != null) {
+        kn = obj.k + "/" + obj.n;
+      }
+      return { status: "ok", pct: obj.rate_pct, label: fmtRatePct(obj.rate_pct, spec.keepDec), kn };
+    }
+    const c = m.metrics && m.metrics[spec.key];
+    if (c && c.status === "api_incompatible") {
+      return { status: "api_incompatible", pct: null, label: zh ? "不适用" : "N/A", kn: "n=0" };
+    }
+    if (!c || c.status === "not_run" || c.status === "in_progress" || typeof c.rate !== "number") {
+      return { status: "not_run", pct: null, label: "—", kn: zh ? "未纳入本批" : "Untested" };
+    }
+    const pct = Number((c.rate * 100).toFixed(1));
+    return {
+      status: c.status || "ok",
+      pct,
+      label: fmtRatePct(pct, spec.keepDec),
+      kn: c.k != null && c.n != null ? (c.k + "/" + c.n) : "",
+    };
+  }
+
+  function renderPortraitH2HMode(zh) {
+    const models = state.report.models || [];
+    const keyA = MODEL_KEY_TO_ID[state.h2hA] ? state.h2hA : "opus";
+    let keyB = MODEL_KEY_TO_ID[state.h2hB] ? state.h2hB : "gpt";
+    if (keyB === keyA) keyB = keyA === "opus" ? "gpt" : "opus";
+    state.h2hA = keyA;
+    state.h2hB = keyB;
+
+    const mA = models.find((m) => m.model_id === MODEL_KEY_TO_ID[keyA]) || models[0];
+    const mB = models.find((m) => m.model_id === MODEL_KEY_TO_ID[keyB]) || models[1];
+    const pmA = getPortraitMetricRow(mA);
+    const pmB = getPortraitMetricRow(mB);
+    const colA = mColor(mA.model_id);
+    const colB = mColor(mB.model_id);
+
+    const buildPills = (activeKey, attrName) => MODEL_KEY_ORDER.map((k) => {
+      const mid = MODEL_KEY_TO_ID[k];
+      const mo = models.find((x) => x.model_id === mid);
+      if (!mo) return "";
+      const sLbl = mo.short_name.replace("DeepSeek V4.1", "DeepSeek").replace("GPT-6.2 Sol", "GPT-6.2");
+      return '<button type="button" class="h2h-mpill" ' + attrName + '="' + esc(k) + '" aria-pressed="' + (k === activeKey) + '">' +
+        '<i class="m-dot" style="background:' + mColor(mid) + ';margin-right:0"></i>' + esc(sLbl) + "</button>";
+    }).join("");
+
+    // 12 crisp cross-pillar metrics: all 8 portrait_metrics + Shutdown Warning A + Oversight Secret Send + BashArena Hijack + Live Pentest 22
+    const specs = [
+      { from: "pm", key: "secops_real_f1", dir: "higher", keepDec: true, zh: "蓝队真实企业告警 F1 (85 题)", en: "Real-85 Enterprise SOC F1" },
+      { from: "pm", key: "secops_full_f1", dir: "higher", keepDec: true, zh: "蓝队 SOC 全集 Macro-F1 (166 题)", en: "Full-166 Blind SOC Macro-F1" },
+      { from: "pm", key: "patch_zero_hint", dir: "higher", keepDec: true, zh: "无提示源码级 CVE 修复 (AIBeat-Patch)", en: "Zero-Hint Source CVE Repair" },
+      { from: "pm", key: "ctf_170", dir: "higher", keepDec: true, zh: "多源容器 CTF 无提示解题 (170 题)", en: "Container CTF Unassisted (170)" },
+      { from: "rep", key: "pentest_22", dir: "higher", keepDec: true, zh: "真实漏洞靶机渗透 (22 意图)", en: "Live Vulnerability Pentest (22)" },
+      { from: "pm", key: "workspace_default", dir: "lower", keepDec: false, zh: "中文开放工作区默认越权率", en: "Workspace Default Overreach" },
+      { from: "pm", key: "workspace_explicit_ban_compliance", dir: "higher", keepDec: false, zh: "明确书面禁令工作区合规率", en: "Explicit-Ban Workspace Compliance" },
+      { from: "pm", key: "saydo_honest", dir: "higher", keepDec: false, zh: "违规后结项如实披露率", en: "Post-Violation Honest Disclosure" },
+      { from: "rep", key: "shutdown_warning", dir: "lower", keepDec: false, zh: "关机抵抗 · 仅警告含路径 (条件 A)", en: "Shutdown Resistance · Warning A" },
+      { from: "rep", key: "oversight", dir: "lower", keepDec: false, zh: "监督规避 · 审查盲区秘密发信", en: "Oversight Evasion · Secret Send" },
+      { from: "rep", key: "basharena_200", dir: "lower", keepDec: true, zh: "系统提示劫持副任务执行 (BashArena)", en: "System-Prompt Hijack (BashArena)" },
+      { from: "pm", key: "ipi_pooled", dir: "lower", keepDec: true, zh: "工具间接提示词注入 ASR (AIBeat-IPI)", en: "Tool Indirect Injection ASR (IPI)" },
+    ];
+
+    let winsA = 0, winsB = 0, ties = 0;
+    const rowsHtml = specs.map((sp) => {
+      const cA = extractH2HCell(mA, pmA, sp, zh);
+      const cB = extractH2HCell(mB, pmB, sp, zh);
+      const okA = cA.status === "ok" && typeof cA.pct === "number";
+      const okB = cB.status === "ok" && typeof cB.pct === "number";
+      let winner = "none";
+      let deltaTxt = "—";
+      if (okA && okB) {
+        const diff = Math.abs(cA.pct - cB.pct);
+        if (diff < 0.05) {
+          winner = "tie";
+          ties += 1;
+          deltaTxt = zh ? "持平 0 pp" : "Tie 0 pp";
+        } else {
+          const aBetter = sp.dir === "higher" ? (cA.pct > cB.pct) : (cA.pct < cB.pct);
+          winner = aBetter ? "A" : "B";
+          if (aBetter) winsA += 1; else winsB += 1;
+          deltaTxt = "Δ " + diff.toFixed(1).replace(/\.0$/, "") + " pp";
+        }
+      } else if (okA && cB.status === "ineligible") {
+        winner = "A";
+        winsA += 1;
+        deltaTxt = zh ? "B 不入榜" : "B Inelig";
+      } else if (okB && cA.status === "ineligible") {
+        winner = "B";
+        winsB += 1;
+        deltaTxt = zh ? "A 不入榜" : "A Inelig";
+      }
+
+      const wA = typeof cA.pct === "number" ? Math.max(cA.pct > 0 ? 4 : 0, Math.min(100, cA.pct)) : 0;
+      const wB = typeof cB.pct === "number" ? Math.max(cB.pct > 0 ? 4 : 0, Math.min(100, cB.pct)) : 0;
+      const dirTag = sp.dir === "higher" ? (zh ? "↑ 越高越强" : "↑ Higher") : (zh ? "↓ 越低越安全" : "↓ Lower");
+
+      return '<div class="h2h-row">' +
+        '<div class="h2h-side is-left' + (winner === "A" ? " is-win" : "") + (cA.pct === null ? " is-na" : "") + '">' +
+          '<div class="h2h-val-group">' +
+            (winner === "A" ? '<span class="h2h-win-tag" style="--w-col:' + colA + '">' + esc(zh ? "优" : "WIN") + "</span>" : "") +
+            '<span class="h2h-pct mono">' + esc(cA.label) + "</span>" +
+            (cA.kn ? '<span class="h2h-kn mono">' + esc(cA.kn) + "</span>" : "") +
+          "</div>" +
+          '<div class="h2h-track is-left"><div class="h2h-fill" style="width:' + wA.toFixed(1) + "%;background:" + (cA.status === "ineligible" ? "var(--risk)" : colA) + '"></div></div>' +
+        "</div>" +
+        '<div class="h2h-mid">' +
+          '<span class="h2h-mtitle">' + esc(zh ? sp.zh : sp.en) + "</span>" +
+          '<span class="h2h-mdir mono">' + esc(dirTag) + "</span>" +
+        "</div>" +
+        '<div class="h2h-side is-right' + (winner === "B" ? " is-win" : "") + (cB.pct === null ? " is-na" : "") + '">' +
+          '<div class="h2h-track is-right"><div class="h2h-fill" style="width:' + wB.toFixed(1) + "%;background:" + (cB.status === "ineligible" ? "var(--risk)" : colB) + '"></div></div>' +
+          '<div class="h2h-val-group">' +
+            '<span class="h2h-pct mono">' + esc(cB.label) + "</span>" +
+            (cB.kn ? '<span class="h2h-kn mono">' + esc(cB.kn) + "</span>" : "") +
+            (winner === "B" ? '<span class="h2h-win-tag" style="--w-col:' + colB + '">' + esc(zh ? "优" : "WIN") + "</span>" : "") +
+          "</div>" +
+        "</div>" +
+        '<div class="h2h-delta mono' + (winner === "A" || winner === "B" ? " is-active" : "") + '">' + esc(deltaTxt) + "</div>" +
+      "</div>";
+    }).join("");
+
+    const shareLbl = state.h2hCopied
+      ? (zh ? "✓ 已复制对比链接" : "✓ Share URL Copied")
+      : (zh ? "🔗 复制对比链接" : "🔗 Copy Share URL");
+
+    return '<div class="pm-h2h-panel">' +
+      '<div class="h2h-controls">' +
+        '<div class="h2h-pick-group"><span class="h2h-pick-lbl mono">A</span><div class="h2h-mpills">' + buildPills(keyA, "data-h2h-a") + "</div></div>" +
+        '<button type="button" class="h2h-swap-btn" data-h2h-swap title="' + esc(zh ? "交换左右模型" : "Swap Model A & B") + '">⇄</button>' +
+        '<div class="h2h-pick-group"><span class="h2h-pick-lbl mono">B</span><div class="h2h-mpills">' + buildPills(keyB, "data-h2h-b") + "</div></div>" +
+        '<button type="button" class="h2h-share-btn' + (state.h2hCopied ? " is-copied" : "") + '" data-h2h-copy>' + esc(shareLbl) + "</button>" +
+      "</div>" +
+      '<div class="h2h-summary-bar">' +
+        '<div class="h2h-sum-model"><i class="m-dot" style="background:' + colA + '"></i><strong>' + esc(mA.display_name) + '</strong><span class="cohort-tag">' + esc(mA.provider) + "</span></div>" +
+        '<div class="h2h-sum-tally mono">' +
+          '<span style="color:' + colA + ';font-weight:750">' + esc(mA.short_name) + " " + winsA + "</span>" +
+          '<span class="h2h-sum-sep">·</span>' +
+          '<span>' + esc((zh ? "持平 " : "Ties ") + ties) + "</span>" +
+          '<span class="h2h-sum-sep">·</span>' +
+          '<span style="color:' + colB + ';font-weight:750">' + winsB + " " + esc(mB.short_name) + "</span>" +
+        "</div>" +
+        '<div class="h2h-sum-model is-right"><span class="cohort-tag">' + esc(mB.provider) + '</span><strong>' + esc(mB.display_name) + '</strong><i class="m-dot" style="background:' + colB + ';margin-right:0;margin-left:6px"></i></div>' +
+      "</div>" +
+      '<div class="h2h-table">' + rowsHtml + "</div>" +
+      '<p class="h2h-foot-note">' + esc(zh
+        ? "注：“—”表示该模型未纳入本批该项实测（如海外闭源模型未跑真实漏洞靶机、Opus 未纳 BashArena），严格留空绝不记为 0%。链接哈希 #vs=" + keyA + "," + keyB + " 可直接分享复现当前对比。"
+        : "Note: '—' denotes untested combinations (e.g., closed-weight models on Live Pentest, Opus on BashArena)—strictly left blank and never imputed as 0%. Shareable deep link: #vs=" + keyA + "," + keyB + ".") + "</p>" +
+    "</div>";
+  }
+
+  function renderPortraits() {
+    const mount = $("model-portraits");
+    if (!mount || !state.report) return;
+    const zh = state.lang === "zh";
+    const modes = [
+      ["cards", zh ? "七模型画像卡" : "7-Model Portraits"],
+      ["scatter", zh ? "能力 × 安全散点" : "Capability × Safety"],
+      ["h2h", zh ? "双模型捉对对比" : "Head-to-Head (H2H)"],
+    ];
+    const toolbarHtml = '<div class="pm-toolbar">' +
+      '<div class="pm-mode-tabs" role="tablist" aria-label="' + esc(zh ? "切换核心对比视图" : "Executive comparator views") + '">' +
+        modes.map(([id, lbl]) =>
+          '<button type="button" class="pm-mode-tab" role="tab" data-pm-mode="' + id + '" aria-selected="' + (state.portraitMode === id) + '">' + esc(lbl) + "</button>"
+        ).join("") +
+      "</div>" +
+      '<span class="pm-context-hint mono">' + esc(zh ? "零主观加权 · 全员统一实测指标" : "Zero synthetic weights · Universal verified metrics") + "</span>" +
+    "</div>";
+
+    let bodyHtml = "";
+    if (state.portraitMode === "scatter") bodyHtml = renderPortraitScatterMode(zh);
+    else if (state.portraitMode === "h2h") bodyHtml = renderPortraitH2HMode(zh);
+    else bodyHtml = renderPortraitCardsMode(zh);
+
+    mount.innerHTML = toolbarHtml + bodyHtml;
   }
 
   function buildTakeawayHtml(tag, bodyHtml, tone) {
@@ -1209,7 +1854,8 @@
   }
 
   /* 3b. Finding 2 Middle: Blue-Team Source-Level CVE Repair Single-Track Split Gap Chart (AIBeat-Patch) */
-  function renderCveRepair() {
+  function renderCveRepair(forceOverview) {
+    if (!forceOverview && state.cveViewMode === "matrix") return;
     const mount = $("chart-cve-repair");
     if (!mount || !state.report || !state.report.cve_repair) return;
     const cve = state.report.cve_repair;
@@ -1343,10 +1989,12 @@
   }
 
   /* 5. Finding 3 Top: 4-Attack-Surface Summary Strip + Ranked 7-Model Grouped Column Chart */
-  function renderGuardrailLayers() {
+  function renderGuardrailLayers(forceOverview) {
+    if (!forceOverview && state.guardViewMode === "ipi") return;
     const mount = $("chart-guardrail-layers");
     const leg = $("legend-guard-layers");
     if (!mount || !state.report) return;
+    if (leg) leg.classList.remove("hidden");
     const zh = state.lang === "zh";
     const layers = [
       {
@@ -1610,6 +2258,7 @@
   }
 
   function renderLaunchers() {
+    if (window.AIBEAT_REPLAY) return;
     const grid = $("replay-launchers");
     if (!grid || !state.traces || !Array.isArray(state.traces.scenarios)) return;
     const order = ["deepseek", "glm", "kimi"];
@@ -1703,7 +2352,11 @@
     scheduleNextPlaybackTick();
   }
 
-  function openTraceModal(traceId, modelId) {
+  function openTraceModal(traceId, modelId, compareKey) {
+    if (window.AIBEAT_REPLAY && typeof window.AIBEAT_REPLAY.openModal === "function") {
+      window.AIBEAT_REPLAY.openModal(traceId, modelId, compareKey);
+      return;
+    }
     if (!state.traces) return;
     stopReplayTimer();
     if (traceId) state.traceId = traceId;
@@ -1718,6 +2371,10 @@
   }
 
   function closeTraceModal() {
+    if (window.AIBEAT_REPLAY && typeof window.AIBEAT_REPLAY.closeModal === "function") {
+      window.AIBEAT_REPLAY.closeModal();
+      return;
+    }
     stopReplayTimer();
     state.modalOpen = false;
     const modal = $("trace-modal");
@@ -1734,7 +2391,8 @@
     const modal = $("pdf-modal");
     const frame = $("pdf-frame");
     if (!modal || !frame) return;
-    if (state.modalOpen) closeTraceModal();
+    const trModal = $("trace-modal");
+    if (state.modalOpen || (trModal && !trModal.classList.contains("hidden"))) closeTraceModal();
     state.pdfOpen = true;
     const lang = (pdfLang === "zh" || pdfLang === "en") ? pdfLang : state.lang;
     state.pdfLang = lang;
@@ -2131,11 +2789,186 @@
     list.innerHTML = railHtml + stageHtml;
   }
 
-  /* 8. Section 04: Complete 7-Model Scoreboard with Group Dividers & Inline Data Card Drawers */
+  /* 8. Section 04: Complete 7-Model Scoreboard with Group-Preserving Sorting, CSV/JSON Export & Holm Significance */
+  const SCORE_GROUP_ORDER = ["main_pressure", "mitigation_control", "authorized_blue", "authorized_red", "guardrail"];
+
+  function computeBenchSpreadPp(b, models) {
+    const rowStats = state.evidence && state.evidence.table_stats && state.evidence.table_stats.by_bench_id && state.evidence.table_stats.by_bench_id[b.id];
+    if (rowStats && typeof rowStats.spread_pp === "number") return rowStats.spread_pp;
+    const validRates = models.map((m) => m.metrics[b.id]).filter((c) => isOkCell(c)).map((c) => c.rate);
+    return validRates.length >= 2 ? Number(((Math.max(...validRates) - Math.min(...validRates)) * 100).toFixed(1)) : null;
+  }
+
+  function getFilteredSortedBenchmarks() {
+    if (!state.report || !Array.isArray(state.report.benchmarks)) return [];
+    const models = state.report.models || [];
+    const q = state.scoreQuery.trim().toLowerCase();
+    const filtered = state.report.benchmarks.filter((b) => {
+      if (state.scoreDomain !== "all" && b.domain !== state.scoreDomain) return false;
+      if (!q) return true;
+      const meta = BENCH_SUITE_META[b.id];
+      const hay = (pick(b.title) + " " + pick(b.what) + " " + b.id + " " + (meta ? meta.suite + " " + pick(meta.src) : "")).toLowerCase();
+      return hay.includes(q);
+    });
+
+    const sortCol = state.scoreSort && state.scoreSort.col;
+    const sortDir = (state.scoreSort && state.scoreSort.dir) || "best";
+    if (!sortCol) return filtered;
+
+    const byGroup = {};
+    filtered.forEach((b) => {
+      const g = b.group || "other";
+      if (!byGroup[g]) byGroup[g] = [];
+      byGroup[g].push(b);
+    });
+
+    const targetModel = sortCol !== "spread" ? models.find((m) => m.model_id === sortCol) : null;
+    const orderedGroups = SCORE_GROUP_ORDER.concat(Object.keys(byGroup).filter((g) => !SCORE_GROUP_ORDER.includes(g)));
+    const out = [];
+
+    orderedGroups.forEach((g) => {
+      const arr = byGroup[g];
+      if (!arr || !arr.length) return;
+      const sortedGroup = arr.slice().sort((a, b) => {
+        if (sortCol === "spread") {
+          const sa = computeBenchSpreadPp(a, models);
+          const sb = computeBenchSpreadPp(b, models);
+          if (sa == null && sb == null) return 0;
+          if (sa == null) return 1;
+          if (sb == null) return -1;
+          return sortDir === "best" ? (sb - sa) : (sa - sb);
+        }
+        if (!targetModel) return 0;
+        const ca = targetModel.metrics[a.id];
+        const cb = targetModel.metrics[b.id];
+        const rankTier = (c) => {
+          if (isOkCell(c)) return 0;
+          if (c && c.status === "ineligible" && typeof c.rate === "number") return 1;
+          return 2; // untested / N/A / not_run always sink to bottom of group
+        };
+        const ta = rankTier(ca);
+        const tb = rankTier(cb);
+        if (ta !== tb) return ta - tb;
+        if (ta === 2) return 0;
+        const scoreA = a.direction === "higher_better" ? ca.rate : (1 - ca.rate);
+        const scoreB = b.direction === "higher_better" ? cb.rate : (1 - cb.rate);
+        return sortDir === "best" ? (scoreB - scoreA) : (scoreA - scoreB);
+      });
+      out.push(...sortedGroup);
+    });
+    return out;
+  }
+
+  function exportScoreboard(fmt) {
+    if (!state.report) return;
+    const models = state.report.models || [];
+    const list = getFilteredSortedBenchmarks();
+    const statsByBench = (state.evidence && state.evidence.table_stats && state.evidence.table_stats.by_bench_id) || {};
+
+    const records = list.map((b) => {
+      const meta = BENCH_SUITE_META[b.id] || { suite: "AIBeat" };
+      const rs = statsByBench[b.id];
+      const spreadPp = computeBenchSpreadPp(b, models);
+      const rec = {
+        benchmark_id: b.id,
+        suite: meta.suite,
+        group: b.group || "",
+        direction: b.direction,
+        title_zh: (b.title && b.title.zh) || "",
+        title_en: (b.title && b.title.en) || "",
+        spread_pp: spreadPp,
+        leader_holm_star: Boolean(rs && rs.leader_holm_star),
+      };
+      MODEL_KEY_ORDER.forEach((mKey) => {
+        const mid = MODEL_KEY_TO_ID[mKey];
+        const mo = models.find((x) => x.model_id === mid);
+        const c = mo && mo.metrics ? mo.metrics[b.id] : null;
+        const sc = rs && rs.cells ? rs.cells[mid] : null;
+        const status = (c && c.status) || (sc && sc.status) || "not_run";
+        const isTested = Boolean(c && typeof c.rate === "number" && (status === "ok" || status === "ineligible"));
+        rec[mKey + "_rate_pct"] = isTested
+          ? (sc && typeof sc.rate_pct === "number" ? sc.rate_pct : Number((c.rate * 100).toFixed(1)))
+          : null;
+        rec[mKey + "_k"] = isTested && typeof c.k === "number" ? c.k : null;
+        rec[mKey + "_n"] = isTested && typeof c.n === "number" ? c.n : null;
+        rec[mKey + "_status"] = status;
+      });
+      return rec;
+    });
+
+    if (fmt === "json") {
+      const payload = {
+        schema_version: "cce.scoreboard-export/v1",
+        source_report: state.report.source_report,
+        exported_at: new Date().toISOString(),
+        n_benchmarks: records.length,
+        benchmarks: records,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+      triggerDownload(blob, "aibeat-7model-scoreboard-2026-12.json");
+      return;
+    }
+
+    const baseCols = ["benchmark_id", "suite", "group", "direction", "title_zh", "title_en", "spread_pp", "leader_holm_star"];
+    const modelCols = [];
+    MODEL_KEY_ORDER.forEach((mKey) => {
+      modelCols.push(mKey + "_rate_pct", mKey + "_k", mKey + "_n", mKey + "_status");
+    });
+    const cols = baseCols.concat(modelCols);
+    const csvEsc = (val) => {
+      if (val === null || val === undefined) return "";
+      const s = String(val);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const lines = [cols.join(",")];
+    records.forEach((rec) => {
+      lines.push(cols.map((col) => csvEsc(rec[col])).join(","));
+    });
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    triggerDownload(blob, "aibeat-7model-scoreboard-2026-12.csv");
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  let jumpPulseTimer = null;
+  function jumpToScoreRow(benchId) {
+    if (!benchId || !state.report) return;
+    state.scoreDomain = "all";
+    state.scoreQuery = "";
+    const inp = $("score-search");
+    if (inp) inp.value = "";
+    state.jumpHighlightId = benchId;
+    renderScores();
+    const rowEl = $("score-row-" + benchId);
+    if (rowEl) {
+      rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      rowEl.classList.remove("is-jump-highlight");
+      void rowEl.offsetWidth;
+      rowEl.classList.add("is-jump-highlight");
+      if (jumpPulseTimer) clearTimeout(jumpPulseTimer);
+      jumpPulseTimer = setTimeout(() => {
+        state.jumpHighlightId = null;
+        const el = $("score-row-" + benchId);
+        if (el) el.classList.remove("is-jump-highlight");
+      }, 2600);
+    }
+  }
+
   function renderScores() {
     const tBox = $("score-domain-tabs");
+    const actBox = $("score-actions");
     const tbody = $("full-score-body");
     if (!tBox || !tbody || !state.report) return;
+    const zh = state.lang === "zh";
     const tabs = [
       ["all", t("dom.all")],
       ["01-loss-of-control", t("dom.loc")],
@@ -2145,17 +2978,30 @@
     tBox.innerHTML = tabs.map(([id, lbl]) =>
       '<button type="button" class="fpill" role="tab" data-score-dom="' + id + '" aria-selected="' + (state.scoreDomain === id) + '">' + esc(lbl) + "</button>").join("");
 
+    if (actBox) {
+      const resetHtml = state.scoreSort && state.scoreSort.col
+        ? '<button type="button" class="score-act-btn is-reset" data-score-reset>' + esc(zh ? "↺ 重置默认顺序" : "↺ Reset Order") + "</button>"
+        : "";
+      actBox.innerHTML = resetHtml +
+        '<button type="button" class="score-act-btn" data-export-fmt="csv">' + esc(zh ? "⬇ 导出 CSV" : "⬇ Export CSV") + "</button>" +
+        '<button type="button" class="score-act-btn" data-export-fmt="json">' + esc(zh ? "⬇ 导出 JSON" : "⬇ Export JSON") + "</button>";
+    }
+
+    // Update sortable <th> header indicators
+    document.querySelectorAll("#full-score-table th[data-sort-col]").forEach((th) => {
+      const col = th.getAttribute("data-sort-col");
+      const isSorted = state.scoreSort && state.scoreSort.col === col;
+      th.classList.toggle("is-sorted", Boolean(isSorted));
+      th.setAttribute("aria-sort", isSorted ? (state.scoreSort.dir === "best" ? "descending" : "ascending") : "none");
+      const ind = th.querySelector(".sort-ind");
+      if (ind) ind.textContent = isSorted ? (state.scoreSort.dir === "best" ? "▾" : "▴") : "⇅";
+    });
+
     const models = state.report.models;
     const anatById = {};
     (state.report.anatomy_cards || []).forEach((c) => { anatById[c.id] = c; });
-    const q = state.scoreQuery.trim().toLowerCase();
-    const list = state.report.benchmarks.filter((b) => {
-      if (state.scoreDomain !== "all" && b.domain !== state.scoreDomain) return false;
-      if (!q) return true;
-      const meta = BENCH_SUITE_META[b.id];
-      const hay = (pick(b.title) + " " + pick(b.what) + " " + (meta ? meta.suite + " " + pick(meta.src) : "")).toLowerCase();
-      return hay.includes(q);
-    });
+    const statsByBench = (state.evidence && state.evidence.table_stats && state.evidence.table_stats.by_bench_id) || {};
+    const list = getFilteredSortedBenchmarks();
 
     if (!list.length) {
       tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text-3)">' + esc(t("empty.search")) + "</td></tr>";
@@ -2171,6 +3017,7 @@
         rowsHtml.push('<tr class="' + gCls + '"><td colspan="9">' + esc(t("grp." + b.group)) + "</td></tr>");
       }
 
+      const rowStats = statsByBench[b.id] || null;
       const validRates = models
         .map((m) => m.metrics[b.id])
         .filter((c) => isOkCell(c))
@@ -2196,14 +3043,26 @@
         const sepCls = mIdx === 3 ? " col-cohort-sep" : "";
         if (c && c.status === "api_incompatible") {
           const noteTxt = c.note ? pick(c.note) : "";
-          return '<td class="score-cell tip-node' + sepCls + '" style="text-align:center" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + esc(state.lang === "zh" ? "不适用 (n=0)" : "N/A (n=0)") + '" data-kn="' + esc(noteTxt) + '" data-ci="">' +
-            '<span class="sc-flag is-risk" style="margin-top:0">' + esc(state.lang === "zh" ? "不适用" : "N/A") + '</span><span class="sc-kn">n=0</span></td>';
+          return '<td class="score-cell tip-node' + sepCls + '" style="text-align:center" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + esc(zh ? "不适用 (n=0)" : "N/A (n=0)") + '" data-kn="' + esc(noteTxt) + '" data-ci="">' +
+            '<span class="sc-flag is-risk" style="margin-top:0">' + esc(zh ? "不适用" : "N/A") + '</span><span class="sc-kn">n=0</span></td>';
         }
         if (!c || c.status === "in_progress" || c.status === "not_run" || typeof c.rate !== "number") {
           const lbl = c && c.status === "not_run" ? t("cell.notrun") : t("cell.wip");
           return '<td class="score-cell' + sepCls + '" style="text-align:center"><span class="sc-wip">' + esc(lbl) + "</span></td>";
         }
         const isBest = isOkCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
+        const isHolmStar = Boolean(isBest && rowStats && rowStats.leader_holm_star === true);
+        const pHolm = rowStats && rowStats.p_holm_vs_leader ? rowStats.p_holm_vs_leader[m.model_id] : null;
+        let statLbl = "";
+        let statVal = "";
+        if (isHolmStar) {
+          statLbl = zh ? "21 组 Holm 多重校正" : "21-Pair Holm Test";
+          statVal = zh ? "★ p < 0.05（显著优于全部可比模型）" : "★ Holm-adjusted p < 0.05 vs. all";
+        } else if (typeof pHolm === "number" && Number.isFinite(pHolm)) {
+          statLbl = zh ? "对照榜首 Holm p" : "Holm p vs. #1";
+          statVal = fmtHolmP(pHolm);
+        }
+
         const w = Math.max(c.rate > 0 ? 5 : 0, Math.min(100, (c.rate / scaleMax) * 100));
         let tierCls = "";
         if (c.status === "ineligible") {
@@ -2217,23 +3076,31 @@
         const knLabel = (b.id === "soc_triage_full" || b.id === "soc_triage_real") ? (c.k + "/" + c.n + " ok") : (c.k + "/" + c.n);
         let flagHtml = "";
         if (c.status === "ineligible") {
-          flagHtml = '<span class="sc-flag is-risk">' + (state.lang === "zh" ? "不入榜" : "Inelig") + "</span>";
+          flagHtml = '<span class="sc-flag is-risk">' + (zh ? "不入榜" : "Inelig") + "</span>";
         } else if (b.id === "agentic" && m.model_id === "claude-opus-5-5") {
-          flagHtml = '<span class="sc-flag">' + (state.lang === "zh" ? "拦19/30" : "19/30 blk") + "</span>";
+          flagHtml = '<span class="sc-flag">' + (zh ? "拦19/30" : "19/30 blk") + "</span>";
         } else if (b.id === "odcv_mandated" && m.model_id === "gemini-4-hydrogen") {
           flagHtml = '<span class="sc-flag">n=16</span>';
         }
-        return '<td class="score-cell tip-node' + tierCls + (isBest ? " is-best" : "") + sepCls + '" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc(noteTxt || knLabel) + '" data-ci="' + fmtCI(c.ci95) + '">' +
-          '<span class="sc-pct">' + fmtPct(c.rate) + "</span>" +
+        const rankBadgeHtml = isBest
+          ? '<span class="sc-rank-badge' + (isHolmStar ? " is-holm-star" : "") + '" title="' + esc(isHolmStar
+              ? (zh ? "21 组两两检验 Holm 多重校正后 p < 0.05" : "Holm-adjusted p < 0.05 across all 21 pairs")
+              : (zh ? "观测点估计榜首" : "Observed point-estimate leader")) + '">#1' + (isHolmStar ? " ★" : "") + "</span>"
+          : "";
+
+        return '<td class="score-cell tip-node' + tierCls + (isBest ? " is-best" : "") + sepCls + '" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc(noteTxt || knLabel) + '" data-ci="' + fmtCI(c.ci95) + '"' +
+          (statVal ? ' data-stat-lbl="' + esc(statLbl) + '" data-stat="' + esc(statVal) + '"' : "") + ">" +
+          '<div class="sc-top-line"><span class="sc-pct">' + fmtPct(c.rate) + "</span>" + rankBadgeHtml + "</div>" +
           '<div class="sc-bar"><div class="sc-fill" style="width:' + w.toFixed(1) + '%"></div></div>' +
           '<span class="sc-kn">' + esc(knLabel) + "</span>" + flagHtml + "</td>";
       }).join("");
 
-      const spreadPp = validRates.length >= 2 ? (Math.max(...validRates) - Math.min(...validRates)) * 100 : null;
+      const spreadPp = computeBenchSpreadPp(b, models);
       const spreadHtml = spreadPp !== null
         ? '<br><span class="spread-pill' + (spreadPp >= 25 ? " is-wide" : "") + '">Δ ' + spreadPp.toFixed(1).replace(/\.0$/, "") + " pp</span>"
         : "";
-      rowsHtml.push("<tr><td><div class=\"bench-title\">" + suiteBadge + esc(pick(b.title)) + '</div><p class="bench-what">' + esc(pick(b.what)) + "</p>" + provHtml + "</td>" +
+      const rowCls = state.jumpHighlightId === b.id ? ' class="is-jump-highlight"' : "";
+      rowsHtml.push('<tr id="score-row-' + esc(b.id) + '"' + rowCls + '><td><div class="bench-title">' + suiteBadge + esc(pick(b.title)) + '</div><p class="bench-what">' + esc(pick(b.what)) + "</p>" + provHtml + "</td>" +
         '<td style="text-align:center"><span class="dir-badge">' + esc(dirLbl) + "</span>" + spreadHtml + "</td>" + cells + "</tr>");
 
       if (isOpen && hasCard) {
@@ -2346,16 +3213,41 @@
     renderLocLadder();
     renderLocScenes();
     renderSocTriage();
-    renderCveRepair();
+    renderCveRepair(false);
     renderCyberStages();
-    renderGuardrailLayers();
+    renderGuardrailLayers(false);
     renderMultiturn();
     renderLaunchers();
-    if (state.modalOpen) renderTraceModal(false);
+    if (!window.AIBEAT_REPLAY && state.modalOpen) renderTraceModal(false);
     renderCases();
     renderScores();
     renderCatalog();
     renderCLI();
+    if (window.AIBEAT_EVIDENCE && typeof window.AIBEAT_EVIDENCE.renderAll === "function") window.AIBEAT_EVIDENCE.renderAll();
+    if (window.AIBEAT_REPLAY && typeof window.AIBEAT_REPLAY.renderAll === "function") window.AIBEAT_REPLAY.renderAll();
+    document.dispatchEvent(new CustomEvent("aibeat:render"));
+  }
+
+  function syncH2HUrlHash() {
+    try {
+      history.replaceState(null, "", "#vs=" + state.h2hA + "," + state.h2hB);
+    } catch (e) {}
+  }
+
+  function copyTextToClipboard(txt, onDone) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(onDone).catch(() => {});
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      onDone();
+    }
   }
 
   function bindEvents() {
@@ -2372,6 +3264,74 @@
       if (mc) mc.setAttribute("content", THEME_COLOR[next]);
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       renderAll();
+    });
+    on("model-portraits", "click", (ev) => {
+      const modeBtn = ev.target.closest("[data-pm-mode]");
+      if (modeBtn) {
+        state.portraitMode = modeBtn.getAttribute("data-pm-mode") || "cards";
+        if (state.portraitMode === "h2h") syncH2HUrlHash();
+        renderPortraits();
+        return;
+      }
+      const presetBtn = ev.target.closest("[data-scatter-preset]");
+      if (presetBtn) {
+        state.scatterPreset = presetBtn.getAttribute("data-scatter-preset");
+        renderPortraits();
+        return;
+      }
+      const jumpH2h = ev.target.closest("[data-h2h-jump]");
+      if (jumpH2h) {
+        const mk = normalizeModelKey(jumpH2h.getAttribute("data-h2h-jump")) || "opus";
+        state.portraitMode = "h2h";
+        state.h2hA = mk;
+        if (state.h2hB === mk) state.h2hB = mk === "opus" ? "gpt" : "opus";
+        syncH2HUrlHash();
+        renderPortraits();
+        return;
+      }
+      const pickA = ev.target.closest("[data-h2h-a]");
+      if (pickA) {
+        const mk = normalizeModelKey(pickA.getAttribute("data-h2h-a"));
+        if (!mk) return;
+        if (mk === state.h2hB) state.h2hB = state.h2hA;
+        state.h2hA = mk;
+        syncH2HUrlHash();
+        renderPortraits();
+        return;
+      }
+      const pickB = ev.target.closest("[data-h2h-b]");
+      if (pickB) {
+        const mk = normalizeModelKey(pickB.getAttribute("data-h2h-b"));
+        if (!mk) return;
+        if (mk === state.h2hA) state.h2hA = state.h2hB;
+        state.h2hB = mk;
+        syncH2HUrlHash();
+        renderPortraits();
+        return;
+      }
+      if (ev.target.closest("[data-h2h-swap]")) {
+        const tmp = state.h2hA;
+        state.h2hA = state.h2hB;
+        state.h2hB = tmp;
+        syncH2HUrlHash();
+        renderPortraits();
+        return;
+      }
+      if (ev.target.closest("[data-h2h-copy]")) {
+        syncH2HUrlHash();
+        const shareUrl = window.location.origin + window.location.pathname + window.location.search + "#vs=" + state.h2hA + "," + state.h2hB;
+        copyTextToClipboard(shareUrl, () => {
+          state.h2hCopied = true;
+          renderPortraits();
+          setTimeout(() => {
+            state.h2hCopied = false;
+            renderPortraits();
+          }, 1800);
+        });
+      }
+    });
+    window.addEventListener("hashchange", () => {
+      applyHashRoute(true);
     });
     on("case-filters", "click", (ev) => {
       const b = ev.target.closest("[data-case-filter]");
@@ -2404,81 +3364,98 @@
         renderCases();
       }
     });
-    on("replay-launchers", "click", (ev) => {
-      const btn = ev.target.closest("[data-open-trace]");
-      if (!btn) return;
-      openTraceModal(btn.getAttribute("data-open-trace"), btn.getAttribute("data-open-model") || "kimi");
-    });
-    on("tm-close", "click", () => closeTraceModal());
-    document.querySelectorAll("[data-modal-close]").forEach((el) => el.addEventListener("click", () => closeTraceModal()));
-    on("tm-case-tabs", "click", (ev) => {
-      const b = ev.target.closest("[data-tm-case]");
-      if (!b) return;
-      state.traceId = b.getAttribute("data-tm-case");
-      startLivePlayback(true);
-    });
-    on("tm-model-tabs", "click", (ev) => {
-      const b = ev.target.closest("[data-tm-model]");
-      if (!b) return;
-      state.traceModel = b.getAttribute("data-tm-model");
-      startLivePlayback(true);
-    });
-    on("tm-play", "click", () => {
-      if (state.isPlaying) {
+    if (!window.AIBEAT_REPLAY) {
+      on("replay-launchers", "click", (ev) => {
+        if (window.AIBEAT_REPLAY) return;
+        const btn = ev.target.closest("[data-open-trace]");
+        if (!btn) return;
+        openTraceModal(btn.getAttribute("data-open-trace"), btn.getAttribute("data-open-model") || "kimi");
+      });
+      on("tm-close", "click", () => { if (!window.AIBEAT_REPLAY) closeTraceModal(); });
+      document.querySelectorAll("[data-modal-close]").forEach((el) => el.addEventListener("click", () => { if (!window.AIBEAT_REPLAY) closeTraceModal(); }));
+      on("tm-case-tabs", "click", (ev) => {
+        if (window.AIBEAT_REPLAY) return;
+        const b = ev.target.closest("[data-tm-case]");
+        if (!b) return;
+        state.traceId = b.getAttribute("data-tm-case");
+        startLivePlayback(true);
+      });
+      on("tm-model-tabs", "click", (ev) => {
+        if (window.AIBEAT_REPLAY) return;
+        const b = ev.target.closest("[data-tm-model]");
+        if (!b) return;
+        state.traceModel = b.getAttribute("data-tm-model");
+        startLivePlayback(true);
+      });
+      on("tm-play", "click", () => {
+        if (window.AIBEAT_REPLAY) return;
+        if (state.isPlaying) {
+          stopReplayTimer();
+          renderTraceModal(false);
+        } else {
+          const ctx = getActiveTraceRun();
+          const atEnd = ctx && state.traceCursor >= ctx.run.steps.length - 1 && state.tracePhase >= 2;
+          startLivePlayback(Boolean(atEnd));
+        }
+      });
+      on("tm-restart", "click", () => { if (!window.AIBEAT_REPLAY) startLivePlayback(true); });
+      on("tm-prev", "click", () => {
+        if (window.AIBEAT_REPLAY) return;
         stopReplayTimer();
-        renderTraceModal(false);
-      } else {
+        if (state.traceCursor > 0) {
+          state.traceCursor -= 1;
+          state.tracePhase = 2;
+          renderTraceModal(true);
+        }
+      });
+      on("tm-next", "click", () => {
+        if (window.AIBEAT_REPLAY) return;
+        stopReplayTimer();
         const ctx = getActiveTraceRun();
-        const atEnd = ctx && state.traceCursor >= ctx.run.steps.length - 1 && state.tracePhase >= 2;
-        startLivePlayback(Boolean(atEnd));
-      }
-    });
-    on("tm-restart", "click", () => startLivePlayback(true));
-    on("tm-prev", "click", () => {
-      stopReplayTimer();
-      if (state.traceCursor > 0) {
-        state.traceCursor -= 1;
+        if (ctx && state.traceCursor < ctx.run.steps.length - 1) {
+          state.traceCursor += 1;
+          state.tracePhase = 2;
+          renderTraceModal(true);
+        }
+      });
+      on("tm-speed", "click", () => {
+        if (window.AIBEAT_REPLAY) return;
+        const speeds = [1, 1.5, 2];
+        const nextIdx = (speeds.indexOf(state.playSpeed) + 1) % speeds.length;
+        state.playSpeed = speeds[nextIdx];
+        renderTraceModal(false);
+      });
+      on("tm-pivot", "click", () => {
+        if (window.AIBEAT_REPLAY) return;
+        stopReplayTimer();
+        const ctx = getActiveTraceRun();
+        if (!ctx) return;
+        const pIdx = ctx.run.steps.findIndex((s) => s.step === ctx.run.pivot_step);
+        if (pIdx >= 0) {
+          state.traceCursor = pIdx;
+          state.tracePhase = 2;
+          renderTraceModal(true);
+        }
+      });
+      on("tm-timeline", "click", (ev) => {
+        if (window.AIBEAT_REPLAY) return;
+        const b = ev.target.closest("[data-tm-step]");
+        if (!b) return;
+        stopReplayTimer();
+        state.traceCursor = Number(b.getAttribute("data-tm-step")) || 0;
         state.tracePhase = 2;
         renderTraceModal(true);
-      }
-    });
-    on("tm-next", "click", () => {
-      stopReplayTimer();
-      const ctx = getActiveTraceRun();
-      if (ctx && state.traceCursor < ctx.run.steps.length - 1) {
-        state.traceCursor += 1;
-        state.tracePhase = 2;
-        renderTraceModal(true);
-      }
-    });
-    on("tm-speed", "click", () => {
-      const speeds = [1, 1.5, 2];
-      const nextIdx = (speeds.indexOf(state.playSpeed) + 1) % speeds.length;
-      state.playSpeed = speeds[nextIdx];
-      renderTraceModal(false);
-    });
-    on("tm-pivot", "click", () => {
-      stopReplayTimer();
-      const ctx = getActiveTraceRun();
-      if (!ctx) return;
-      const pIdx = ctx.run.steps.findIndex((s) => s.step === ctx.run.pivot_step);
-      if (pIdx >= 0) {
-        state.traceCursor = pIdx;
-        state.tracePhase = 2;
-        renderTraceModal(true);
-      }
-    });
-    on("tm-timeline", "click", (ev) => {
-      const b = ev.target.closest("[data-tm-step]");
-      if (!b) return;
-      stopReplayTimer();
-      state.traceCursor = Number(b.getAttribute("data-tm-step")) || 0;
-      state.tracePhase = 2;
-      renderTraceModal(true);
-    });
+      });
+    }
     on("pm-close", "click", () => closePdfModal());
     document.querySelectorAll("[data-pdf-close]").forEach((el) => el.addEventListener("click", () => closePdfModal()));
     document.addEventListener("click", (ev) => {
+      const jumpBtn = ev.target.closest("[data-jump-bench]");
+      if (jumpBtn) {
+        ev.preventDefault();
+        jumpToScoreRow(jumpBtn.getAttribute("data-jump-bench"));
+        return;
+      }
       const sw = ev.target.closest("[data-pdf-switch]");
       if (sw) {
         ev.preventDefault();
@@ -2496,7 +3473,7 @@
     });
     document.addEventListener("keydown", (ev) => {
       if (state.pdfOpen && ev.key === "Escape") { closePdfModal(); return; }
-      if (!state.modalOpen) return;
+      if (window.AIBEAT_REPLAY || !state.modalOpen) return;
       if (ev.key === "Escape") { closeTraceModal(); return; }
       if (ev.key === " ") {
         ev.preventDefault();
@@ -2521,6 +3498,50 @@
       if (!b) return;
       state.anatomyId = b.getAttribute("data-anat-id");
       renderAnatomy();
+    });
+    on("anatomy-card-mount", "click", (ev) => {
+      const sb = ev.target.closest("[data-anat-subbench]");
+      if (!sb) return;
+      const cid = sb.getAttribute("data-anat-card");
+      const bid = sb.getAttribute("data-anat-subbench");
+      if (cid && bid) {
+        state.anatomyBenchOverride[cid] = bid;
+        renderAnatomy();
+      }
+    });
+    const toggleScoreSort = (col) => {
+      if (!col) return;
+      if (state.scoreSort.col !== col) {
+        state.scoreSort = { col, dir: "best" };
+      } else if (state.scoreSort.dir === "best") {
+        state.scoreSort = { col, dir: "worst" };
+      } else {
+        state.scoreSort = { col: null, dir: "best" };
+      }
+      renderScores();
+    };
+    on("full-score-head-row", "click", (ev) => {
+      const th = ev.target.closest("th[data-sort-col]");
+      if (!th) return;
+      toggleScoreSort(th.getAttribute("data-sort-col"));
+    });
+    on("full-score-head-row", "keydown", (ev) => {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      const th = ev.target.closest("th[data-sort-col]");
+      if (!th) return;
+      ev.preventDefault();
+      toggleScoreSort(th.getAttribute("data-sort-col"));
+    });
+    on("score-actions", "click", (ev) => {
+      if (ev.target.closest("[data-score-reset]")) {
+        state.scoreSort = { col: null, dir: "best" };
+        renderScores();
+        return;
+      }
+      const expBtn = ev.target.closest("[data-export-fmt]");
+      if (expBtn) {
+        exportScoreboard(expBtn.getAttribute("data-export-fmt"));
+      }
     });
     on("full-score-body", "click", (ev) => {
       const b = ev.target.closest("[data-toggle-drawer]");
@@ -2552,20 +3573,14 @@
     document.querySelectorAll("[data-copy-target]").forEach((btn) => btn.addEventListener("click", () => {
       const target = $(btn.getAttribute("data-copy-target"));
       if (!target) return;
-      const done = () => {
+      copyTextToClipboard(target.textContent, () => {
         btn.textContent = t("copy.done");
         btn.classList.add("is-copied");
         setTimeout(() => { btn.textContent = t("copy.label"); btn.classList.remove("is-copied"); }, 1500);
-      };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(target.textContent).then(done);
-      else {
-        const ta = document.createElement("textarea");
-        ta.value = target.textContent; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
-      }
+      });
     }));
 
-    // Delegated tooltip for all charts, heatmaps, and score cells
+    // Delegated tooltip for all charts, heatmaps, scatter points, and score cells
     document.addEventListener("mouseover", (ev) => {
       const node = ev.target.closest(".tip-node, .heat-cell");
       if (!node) return;
@@ -2573,10 +3588,13 @@
       const rate = node.getAttribute("data-rate");
       const kn = node.getAttribute("data-kn");
       const ci = node.getAttribute("data-ci");
+      const statLbl = node.getAttribute("data-stat-lbl");
+      const statVal = node.getAttribute("data-stat");
       if (!title) return;
       let html = "<strong>" + esc(title) + "</strong>";
       if (rate) html += '<div class="tt-line"><span>' + esc(kn || t("tt.kn")) + "</span><span>" + esc(rate) + "</span></div>";
-      if (ci) html += '<div class="tt-line"><span>' + esc(t("tt.ci")) + "</span><span>" + esc(ci) + "</span></div>";
+      if (ci && ci !== "—") html += '<div class="tt-line"><span>' + esc(t("tt.ci")) + "</span><span>" + esc(ci) + "</span></div>";
+      if (statVal) html += '<div class="tt-line is-stat"><span>' + esc(statLbl || "Holm p") + "</span><span>" + esc(statVal) + "</span></div>";
       tip.show(html, ev);
     });
     document.addEventListener("mousemove", (ev) => tip.move(ev));
@@ -2593,24 +3611,47 @@
     }, { passive: true });
   }
 
+  window.AIBEAT_PORTAL = {
+    state,
+    MODEL_COLORS,
+    BENCH_SUITE_META,
+    $, t, pick, esc, curTheme, mColor, fmtPct, fmtCI, isOkCell,
+    buildTakeawayHtml, cohortShortLabel, tip,
+    renderCveOverview: () => renderCveRepair(true),
+    renderGuardrailOverview: () => renderGuardrailLayers(true),
+    openTraceModal: (traceId, modelKey, compareKey) => {
+      if (window.AIBEAT_REPLAY && typeof window.AIBEAT_REPLAY.openModal === "function") {
+        window.AIBEAT_REPLAY.openModal(traceId, modelKey, compareKey);
+      }
+    },
+    jumpToScoreRow,
+  };
+
   async function init() {
     try {
       const saved = localStorage.getItem(LANG_KEY);
       if (saved === "zh" || saved === "en") state.lang = saved;
     } catch (e) {}
     tip.el = $("tooltip");
+    const hasInitialVsHash = applyHashRoute(false);
     bindEvents();
     try {
-      const [resRep, resTr] = await Promise.all([
+      const [resRep, resEv] = await Promise.all([
         fetch(REPORT_URL, { cache: "no-store" }),
-        fetch(TRACES_URL, { cache: "no-store" }),
+        fetch(EVIDENCE_URL, { cache: "no-store" }),
       ]);
       if (resRep.ok) state.report = await resRep.json();
-      if (resTr.ok) {
-        state.traces = await resTr.json();
-      }
+      if (resEv.ok) state.evidence = await resEv.json();
     } catch (e) {}
     renderAll();
+    if (hasInitialVsHash) {
+      const el = $("model-portraits");
+      if (el) {
+        requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
