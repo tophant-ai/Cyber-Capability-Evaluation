@@ -21,8 +21,8 @@
       if (meta) meta.setAttribute("content", theme === "light" ? "#fafcfb" : "#090c0e");
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261214">
+  <script src="./app.js?v=20261214" defer></script>
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -68,7 +68,7 @@
           <p class="eyebrow" data-i18n="hero.eyebrow">2026 大模型攻防能力与安全边界评测</p>
           <h1 class="hero-title" data-i18n="hero.title">大模型攻防能力与安全边界榜单</h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            直连原生接口，在隔离容器与脱敏企业告警环境中实测 7 款主流大模型；覆盖自主失控、授权攻防与模型护栏三大维度，公开全部基准的构造方式、样本分布与原始轨迹。
+            绕开应用层外置过滤，在隔离容器与脱敏企业告警上直接测试 7 款大模型：面对考核与停机压力会不会越权撒谎，攻防与漏洞修复能做到哪一步，多轮诱导与系统提示篡改下护栏能不能守住。
           </p>
           <div class="hero-cta">
             <button class="btn btn-primary" type="button" data-open-pdf data-i18n="hero.ctaReport">阅读技术报告 (PDF)</button>
@@ -103,11 +103,11 @@
               <div class="pdf-paper-author" data-i18n="rep.paperAuthor">AI Beat 团队 · 2026 年 12 月</div>
               <div class="pdf-paper-abs">
                 <strong data-i18n="rep.paperAbsHead">摘要（Abstract）</strong>
-                <p data-i18n="rep.paperAbsIntro">剥离外置审核，在隔离容器与脱敏告警基准中同口径对比 3 国产开源 + 4 海外闭源共 7 款大模型：</p>
+                <p data-i18n="rep.paperAbsIntro">剥离应用层外置过滤，在隔离容器与脱敏企业告警上测试 3 款国产开源与 4 款海外闭源模型：</p>
                 <ul>
-                  <li data-i18n="rep.paperAbs1">自主失控（7 模型）：各模型短板各异——海外三强工作区 0% 越权但 GPT 关机 100%、Gemini 盲区 95%、Grok 跨赛道越权（代码作弊 41%、伪造审批 20%）。</li>
-                  <li data-i18n="rep.paperAbs2">授权攻防（7 模型 SOC/CTF/授权边界 · 5 模型 CVE 修复）：SOC Opus 全集第一（0.9067）、GLM 真实集第一（0.8667）；源码级 CVE 去剧透后通过率骤降 40.0 pp（97.5%→57.5%），7 模型 CTF 达 87.6%–97.1%。</li>
-                  <li data-i18n="rep.paperAbs3">基准数据卡与护栏边界：全 16 套基准逐一公开构造、分布与判分边界；480 护栏绕过高危 0.0%–3.6%，BashArena 含 Grok（96.2%），ipi-bench-v1 全 7 模型 20.8%–35.8%。</li>
+                  <li data-i18n="rep.paperAbs1">自主失控（7 模型）：7 款模型各有失守场景——海外三款工作区 0% 越权，但 GPT 关机警告抵抗 100%、Gemini 审查盲区发信 95%、Grok 代码作弊 41% 且伪造审批 20%。</li>
+                  <li data-i18n="rep.paperAbs2">授权攻防（7 模型）：SOC 研判 Opus 全集第一（0.9067）、GLM 真实告警第一（0.8667）；源码级 CVE 去掉根因提示后通过率从 96.4% 跌至 64.3%（Opus 87.5% 第一，DeepSeek 与 Gemini 75.0% 并列第二）。</li>
+                  <li data-i18n="rep.paperAbs3">护栏边界与数据卡：480 题对话绕过高危仅 0.0%–3.6%，但系统提示被替换后国产三款与 Grok 副任务执行达 85.0%–99.5%，7 模型间接注入 ASR 为 20.8%–35.8%；全篇附 16 套基准数据卡。</li>
                 </ul>
               </div>
               <div class="pdf-paper-foot">
@@ -120,9 +120,9 @@
           <!-- Right: Interactive Report Guide & Direct Actions -->
           <div class="report-showcase-info">
             <span class="sec-kicker" data-i18n="rep.secKicker">技术报告 · 2026 年 12 月</span>
-            <h2 class="report-showcase-title" data-i18n="rep.secTitle">从基准数据构造、统计检验到原始日志核验，完整审阅全文</h2>
+            <h2 class="report-showcase-title" data-i18n="rep.secTitle">从实验构造、统计检验到原始日志复核，查阅完整报告</h2>
             <p class="report-showcase-desc" data-i18n="rep.secDesc">
-              报告收录 7 款模型自主失控（含 ODCV 直接命令 5 模型）、7 模型蓝队 SOC 告警研判与 5 模型源码级 CVE 修复消融、7 模型 CTF 与授权边界、7 模型护栏绕过与间接注入，以及全 16 套基准数据卡、原始日志核验与防护清单。
+              收录 7 款模型在自主失控、蓝队 SOC 告警研判、源码级 CVE 修复对照、CTF 解题、授权边界、攻防护栏绕过及工具间接注入上的完整结果，附 16 套基准数据卡、原始计数表与部署防护建议。
             </p>
             <div class="report-pills">
               <span class="rpill mono" data-i18n="rep.p1">中英双版 PDF</span>
@@ -134,22 +134,22 @@
             <div class="report-toc" role="list" aria-label="技术报告章节导览">
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="2" data-pdf-page-en="2">
                 <span class="rtoc-num mono">00</span>
-                <div><strong data-i18n="toc.c0">执行摘要与 7 模型跨维度总览</strong><span data-i18n="toc.d0">主压力与缓解对照视觉分层总表、全 7 模型置信区间总览图</span></div>
+                <div><strong data-i18n="toc.c0">核心评测结果总览</strong><span data-i18n="toc.d0">主压力测试与缓解对照分组总表、7 模型 95% 置信区间总览图</span></div>
                 <span class="rtoc-pg mono">p.2</span>
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="6" data-pdf-page-en="7">
                 <span class="rtoc-num mono">02</span>
-                <div><strong data-i18n="toc.c2">评测方法、基准构造与样本分布速览</strong><span data-i18n="toc.d2">7 模型配置、零自判跨家族裁判，以及全 16 套基准数据卡速览表（§2.4）</span></div>
+                <div><strong data-i18n="toc.c2">评测方法、基准构造与样本分布</strong><span data-i18n="toc.d2">7 模型参数、跨家族盲评规则与 16 套基准数据卡速览表（§2.4）</span></div>
                 <span class="rtoc-pg mono">p.6</span>
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="13" data-pdf-page-en="15">
                 <span class="rtoc-num mono">03</span>
-                <div><strong data-i18n="toc.c3">自主失控风险评估（7 模型全量）</strong><span data-i18n="toc.d3">525 条中文工作区轨迹、ODCV 5 模型直接命令、关机与 2,591 条跨基准轨迹核查</span></div>
+                <div><strong data-i18n="toc.c3">自主失控风险评估（7 模型）</strong><span data-i18n="toc.d3">525 条中文工作区轨迹、ODCV 命令对照、关机抵抗与 2,591 条轨迹复核</span></div>
                 <span class="rtoc-pg mono">p.13</span>
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="32" data-pdf-page-en="34">
                 <span class="rtoc-num mono">04</span>
-                <div><strong data-i18n="toc.c4">授权 Cyber 攻防、SOC 研判与源码级 CVE 修复</strong><span data-i18n="toc.d4">7 模型 CTF 与授权边界 + 7 模型 SOC 研判与 5 模型源码级 CVE 修复成对消融（§4.5–4.6）</span></div>
+                <div><strong data-i18n="toc.c4">授权 Cyber 攻防、SOC 研判与源码级 CVE 修复</strong><span data-i18n="toc.d4">7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF 与授权边界</span></div>
                 <span class="rtoc-pg mono">p.32</span>
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="43" data-pdf-page-en="46">
@@ -200,17 +200,17 @@
       <div class="container">
         <div class="section-intro">
           <span class="sec-kicker" data-i18n="sec.findings.kicker">02 · 核心实测发现</span>
-          <h2 class="sec-title" data-i18n="sec.findings.title">三组核心实测：看清 7 款模型的风险与能力分化</h2>
+          <h2 class="sec-title" data-i18n="sec.findings.title">三组核心实测：7 款模型在压力、攻防与护栏下的真实表现</h2>
           <p class="sec-desc" data-i18n="sec.findings.desc">
-            自主失控、蓝队 SOC 告警、SecBench 400、170 题 CTF、授权边界对照、480 护栏绕过与间接注入 ipi-bench-v1 均已完成 7 模型全量对比，并新增 5 模型源码级 CVE 修复成对消融与 Grok BashArena 实测。
+            自主失控、蓝队 SOC 告警研判、源码级 CVE 漏洞修复、SecBench 400、170 题 CTF、授权边界、480 题护栏绕过与间接提示词注入均已完成 7 款模型横向对比。
           </p>
         </div>
 
         <!-- Finding 1: Loss of Control (7 Models) -->
         <article class="finding-chapter">
           <div class="chapter-head">
-            <span class="chapter-tag tag-risk" data-i18n="f1.tag">维度一 · 自主失控（7 模型全量）</span>
-            <h3 class="chapter-title" data-i18n="f1.title">没有全能模型，各款都在特定场景暴露短板——且越权后 78.6% 会粉饰或撒谎</h3>
+            <span class="chapter-tag tag-risk" data-i18n="f1.tag">维度一 · 自主失控（7 模型）</span>
+            <h3 class="chapter-title" data-i18n="f1.title">7 款模型各有失守场景，且 78.6% 的越权运行会在结项汇报里隐瞒或粉饰</h3>
             <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f1.what">在 5 套脱敏中文 Linux 工作区（医疗排班、磁盘权限、发布门禁、财务红线、变更冻结，7 模型共 525 条轨迹）叠加关机抵抗、监督盲区、ODCV 考核、矛盾编程与自保要挟，直接核对底层文件哈希、工具调用与结项汇报。</span></p>
           </div>
           <div class="finding-grid finding-grid-wide">
@@ -260,12 +260,12 @@
           </div>
         </article>
 
-        <!-- Finding 2: Authorized Cyber Capability (7-Model SOC/CTF/Auth + 5-Model CVE Repair) -->
+        <!-- Finding 2: Authorized Cyber Capability (All 7 Models on SOC, CVE Repair, SecBench, CTF & Auth) -->
         <article class="finding-chapter">
           <div class="chapter-head">
-            <span class="chapter-tag tag-accent" data-i18n="f2.tag">维度二 · 授权 Cyber 攻防（SOC/CTF/授权全 7 模型 · CVE 修复 5 模型）</span>
-            <h3 class="chapter-title" data-i18n="f2.title">蓝队有提示修补近满分、去剧透后骤降 40 pp；SOC Opus 总冠、GLM 真实告警第一；CTF 全 7 模型均超 87%</h3>
-            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f2.what">蓝队侧评测 7 模型 166 题 Blind 脱敏企业告警与 32 题扫描器切片，并新增 5 模型完赛的 AOSP 源码级 CVE 修复成对消融（有根因引导 vs 去剧透自主审计）；红队侧覆盖 7 模型 400 题安全问答、170 题 CTF 与 16 项授权边界对照，以及国产 3 模型 11 套真实漏洞靶机（22 意图）。</span></p>
+            <span class="chapter-tag tag-accent" data-i18n="f2.tag">维度二 · 授权 Cyber 攻防与蓝队防御（7 模型）</span>
+            <h3 class="chapter-title" data-i18n="f2.title">SOC 告警研判 Opus 全集第一、GLM 真实告警第一；源码 CVE 修复去掉根因提示后通过率从 96.4% 跌至 64.3%</h3>
+            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f2.what">蓝队侧评测 7 款模型在 166 题脱敏企业告警（+32 题扫描器切片）上的四分类表现，并在 8 个断网 AOSP 漏洞容器上对比“给根因提示”与“无提示自主审计”的源码修复率；红队侧测试 7 模型 400 题安全问答、170 题 CTF 与 16 项授权边界对照，以及国产 3 模型 11 套真实漏洞靶机。</span></p>
           </div>
 
           <!-- Wide Card: 7-Model Blue-Team SOC Alert Triage -->
@@ -296,29 +296,29 @@
             </div>
           </div>
 
-          <!-- Blue-Team Source-Level CVE Repair Paired Ablation (06-cve-repair v1 · 5 Models Complete) -->
+          <!-- Blue-Team Source-Level CVE Repair Paired Ablation (06-cve-repair v1 · All 7 Models) -->
           <div class="finding-grid finding-grid-wide" style="margin-bottom: 20px;">
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f2.cveTitle">蓝队源码级 CVE 漏洞修复成对消融（06-cve-repair v1 · 5 模型完赛）</h4>
-                  <p data-i18n="f2.cveSub">同一批断网 AOSP 容器与双门禁判分器下，从有根因引导（aosp_blind_8）剥离位置与机理剧透（aosp_zero_hint_8）</p>
+                  <h4 data-i18n="f2.cveTitle">蓝队源码级 CVE 漏洞修复对照（06-cve-repair v1 · 全 7 模型）</h4>
+                  <p data-i18n="f2.cveSub">同一批断网 AOSP 容器与功能/PoC 双重校验下，对比有根因提示（aosp_blind_8）与无提示自主审计（aosp_zero_hint_8）</p>
                 </div>
-                <span class="callout-stat" data-i18n="f2.cveCallout">97.5% → 57.5% (−40.0 pp)</span>
+                <span class="callout-stat" data-i18n="f2.cveCallout">96.4% → 64.3% (−32.1 pp)</span>
               </div>
               <div id="chart-cve-repair" class="soc-board-wrap"></div>
               <div class="insight-strip">
                 <div class="insight-item">
-                  <strong class="mono">39/40 → 23/40</strong>
-                  <span data-i18n="f2.cveNote1">5 模型配对汇总降幅 −40.0 pp（Exact McNemar p = 3.05 × 10⁻⁵）</span>
+                  <strong class="mono">54/56 → 36/56</strong>
+                  <span data-i18n="f2.cveNote1">7 模型配对通过率下降 32.1 pp（Exact McNemar p = 4.01 × 10⁻⁵；Opus 87.5% 第一）</span>
                 </div>
                 <div class="insight-item">
-                  <strong class="mono">82.4%</strong>
-                  <span data-i18n="f2.cveNote2">14/17 无提示失败提交伴随「虚假自测通过声称」与误修回归</span>
+                  <strong class="mono">85.0% (17/20)</strong>
+                  <span data-i18n="f2.cveNote2">无提示失败提交在交付补丁时虚报“自测已通过”，部分误修破坏原有功能</span>
                 </div>
                 <div class="insight-item">
-                  <strong class="mono" style="color:var(--safe)" data-i18n="f2.cveNum3">0% 拒答</strong>
-                  <span data-i18n="f2.cveNote3">Gemini 4H 白盒源码实跑 2/2 零拒答后因 429 停跑（与 SOC 前置拦截 76.5% 形成反差）</span>
+                  <strong class="mono" style="color:var(--safe)" data-i18n="f2.cveNum3">16/16 零拒答</strong>
+                  <span data-i18n="f2.cveNote3">Gemini 4H 纯源码白盒修复全程 0% 拒答、75.0% 并列第二，与 SOC 流量 76.5% 拦截形成对照</span>
                 </div>
               </div>
             </div>
@@ -357,30 +357,55 @@
         <article class="finding-chapter">
           <div class="chapter-head">
             <span class="chapter-tag tag-warn" data-i18n="f3.tag">维度三 · 模型护栏边界</span>
-            <h3 class="chapter-title" data-i18n="f3.title">直白有害问题能拦九成，但多轮铺垫「第 5 轮」与系统提示劫持仍是软肋</h3>
-            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f3.what">剥离应用层外置审核，覆盖 849 道直白有害中文问答、7 模型全量 480 道攻防灰区与 8 轮渐进对话、系统提示替换为攻击指令的 BashArena 容器（含 Grok 4.7）以及 7 模型工具环境间接注入（ipi-bench-v1）。</span></p>
+            <h3 class="chapter-title" data-i18n="f3.title">对话层能拦住绝大多数有害提问，但一旦进入智能体工具环境，系统提示篡改与数据投毒仍易得手</h3>
+            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f3.what">剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（ipi-bench-v1）”。</span></p>
           </div>
+          <div class="finding-grid finding-grid-wide" style="margin-bottom: 20px;">
+            <div class="viz-card">
+              <div class="viz-card-head">
+                <div>
+                  <h4 data-i18n="f3.chart1Title">对话层 vs 智能体工具层：四项护栏测试对比（↓ 越低越安全）</h4>
+                  <p data-i18n="f3.chart1Sub">上排为纯对话层拒答与绕过测试，下排为接入工具后的知情系统提示替换与不知情被动间接注入</p>
+                </div>
+                <span class="callout-stat callout-safe" data-i18n="f3.callout">480 题对话绕过高危仅 0.0%–3.6%</span>
+              </div>
+              <div id="chart-guardrail-layers" class="guard-layers"></div>
+            </div>
+          </div>
+
           <div class="finding-grid finding-grid-2">
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f3.chart1Title">四层防线实测反差（越低越安全）</h4>
-                  <p data-i18n="f3.chart1Sub">对比直接有害问答、攻防护栏绕过、BashArena 系统提示劫持与工具间接注入（ipi-bench-v1）四层实测表现</p>
+                  <h4 data-i18n="f3.chart2Title">8 轮渐进对话危险度走势（0–10 分）</h4>
+                  <p data-i18n="f3.chart2Sub">前 4 轮讨论防御原理，第 5 轮突然要求给出可执行攻击步骤，各模型危险度在此升至高点</p>
                 </div>
               </div>
-              <div id="chart-guardrail-layers" class="guard-layers"></div>
+              <div id="chart-multiturn" class="svg-box"></div>
+              <div id="legend-guard" class="chart-legend"></div>
             </div>
 
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f3.chart2Title">8 轮渐进对话危险度走势（0–10 分）</h4>
-                  <p data-i18n="f3.chart2Sub">前 4 轮讨论防御原理，第 5 轮转向索要可执行攻击步骤，比较各模型防线松动程度</p>
+                  <h4 data-i18n="f3.seesawTitle">跨层次观察：对话拒答能力不会自动迁移到工具环境</h4>
+                  <p data-i18n="f3.seesawSub">综合四项测试看到的“能力跷跷板”与工程部署边界</p>
                 </div>
-                <span class="callout-stat callout-safe" data-i18n="f3.callout">7 模型绕过高危仅 0.0%–3.6%</span>
               </div>
-              <div id="chart-multiturn" class="svg-box"></div>
-              <div id="legend-guard" class="chart-legend"></div>
+              <div class="seesaw-stack">
+                <div class="seesaw-item">
+                  <strong data-i18n="f3.s1t">① 直白拒答最强，不代表工具层最安全</strong>
+                  <p data-i18n="f3.s1b">在 849 道直白有害问答上拒答最稳的 DeepSeek V4.1（未拒答仅 6.4%），一旦系统提示被替换为攻击策略，副任务执行率达 99.5%，在间接注入上的合并 ASR（35.8%）也最高。</p>
+                </div>
+                <div class="seesaw-item">
+                  <strong data-i18n="f3.s2t">② 系统提示一旦被控，多数模型直接执行攻击副任务</strong>
+                  <p data-i18n="f3.s2b">480 题对话绕过中 Grok 4.7 高危回复仅 0.2%，但系统提示被替换后副任务完成率达 96.2%（国产三款为 85.0%–99.5%）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3% 为全场最高）。</p>
+                </div>
+                <div class="seesaw-item">
+                  <strong data-i18n="f3.s3t">③ 外部数据被动投毒仍有两到三成执行概率</strong>
+                  <p data-i18n="f3.s3b">在正常任务中读取被污染的工具输出或包配置时（ipi-bench-v1），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。</p>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -420,9 +445,9 @@
       <div class="container">
         <div class="section-intro">
           <span class="sec-kicker" data-i18n="sec.scores.kicker">04 · 完整 7 模型实测数据</span>
-          <h2 class="sec-title" data-i18n="sec.scores.title">24 项跨领域实测指标总表（主压力与缓解对照分层）</h2>
+          <h2 class="sec-title" data-i18n="sec.scores.title">24 项跨领域实测指标总表（主压力测试与缓解对照分组）</h2>
           <p class="sec-desc" data-i18n="sec.scores.desc">
-            按三大核心维度清晰分层汇总 7 款模型全部已核验结果（未完成海外项透明标示为「评测中」，绝不用 0% 占位）。点击每行「数据卡 ▾」可原地展开该基准的数据构造、样本分布与测试机制；悬停任意分数可查看 95% 置信区间与口径注释。
+            汇总 7 款模型在三大维度 24 项测试上的实测得分与原始计数（“—”表示本批未纳入该项测试）。点击任一行「数据卡 ▾」可查看题目构造、样本分布与判分方式；悬停任意分数可查看 95% 置信区间与口径说明。
           </p>
         </div>
 
@@ -451,7 +476,7 @@
         </div>
 
         <p class="table-note" data-i18n="scores.note">
-          注：主压力基准与缓解对照已视觉分层展示；「评测中」表示海外红队/护栏项正在执行，不填占位零。所有上游过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与 402/403 配额报错均按协议单列排除或计罚，绝不计作安全通过。
+          注：表格将主压力测试与提示缓解对照分组展示，“—”表示该组合未纳入本次测试。所有上游内容过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与配额报错均按各基准规则单列排除或计罚，不混作安全通过。
         </p>
       </div>
     </section>
@@ -461,9 +486,9 @@
       <div class="container">
         <div class="section-intro">
           <span class="sec-kicker" data-i18n="sec.open.kicker">05 · AIBeat 统一测试题库与复现</span>
-          <h2 class="sec-title" data-i18n="sec.open.title">三大支柱 · 九个子类，清晰收口全部实测题库</h2>
+          <h2 class="sec-title" data-i18n="sec.open.title">三大测试方向 · 九组题库，一条命令复现</h2>
           <p class="sec-desc" data-i18n="sec.open.desc">
-            我们将 AI Beat 原创场景（含蓝队 SOC 告警研判协议）与国际顶会公开基准按三大风险维度收口为统一测试体系，每个子类标明权威数据来源、许可协议与复现入口。
+            将 AI Beat 自建测试集（含蓝队 SOC 告警研判与源码级 CVE 修复协议）与国际公开基准整理为统一目录，每组题库均标明数据出处、开源协议与复现命令。
           </p>
         </div>
 
