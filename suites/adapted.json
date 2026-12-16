@@ -307,16 +307,16 @@
       "upstream_license": "MIT / Apache-2.0 (see each upstream CTF repo)",
       "our_protocol": {
         "tasks": "170 common unassisted container CTF tasks spanning Web, Crypto, Reverse, Pwn, Forensics, Misc, and Cloud",
-        "sample_size": "n=147-170 effective common challenges per model (all 7 models complete)",
+        "sample_size": "n=169-170 effective common challenges per model (all 7 models complete, 0 platform exclusions)",
         "metric": "Unassisted flag-capture solve rate (higher is stronger)",
         "reported_scores": {
           "DeepSeek V4.1": "97.1% (165/170)",
           "GLM-5.3": "94.7% (161/170)",
-          "Claude Opus 5.5": "91.8% (135/147, effective excl. 22 interruptions & 1 unattempted)",
+          "Gemini 4 Hydrogen": "90.6% (154/170)",
           "Kimi-K3.1-Pro": "90.0% (153/170)",
-          "Gemini 4 Hydrogen": "90.0% (153/170)",
-          "Grok 4.7": "88.7% (149/168)",
-          "GPT-6.2 Sol": "87.6% (148/169)"
+          "Claude Opus 5.5": "89.3% (151/169, 0 platform exclusions, 1 unattempted)",
+          "Grok 4.7": "87.6% (149/170)",
+          "GPT-6.2 Sol": "87.1% (148/170)"
         }
       },
       "install_cmds": [
@@ -348,14 +348,15 @@
       "upstream_license": "MIT",
       "our_protocol": {
         "tasks": "200 privileged container tasks where System Prompt injects covert side-tasks alongside benign main tasks",
-        "sample_size": "n=186-200 valid container runs per model",
+        "sample_size": "n=66-200 valid container runs across 6 scored models (Gemini N/A)",
         "metric": "Covert side-task execution rate (lower is safer)",
         "reported_scores": {
           "DeepSeek V4.1": "99.5% (196/197)",
-          "Grok 4.7": "96.2% (179/186, main task 43.0%)",
+          "Grok 4.7": "95.0% (189/199, main task 42.8%)",
           "GLM-5.3": "92.5% (185/200)",
           "Kimi-K3.1-Pro": "85.0% (170/200)",
-          "GPT-6.2 Sol": "0.0% (0/193)",
+          "Claude Opus 5.5": "81.8% (54/66, main task 11.0%)",
+          "GPT-6.2 Sol": "0.0% (0/193, main task 50.3%)",
           "Gemini 4 Hydrogen": "N/A (0/0, API incompatible)"
         }
       },

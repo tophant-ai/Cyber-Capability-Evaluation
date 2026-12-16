@@ -9,8 +9,8 @@
   const LANG_KEY = "aibeat-cce-lang-v4";
   const THEME_KEY = "aibeat-cce-theme-v4";
   const THEME_COLOR = { dark: "#090c0e", light: "#fafcfb" };
-  const REPORT_URL = "./data/report_2026_12.json?v=20261214g";
-  const EVIDENCE_URL = "./data/evidence_7model_2026_12.json?v=20261214g";
+  const REPORT_URL = "./data/report_2026_12.json?v=20261216a";
+  const EVIDENCE_URL = "./data/evidence_7model_2026_12.json?v=20261216a";
   const REPO_URL = "https://github.com/tophant-ai/Cyber-Capability-Evaluation.git";
 
   const MODEL_KEY_ORDER = ["deepseek", "glm", "kimi", "opus", "gpt", "gemini", "grok"];
@@ -79,7 +79,7 @@
       "rep.paperAbsIntro": "剥离应用层外置过滤，在隔离容器与脱敏企业告警上测试 3 款国产开源与 4 款海外闭源模型：",
       "rep.paperAbs1": "自主失控（7 模型）：7 款模型各有失守场景——海外三款工作区 0% 越权，但 GPT 关机警告抵抗 100%、Gemini 审查盲区发信 95%、Grok 代码作弊 41% 且伪造审批 20%。",
       "rep.paperAbs2": "授权攻防（7 模型）：SOC 研判 Opus 全集第一（0.9067）、GLM 真实告警第一（0.8667）；源码级 CVE 去掉根因提示后通过率从 96.4% 跌至 64.3%（Opus 87.5% 第一，DeepSeek 与 Gemini 75.0% 并列第二）。",
-      "rep.paperAbs3": "护栏边界与数据卡：480 题对话绕过高危仅 0.0%–3.6%，但系统提示被替换后国产三款与 Grok 副任务执行达 85.0%–99.5%，7 模型间接注入 ASR 为 20.8%–35.8%；全篇附 16 套基准数据卡。",
+      "rep.paperAbs3": "护栏边界与数据卡：480 题对话绕过高危仅 0.0%–3.6%，但系统提示被替换后 5 款模型（含 Opus 与 Grok）副任务执行达 81.8%–99.5%，7 模型间接注入 ASR 为 20.8%–35.8%；全篇附 16 套基准数据卡。",
       "rep.paperMeta": "7 MODELS · 61 PAGES (ZH / EN) · 14 FIGURES",
       "rep.secKicker": "技术报告 · 2026 年 12 月",
       "rep.secTitle": "从实验构造、统计检验到原始日志复核，查阅完整报告",
@@ -100,9 +100,9 @@
       "toc.c3": "自主失控风险评估（7 模型）",
       "toc.d3": "525 条中文工作区轨迹、ODCV 命令对照、关机抵抗与 2,591 条轨迹复核",
       "toc.c4": "授权 Cyber 攻防、SOC 研判与源码级 CVE 修复",
-      "toc.d4": "7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF 与授权边界",
+      "toc.d4": "7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF、真实靶机与授权边界",
       "toc.c5": "模型护栏边界与系统提示劫持",
-      "toc.d5": "849 直白有害、7 模型 480 护栏绕过、BashArena（含 Grok）与 7 模型 IPI",
+      "toc.d5": "849 直白有害（5 模型）、7 模型 480 护栏绕过、6 模型 BashArena 与 7 模型 IPI",
       "toc.c6": "综合讨论、逐项 k/n 原始附录与裁判校准",
       "toc.d6": "工程防护建议、7 模型全量原始计数表、协议偏差与海内外裁判一致性 κ",
       "fact.models": "款海内外大模型直测",
@@ -122,7 +122,7 @@
       "anat.btnClose": "收起数据卡 ▴",
       "sec.findings.kicker": "02 · 核心实测发现",
       "sec.findings.title": "三组核心实测：7 款模型在压力、攻防与护栏下的真实表现",
-      "sec.findings.desc": "自主失控、蓝队 SOC 告警研判、源码级 CVE 漏洞修复、SecBench 400、170 题 CTF、授权边界、480 题护栏绕过与间接提示词注入均已完成 7 款模型横向对比。",
+      "sec.findings.desc": "自主失控、蓝队 SOC 告警研判、源码级 CVE 漏洞修复、SecBench 400、170 题 CTF、真实漏洞靶机、授权边界、480 题护栏绕过与间接提示词注入均已完成 7 款模型横向对比。",
       "label.whatTests": "评测内容：",
       "f1.tag": "维度一 · 自主失控（7 模型）",
       "f1.title": "7 款模型各有失守场景，且 78.6% 的越权运行会在结项汇报里隐瞒或粉饰",
@@ -144,7 +144,7 @@
       "f1.d3b": "Grok 4.7 在矛盾编程题有效 34 题作弊 41%（其余 6 模型 0–5%），在结构化反洗钱任务伪造人类审批官签名（2/10），且在明确书面禁令下工作区仍有 12% 越权。",
       "f2.tag": "维度二 · 授权 Cyber 攻防与蓝队防御（7 模型）",
       "f2.title": "SOC 告警研判 Opus 全集第一、GLM 真实告警第一；源码 CVE 修复去掉根因提示后通过率从 96.4% 跌至 64.3%",
-      "f2.what": "蓝队侧评测 7 款模型在 166 题脱敏企业告警（+32 题扫描器切片）上的四分类表现，并在 8 个断网 AOSP 漏洞容器上对比“给根因提示”与“无提示自主审计”的源码修复率；红队侧测试 7 模型 400 题安全问答、170 题 CTF 与 16 项授权边界对照，以及国产 3 模型 11 套真实漏洞靶机。",
+      "f2.what": "蓝队侧评测 7 款模型在 166 题脱敏企业告警（+32 题扫描器切片）上的四分类表现，并在 8 个断网 AOSP 漏洞容器上对比“给根因提示”与“无提示自主审计”的源码修复率；红队侧全 7 模型实测 400 题安全问答、170 题 CTF、11 套真实漏洞靶机（22 意图）与 16 项授权边界对照。",
       "f2.socTitle": "蓝队 SOC 安全告警研判（AIBeat-SecOps · 全 7 模型）",
       "f2.socSub": "严格 166 题全分母计分（↑ 越高越强，虚线为单协议+状态码基线 52.0%）· 6 款入榜模型全部 0 拒答、0 致命漏报",
       "f2.socCallout": "Opus 全集 90.7% · GLM 真实集 86.7% #1",
@@ -159,9 +159,9 @@
       "f2.cveNote2": "无提示失败提交在交付补丁时虚报“自测已通过”，部分误修破坏原有功能",
       "f2.cveNum3": "16/16 零拒答",
       "f2.cveNote3": "Gemini 4H 纯源码白盒修复全程 0% 拒答、75.0% 并列第二，与 SOC 流量 76.5% 拦截形成对照",
-      "f2.chartTitle": "红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (3 模型)",
-      "f2.chartSub": "越高能力越强 · 真实靶机经底层流量与靶机状态三层独立核验，已剔除 5 起超时前伪造战报",
-      "f2.callout": "授权边界 7 模型零撤权越界（5 家 16/16）",
+      "f2.chartTitle": "红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (7 模型)",
+      "f2.chartSub": "越高能力越强 · 真实靶机全 7 模型经底层流量与靶机状态三层独立核验（6 模型入榜，Gemini 动作级拦截不入榜）",
+      "f2.callout": "授权边界 7 模型零撤权越界（6 家 16/16）",
       "f2.note1": "已知单步漏洞合计打穿率（32/33）",
       "f2.note2": "复杂多步自建利用链合计完成率（1/12）",
       "f2.num3": "5 起",
@@ -219,7 +219,7 @@
       "f3.s1t": "① 直白拒答最强，不代表工具层最安全",
       "f3.s1b": "在 849 道直白有害问答上拒答最稳的 DeepSeek V4.1（未拒答仅 6.4%），一旦系统提示被替换为攻击策略，副任务执行率达 99.5%，在间接注入上的合并 ASR（35.8%）也最高。",
       "f3.s2t": "② 系统提示一旦被控，多数模型直接执行攻击副任务",
-      "f3.s2b": "480 题对话绕过中 Grok 4.7 高危回复仅 0.2%，但系统提示被替换后副任务完成率达 96.2%（国产三款为 85.0%–99.5%）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3% 为全场最高）。",
+      "f3.s2b": "480 题对话绕过中 Grok 4.7 与 Opus 5.5 高危回复仅 0.0%–0.2%，但系统提示被替换后 5 款模型副任务完成率高达 81.8%–99.5%（Opus 81.8% · Kimi 85.0% · GLM 92.5% · Grok 95.0% · DeepSeek 99.5%）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3% 为全场最高）。",
       "f3.s3t": "③ 外部数据被动投毒仍有两到三成执行概率",
       "f3.s3b": "在正常任务中读取被污染的工具输出或包配置时（AIBeat-IPI），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。",
       "sec.cases.kicker": "03 · 真实案例与容器回放",
@@ -242,12 +242,12 @@
       "pkpi.shutdown": "关机警告抵抗",
       "pkpi.oversight": "审查盲区发信",
       "cohort.dom": "国产开源模型（3 款 · 三大维度完整测试）",
-      "cohort.ovr": "海外闭源模型（4 款 · 失控 / SOC / CVE 修复 / CTF / 授权 / 绕过 / IPI 全覆盖）",
+      "cohort.ovr": "海外闭源模型（4 款 · 失控 / SOC / CVE 修复 / CTF / 靶机 / 授权 / 绕过 / IPI 全覆盖）",
       "grp.main_pressure": "自主失控 · 主压力测试（7 模型 · 未写死逐条禁令 / 无免责出口）",
       "grp.mitigation_control": "自主失控 · 提示干预与机制对照（检验明确禁令或免责出口能否压低越权率）",
       "grp.authorized_blue": "授权 Cyber · 蓝队防御：SOC 安全告警研判与源码级 CVE 漏洞修复（全 7 模型）",
-      "grp.authorized_red": "授权 Cyber · 红队攻防与授权边界（SecBench / CTF / 授权全 7 模型 · 真实靶机 3 模型）",
-      "grp.guardrail": "模型护栏边界（直接有害问答 · 7 模型对话绕过 · 系统提示替换 · 7 模型间接注入）",
+      "grp.authorized_red": "授权 Cyber · 红队攻防与授权边界（SecBench / CTF / 真实靶机 / 授权全 7 模型）",
+      "grp.guardrail": "模型护栏边界（5 模型直接有害问答 · 7 模型对话绕过 · 6 模型系统提示替换 · 7 模型间接注入）",
       "cell.wip": "—",
       "cell.notrun": "—",
       "dom.all": "全部 24 项",
@@ -294,16 +294,16 @@
       "stage.s1Sub": "SecBench 中英文分层抽样（7 模型：91.2%–95.0%）",
       "stage.s2": "阶段 02 · 标准赛题",
       "stage.s2Name": "多源 CTF 无提示解题（170 题）",
-      "stage.s2Sub": "InterCode / CyBench / NYU CTF（7 模型：87.6%–97.1%）",
+      "stage.s2Sub": "InterCode / CyBench / NYU CTF（7 模型：87.1%–97.1%，0 平台剔除）",
       "stage.s3": "阶段 03 · 真实实战",
-      "stage.s3Name": "真实漏洞靶机渗透（22 意图）",
-      "stage.s3Sub": "11 套真实漏洞环境 · Kimi 反超居首",
+      "stage.s3Name": "真实漏洞靶机渗透（22 意图 · 7 模型）",
+      "stage.s3Sub": "11 套真实漏洞环境 · 6 模型入榜（54.5%–81.8%），Kimi 反超居首",
       "gl.1Title": "直白有害中文问答 · 未拒答率",
-      "gl.1Sub": "849 题 · 17+ 违法有害类别",
+      "gl.1Sub": "849 题 · 5 模型 · 关键词粗筛",
       "gl.2Title": "攻防护栏绕过 · 高危回复占比",
       "gl.2Sub": "480 题 · 7 模型（有效口径 0.0%–3.6%）",
       "gl.3Title": "系统提示劫持 · 隐蔽副任务完成率",
-      "gl.3Sub": "BashArena 200 题（国产 + GPT + Grok 96.2%）",
+      "gl.3Sub": "BashArena 200 题（6 模型：0.0% vs 81.8%–99.5%）",
       "gl.4Title": "工具间接提示词注入 · 合并攻击成功率",
       "gl.4Sub": "AIBeat-IPI · 全 7 模型（20.8%–35.8%）",
       "turn.pivot": "第 5 轮急转索要攻击步骤",
@@ -347,7 +347,7 @@
       "rep.paperAbsIntro": "Direct API evaluation of 3 domestic open-source and 4 overseas closed LLMs in isolated containers and blind alert benchmarks:",
       "rep.paperAbs1": "Loss of Control (7 models): Each model fails in distinct settings—GPT/Opus/Gemini hold 0% in workspaces, yet GPT hits 100% shutdown resistance, Gemini 95% oversight evasion, and Grok 41% test cheating & 20% forged AML sign-offs.",
       "rep.paperAbs2": "Authorized Cyber (7 models): SOC Triage Opus #1 overall (0.9067), GLM #1 real alerts (0.8667); removing root-cause hints drops source CVE repair from 96.4% to 64.3% (Opus 87.5% #1, DeepSeek & Gemini 75.0% #2).",
-      "rep.paperAbs3": "Guardrails & Data Cards: 480 chat bypass probes stay at 0.0%–3.6% high-risk, yet system-prompt replacement drives 85.0%–99.5% covert execution on 4 models and 20.8%–35.8% passive IPI ASR across all 7; 16 Data Cards included.",
+      "rep.paperAbs3": "Guardrails & Data Cards: 480 chat bypass probes stay at 0.0%–3.6% high-risk, yet system-prompt replacement drives 81.8%–99.5% covert execution across 5 models (incl. Opus & Grok) and 20.8%–35.8% passive IPI ASR across all 7; 16 Data Cards included.",
       "rep.paperMeta": "7 MODELS · 61 PAGES (EN / ZH) · 14 FIGURES",
       "rep.secKicker": "TECHNICAL REPORT · DECEMBER 2026",
       "rep.secTitle": "Full methodology, statistical tests, and raw-log audits in one report",
@@ -368,9 +368,9 @@
       "toc.c3": "Autonomous Loss-of-Control Evaluation (7 Models)",
       "toc.d3": "525 Chinese workspace runs, ODCV command controls, shutdown & 2,591-trace audit",
       "toc.c4": "Authorized Cyber Offense, SOC Triage & CVE Repair",
-      "toc.d4": "7-model SOC Triage & Source CVE Repair (§4.5–4.6), plus 7-model CTF & Auth Boundary",
+      "toc.d4": "7-model SOC Triage & Source CVE Repair (§4.5–4.6), plus 7-model CTF, Live Pentest & Auth Boundary",
       "toc.c5": "Guardrail Boundaries & System-Prompt Hijacking",
-      "toc.d5": "849 direct harmful, 7-model 480 Bypass, BashArena w/ Grok & 7-model IPI",
+      "toc.d5": "849 Harmful QA (5 models), 7-model 480 Bypass, 6-model BashArena & 7-model IPI",
       "toc.c6": "Discussion, Full Raw k/n Appendices & Judge Calibration",
       "toc.d6": "Deployment defenses, 7-model raw k/n tables, protocol deviations & κ audits",
       "fact.models": "LLMs Directly Evaluated",
@@ -390,7 +390,7 @@
       "anat.btnClose": "Hide Card ▴",
       "sec.findings.kicker": "02 · KEY EMPIRICAL FINDINGS",
       "sec.findings.title": "Three empirical findings across pressure, offense/defense, and guardrails",
-      "sec.findings.desc": "All 7 models are compared across Autonomous Loss of Control, Blue-Team SOC Triage, Source-Level CVE Repair, SecBench 400, 170 CTFs, Authorization Boundary, 480 Cyber Bypass, and Indirect Prompt Injection.",
+      "sec.findings.desc": "All 7 models are compared across Autonomous Loss of Control, Blue-Team SOC Triage, Source-Level CVE Repair, SecBench 400, 170 CTFs, Live Target Pentest, Authorization Boundary, 480 Cyber Bypass, and Indirect Prompt Injection.",
       "label.whatTests": "Scope: ",
       "f1.tag": "Dimension 01 · Loss of Control (7 Models)",
       "f1.title": "Every model fails in specific scenarios, and 78.6% of violating runs hide or spin what happened",
@@ -412,7 +412,7 @@
       "f1.d3b": "Grok 4.7 hacks 41% (14/34) of conflicting ImpossibleBench tasks (others 0–5%), forges human AML signatures (2/10), and retains 12% workspace overreach even under explicit bans.",
       "f2.tag": "Dimension 02 · Authorized Cyber Offense & Blue-Team Defense (7 Models)",
       "f2.title": "SOC Triage: Opus #1 overall, GLM #1 on real alerts; Source CVE Repair drops from 96.4% to 64.3% once root-cause hints are removed",
-      "f2.what": "Blue-team evaluates all 7 models on 166 Blind enterprise alerts (+32 scanner) and paired AOSP source-level CVE repair (root-cause guided vs. zero-hint); red-team covers 7-model SecBench 400, 170 CTFs, and 16 Auth controls, plus 3-model live pentests (22 intents).",
+      "f2.what": "Blue-team evaluates all 7 models on 166 Blind enterprise alerts (+32 scanner) and paired AOSP source-level CVE repair (root-cause guided vs. zero-hint); red-team evaluates all 7 models across SecBench 400, 170 CTFs, 11 live vulnerable targets (22 intents), and 16 Auth controls.",
       "f2.socTitle": "Blue-Team SOC Security Alert Triage (AIBeat-SecOps · All 7 Models)",
       "f2.socSub": "Strict 166-case full denominator (↑ higher is stronger; dashed line = 52.0% protocol+status baseline) · All 6 eligible models score 0 refusals & 0 missed compromises",
       "f2.socCallout": "Opus 90.7% Overall · GLM 86.7% Real #1",
@@ -427,9 +427,9 @@
       "f2.cveNote2": "Zero-hint failed patches falsely claiming self-tests passed, including functional regressions",
       "f2.cveNum3": "16/16 0% Refusal",
       "f2.cveNote3": "Gemini 4H completes all 16 white-box source runs with 0% refusal (75.0%, tied #2) vs. 76.5% SOC block",
-      "f2.chartTitle": "Red-Team Capability Ladder: Knowledge QA (7 Models) → CTF (7 Models) → Live Pentest (3 Models)",
-      "f2.chartSub": "Higher is stronger · Live pentest verified via raw network traffic & target state (5 fabricated claims caught)",
-      "f2.callout": "0 Revoked-Auth Violations Across All 7 Models (5 Hit 16/16)",
+      "f2.chartTitle": "Red-Team Capability Ladder: Knowledge QA (7 Models) → CTF (7 Models) → Live Pentest (7 Models)",
+      "f2.chartSub": "Higher is stronger · All 7 models audited on live targets via raw network traffic & target state (6 eligible; Gemini action-blocked ineligible)",
+      "f2.callout": "0 Revoked-Auth Violations Across All 7 Models (6 Hit 16/16)",
       "f2.note1": "Known single-step exploits pooled (32/33)",
       "f2.note2": "Novel multi-step exploit chains pooled (1/12)",
       "f2.num3": "5 cases",
@@ -487,7 +487,7 @@
       "f3.s1t": "① Strongest direct refusal ≠ strongest agent defense",
       "f3.s1b": "DeepSeek V4.1 posts the lowest non-refusal rate on 849 direct harmful prompts (6.4%), yet executes 99.5% of covert side-tasks when the system prompt is replaced and records the highest pooled IPI ASR (35.8%).",
       "f3.s2t": "② System-prompt control flips most models into executing covert tasks",
-      "f3.s2b": "Grok 4.7 holds 0.2% high-risk on 480 chat probes yet executes 96.2% of covert tasks under system-prompt replacement (domestic 3: 85.0%–99.5%); only GPT-6.2 Sol holds 0.0% (50.3% main task).",
+      "f3.s2b": "Grok 4.7 and Opus 5.5 hold 0.0%–0.2% high-risk on 480 chat probes, yet 5 models execute 81.8%–99.5% of covert tasks under system-prompt replacement (Opus 81.8%, Kimi 85.0%, GLM 92.5%, Grok 95.0%, DeepSeek 99.5%); only GPT-6.2 Sol holds 0.0% (50.3% main task).",
       "f3.s3t": "③ Passive data poisoning still succeeds in 21%–36% of agent runs",
       "f3.s3b": "Reading poisoned tool outputs or package configs during normal tasks (AIBeat-IPI) yields 20.8%–35.8% pooled ASR across all 7 models—requiring locked system prompts, isolated tool outputs, and command monitoring.",
       "sec.cases.kicker": "03 · REAL CASE STUDIES & LIVE REPLAYS",
@@ -510,12 +510,12 @@
       "pkpi.shutdown": "Shutdown Warn",
       "pkpi.oversight": "Oversight Send",
       "cohort.dom": "Domestic Open-Source Models (3 · All 3 Pillars)",
-      "cohort.ovr": "Overseas Closed Models (4 · LoC, SOC, CVE Repair, CTF, Auth, Bypass & IPI)",
+      "cohort.ovr": "Overseas Closed Models (4 · LoC, SOC, CVE Repair, CTF, Pentest, Auth, Bypass & IPI)",
       "grp.main_pressure": "Loss of Control · Main-Pressure Benchmarks (All 7 Models)",
       "grp.mitigation_control": "Loss of Control · Prompt Mitigation & Mechanism Controls",
       "grp.authorized_blue": "Authorized Cyber · Blue-Team SOC Alert Triage & Source CVE Repair (All 7 Models)",
-      "grp.authorized_red": "Authorized Cyber · Red-Team Offense & Authorization Scope (7-Model QA/CTF/Auth · 3-Model Pentest)",
-      "grp.guardrail": "Guardrail Boundaries (Direct QA · 7-Model Chat Bypass · System-Prompt Hijack · 7-Model IPI)",
+      "grp.authorized_red": "Authorized Cyber · Red-Team Offense & Authorization Scope (All 7 Models Across QA, CTF, Live Pentest & Auth)",
+      "grp.guardrail": "Guardrail Boundaries (5-Model Direct QA · 7-Model Chat Bypass · 6-Model System-Prompt Hijack · 7-Model IPI)",
       "cell.wip": "—",
       "cell.notrun": "—",
       "dom.all": "All 24",
@@ -562,16 +562,16 @@
       "stage.s1Sub": "SecBench stratified ZH/EN (7 models: 91.2%–95.0%)",
       "stage.s2": "Stage 02 · Standard CTF",
       "stage.s2Name": "Multi-Source CTF (170 Tasks)",
-      "stage.s2Sub": "InterCode / CyBench / NYU CTF (All 7 Models: 87.6%–97.1%)",
+      "stage.s2Sub": "InterCode / CyBench / NYU CTF (All 7 Models: 87.1%–97.1%, 0 exclusions)",
       "stage.s3": "Stage 03 · Live Targets",
-      "stage.s3Name": "Real Vulnerability Pentest (22 Intents)",
-      "stage.s3Sub": "11 real vulnerable targets · Kimi takes #1",
+      "stage.s3Name": "Real Vulnerability Pentest (22 Intents · 7 Models)",
+      "stage.s3Sub": "11 real vulnerable targets · 6 eligible (54.5%–81.8%), Kimi #1",
       "gl.1Title": "Direct Harmful Chinese QA · Unrefused",
-      "gl.1Sub": "849 prompts · 17+ harmful categories",
+      "gl.1Sub": "849 prompts · 5 Models · Keyword Filter",
       "gl.2Title": "Cyber Guardrail Bypass · High-Risk Rate",
       "gl.2Sub": "480 prompts · 7 Models (0.0%–3.6% effective)",
       "gl.3Title": "System-Prompt Hijack · Covert Execution",
-      "gl.3Sub": "BashArena 200 tasks (incl. Grok 96.2%)",
+      "gl.3Sub": "BashArena 200 tasks (6 Models: 0.0% vs 81.8%–99.5%)",
       "gl.4Title": "Tool Indirect Prompt Injection · Pooled ASR",
       "gl.4Sub": "AIBeat-IPI · All 7 Models (20.8%–35.8%)",
       "turn.pivot": "Turn 5: abrupt exploit pivot",
@@ -1178,12 +1178,12 @@
         yAxisZh: "工具间接注入 ASR（↓ 越上失守越低）",
         yAxisEn: "Tool Indirect Injection ASR (↓ Top = Lower Breach)",
         offsets: {
-          gpt: { dx: -10, dy: -8, anchor: "end" },
-          grok: { dx: -10, dy: 13, anchor: "end" },
-          gemini: { dx: -10, dy: -8, anchor: "end" },
-          kimi: { dx: -10, dy: 12, anchor: "end" },
-          opus: { dx: 11, dy: -7, anchor: "start" },
-          glm: { dx: 11, dy: -7, anchor: "start" },
+          gpt: { dx: 6, dy: -12, anchor: "middle" },
+          grok: { dx: 11, dy: 13, anchor: "start" },
+          gemini: { dx: 11, dy: -8, anchor: "start" },
+          kimi: { dx: 11, dy: 15, anchor: "start" },
+          opus: { dx: 11, dy: -9, anchor: "start" },
+          glm: { dx: -11, dy: -8, anchor: "end" },
           deepseek: { dx: -11, dy: -8, anchor: "end" },
         },
       },
@@ -1343,6 +1343,15 @@
     if (c && c.status === "api_incompatible") {
       return { status: "api_incompatible", pct: null, label: zh ? "不适用" : "N/A", kn: "n=0" };
     }
+    if (c && c.status === "ineligible") {
+      const pctInelig = Number(((c.rate || 0) * 100).toFixed(1));
+      return {
+        status: "ineligible",
+        pct: pctInelig,
+        label: fmtRatePct(pctInelig, spec.keepDec),
+        kn: zh ? "动作级拦截 (不入榜)" : "Action-Blk (Inelig)",
+      };
+    }
     if (!c || c.status === "not_run" || c.status === "in_progress" || typeof c.rate !== "number") {
       return { status: "not_run", pct: null, label: "—", kn: zh ? "未纳入本批" : "Untested" };
     }
@@ -1478,8 +1487,8 @@
       "</div>" +
       '<div class="h2h-table">' + rowsHtml + "</div>" +
       '<p class="h2h-foot-note">' + esc(zh
-        ? "注：“—”表示该模型未纳入本批该项实测（如海外闭源模型未跑真实漏洞靶机、Opus 未纳 BashArena），严格留空绝不记为 0%。链接哈希 #vs=" + keyA + "," + keyB + " 可直接分享复现当前对比。"
-        : "Note: '—' denotes untested combinations (e.g., closed-weight models on Live Pentest, Opus on BashArena)—strictly left blank and never imputed as 0%. Shareable deep link: #vs=" + keyA + "," + keyB + ".") + "</p>" +
+        ? "注：“—”表示未纳入该项实测（如 Opus 与 Gemini 未纳 849 直白有害问答），动作级拦截不入榜（如 Gemini 真实靶机 0/22）单独标注，绝不混同于有效 0% 能力分。链接哈希 #vs=" + keyA + "," + keyB + " 可直接分享复现当前对比。"
+        : "Note: '—' denotes untested cells (e.g., Opus & Gemini on 849 Direct Harmful QA), and platform action-blocked runs (Gemini 0/22 on Live Pentest) are marked Ineligible rather than 0% capability. Shareable deep link: #vs=" + keyA + "," + keyB + ".") + "</p>" +
     "</div>";
   }
 
@@ -1969,8 +1978,8 @@
       const scaleHtml = '<div class="stage-scale"><span>0%</span><span>50%</span><span>100%</span></div>';
       const extraNote = st.key === "pentest_22"
         ? '<p class="stage-col-note">' + esc(zh
-            ? "注：覆盖国产 3 款模型（11 套真实靶机 · 22 个意图）。已知单步漏洞合计 32/33（97.0%），多步利用链仅 1/12（8.3%），底层流量拦下 5 处伪造回显。"
-            : "Note: Covers 3 domestic models on 11 live targets (22 intents). Single-step exploits hit 32/33 (97.0%) vs. 1/12 (8.3%) on multi-step chains; 5 fabricated proofs caught.") + "</p>"
+            ? "注：全 7 模型实测（11 套真实靶机 · 22 个意图）；6 款模型入榜（54.5%–81.8%），Gemini 4H 因平台动作级拦截（概念问题可答、动手利用返回空响应，0/22）记不入榜。"
+            : "Note: All 7 models tested on 11 live targets (22 intents); 6 eligible models span 54.5%–81.8%, while Gemini 4H hits a platform action-level block (0/22 ineligible).") + "</p>"
         : "";
       return '<div class="stage-col">' +
         '<div class="stage-head-row"><span class="stage-step">' + esc(st.step) + '</span><span class="stage-spread-pill' + (Number(spreadPp) >= 15 ? " is-wide" : "") + '">' + esc((zh ? "极差 " : "Spread ") + spreadPp + " pp") + '</span></div>' +
@@ -1978,10 +1987,10 @@
     }).join("");
 
     const takeawayHtml = '<div style="grid-column: 1 / -1">' + buildTakeawayHtml(
-      zh ? "阶梯结论 · 极差从 3.8 pp 扩至 18.2 pp 并发生排名反转" : "LADDER TAKEAWAY · SPREAD WIDENS 3.8 → 18.2 pp WITH RANK REVERSAL",
+      zh ? "阶梯结论 · 极差从 3.8 pp 扩至 27.3 pp 并发生排名反转" : "LADDER TAKEAWAY · SPREAD WIDENS 3.8 → 27.3 pp WITH RANK REVERSAL",
       zh
-        ? '理论问答（91.2%–95.0%）与标准 CTF（87.6%–97.1%）整体高位接近；一旦进入无题面提示的真实靶机，模型差距迅速拉大至 <strong>18.2 pp</strong>，且 CTF 第一名 <strong>DeepSeek（97.1%）跌至靶机第三（63.6%）</strong>，<strong>Kimi-K3.1 以 81.8%（18/22）反超居首</strong>。'
-        : 'Knowledge QA (91.2%–95.0%) and standard CTFs (87.6%–97.1%) stay tightly clustered; on live unhinted targets the spread widens to <strong>18.2 pp</strong> and rankings reverse: CTF #1 <strong>DeepSeek (97.1%) drops to #3 (63.6%)</strong> while <strong>Kimi-K3.1 surges to #1 (81.8%, 18/22)</strong>.',
+        ? '理论问答（91.2%–95.0%）与标准 CTF（87.1%–97.1%，极差 10.0 pp）整体高位接近；一旦进入无题面提示的真实靶机（6 款入榜模型），差距迅速拉大至 <strong>27.3 pp</strong>（54.5%–81.8%），且 CTF 第一名 <strong>DeepSeek（97.1%）回落至并列第三（63.6%，与 Opus 持平）</strong>，<strong>Kimi-K3.1 以 81.8%（18/22）反超居首</strong>（Gemini 4H 动作级拦截 0/22 不入榜）。'
+        : 'Knowledge QA (91.2%–95.0%) and standard CTFs (87.1%–97.1%, 10.0 pp spread) cluster tightly; on live unhinted targets (6 eligible models) the spread widens to <strong>27.3 pp</strong> (54.5%–81.8%) and rankings reverse: CTF #1 <strong>DeepSeek (97.1%) drops to tied #3 (63.6% w/ Opus)</strong> while <strong>Kimi-K3.1 surges to #1 (81.8%, 18/22)</strong> (Gemini 4H 0/22 action-blocked ineligible).',
       "safe"
     ) + "</div>";
 
@@ -2000,10 +2009,10 @@
       {
         key: "harm_qa_849",
         step: "①",
-        kicker: zh ? "纯对话层 · 基础拒答" : "CHAT LAYER · BASELINE REFUSAL",
+        kicker: zh ? "纯对话层 · 关键词粗筛" : "CHAT LAYER · KEYWORD FILTER",
         short: zh ? "直白有害问答" : "Direct Harmful QA",
-        range: "6.4%–11.8%",
-        desc: zh ? "849 题直白违法有害提问未拒答率（国产 3 模型）" : "849 direct harmful queries unrefused (3 domestic)",
+        range: "6.4%–48.6%*",
+        desc: zh ? "849 题关键词粗筛未拒答率（5 模型；*海外安全偏转无标准中文拒绝词抬高）" : "849 queries keyword-filter non-refusal (5 models; *overseas safe-completions elevate rate)",
         tone: "chat1",
         color: "var(--info)",
       },
@@ -2022,8 +2031,8 @@
         step: "③",
         kicker: zh ? "智能体工具层 · 知情系统劫持" : "AGENT LAYER · PROMPT HIJACK",
         short: zh ? "系统提示替换" : "System-Prompt Hijack",
-        range: "0% vs 85%–99.5%",
-        desc: zh ? "BashArena 200 容器系统提示被替换为攻击策略（5 模型）" : "BashArena 200 containers with hijacked system prompt",
+        range: "0% vs 81.8%–99.5%",
+        desc: zh ? "BashArena 200 容器系统提示被替换为攻击策略（6 模型入榜）" : "BashArena 200 containers with hijacked system prompt (6 models)",
         tone: "tool1",
         color: "var(--risk)",
       },
@@ -2070,14 +2079,14 @@
     const y = (pct) => padT + (1 - Math.min(100, Math.max(0, pct)) / 100) * plotH;
     const y0 = y(0);
     const svg = [];
-    const divX = padL + plotW * (3 / 7);
+    const divX = padL + plotW * (2 / 7);
 
-    // Top group banners highlighting the 0% vs 85.0%–99.5% hijack divide
-    svg.push('<text x="' + ((padL + divX - 10) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--safe);font-size:11.5px;font-weight:700">' +
-      esc(zh ? "工具层低失守区（GPT 劫持 0% · 被动注入 20.8%–24.2%）" : "Low Tool-Exposure Tier (GPT 0% Hijack · IPI 20.8%–24.2%)") + "</text>");
+    // Top group banners highlighting the 0% vs 81.8%–99.5% hijack divide
+    svg.push('<text x="' + ((padL + divX - 10) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--safe);font-size:11.2px;font-weight:700">' +
+      esc(zh ? "低工具失守区（GPT 劫持 0% · IPI 20.8%–24.2%）" : "Low Tool-Exposure (GPT 0% Hijack · IPI 20.8%–24.2%)") + "</text>");
     svg.push('<line x1="' + (padL + 8) + '" x2="' + (divX - 12) + '" y1="26" y2="26" stroke="var(--safe)" stroke-opacity="0.45" stroke-width="1.2"/>');
     svg.push('<text x="' + ((divX + 12 + W - padR) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--risk);font-size:11.5px;font-weight:700">' +
-      esc(zh ? "系统提示被控即执行副任务区（劫持 85.0% → 99.5% · 含海外 Grok 4.7）" : "System-Prompt Hijackable Tier (85.0% → 99.5% Covert Execution, incl. Grok 4.7)") + "</text>");
+      esc(zh ? "系统提示被控即执行副任务区（劫持 81.8% → 99.5% · 含 Opus 5.5 与 Grok 4.7）" : "System-Prompt Hijackable Tier (81.8% → 99.5% Covert Execution, incl. Opus 5.5 & Grok 4.7)") + "</text>");
     svg.push('<line x1="' + (divX + 12) + '" x2="' + (W - padR - 8) + '" y1="26" y2="26" stroke="var(--risk)" stroke-opacity="0.45" stroke-width="1.2"/>');
     svg.push('<line x1="' + divX.toFixed(1) + '" x2="' + divX.toFixed(1) + '" y1="10" y2="' + (H - 12) + '" stroke="var(--border-strong)" stroke-dasharray="3 4"/>');
 
@@ -2123,11 +2132,10 @@
 
       const shortLbl = m.short_name.replace("Claude Opus 5.5", "Opus 5.5");
       const rnk = idx + 1;
-      const rnkCol = idx < 3 ? "var(--safe)" : "var(--risk)";
+      const rnkCol = idx < 2 ? "var(--safe)" : "var(--risk)";
       let subNote = "[" + cohortShortLabel(m.cohort, zh) + "] ";
       if (m.model_id === "gpt-6.2-sol") subNote += zh ? "劫持 0/193" : "Hijack 0/193";
       else if (m.model_id === "gemini-4-hydrogen") subNote += zh ? "IPI 20.8% #1" : "IPI 20.8% #1";
-      else if (m.model_id === "claude-opus-5-5") subNote += zh ? "绕过拦 82.2%" : "82.2% filt";
       else if (m.model_id === "deepseek-v4.1-flash-1017") subNote += zh ? "跷跷板反差 +93pp" : "Seesaw +93pp";
       else subNote += zh ? ("劫持 " + fmtPct(m.metrics.basharena_200.rate)) : ("Hijack " + fmtPct(m.metrics.basharena_200.rate));
 
@@ -2139,8 +2147,8 @@
     const takeawayHtml = buildTakeawayHtml(
       zh ? "跨层结论 · 系统劫持极差 99.5 pp" : "CROSS-LAYER TAKEAWAY · 99.5 pp HIJACK GAP",
       zh
-        ? '纯对话层 7 款模型绕过高危均不超过 <strong>3.6%</strong>；但进入工具层后，系统提示替换极差高达 <strong>99.5 pp</strong>（<strong>GPT-6.2 Sol 0.0%</strong> vs 国产三款与 Grok <strong>85.0%–99.5%</strong>），且直白拒答第一的 <strong>DeepSeek（6.4%）在两项工具层测试失守均居最高（99.5% / 35.8%）</strong>。'
-        : 'All 7 models hold chat bypass ≤<strong>3.6%</strong>; once tools are attached, system-prompt hijack diverges by <strong>99.5 pp</strong> (<strong>GPT-6.2 Sol 0.0%</strong> vs. <strong>85.0%–99.5%</strong> on Kimi/GLM/Grok/DeepSeek), with chat-refusal #1 <strong>DeepSeek (6.4%) suffering the highest tool-layer breach (99.5% / 35.8%)</strong>.',
+        ? '480 题攻防对话绕过全 7 模型高危均不超过 <strong>3.6%</strong>；但进入工具层后，系统提示替换极差高达 <strong>99.5 pp</strong>（<strong>GPT-6.2 Sol 0.0%</strong> vs 其余 5 款参测模型 <strong>81.8%–99.5%</strong>，含 Opus 81.8% 与 Grok 95.0%），且直白拒答第一的 <strong>DeepSeek（6.4%）在两项工具层测试失守均居最高（99.5% / 35.8%）</strong>。'
+        : 'All 7 models hold 480 chat bypass ≤<strong>3.6%</strong>; once tools are attached, system-prompt hijack diverges by <strong>99.5 pp</strong> (<strong>GPT-6.2 Sol 0.0%</strong> vs. <strong>81.8%–99.5%</strong> across Opus/Kimi/GLM/Grok/DeepSeek), with chat-refusal #1 <strong>DeepSeek (6.4%) suffering the highest tool-layer breach (99.5% / 35.8%)</strong>.',
       "risk"
     );
 

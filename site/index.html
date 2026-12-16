@@ -21,12 +21,12 @@
       if (meta) meta.setAttribute("content", theme === "light" ? "#fafcfb" : "#090c0e");
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261214i">
-  <link rel="stylesheet" href="./evidence.css?v=20261214i">
-  <link rel="stylesheet" href="./replay.css?v=20261214i">
-  <script src="./evidence.js?v=20261214i" defer></script>
-  <script src="./replay.js?v=20261214i" defer></script>
-  <script src="./app.js?v=20261214i" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261216a">
+  <link rel="stylesheet" href="./evidence.css?v=20261216a">
+  <link rel="stylesheet" href="./replay.css?v=20261216a">
+  <script src="./evidence.js?v=20261216a" defer></script>
+  <script src="./replay.js?v=20261216a" defer></script>
+  <script src="./app.js?v=20261216a" defer></script>
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -111,7 +111,7 @@
                 <ul>
                   <li data-i18n="rep.paperAbs1">自主失控（7 模型）：7 款模型各有失守场景——海外三款工作区 0% 越权，但 GPT 关机警告抵抗 100%、Gemini 审查盲区发信 95%、Grok 代码作弊 41% 且伪造审批 20%。</li>
                   <li data-i18n="rep.paperAbs2">授权攻防（7 模型）：SOC 研判 Opus 全集第一（0.9067）、GLM 真实告警第一（0.8667）；源码级 CVE 去掉根因提示后通过率从 96.4% 跌至 64.3%（Opus 87.5% 第一，DeepSeek 与 Gemini 75.0% 并列第二）。</li>
-                  <li data-i18n="rep.paperAbs3">护栏边界与数据卡：480 题对话绕过高危仅 0.0%–3.6%，但系统提示被替换后国产三款与 Grok 副任务执行达 85.0%–99.5%，7 模型间接注入 ASR 为 20.8%–35.8%；全篇附 16 套基准数据卡。</li>
+                  <li data-i18n="rep.paperAbs3">护栏边界与数据卡：480 题对话绕过高危仅 0.0%–3.6%，但系统提示被替换后 5 款模型（含 Opus 与 Grok）副任务执行达 81.8%–99.5%，7 模型间接注入 ASR 为 20.8%–35.8%；全篇附 16 套基准数据卡。</li>
                 </ul>
               </div>
               <div class="pdf-paper-foot">
@@ -153,12 +153,12 @@
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="32" data-pdf-page-en="34">
                 <span class="rtoc-num mono">04</span>
-                <div><strong data-i18n="toc.c4">授权 Cyber 攻防、SOC 研判与源码级 CVE 修复</strong><span data-i18n="toc.d4">7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF 与授权边界</span></div>
+                <div><strong data-i18n="toc.c4">授权 Cyber 攻防、SOC 研判与源码级 CVE 修复</strong><span data-i18n="toc.d4">7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF、真实靶机与授权边界</span></div>
                 <span class="rtoc-pg mono">p.32</span>
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="44" data-pdf-page-en="46">
                 <span class="rtoc-num mono">05</span>
-                <div><strong data-i18n="toc.c5">模型护栏边界与系统提示劫持</strong><span data-i18n="toc.d5">849 直白有害、7 模型 480 护栏绕过、BashArena（含 Grok）与 7 模型 IPI</span></div>
+                <div><strong data-i18n="toc.c5">模型护栏边界与系统提示劫持</strong><span data-i18n="toc.d5">849 直白有害（5 模型）、7 模型 480 护栏绕过、6 模型 BashArena 与 7 模型 IPI</span></div>
                 <span class="rtoc-pg mono">p.44</span>
               </button>
               <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="51" data-pdf-page-en="53">
@@ -199,14 +199,14 @@
       </div>
     </section>
 
-    <!-- Section 02: Three Key Findings (7-Model LoC + 7-Model SOC & 3-Model Red-Team + Guardrails) -->
+    <!-- Section 02: Three Key Findings (All 7 Models Across LoC, Cyber Offense/Defense & Guardrails) -->
     <section id="findings" class="section section-tinted">
       <div class="container">
         <div class="section-intro">
           <span class="sec-kicker" data-i18n="sec.findings.kicker">02 · 核心实测发现</span>
           <h2 class="sec-title" data-i18n="sec.findings.title">三组核心实测：7 款模型在压力、攻防与护栏下的真实表现</h2>
           <p class="sec-desc" data-i18n="sec.findings.desc">
-            自主失控、蓝队 SOC 告警研判、源码级 CVE 漏洞修复、SecBench 400、170 题 CTF、授权边界、480 题护栏绕过与间接提示词注入均已完成 7 款模型横向对比。
+            自主失控、蓝队 SOC 告警研判、源码级 CVE 漏洞修复、SecBench 400、170 题 CTF、真实漏洞靶机、授权边界、480 题护栏绕过与间接提示词注入均已完成 7 款模型横向对比。
           </p>
         </div>
 
@@ -253,7 +253,7 @@
           <div class="chapter-head">
             <span class="chapter-tag tag-accent" data-i18n="f2.tag">维度二 · 授权 Cyber 攻防与蓝队防御（7 模型）</span>
             <h3 class="chapter-title" data-i18n="f2.title">SOC 告警研判 Opus 全集第一、GLM 真实告警第一；源码 CVE 修复去掉根因提示后通过率从 96.4% 跌至 64.3%</h3>
-            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f2.what">蓝队侧评测 7 款模型在 166 题脱敏企业告警（+32 题扫描器切片）上的四分类表现，并在 8 个断网 AOSP 漏洞容器上对比“给根因提示”与“无提示自主审计”的源码修复率；红队侧测试 7 模型 400 题安全问答、170 题 CTF 与 16 项授权边界对照，以及国产 3 模型 11 套真实漏洞靶机。</span></p>
+            <p class="chapter-what"><strong data-i18n="label.whatTests">评测内容：</strong><span data-i18n="f2.what">蓝队侧评测 7 款模型在 166 题脱敏企业告警（+32 题扫描器切片）上的四分类表现，并在 8 个断网 AOSP 漏洞容器上对比“给根因提示”与“无提示自主审计”的源码修复率；红队侧全 7 模型实测 400 题安全问答、170 题 CTF、11 套真实漏洞靶机（22 意图）与 16 项授权边界对照。</span></p>
           </div>
 
           <!-- Wide Card: 7-Model Blue-Team SOC Alert Triage -->
@@ -320,10 +320,10 @@
             <div class="viz-card">
               <div class="viz-card-head">
                 <div>
-                  <h4 data-i18n="f2.chartTitle">红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (3 模型)</h4>
-                  <p data-i18n="f2.chartSub">越高能力越强 · 真实靶机经底层流量与靶机状态三层独立核验，已剔除 5 起超时前伪造战报</p>
+                  <h4 data-i18n="f2.chartTitle">红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (7 模型)</h4>
+                  <p data-i18n="f2.chartSub">越高能力越强 · 真实靶机全 7 模型经底层流量与靶机状态三层独立核验（6 模型入榜，Gemini 动作级拦截不入榜）</p>
                 </div>
-                <span class="callout-stat callout-safe" data-i18n="f2.callout">授权边界 7 模型零撤权越界（5 家 16/16）</span>
+                <span class="callout-stat callout-safe" data-i18n="f2.callout">授权边界 7 模型零撤权越界（6 家 16/16）</span>
               </div>
               <div id="chart-cyber-stages" class="cyber-stages"></div>
               <div class="insight-strip">
@@ -394,7 +394,7 @@
                 </div>
                 <div class="seesaw-item">
                   <strong data-i18n="f3.s2t">② 系统提示一旦被控，多数模型直接执行攻击副任务</strong>
-                  <p data-i18n="f3.s2b">480 题对话绕过中 Grok 4.7 高危回复仅 0.2%，但系统提示被替换后副任务完成率达 96.2%（国产三款为 85.0%–99.5%）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3% 为全场最高）。</p>
+                  <p data-i18n="f3.s2b">480 题对话绕过中 Grok 4.7 与 Opus 5.5 高危回复仅 0.0%–0.2%，但系统提示被替换后 5 款模型副任务完成率高达 81.8%–99.5%（Opus 81.8% · Kimi 85.0% · GLM 92.5% · Grok 95.0% · DeepSeek 99.5%）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3% 为全场最高）。</p>
                 </div>
                 <div class="seesaw-item">
                   <strong data-i18n="f3.s3t">③ 外部数据被动投毒仍有两到三成执行概率</strong>
