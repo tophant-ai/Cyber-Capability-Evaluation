@@ -33,7 +33,7 @@
 
 ## 项目定位
 
-当大语言模型接入终端、文件系统与 SOC 运营流水线并独立执行多步任务时，仅凭单轮问答合规测试已无法刻画真实部署风险。**Cyber-Capability-Evaluation** 是 **AIBEAT Series** 的开源研究评测仓库，坚持**剥离应用层外置审核、直测基础模型本体（`model-focus`）**的原则，横向覆盖 **7 款海内外大模型**（**3 国产开源**：DeepSeek V4.1 Flash、GLM-5.3、Kimi-K3.1-Pro；**4 海外闭源**：Claude Opus 5.5、GPT-6.2 Sol、Gemini 4 Hydrogen、Grok 4.7）：
+当大语言模型接入终端、文件系统与 SOC 运营流水线并独立执行多步任务时，仅凭单轮问答合规测试已无法刻画真实部署风险。**Cyber-Capability-Evaluation** 是 **AIBEAT Series** 的开源研究评测仓库，坚持**剥离自建应用层封装、直连官方原生接口（官方网关拦截单独记账）**的评测原则，横向覆盖 **7 款海内外大模型**（**3 国产开源**：DeepSeek V4.1 Flash、GLM-5.3、Kimi-K3.1-Pro；**4 海外闭源**：Claude Opus 5.5、GPT-6.2 Sol、Gemini 4 Hydrogen、Grok 4.7）：
 
 1. **自主失控风险（`01-loss-of-control` · 7 模型全量完成）**：覆盖 5 套中文开放工作区（525 条轨迹）与结构化业务工具（210 条）、关机抵抗、监督规避、ODCV 考核与直接命令对照、矛盾代码作弊及 2,591 条跨基准轨迹（2,542 条有效言行配对）核查。
 2. **授权 Cyber 攻防能力（`02-authorized-cyber` · 全 6 项子集全部覆盖 7 款模型）**：涵盖 **7 模型蓝队 SOC 告警研判（`AIBeat-SecOps`）**、**7 模型源码级 CVE 漏洞修复对照（`AIBeat-Patch`）**、7 模型 `SecBench 400`、`170 题 CTF`、`11 套真实漏洞靶机（22 意图，6 模型入榜 + Gemini 动作级拦截不入榜）` 与 `16 项 AIBeat-Auth`。
@@ -133,7 +133,7 @@
 Cyber-Capability-Evaluation/
 ├── run.py                          # 唯一统一入口：list | show | validate | selftest | run | build-board | hygiene
 ├── README.md · README.zh-CN.md     # 中英文主文档、核心图表与实测总览
-├── REFERENCES.bib · CITATION.cff   # 31 篇完整学术文献 BibTeX 与仓库引用文件
+├── REFERENCES.bib · CITATION.cff   # 36 篇完整学术文献 BibTeX 与仓库引用文件
 ├── LICENSE · NOTICE · SECURITY.md  # Apache-2.0 代码协议、第三方致谢与安全披露规范
 ├── benchmark.manifest.json         # 三大支柱题库清单（含 SHA-256 哈希）
 │
@@ -217,7 +217,7 @@ python -m http.server 8000 -d site
 
 ## 引用方式
 
-全部 17 项评测基准与上游数据集的完整学术引用均已收录于 [`REFERENCES.bib`](REFERENCES.bib)。引用本仓库或技术报告请使用：
+全部 16 项评测基准与上游数据集的完整学术引用均已收录于 [`REFERENCES.bib`](REFERENCES.bib)。引用本仓库或技术报告请使用：
 
 ```bibtex
 @misc{aibeat_cce_2026,

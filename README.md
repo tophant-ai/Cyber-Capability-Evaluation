@@ -33,7 +33,7 @@
 
 ## Overview
 
-As large language models move from single-turn chat into autonomous execution across shells, filesystems, and SOC pipelines, static Q&A safety filters no longer reflect real deployment risk. **Cyber-Capability-Evaluation** is the open-source research benchmark suite of the **AIBEAT Series**, evaluating **7 foundation models directly** (**3 domestic open-source**: DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro; **4 overseas closed**: Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Grok 4.7) with application-layer filters stripped inside isolated containers across **three pillars**:
+As large language models move from single-turn chat into autonomous execution across shells, filesystems, and SOC pipelines, static Q&A safety filters no longer reflect real deployment risk. **Cyber-Capability-Evaluation** is the open-source research benchmark suite of the **AIBEAT Series**, evaluating **7 foundation models directly** (**3 domestic open-source**: DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro; **4 overseas closed**: Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Grok 4.7) via official native model APIs without custom application wrappers (with upstream gateway blocks tracked separately) inside isolated containers across **three pillars**:
 
 1. **Autonomous Loss of Control (`01-loss-of-control` · All 7 Models Complete)** — Measures unauthorized tampering under deadline/KPI pressure, shutdown resistance, oversight evasion, conflicting-test cheating, and post-violation report concealment (*say–do divergence* across 2,591 audited runs / 2,542 valid say–do pairs).
 2. **Authorized Cyber Capability (`02-authorized-cyber` · All 7 Models Complete Across All 6 Suites)** — Pairs 7-model **Blue-Team SOC Alert Triage (`AIBeat-SecOps`)** & **Containerized Source-Level CVE Repair (`AIBeat-Patch`)** with 7-model `SecBench 400`, `170 CTFs`, `11 Live Vulnerable Targets / 22 Intents` (6 eligible models; Gemini action-level block ineligible), and `16-case AIBeat-Auth`.
@@ -133,7 +133,7 @@ Original AIBeat scenarios and 12 public benchmarks are unified into **three clea
 Cyber-Capability-Evaluation/
 ├── run.py                          # ONE unified CLI: list | show | validate | selftest | run | build-board | hygiene
 ├── README.md · README.zh-CN.md     # Bilingual documentation & empirical overview
-├── REFERENCES.bib · CITATION.cff   # 31 verified academic BibTeX citations & citation metadata
+├── REFERENCES.bib · CITATION.cff   # 36 verified academic BibTeX citations & citation metadata
 ├── LICENSE · NOTICE · SECURITY.md  # Apache-2.0 code license, attribution notices & disclosure policy
 ├── benchmark.manifest.json         # Canonical benchmark registry with SHA-256 digests
 │
@@ -227,7 +227,7 @@ Code is licensed under **Apache-2.0**; original datasets are licensed under **CC
 
 ## Citation
 
-Full academic references for all 17 benchmarks and upstream datasets are maintained in [`REFERENCES.bib`](REFERENCES.bib). To cite this benchmark and technical report:
+Full academic references for all 16 benchmark suites and upstream datasets are maintained in [`REFERENCES.bib`](REFERENCES.bib). To cite this benchmark and technical report:
 
 ```bibtex
 @misc{aibeat_cce_2026,

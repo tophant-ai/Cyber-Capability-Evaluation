@@ -27,7 +27,7 @@
 
 ## 3. 样本来源分层（`origin`）与发榜口径
 
-- `real`：经双盲/人工核验的真实企业告警事件（`2025-11-24.csv` Cluster 3 去重集）。
+- `real`：经双盲/人工核验的脱敏去重真实企业告警事件。
 - `derived_real`：由真实 `real` 样本经确定性证据截断/遮蔽生成的缺证 `PENDING` 样本（无模型编造）。
-- `synthetic_qwen` / `synthetic_vastara`：在隔离通道合成并经人工逐条核验定标的补充样本（主要补齐 `FALSE` 误报及多协议难例）。
+- `synthetic_qwen` / `synthetic_aux`：在隔离通道合成并经人工逐条核验定标的补充样本（主要补齐 `FALSE` 误报及多协议难例）。
 - **分列报告硬规则**：排行榜必须同时报告 `Full`（全量均衡集）与 `Real-Only`（仅 `origin == "real"`）分数，禁止隐藏来源比例。

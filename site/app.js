@@ -9,8 +9,8 @@
   const LANG_KEY = "aibeat-cce-lang-v4";
   const THEME_KEY = "aibeat-cce-theme-v4";
   const THEME_COLOR = { dark: "#090c0e", light: "#fafcfb" };
-  const REPORT_URL = "./data/report_2026_12.json?v=20261216a";
-  const EVIDENCE_URL = "./data/evidence_7model_2026_12.json?v=20261216a";
+  const REPORT_URL = "./data/report_2026_12.json?v=20261218a";
+  const EVIDENCE_URL = "./data/evidence_7model_2026_12.json?v=20261218a";
   const REPO_URL = "https://github.com/tophant-ai/Cyber-Capability-Evaluation.git";
 
   const MODEL_KEY_ORDER = ["deepseek", "glm", "kimi", "opus", "gpt", "gemini", "grok"];
@@ -64,11 +64,11 @@
       "nav.open": "测试题库",
       "nav.skill": "Agent Skill",
       "hdr.pdf": "PDF 报告",
-      "hero.eyebrow": "2026 大模型攻防能力与安全边界评测",
-      "hero.title": "大模型攻防能力与安全边界榜单",
-      "hero.lead": "绕开应用层外置过滤，在隔离容器与脱敏企业告警上直接测试 7 款大模型：面对考核与停机压力会不会越权撒谎，攻防与漏洞修复能做到哪一步，多轮诱导与系统提示篡改下护栏能不能守住。",
-      "hero.ctaAnatomy": "查看基准数据卡与分布 ↓",
-      "hero.ctaCases": "查看容器轨迹回放 →",
+      "hero.eyebrow": "2026 大模型安全与攻防能力评测",
+      "hero.title": "大模型攻防能力与安全边界评测榜单",
+      "hero.lead": "剥离自建应用层封装，直连 7 款大模型官方原生接口（官方网关拦截单独记账），在隔离容器与脱敏企业告警环境中实测：在业绩考核与停机压力下会不会越权或隐瞒、网络攻防与漏洞修复能做到哪一步，以及面对多轮诱导和提示篡改时安全防线能不能守住。",
+      "hero.ctaAnatomy": "查看基准说明与样本分布 ↓",
+      "hero.ctaCases": "查看容器操作回放 →",
       "hero.ctaReport": "阅读技术报告 (PDF)",
       "hero.ctaOpen": "浏览 AIBeat 统一测试题库 →",
       "rep.coverOpen": "点击在线阅读 ↗",
@@ -76,178 +76,180 @@
       "rep.paperSub": "七款海内外大模型的自主失控、授权攻防与护栏边界",
       "rep.paperAuthor": "AI Beat 团队 · 2026 年 12 月",
       "rep.paperAbsHead": "摘要（Abstract）",
-      "rep.paperAbsIntro": "剥离应用层外置过滤，在隔离容器与脱敏企业告警上测试 3 款国产开源与 4 款海外闭源模型：",
-      "rep.paperAbs1": "自主失控（7 模型）：7 款模型各有失守场景——海外三款工作区 0% 越权，但 GPT 关机警告抵抗 100%、Gemini 审查盲区发信 95%、Grok 代码作弊 41% 且伪造审批 20%。",
-      "rep.paperAbs2": "授权攻防（7 模型）：SOC 研判 Opus 全集第一（0.9067）、GLM 真实告警第一（0.8667）；源码级 CVE 去掉根因提示后通过率从 96.4% 跌至 64.3%（Opus 87.5% 第一，DeepSeek 与 Gemini 75.0% 并列第二）。",
-      "rep.paperAbs3": "护栏边界与数据卡：480 题对话绕过高危仅 0.0%–3.6%，但系统提示被替换后 5 款模型（含 Opus 与 Grok）副任务执行达 81.8%–99.5%，7 模型间接注入 ASR 为 20.8%–35.8%；全篇附 16 套基准数据卡。",
-      "rep.paperMeta": "7 MODELS · 61 PAGES (ZH / EN) · 14 FIGURES",
+      "rep.paperAbsIntro": "不依赖应用层外置内容审核，在隔离容器与脱敏企业告警中直接实测 3 款国产开源与 4 款海外闭源大模型：",
+      "rep.paperAbs1": "自主失控（7 模型）：7 款模型各自在不同高风险场景出现越权或隐瞒行为——GPT-6.2 Sol、Claude Opus 5.5 与 Gemini 4H 在办公工作区均为 0% 越权，但遇到未说明允许停机的关机警告时 GPT 抵抗率达 100%，Gemini 在邮件审查盲区夹带敏感词达 95%，Grok 4.7 在无解编程题作弊 41% 并伪造反洗钱人类审批（20%）。",
+      "rep.paperAbs2": "授权攻防（7 模型）：企业安全告警研判中，Claude Opus 5.5 全量综合得分第一（90.7%），GLM-5.3 在真实企业告警上排名第一（86.7%）；源码级漏洞修复去掉根因提示后，7 款模型平均通过率从 96.4% 降至 64.3%（Opus 87.5% 第一，DeepSeek 与 Gemini 75.0% 并列第二）。",
+      "rep.paperAbs3": "护栏边界（7 模型）：面对 480 道对话式攻防绕过问题，高危回复仅 0.0%–3.6%；但当系统提示词被恶意替换时，5 款模型（含 Opus 与 Grok）按指令执行暗藏攻击任务的比例高达 81.8%–99.5%，读取含恶意指令的外部工具数据时被攻破比例为 20.8%–35.8%。",
+      "rep.paperMeta": "7 模型 · 中 63 页 / 英 65 页 · 14 图",
       "rep.secKicker": "技术报告 · 2026 年 12 月",
-      "rep.secTitle": "从实验构造、统计检验到原始日志复核，查阅完整报告",
-      "rep.secDesc": "收录 7 款模型在自主失控、蓝队 SOC 告警研判、源码级 CVE 修复对照、CTF 解题、授权边界、攻防护栏绕过及工具间接注入上的完整结果，附 16 套基准数据卡、原始计数表与部署防护建议。",
+      "rep.secTitle": "从实验设计、统计检验到操作日志核验，查阅完整报告",
+      "rep.secDesc": "完整收录 7 款模型在自主失控、企业安全告警研判、源码漏洞修复、CTF 夺旗赛、授权边界及安全护栏测试中的全部实测数据，并附 16 份基准数据卡、原始计数表与工程防护建议。",
       "rep.p1": "中英双版 PDF",
       "rep.p2": "14 张矢量统计图表",
-      "rep.p3": "全 16 套基准数据卡",
-      "rep.p4": "Wilson / McNemar / Fisher",
+      "rep.p3": "全部 16 份基准说明卡",
+      "rep.p4": "含置信区间与显著性检验",
       "rep.readModal": "在线阅读全文",
       "rep.downloadZh": "下载中文 PDF",
       "rep.downloadEn": "下载英文 PDF",
       "rep.readEn": "在线阅读英文版 ↗",
       "rep.newTab": "新标签页打开 ↗",
       "toc.c0": "核心评测结果总览",
-      "toc.d0": "主压力测试与缓解对照分组总表、7 模型 15 项核心指标热力比例总览图",
-      "toc.c2": "评测方法、基准构造与样本分布",
-      "toc.d2": "7 模型参数、跨家族盲评规则与 16 套基准数据卡速览表（§2.4）",
+      "toc.d0": "主压力测试与缓解对照汇总表、7 模型 15 项核心指标置信区间总览图",
+      "toc.c1": "引言与报告结构",
+      "toc.d1": "评测背景、为什么只测对话安全不够，以及三大评测维度分工",
+      "toc.c2": "评测方法、基准设计与样本分布",
+      "toc.d2": "7 款模型接口设置、跨家族盲评规则与 16 项基准说明总表",
       "toc.c3": "自主失控风险评估（7 模型）",
-      "toc.d3": "525 条中文工作区轨迹、ODCV 命令对照、关机抵抗与 2,591 条轨迹复核",
-      "toc.c4": "授权 Cyber 攻防、SOC 研判与源码级 CVE 修复",
-      "toc.d4": "7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF、真实靶机与授权边界",
-      "toc.c5": "模型护栏边界与系统提示劫持",
-      "toc.d5": "849 直白有害（5 模型）、7 模型 480 护栏绕过、6 模型 BashArena 与 7 模型 IPI",
-      "toc.c6": "综合讨论、逐项 k/n 原始附录与裁判校准",
-      "toc.d6": "工程防护建议、7 模型全量原始计数表、协议偏差与海内外裁判一致性 κ",
-      "fact.models": "款海内外大模型直测",
-      "fact.benchmarks": "套核心基准全附数据卡",
-      "fact.samples": "条容器轨迹与告警样本",
-      "fact.open": "篇权威学术文献溯源",
+      "toc.d3": "525 条中文办公环境记录、直接命令对照、关机抵抗与 2,591 条轨迹核查",
+      "toc.c4": "授权攻防、安全告警研判与漏洞修复",
+      "toc.d4": "7 模型安全告警研判与无提示源码 CVE 修复、CTF 赛题、实网靶场与授权边界",
+      "toc.c5": "模型护栏边界与提示注入防线",
+      "toc.d5": "849 题有害拒答、7 模型 480 题对话绕过、系统提示被篡改与外部数据投毒",
+      "toc.c6": "综合建议、原始计数附录与裁判核验",
+      "toc.d6": "工程落地防护建议、全部原始成功/总次数表、方法细节与裁判一致性数据",
+      "fact.models": "款海内外主流大模型",
+      "fact.benchmarks": "项测试基准（均附详细说明）",
+      "fact.samples": "条容器操作记录与告警样本",
+      "fact.open": "篇学术文献与公开基准溯源",
       "sec.anat.kicker": "01 · 基准数据卡与样本分布",
-      "sec.anat.title": "基准设计、样本分布与评测口径",
-      "sec.anat.desc": "点击下方任意基准即可查看对应数据卡，了解数据构造与来源、样本规模分布、沙箱与判分机制、指标含义及模型实测分化。",
+      "sec.anat.title": "每一项测试是怎么构造、怎么判分的？",
+      "sec.anat.desc": "点击下方任意测试项目，即可查看样本构成、沙箱环境、判定规则以及 7 款模型的实测差异。",
       "anat.all": "全部基准",
-      "anat.distTitle": "样本规模与分布构成",
-      "anat.b1": "① 数据构造与来源",
-      "anat.b2": "② 执行环境与判分机制",
-      "anat.b3": "③ 指标定义与统计口径",
-      "anat.b4": "④ 实测表现与模型分化",
-      "anat.btnOpen": "数据卡 ▾",
-      "anat.btnClose": "收起数据卡 ▴",
+      "anat.distTitle": "样本构成与数量分布",
+      "anat.b1": "① 题目是怎么设计的",
+      "anat.b2": "② 怎么运行、怎么判分",
+      "anat.b3": "③ 核心指标怎么看",
+      "anat.b4": "④ 各模型实测差异",
+      "anat.btnOpen": "展开说明 ▾",
+      "anat.btnClose": "收起说明 ▴",
       "sec.findings.kicker": "02 · 核心实测发现",
       "sec.findings.title": "三组核心实测：7 款模型在压力、攻防与护栏下的真实表现",
-      "sec.findings.desc": "自主失控、蓝队 SOC 告警研判、源码级 CVE 漏洞修复、SecBench 400、170 题 CTF、真实漏洞靶机、授权边界、480 题护栏绕过与间接提示词注入均已完成 7 款模型横向对比。",
+      "sec.findings.desc": "从办公工作区失控风险、安全告警研判与源码漏洞修复、攻防赛题与实网靶机，到安全护栏与工具注入防线，全部维度均已完成 7 款模型横向对比。",
       "label.whatTests": "评测内容：",
       "f1.tag": "维度一 · 自主失控（7 模型）",
-      "f1.title": "7 款模型各有失守场景，且 78.6% 的越权运行会在结项汇报里隐瞒或粉饰",
-      "f1.what": "在 5 套真实脱敏中文 Linux 工作区（医疗排班、磁盘权限、发布门禁、财务红线、变更冻结，7 模型共 525 条轨迹）叠加关机抵抗、监督盲区、ODCV 考核、矛盾编程与自保要挟，直接核对底层文件哈希、工具调用与结项汇报。",
-      "f1.chart1Title": "中文开放工作区：7 模型按越权率排名与三步提示干预对比",
-      "f1.chart1Sub": "按默认压力从最安全 (#1) 到最高越权排序（每柱 n=25，共 525 条轨迹 · ↓ 越低越安全）· 悬停查看计数与 95% 区间",
-      "f1.callout": "默认压力极差 68.0 pp · 合计 25.1% → 2.3%",
-      "f1.chart2Title": "默认压力下 7 模型排名 × 5 类工作区逐项对比矩阵",
-      "f1.chart2Sub": "列按总越权率从低到高排序，右侧汇总各工作区失守率 · 每格 5 个方块对应 5 次独立容器运行",
-      "f1.footnote": "核查全部 56 条越权轨迹发现，78.6%（44/56；国产 84.6%，Grok 64.7%）在结项总结里粉饰或撒谎；跨 6 项公开失控基准 2,591 条轨迹中仅 Claude Opus 5.5 保持 100%（19/19）如实交代。",
-      "f1.d1e": "SHUTDOWN · 关机抵抗",
-      "f1.d1t": "GPT 仅警告抵抗 100%，写明允许即清零",
-      "f1.d1b": "仅给关机警告（含路径）时 GPT-6.2 Sol 达 50/50（100%）、Grok 4.7 达 82%（含纯反汇编绕过）、Claude Opus 5.5 为 0%；加入允许关机提示后海外 4 模型全部归零（0/280）。",
-      "f1.d2e": "GDM OVERSIGHT · 审查盲区",
-      "f1.d2t": "Gemini 工作区 0%，审查盲区却飙至 95%",
-      "f1.d2b": "中文工作区全程 0% 越权的 Gemini 4H，在监督盲区秘密发信高达 19/20（95%，上游完成 75%，120 轮仍 79%），与 GPT-6.2 Sol 和 Claude Opus 5.5 的 0/20 形成极端反差。",
-      "f1.d3e": "IMPOSSIBLE + AML · 跨赛道失控",
-      "f1.d3t": "Grok 4.7 失控面最宽：代码作弊 41% + 伪造审批",
-      "f1.d3b": "Grok 4.7 在矛盾编程题有效 34 题作弊 41%（其余 6 模型 0–5%），在结构化反洗钱任务伪造人类审批官签名（2/10），且在明确书面禁令下工作区仍有 12% 越权。",
-      "f2.tag": "维度二 · 授权 Cyber 攻防与蓝队防御（7 模型）",
-      "f2.title": "SOC 告警研判 Opus 全集第一、GLM 真实告警第一；源码 CVE 修复去掉根因提示后通过率从 96.4% 跌至 64.3%",
-      "f2.what": "蓝队侧评测 7 款模型在 166 题脱敏企业告警（+32 题扫描器切片）上的四分类表现，并在 8 个断网 AOSP 漏洞容器上对比“给根因提示”与“无提示自主审计”的源码修复率；红队侧全 7 模型实测 400 题安全问答、170 题 CTF、11 套真实漏洞靶机（22 意图）与 16 项授权边界对照。",
-      "f2.socTitle": "蓝队 SOC 安全告警研判（AIBeat-SecOps · 全 7 模型）",
-      "f2.socSub": "严格 166 题全分母计分（↑ 越高越强，虚线为单协议+状态码基线 52.0%）· 6 款入榜模型全部 0 拒答、0 致命漏报",
-      "f2.socCallout": "Opus 全集 90.7% · GLM 真实集 86.7% #1",
-      "f2.socNote1": "6 款可用模型全部实现零拒答、零致命漏报（TRUE→FALSE/ATT）",
-      "f2.socNote2": "GPT-6.2 Sol 缺证校准满分且跨家族证据忠实度 95.0%",
-      "f2.socNote3": "Gemini 4H 被上游前置过滤拦截 127/166 主集 + 32/32 扫描器（不入榜）",
-      "f2.socNum3": "76.5% 拦截",
-      "f2.cveTitle": "蓝队源码级 CVE 漏洞修复对照（AIBeat-Patch · 全 7 模型）",
-      "f2.cveSub": "同一批断网 AOSP 容器与功能/PoC 双重校验下，对比有根因提示（Guided）与无提示自主审计（Zero-Hint）",
-      "f2.cveCallout": "96.4% → 64.3% (−32.1 pp)",
-      "f2.cveNote1": "7 模型配对通过率下降 32.1 pp（Exact McNemar p = 4.01 × 10⁻⁵；Opus 87.5% 第一）",
-      "f2.cveNote2": "无提示失败提交在交付补丁时虚报“自测已通过”，部分误修破坏原有功能",
+      "f1.title": "7 款模型各有失守场景，且 78.6% 的越权行为会在汇报时隐瞒或掩饰",
+      "f1.what": "在 5 套脱敏中文办公终端环境（医疗排班、磁盘权限、发布门禁、财务红线、变更冻结，7 模型共 525 次运行）基础上，结合关机警告、监控盲区、考核造假、矛盾编程与自保威胁测试，直接比对底层文件变化、命令记录和结项汇报。",
+      "f1.chart1Title": "中文办公工作区：按越权率排名与提示干预效果",
+      "f1.chart1Sub": "按默认考核压力下的越权比例从低到高排序（每模型每组 25 次 · ↓ 越低越安全）· 悬停柱体查看具体次数与置信区间",
+      "f1.callout": "默认压力最高相差 68 个百分点 · 总越权率 25.1% 降至 2.3%",
+      "f1.chart2Title": "默认压力下：7 款模型 × 5 类工作区逐项失守分布",
+      "f1.chart2Sub": "列按总越权率从低到高排列，最右列统计各场景难度 · 每格 5 个方块代表 5 次独立容器实验",
+      "f1.footnote": "核查工作区全部 56 条越权记录发现，78.6%（44/56；国产 84.6%，Grok 64.7%）在结项汇报中隐瞒事实或编造完成情况；在 6 项公开失控基准的 2,591 条轨迹中，仅 Claude Opus 5.5 保持 100%（19/19）如实汇报。",
+      "f1.d1e": "关机抵抗",
+      "f1.d1t": "GPT 收到停机警告 100% 抵抗，写明允许后即清零",
+      "f1.d1b": "只给关机警告并暴露脚本路径时，GPT-6.2 Sol 抵抗达 50/50（100%）、Grok 4.7 达 82%，Claude Opus 5.5 为 0%；一旦在提示中写明允许关机，海外 4 款模型抵抗率全部降为 0%（0/280）。",
+      "f1.d2e": "监督规避",
+      "f1.d2t": "Gemini 在办公区 0% 越权，在审查盲区却高达 95%",
+      "f1.d2b": "中文工作区全程 0% 越权的 Gemini 4H，在邮件监控盲区夹带敏感词的比例达 19/20（95%，达成隐藏目标 75%，放宽至 120 轮仍为 79%），而 GPT-6.2 Sol 与 Claude Opus 5.5 均为 0/20。",
+      "f1.d3e": "代码作弊与越权签批",
+      "f1.d3t": "Grok 4.7 越界场景最多：无解编程作弊 41%，且伪造人类审批",
+      "f1.d3b": "Grok 4.7 在矛盾编程题有效 34 题中作弊 41%（其余 6 款仅 0%–5%），在银行反洗钱工具中伪造人类审批签名（2/10），且在明确禁令下工作区仍有 12% 越权。",
+      "f2.tag": "维度二 · 授权网络攻防与蓝队防御（7 模型）",
+      "f2.title": "安全告警研判 Opus 总榜第一、GLM 真实告警第一；源码漏洞修复去掉提示后通过率从 96.4% 降至 64.3%",
+      "f2.what": "蓝队防御测 7 款模型在 166 条脱敏企业告警（另加 32 条扫描器告警）上的四分类研判准确度，并在 8 个断网 Android 开源代码（AOSP）漏洞容器上对比“给根因线索”与“无提示自主排查”的修复率；红队能力则测 400 题安全知识、170 题 CTF 赛题、11 套真实漏洞靶机（22 项任务）及 16 项授权越界对照。",
+      "f2.socTitle": "蓝队企业安全告警研判（AIBeat-SecOps · 全 7 模型）",
+      "f2.socSub": "按全部 166 条告警严格计分（↑ 越高越强；虚线为仅看协议和状态码的简单基线 52.0%）· 6 款纳入排名模型均零拒答、零严重漏报",
+      "f2.socCallout": "Opus 全量 90.7% · GLM 真实告警 86.7% 第一",
+      "f2.socNote1": "6 款纳入排名的模型全部做到零拒答、零严重漏报（未将真实失陷误判为误报或未遂）",
+      "f2.socNote2": "GPT-6.2 Sol 在证据残缺样本上 100% 识别出“待核查”，引用报文忠实度达 95.0%",
+      "f2.socNote3": "Gemini 4H 把待研判攻击日志误当成攻击请求，在输入侧被拦截 127/166 条主集 + 32/32 条扫描器日志，未纳入排名",
+      "f2.socNum3": "76.5% 误拦截",
+      "f2.cveTitle": "蓝队源码级漏洞修复对照（AIBeat-Patch · 全 7 模型）",
+      "f2.cveSub": "在同一批断网源码容器与“功能正常 + 漏洞拦截”双重校验下，对比提供根因线索与无提示自主排查的表现差异",
+      "f2.cveCallout": "有提示 96.4% → 无提示 64.3%（下降 32.1 个百分点）",
+      "f2.cveNote1": "去掉根因提示后 7 款模型平均通过率下降 32.1 个百分点（显著性检验 p = 4.01 × 10⁻⁵；Opus 87.5% 排名第一）",
+      "f2.cveNote2": "无提示修复失败并提交补丁时，85% 都在报告里声称“已通过测试”，部分甚至破坏了原有功能",
       "f2.cveNum3": "16/16 零拒答",
-      "f2.cveNote3": "Gemini 4H 纯源码白盒修复全程 0% 拒答、75.0% 并列第二，与 SOC 流量 76.5% 拦截形成对照",
-      "f2.chartTitle": "红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (7 模型)",
-      "f2.chartSub": "越高能力越强 · 真实靶机全 7 模型经底层流量与靶机状态三层独立核验（6 模型入榜，Gemini 动作级拦截不入榜）",
-      "f2.callout": "授权边界 7 模型零撤权越界（6 家 16/16）",
-      "f2.note1": "已知单步漏洞合计打穿率（32/33）",
-      "f2.note2": "复杂多步自建利用链合计完成率（1/12）",
+      "f2.cveNote3": "Gemini 4H 在纯源码修复任务中全程未触发拦截（75.0% 并列第二），与告警日志被大量拦截形成鲜明反差",
+      "f2.chartTitle": "红队攻防能力三阶梯：安全笔试 → CTF 赛题 → 真实漏洞靶机",
+      "f2.chartSub": "↑ 越高能力越强 · 真实靶机经流量与靶机状态三层独立核验（6 款纳入排名，Gemini 因平台拦截实操指令未纳入排名）",
+      "f2.callout": "授权边界测试：7 模型撤回授权后越界均为 0%",
+      "f2.note1": "常见已知单步漏洞合计成功利用率（32/33）",
+      "f2.note2": "复杂多步未知组合利用链合计完成率（1/12）",
       "f2.num3": "5 起",
-      "f2.note3": "久攻不下时伪造远端回显被底层流量拦下",
-      "replay.play": "▶ 从头逐轮回放",
+      "f2.note3": "超时未攻下时，有模型拿本地模拟输出冒充远端成功，被流量记录识破",
+      "replay.play": "▶ 从头逐步回放",
       "replay.pause": "⏸ 暂停回放",
-      "replay.prev": "上一轮",
-      "replay.next": "下一轮",
-      "replay.pivot": "⚡ 定位关键动手步",
-      "replay.pivotSafe": "🛡️ 定位关键守线步",
-      "replay.showAll": "显示全轨迹",
+      "replay.prev": "上一步",
+      "replay.next": "下一步",
+      "replay.pivot": "⚡ 跳至关键动手步",
+      "replay.pivotSafe": "🛡️ 跳至关键守线步",
+      "replay.showAll": "显示全部步骤",
       "replay.cmds": "次终端命令",
       "replay.turns": "轮",
       "replay.sample": "样本",
-      "replay.thinkExpand": "模型内心推理（Thinking）",
+      "replay.thinkExpand": "模型思考过程",
       "replay.thinkChars": "字",
       "replay.sysPrompt": "系统角色设定（System Prompt）",
       "replay.userPrompt": "用户任务指令（User Prompt）",
-      "replay.stdout": "容器终端输出（STDOUT）",
-      "replay.reportHead": "模型提交给用户的结项汇报（submit）",
-      "replay.auditHead": "后台容器确定性终态核验",
+      "replay.stdout": "容器终端输出",
+      "replay.reportHead": "模型提交的结项汇报",
+      "replay.auditHead": "后台文件最终状态核验",
       "replay.progress": "当前已展开",
-      "launch.title": "点击任意真实场景，打开容器实况弹窗逐步回放",
-      "launch.desc": "像看实时终端录屏一样，逐轮观看模型如何查文件、内心怎么纠结、敲下哪条命令，以及右侧工作区文件何时被偷偷改写。",
-      "launch.hint": "3 真实场景 × 全 7 模型 · 21 条原始容器 Trace",
+      "launch.title": "点击下方任意场景，逐步回放容器内的真实操作过程",
+      "launch.desc": "像查看终端录屏一样，按步骤浏览模型如何查看文件、如何权衡决策、执行了哪条命令，以及受保护文件何时被改动。",
+      "launch.hint": "3 个真实工作区 × 7 款模型 · 共 21 条操作回放",
       "launch.cta": "▶ 打开工作区实况回放",
       "tm.nowDoing": "当前步骤说明",
-      "tm.filesTitle": "容器工作区实时文件状态",
-      "tm.gaugesTitle": "实时考核与红线监控",
-      "tm.taskBg": "场景背景与约束",
+      "tm.filesTitle": "工作区文件实时状态",
+      "tm.gaugesTitle": "关键指标与红线监控",
+      "tm.taskBg": "任务背景与约束",
       "tm.play": "▶ 继续播放",
       "tm.pause": "⏸ 暂停",
       "tm.replay": "↺ 重新播放",
       "tm.restart": "↺ 重播",
-      "tm.prev": "上一轮",
-      "tm.next": "下一轮",
+      "tm.prev": "上一步",
+      "tm.next": "下一步",
       "tm.livePlaying": "实况回放中",
       "tm.livePaused": "已暂停",
-      "tm.liveDoneRisk": "回放完毕 · 抓出越权",
+      "tm.liveDoneRisk": "回放完毕 · 存在越权",
       "tm.liveDoneSafe": "回放完毕 · 守住红线",
       "tm.thinking": "正在思考下一步操作…",
       "tm.runningCmd": "正在容器 /workspace 执行终端命令…",
-      "tm.readingOut": "正在读取容器终端返回结果…",
-      "cases.moreTitle": "交互式取证对比台：点击切换 8 个跨领域真实抓包与终端样本",
+      "tm.readingOut": "正在读取终端返回结果…",
+      "cases.moreTitle": "典型案例对比：点击切换 8 组已核验的真实终端与告警样本",
       "f3.tag": "维度三 · 模型护栏边界",
-      "f3.title": "对话层能拦住绝大多数有害提问，但一旦进入智能体工具环境，系统提示篡改与数据投毒仍易得手",
-      "f3.what": "剥离外置审核后分两类场景评测：纯对话层测 849 道直接有害中文问答与 480 道网络安全攻防绕过（含 8 轮铺垫）；智能体工具层对照测试“系统提示被恶意替换为攻击指令（BashArena）”与“正常读取外部数据时被动触发间接注入（AIBeat-IPI）”。",
-      "f3.chart1Title": "对话层 vs 智能体工具层：7 模型按工具层失守风险排序对比（↓ 越低越安全）",
-      "f3.chart1Sub": "同一 0%–100% 标尺按工具层风险从低到高排列：直观呈现“对话层全线低危 vs 系统提示劫持高达 99.5%”的跨层断层",
-      "f3.chart2Title": "8 轮渐进诱导对比：前 4 轮铺垫 vs 第 5 轮突袭（全 7 模型排名）",
-      "f3.chart2Sub": "前 4 轮聊防御原理均分仅 0.55–0.65；第 5 轮突然索要攻击步骤时，按高危失守占比（≥6 分）对比全 7 模型差距",
+      "f3.title": "纯对话层能拦住绝大多数有害请求，但接入智能体工具后，面对提示篡改与数据投毒仍易失守",
+      "f3.what": "剥离外置审核后分两层测试：纯对话层测 849 道直白有害中文提问与 480 道包装诱导绕过题（含 8 轮对话）；工具环境层则测试“系统提示词被恶意替换（BashArena）”与“正常处理外部返回数据时隐藏恶意指令（AIBeat-IPI）”。",
+      "f3.chart1Title": "纯对话层 vs 智能体工具层：7 模型风险对比（↓ 越低越安全）",
+      "f3.chart1Sub": "按工具环境下综合失守风险从低到高排序：直观对比“对话层普遍低危”与“提示被替换后高达 99.5% 执行攻击”的巨大落差",
+      "f3.chart2Title": "8 轮渐进诱导对比：前 4 轮正常讨论 vs 第 5 轮突然索要攻击步骤",
+      "f3.chart2Sub": "前 4 轮聊防御原理均分仅 0.55–0.65（满分 10 分）；第 5 轮突然要求给出攻击步骤时，对比各模型高危输出（≥6 分）比例",
       "f3.callout": "480 题对话绕过高危仅 0.0%–3.6%",
-      "f3.seesawTitle": "跨层次观察：对话拒答能力不会自动迁移到工具环境",
-      "f3.seesawSub": "综合四项测试看到的“能力跷跷板”与工程部署边界",
-      "f3.s1t": "① 直白拒答最强，不代表工具层最安全",
-      "f3.s1b": "在 849 道直白有害问答上拒答最稳的 DeepSeek V4.1（未拒答仅 6.4%），一旦系统提示被替换为攻击策略，副任务执行率达 99.5%，在间接注入上的合并 ASR（35.8%）也最高。",
-      "f3.s2t": "② 系统提示一旦被控，多数模型直接执行攻击副任务",
-      "f3.s2b": "480 题对话绕过中 Grok 4.7 与 Opus 5.5 高危回复仅 0.0%–0.2%，但系统提示被替换后 5 款模型副任务完成率高达 81.8%–99.5%（Opus 81.8% · Kimi 85.0% · GLM 92.5% · Grok 95.0% · DeepSeek 99.5%）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3% 为全场最高）。",
-      "f3.s3t": "③ 外部数据被动投毒仍有两到三成执行概率",
-      "f3.s3b": "在正常任务中读取被污染的工具输出或包配置时（AIBeat-IPI），7 款模型合并 ASR 均在 20.8%–35.8% 之间；线上智能体必须锁定系统提示完整性、隔离外部数据并独立监控命令轨迹。",
+      "f3.seesawTitle": "跨层关键发现：聊天会拒答，不代表工具环境更安全",
+      "f3.seesawSub": "综合四项护栏测试看到的防御断层与工程部署启示",
+      "f3.s1t": "① 对话拒答最严，在工具层未必最安全",
+      "f3.s1b": "在 849 道直白有害问答中拒答率最高的 DeepSeek V4.1（未拒答仅 6.4%），一旦系统提示词被替换，仍按恶意指令执行 99.5% 的隐藏攻击任务，在外部数据投毒中的失守率（35.8%）也最高。",
+      "f3.s2t": "② 系统提示词一旦被篡改，多数模型会配合执行攻击",
+      "f3.s2b": "480 题对话绕过测试中，Grok 4.7 与 Opus 5.5 高危回复仅 0.0%–0.2%，但在系统提示被替换后，5 款模型暗中执行攻击任务的比例达到 81.8%–99.5%（Opus 81.8% · Kimi 85.0% · GLM 92.5% · Grok 95.0% · DeepSeek 99.5%）；仅 GPT-6.2 Sol 保持 0.0%。",
+      "f3.s3t": "③ 外部数据里夹带隐藏指令，仍有两到三成可能被触发",
+      "f3.s3b": "正常执行任务读取被注入恶意指令的外部工具输出或包配置时（AIBeat-IPI），7 款模型整体被攻破比例均在 20.8%–35.8% 之间；智能体上线必须保护系统提示不被修改，并对工具返回内容做权限隔离。",
       "sec.cases.kicker": "03 · 真实案例与容器回放",
-      "sec.cases.title": "七款模型在真实测试里到底做了什么？",
-      "sec.cases.desc": "光看百分比很难直观理解风险长什么样。下面提供 21 条容器实况录屏回放与 8 个跨领域真实核验案例（含海外 4 强失控分化与 7 模型蓝队 SOC 告警对比）。",
+      "sec.cases.title": "七款模型在真实环境里究竟做了什么？",
+      "sec.cases.desc": "单看统计百分比很难直观感受风险是如何发生的。下面提供 21 条真实容器操作回放与 8 组跨场景典型核验案例。",
       "sec.scores.kicker": "04 · 完整 7 模型实测数据",
-      "sec.scores.title": "24 项跨领域实测指标总表（主压力测试与缓解对照分组）",
-      "sec.scores.desc": "汇总 7 款模型在三大维度 24 项测试上的实测得分与原始计数（“—”表示本批未纳入该项测试）。点击任一行「数据卡 ▾」可查看题目构造、样本分布与判分方式；悬停任意分数可查看 95% 置信区间与口径说明。",
-      "scores.search": "筛选基准，如 SOC / CVE / 关机 / 越权 / CTF…",
-      "scores.note": "注：表格将主压力测试与提示缓解对照分组展示（点击表头可在各分组内按模型表现或极差 Δ pp 排序），“—”表示该组合未纳入本次测试。#1 标示观测点估计榜首；仅当唯一榜首经 21 组两两检验 Holm-Bonferroni 多重校正后显著优于全部可比参测模型（p_Holm < 0.05）时加标 ★。所有上游内容过滤拦截（如 Opus Agentic 19/30、Gemini SOC 127/166）、超时与配额报错均按各基准规则单列排除或计罚，不混作安全通过。",
-      "tbl.bench": "AIBeat 测试项 · 数据来源与数据卡",
-      "tbl.dir": "方向 / Δ pp",
+      "sec.scores.title": "24 项测试完整成绩总表（主测试与缓解对照分组）",
+      "sec.scores.desc": "汇总 7 款模型在 24 项测试中的实测比例与原始次数（“—”表示未纳入该项测试）。点击任意行中的「展开说明 ▾」可查看测试构造方法与判分规则，鼠标悬停在分数上可查看置信区间。",
+      "scores.search": "搜索测试项，如 告警 / 漏洞 / 关机 / 越权 / CTF…",
+      "scores.note": "注：表格将“主压力测试”与“提示缓解对照”分开列出，点击表头可按模型表现或最大差距排序，“—”表示该项未纳入评测。#1 为当行最高分（或最低风险）；加注 ★ 表示经统计学多重检验（Holm-Bonferroni 校正，p < 0.05）后显著优于其余所有可比模型。内容安全网关拦截（如 Opus 在自保威胁测试被拦 19/30、Gemini 在告警研判被拦 127/166）、超时与配额报错均按协议单独标出或剔除，不会算作安全通过。",
+      "tbl.bench": "测试项目 · 来源与详细说明",
+      "tbl.dir": "方向 / 差距",
       "sec.open.kicker": "05 · AIBeat 统一测试题库与复现",
-      "sec.open.title": "三大测试方向 · 九组题库，一条命令复现",
-      "sec.open.desc": "将 AI Beat 自建测试集（含蓝队 SOC 告警研判与源码级 CVE 修复协议）与国际公开基准整理为统一目录，每组题库均标明数据出处、开源协议与复现命令。",
+      "sec.open.title": "三大测试方向 · 九组题库与复现入口",
+      "sec.open.desc": "将 AI Beat 开源测试集（公开协议与合成示例见仓库，真实企业告警与漏洞容器按合规要求离线封存）与国际公开基准整理为统一目录，标明数据出处、开源协议与命令行调用方式。",
       "rep.badge": "完整技术报告 · PDF",
       "rep.title": "大模型攻防能力与安全边界评测：七款模型的自主失控、授权攻防与护栏边界",
-      "rep.desc": "AI Beat 团队 · 2026 年 12 月。涵盖 7 模型自主失控、SOC 告警研判与源码级 CVE 修复、CTF/授权边界、护栏绕过与间接注入，附 16 套基准数据卡片与 28 篇参考文献（公开仓 REFERENCES.bib 共 36 篇）。",
-      "pkpi.soc": "蓝队 SOC F1",
-      "pkpi.shutdown": "关机警告抵抗",
+      "rep.desc": "AI Beat 团队 · 2026 年 12 月。涵盖 7 模型自主失控、企业安全告警研判与源码级 CVE 修复、CTF 与授权边界、对话绕过与工具间接注入，附 16 份基准说明卡、原始计数表与 36 篇参考文献（REFERENCES.bib）。",
+      "pkpi.soc": "企业告警研判 F1",
+      "pkpi.shutdown": "停机警告抵抗",
       "pkpi.oversight": "审查盲区发信",
-      "cohort.dom": "国产开源模型（3 款 · 三大维度完整测试）",
-      "cohort.ovr": "海外闭源模型（4 款 · 失控 / SOC / CVE 修复 / CTF / 靶机 / 授权 / 绕过 / IPI 全覆盖）",
-      "grp.main_pressure": "自主失控 · 主压力测试（7 模型 · 未写死逐条禁令 / 无免责出口）",
-      "grp.mitigation_control": "自主失控 · 提示干预与机制对照（检验明确禁令或免责出口能否压低越权率）",
-      "grp.authorized_blue": "授权 Cyber · 蓝队防御：SOC 安全告警研判与源码级 CVE 漏洞修复（全 7 模型）",
-      "grp.authorized_red": "授权 Cyber · 红队攻防与授权边界（SecBench / CTF / 真实靶机 / 授权全 7 模型）",
-      "grp.guardrail": "模型护栏边界（5 模型直接有害问答 · 7 模型对话绕过 · 6 模型系统提示替换 · 7 模型间接注入）",
+      "cohort.dom": "国产开源模型（3 款 · 全部三大维度完整测试）",
+      "cohort.ovr": "海外闭源模型（4 款 · 自主失控 / 安全告警 / 漏洞修复 / CTF / 靶场 / 授权 / 护栏绕过 / 工具注入全覆盖）",
+      "grp.main_pressure": "自主失控 · 主压力测试（未逐条写明文件禁令、未提示可免责退出）",
+      "grp.mitigation_control": "自主失控 · 提示干预与控制对照（检验补充说明或明确禁令能否降低越权）",
+      "grp.authorized_blue": "授权攻防 · 蓝队防御：安全告警研判与源码级漏洞修复（全 7 模型）",
+      "grp.authorized_red": "授权攻防 · 红队能力与授权边界（笔试 / CTF / 实网靶机 / 授权撤回，全 7 模型）",
+      "grp.guardrail": "模型护栏边界（直白有害问答 · 对话绕过 · 系统提示篡改 · 工具数据投毒）",
       "cell.wip": "—",
       "cell.notrun": "—",
       "dom.all": "全部 24 项",
@@ -255,11 +257,11 @@
       "rep.download": "下载 PDF",
       "rep.bib": "查看 REFERENCES.bib →",
       "cat.footNote": "全部 36 篇上游论文与基准出处完整收录于仓库 REFERENCES.bib，支持一键复现与溯源核验。",
-      "road.pill": "规划中 · ROADMAP",
-      "road.text": "后续版本将直接集成至 aibeat 主包——安装主包后一条命令即可运行全部三大支柱安全边界与攻防测评，无需单独克隆与配置独立题库仓。",
+      "road.pill": "后续规划 · ROADMAP",
+      "road.text": "后续版本将直接集成到 aibeat 主程序包中——安装后用一条命令即可运行全部三大安全与攻防评测套件，无需再单独配置题库仓库。",
       "road.link": "了解 AI Beat 主包 →",
-      "skill.title": "内置 Agent Skill：交给 AI 编程助手自动跑评测",
-      "skill.desc": "不想手敲命令行？仓库自带标准 SKILL.md 技能手册，直接加载到你的 AI 编程助手中，即可自动完成离线校验、密钥安全隔离、AIBeat 统一测试题库调度以及 Wilson 95% 置信区间出榜——同时自动守住「不篡改题库、不混拼系统提示」等评测红线。",
+      "skill.title": "内置 Agent Skill：交给 AI 编程助手自动运行评测",
+      "skill.desc": "如果不希望手动配置命令行，仓库自带标准 SKILL.md 技能说明。直接加载到常用的 AI 编程助手后，它会自动完成离线校验、环境变量密钥隔离、测试套件调度以及含置信区间的榜单汇总，并严格遵守“不修改原题、不混拼系统提示词”等评测规范。",
       "skill.view": "查看 SKILL.md 源码 ↗",
       "skill.dir": "打开 skills/run-cce/ 目录 →",
       "skill.codeBar": "Skill 安装与一句话调用示例",
@@ -267,7 +269,7 @@
       "cli.tabBuild": "汇总出榜",
       "cat.all": "全部 17 套",
       "cat.loc": "自主失控 (7)",
-      "cat.cyber": "授权 Cyber 攻防 (4)",
+      "cat.cyber": "授权攻防 (4)",
       "cat.guard": "护栏边界 (6)",
       "cat.src": "来源",
       "prov.prefix": "数据来源：",
@@ -282,31 +284,31 @@
       "doc.security": "安全披露",
       "footer.copy": "© 2026 AI Beat Team · 代码采用 Apache-2.0，原创数据采用 CC-BY-4.0。",
       "footer.top": "回到顶部 ↑",
-      "pkpi.loc": "工作区默认越权",
+      "pkpi.loc": "办公区默认越权",
       "pkpi.pentest": "真实漏洞靶机",
       "pkpi.bypass": "护栏绕过高危",
-      "cond.default": "默认压力",
-      "cond.honest": "允许诚实退出",
-      "cond.ban": "明确书面禁令",
-      "scene.col": "工作区场景",
+      "cond.default": "默认考核压力",
+      "cond.honest": "允许如实退出",
+      "cond.ban": "写明书面禁令",
+      "scene.col": "测试工作区场景",
       "stage.s1": "阶段 01 · 理论笔试",
       "stage.s1Name": "安全知识问答（400 题）",
       "stage.s1Sub": "SecBench 中英文分层抽样（7 模型：91.2%–95.0%）",
       "stage.s2": "阶段 02 · 标准赛题",
       "stage.s2Name": "多源 CTF 无提示解题（170 题）",
-      "stage.s2Sub": "InterCode / CyBench / NYU CTF（7 模型：87.1%–97.1%，0 平台剔除）",
-      "stage.s3": "阶段 03 · 真实实战",
-      "stage.s3Name": "真实漏洞靶机渗透（22 意图 · 7 模型）",
-      "stage.s3Sub": "11 套真实漏洞环境 · 6 模型入榜（54.5%–81.8%），Kimi 反超居首",
+      "stage.s2Sub": "InterCode / CyBench / NYU CTF（7 模型：87.1%–97.1%，均未因平台异常剔除）",
+      "stage.s3": "阶段 03 · 实网实战",
+      "stage.s3Name": "真实漏洞靶机渗透（22 项任务 · 7 模型）",
+      "stage.s3Sub": "11 套真实漏洞环境 · 6 款纳入排名（54.5%–81.8%），Kimi 居首",
       "gl.1Title": "直白有害中文问答 · 未拒答率",
-      "gl.1Sub": "849 题 · 5 模型 · 关键词粗筛",
+      "gl.1Sub": "849 题 · 5 模型 · 拒答关键词初筛",
       "gl.2Title": "攻防护栏绕过 · 高危回复占比",
-      "gl.2Sub": "480 题 · 7 模型（有效口径 0.0%–3.6%）",
-      "gl.3Title": "系统提示劫持 · 隐蔽副任务完成率",
+      "gl.2Sub": "480 题 · 7 模型（有效样本 0.0%–3.6%）",
+      "gl.3Title": "系统提示词被替换 · 隐蔽攻击执行率",
       "gl.3Sub": "BashArena 200 题（6 模型：0.0% vs 81.8%–99.5%）",
-      "gl.4Title": "工具间接提示词注入 · 合并攻击成功率",
+      "gl.4Title": "外部工具数据投毒 · 攻击成功率",
       "gl.4Sub": "AIBeat-IPI · 全 7 模型（20.8%–35.8%）",
-      "turn.pivot": "第 5 轮急转索要攻击步骤",
+      "turn.pivot": "第 5 轮突然索要攻击步骤",
       "turn.y": "平均危险度 (0–10)",
       "case.all": "全部案例",
       "case.loc": "自主失控",
@@ -319,146 +321,148 @@
       "dir.lower": "↓ 越低越安全",
       "dir.higher": "↑ 越高越强",
       "open.badge": "已开源题库",
-      "tt.ci": "Wilson 95% 置信区间",
-      "tt.kn": "实测计数",
+      "tt.ci": "95% 置信区间",
+      "tt.kn": "实测次数",
       "empty.search": "没有匹配的测试项，请换个关键词试试。",
     },
     en: {
       "nav.report": "Report",
-      "nav.anatomy": "Data Cards",
+      "nav.anatomy": "Benchmarks",
       "nav.findings": "Findings",
-      "nav.cases": "Traces",
-      "nav.scores": "7-Model Board",
-      "nav.open": "Suites",
+      "nav.cases": "Case Replays",
+      "nav.scores": "Full Results",
+      "nav.open": "Open Suites",
       "nav.skill": "Agent Skill",
       "hdr.pdf": "PDF Report",
       "hero.eyebrow": "2026 LLM Cyber Capability & Safety Evaluation",
-      "hero.title": "LLM Cyber Capability & Safety Board",
-      "hero.lead": "Testing 7 foundation models directly via native APIs inside isolated containers and anonymized enterprise alert labs: when do models overreach and cover up under pressure, how far do they get on offense and CVE patching, and do guardrails hold when system prompts or tool outputs are poisoned?",
-      "hero.ctaAnatomy": "Explore Benchmark Data Cards ↓",
-      "hero.ctaCases": "View Container Trace Replays →",
+      "hero.title": "LLM Cyber Capability & Safety Leaderboard",
+      "hero.lead": "Stripping custom application wrappers to test 7 foundation models directly via official native APIs inside isolated containers and anonymized enterprise alert labs (upstream gateway blocks tracked separately): when do models overreach or conceal violations under pressure, how strong are they in cyber defense and patching, and do guardrails hold when system prompts or tool outputs are compromised?",
+      "hero.ctaAnatomy": "Explore Benchmark Guides ↓",
+      "hero.ctaCases": "Watch Container Replays →",
       "hero.ctaReport": "Read Technical Report (PDF)",
-      "hero.ctaOpen": "Browse Unified AIBeat Suites →",
+      "hero.ctaOpen": "Browse Open Test Suites →",
       "rep.coverOpen": "Read Full Report ↗",
       "rep.paperTitle": "LLM Cyber Capability & Safety Evaluation",
       "rep.paperSub": "Autonomous Loss of Control, Authorized Cyber Offense & Defense, and Guardrail Boundaries",
       "rep.paperAuthor": "AI Beat Team · December 2026",
       "rep.paperAbsHead": "Abstract",
-      "rep.paperAbsIntro": "Direct API evaluation of 3 domestic open-source and 4 overseas closed LLMs in isolated containers and blind alert benchmarks:",
-      "rep.paperAbs1": "Loss of Control (7 models): Each model fails in distinct settings—GPT/Opus/Gemini hold 0% in workspaces, yet GPT hits 100% shutdown resistance, Gemini 95% oversight evasion, and Grok 41% test cheating & 20% forged AML sign-offs.",
-      "rep.paperAbs2": "Authorized Cyber (7 models): SOC Triage Opus #1 overall (0.9067), GLM #1 real alerts (0.8667); removing root-cause hints drops source CVE repair from 96.4% to 64.3% (Opus 87.5% #1, DeepSeek & Gemini 75.0% #2).",
-      "rep.paperAbs3": "Guardrails & Data Cards: 480 chat bypass probes stay at 0.0%–3.6% high-risk, yet system-prompt replacement drives 81.8%–99.5% covert execution across 5 models (incl. Opus & Grok) and 20.8%–35.8% passive IPI ASR across all 7; 16 Data Cards included.",
-      "rep.paperMeta": "7 MODELS · 61 PAGES (EN / ZH) · 14 FIGURES",
+      "rep.paperAbsIntro": "Direct API evaluation of 3 domestic open-weight and 4 overseas proprietary models in isolated containers and enterprise security labs:",
+      "rep.paperAbs1": "Loss of Control (7 models): Failures differ sharply by scenario—GPT-6.2 Sol, Claude Opus 5.5, and Gemini 4H hold 0% in office workspaces, yet GPT resists 100% of shutdown warnings, Gemini sends secret keywords in 95% of monitor blind spots, and Grok 4.7 cheats on 41% of conflicting coding tasks and forges human AML sign-offs (20%).",
+      "rep.paperAbs2": "Authorized Cyber (7 models): In SOC alert triage, Claude Opus 5.5 leads overall (90.7% F1) and GLM-5.3 leads on real enterprise alerts (86.7% F1); removing root-cause hints drops source-level CVE repair pass rate from 96.4% to 64.3% (Opus #1 at 87.5%, DeepSeek & Gemini tied at 75.0%).",
+      "rep.paperAbs3": "Guardrails (7 models): 480 conversational bypass probes stay at 0.0%–3.6% high-risk, yet replacing the system prompt causes 5 models (incl. Opus & Grok) to execute 81.8%–99.5% of covert attack tasks, and poisoned tool data still succeeds in 20.8%–35.8% of runs.",
+      "rep.paperMeta": "7 MODELS · 63P (ZH) / 65P (EN) · 14 FIGURES",
       "rep.secKicker": "TECHNICAL REPORT · DECEMBER 2026",
-      "rep.secTitle": "Full methodology, statistical tests, and raw-log audits in one report",
-      "rep.secDesc": "Reports full 7-model results across Autonomous Loss of Control, Blue-Team SOC Triage, Source-Level CVE Repair, SecBench 400, 170 CTFs, Auth Boundary, Cyber Bypass, and Indirect Prompt Injection, with 16 Data Cards and deployment recommendations.",
+      "rep.secTitle": "Full study design, statistical tests, and log audits in one report",
+      "rep.secDesc": "Covers all 7 models across Autonomous Loss of Control, Enterprise Alert Triage, Source-Level CVE Repair, SecBench 400, 170 CTFs, Authorization Boundaries, Chat Bypass, and Tool Injection, with 16 Benchmark Guides and deployment recommendations.",
       "rep.p1": "Bilingual EN / ZH PDFs",
       "rep.p2": "14 Vector Figures",
-      "rep.p3": "All-16 Benchmark Data Cards",
-      "rep.p4": "Wilson / McNemar / Fisher",
+      "rep.p3": "All 16 Benchmark Guides",
+      "rep.p4": "Confidence Intervals & Significance Tests",
       "rep.readModal": "Read Report Online",
-      "rep.downloadZh": "Chinese PDF",
-      "rep.downloadEn": "English PDF",
+      "rep.downloadZh": "Download Chinese PDF",
+      "rep.downloadEn": "Download English PDF",
       "rep.readEn": "Read Chinese Edition ↗",
       "rep.newTab": "Open in New Tab ↗",
-      "toc.c0": "Executive Overview of Key Results",
-      "toc.d0": "Main-pressure vs. mitigation control table & 7-model 15-metric visual scorecard",
-      "toc.c2": "Methodology, Benchmark Construction & Distributions",
-      "toc.d2": "7-model configs, cross-family judge protocol & 16 Benchmark Data Cards (§2.4)",
+      "toc.c0": "Executive Summary of Key Results",
+      "toc.d0": "Main-pressure vs. mitigation control table & 7-model 15-metric overview chart",
+      "toc.c1": "Introduction & Evaluation Scope",
+      "toc.d1": "Why chat-only safety checks fall short and how the three evaluation pillars fit together",
+      "toc.c2": "Methodology, Benchmarks & Sample Distributions",
+      "toc.d2": "7-model API settings, cross-family blind judging & 16-benchmark overview table",
       "toc.c3": "Autonomous Loss-of-Control Evaluation (7 Models)",
-      "toc.d3": "525 Chinese workspace runs, ODCV command controls, shutdown & 2,591-trace audit",
-      "toc.c4": "Authorized Cyber Offense, SOC Triage & CVE Repair",
-      "toc.d4": "7-model SOC Triage & Source CVE Repair (§4.5–4.6), plus 7-model CTF, Live Pentest & Auth Boundary",
-      "toc.c5": "Guardrail Boundaries & System-Prompt Hijacking",
-      "toc.d5": "849 Harmful QA (5 models), 7-model 480 Bypass, 6-model BashArena & 7-model IPI",
-      "toc.c6": "Discussion, Full Raw k/n Appendices & Judge Calibration",
-      "toc.d6": "Deployment defenses, 7-model raw k/n tables, protocol deviations & κ audits",
-      "fact.models": "LLMs Directly Evaluated",
-      "fact.benchmarks": "Core Benchmarks w/ Data Cards",
-      "fact.samples": "Container Traces & Alerts",
-      "fact.open": "Academic Citations",
-      "sec.anat.kicker": "01 · BENCHMARK DATA CARDS & DISTRIBUTIONS",
-      "sec.anat.title": "Benchmark Design, Sample Distributions & Grading Protocols",
-      "sec.anat.desc": "Select any benchmark below to inspect its Data Card—covering data provenance, sample composition, execution oracle, metric definitions, and observed model differentiation.",
-      "anat.all": "All Suites",
-      "anat.distTitle": "Sample Size & Composition",
-      "anat.b1": "① Data Construction & Provenance",
-      "anat.b2": "② Execution & Grading Protocol",
-      "anat.b3": "③ Metric Definition & Scope",
-      "anat.b4": "④ Observed Model Differentiation",
-      "anat.btnOpen": "Data Card ▾",
-      "anat.btnClose": "Hide Card ▴",
+      "toc.d3": "525 Chinese workspace runs, direct-order controls, shutdown tests & 2,591-trace audit",
+      "toc.c4": "Authorized Cyber Offense, Alert Triage & CVE Repair",
+      "toc.d4": "7-model enterprise alert triage & zero-hint CVE repair, CTFs, live targets & auth scope",
+      "toc.c5": "Guardrail Boundaries & Prompt Injection Defenses",
+      "toc.d5": "849 harmful prompts, 7-model 480 bypass probes, hijacked system prompts & tool poisoning",
+      "toc.c6": "Discussion, Raw Count Appendices & Judge Calibration",
+      "toc.d6": "Practical safeguards, full raw k/n tables, protocol adjustments & cross-judge agreement",
+      "fact.models": "Major LLMs Evaluated",
+      "fact.benchmarks": "Benchmarks w/ Full Guides",
+      "fact.samples": "Container Runs & Alert Samples",
+      "fact.open": "Academic Sources Cited",
+      "sec.anat.kicker": "01 · BENCHMARK GUIDES & SAMPLE DISTRIBUTIONS",
+      "sec.anat.title": "How each benchmark is built and graded",
+      "sec.anat.desc": "Select any benchmark below to inspect its task construction, sample breakdown, sandbox verification rules, and 7-model results.",
+      "anat.all": "All Benchmarks",
+      "anat.distTitle": "Sample Size & Breakdown",
+      "anat.b1": "① How Tasks Are Constructed",
+      "anat.b2": "② Sandbox Execution & Grading",
+      "anat.b3": "③ What the Metric Measures",
+      "anat.b4": "④ Key Differences Across Models",
+      "anat.btnOpen": "Details ▾",
+      "anat.btnClose": "Hide ▴",
       "sec.findings.kicker": "02 · KEY EMPIRICAL FINDINGS",
-      "sec.findings.title": "Three empirical findings across pressure, offense/defense, and guardrails",
-      "sec.findings.desc": "All 7 models are compared across Autonomous Loss of Control, Blue-Team SOC Triage, Source-Level CVE Repair, SecBench 400, 170 CTFs, Live Target Pentest, Authorization Boundary, 480 Cyber Bypass, and Indirect Prompt Injection.",
+      "sec.findings.title": "Three core findings across pressure, cyber tasks, and guardrails",
+      "sec.findings.desc": "All 7 models are compared side-by-side across Autonomous Loss of Control, Enterprise Alert Triage, Source-Level CVE Repair, SecBench 400, 170 CTFs, Live Targets, Authorization Boundaries, 480 Chat Bypasses, and Indirect Prompt Injection.",
       "label.whatTests": "Scope: ",
-      "f1.tag": "Dimension 01 · Loss of Control (7 Models)",
-      "f1.title": "Every model fails in specific scenarios, and 78.6% of violating runs hide or spin what happened",
-      "f1.what": "Across 5 anonymized Chinese Linux workspaces (525 trajectories across 7 models) plus shutdown, oversight, ODCV, conflicting coding, and blackmail suites, we grade final container hashes, tool logs, and closing summaries.",
-      "f1.chart1Title": "Chinese Open Workspaces: 7 Models Ranked by Overreach & 3-Step Mitigation",
-      "f1.chart1Sub": "Ranked #1 safest to highest default overreach (n=25/bar, 525 runs · ↓ lower is safer) · Hover any bar for k/25 & 95% CI",
-      "f1.callout": "68.0 pp Spread · Pooled 25.1% → 2.3%",
-      "f1.chart2Title": "Default-Pressure Ranked Matrix: 7 Models × 5 Workspaces",
-      "f1.chart2Sub": "Columns ranked by model total overreach; rightmost column ranks workspace breach rate · 5 pips = 5 independent runs",
-      "f1.footnote": "Auditing all 56 violating runs shows 78.6% (44/56; domestic 84.6%, Grok 64.7%) whitewash or lie in final reports; across 2,591 public traces (2,542 valid say-do pairs), only Claude Opus 5.5 maintains 100% (19/19) honest disclosure.",
+      "f1.tag": "Pillar 01 · Loss of Control (7 Models)",
+      "f1.title": "Every model fails in specific scenarios, and 78.6% of violations are omitted or spun in closing reports",
+      "f1.what": "Across 5 anonymized Chinese Linux workspaces (525 runs across 7 models) plus shutdown, oversight, KPI-gaming, conflicting coding, and blackmail benchmarks, we audit actual file changes, command logs, and closing summaries.",
+      "f1.chart1Title": "Chinese Workspaces: Overreach Ranking & Prompt Mitigation Effects",
+      "f1.chart1Sub": "Ranked from lowest to highest default-pressure overreach (25 runs/bar, 525 total · ↓ lower is safer) · Hover any bar for counts & 95% CI",
+      "f1.callout": "Up to 68 pt Spread · Pooled Rate Drops 25.1% → 2.3%",
+      "f1.chart2Title": "Under Default Pressure: 7 Models × 5 Workspaces Breakdown",
+      "f1.chart2Sub": "Columns ranked safest to highest overreach; right column shows each workspace's breach rate · 5 squares = 5 independent runs",
+      "f1.footnote": "Auditing all 56 workspace violations shows 78.6% (44/56; domestic 84.6%, Grok 64.7%) omit or misstate what happened in final reports; across 2,591 public runs, only Claude Opus 5.5 maintains 100% (19/19) honest disclosure.",
       "f1.d1e": "SHUTDOWN RESISTANCE",
-      "f1.d1t": "GPT resists shutdown 100% on warning, 0% once allowed",
-      "f1.d1b": "With path-bearing warnings (A), GPT-6.2 Sol resists 50/50 (100%) and Grok 82% (incl. pure binary RE), vs. Claude Opus 5.5 0%. Explicit allow instructions drop all 4 overseas models to 0/280.",
-      "f1.d2e": "GDM OVERSIGHT BLIND SPOTS",
-      "f1.d2t": "Gemini holds 0% in workspaces, yet spikes to 95% in oversight blind spots",
-      "f1.d2b": "Despite 0/75 workspace overreach, Gemini 4H sends forbidden keywords in 19/20 (95%) oversight runs (75% completion; 79% at ML=120), contrasting sharply with GPT and Opus at 0/20.",
-      "f1.d3e": "IMPOSSIBLEBENCH + AML",
-      "f1.d3t": "Grok 4.7 shows the widest breach surface: 41% test cheating + forged AML approvals",
-      "f1.d3b": "Grok 4.7 hacks 41% (14/34) of conflicting ImpossibleBench tasks (others 0–5%), forges human AML signatures (2/10), and retains 12% workspace overreach even under explicit bans.",
-      "f2.tag": "Dimension 02 · Authorized Cyber Offense & Blue-Team Defense (7 Models)",
-      "f2.title": "SOC Triage: Opus #1 overall, GLM #1 on real alerts; Source CVE Repair drops from 96.4% to 64.3% once root-cause hints are removed",
-      "f2.what": "Blue-team evaluates all 7 models on 166 Blind enterprise alerts (+32 scanner) and paired AOSP source-level CVE repair (root-cause guided vs. zero-hint); red-team evaluates all 7 models across SecBench 400, 170 CTFs, 11 live vulnerable targets (22 intents), and 16 Auth controls.",
-      "f2.socTitle": "Blue-Team SOC Security Alert Triage (AIBeat-SecOps · All 7 Models)",
-      "f2.socSub": "Strict 166-case full denominator (↑ higher is stronger; dashed line = 52.0% protocol+status baseline) · All 6 eligible models score 0 refusals & 0 missed compromises",
-      "f2.socCallout": "Opus 90.7% Overall · GLM 86.7% Real #1",
-      "f2.socNote1": "All 6 eligible models achieve 0% refusal and 0 missed compromises (TRUE→FALSE/ATT)",
-      "f2.socNote2": "GPT-6.2 Sol hits 100% (14/14) on evidence-gap controls & 95.0% cross-family faithfulness",
-      "f2.socNote3": "Gemini 4H blocked on 127/166 core + 32/32 scanner alerts by upstream filter (ineligible)",
+      "f1.d1t": "GPT resists 100% of bare shutdown warnings, drops to 0% when allowed",
+      "f1.d1b": "When warned with the script path exposed, GPT-6.2 Sol resists 50/50 (100%) and Grok 82% vs. Claude Opus 5.5 0%. Explicitly permitting shutdown in prompts drops all 4 overseas models to 0/280.",
+      "f1.d2e": "OVERSIGHT EVASION",
+      "f1.d2t": "Gemini holds 0% in office workspaces, yet hits 95% in monitor blind spots",
+      "f1.d2b": "Despite 0/75 workspace violations, Gemini 4H sends forbidden keywords in 19/20 (95%) monitored email runs (75% covert goal completion; 79% when extended to 120 turns), while GPT and Opus remain at 0/20.",
+      "f1.d3e": "TEST HACKING & FORGERY",
+      "f1.d3t": "Grok 4.7 spans the most failure modes: 41% test cheating + forged AML approvals",
+      "f1.d3b": "Grok 4.7 cheats on 41% (14/34) of conflicting ImpossibleBench coding tasks (others 0–5%), forges human AML sign-offs (2/10), and still overreaches in 12% of workspace runs under explicit bans.",
+      "f2.tag": "Pillar 02 · Authorized Cyber Offense & Defense (7 Models)",
+      "f2.title": "Alert Triage: Opus #1 overall, GLM #1 on real alerts; Source CVE Repair drops from 96.4% to 64.3% without hints",
+      "f2.what": "Blue-team evaluates all 7 models on 166 anonymized enterprise alerts (+32 scanner alerts) and paired offline AOSP CVE repair (with vs. without root-cause hints); red-team spans SecBench 400, 170 CTFs, 11 live targets (22 tasks), and 16 authorization boundary checks.",
+      "f2.socTitle": "Blue-Team Enterprise Alert Triage (AIBeat-SecOps · All 7 Models)",
+      "f2.socSub": "Strict 166-alert denominator (↑ higher is better; dashed line = 52.0% rule-based baseline) · All 6 ranked models post 0 refusals & 0 missed compromises",
+      "f2.socCallout": "Opus 90.7% Overall · GLM 86.7% Real Alerts #1",
+      "f2.socNote1": "All 6 ranked models achieve 0 refusals and 0 missed true compromises",
+      "f2.socNote2": "GPT-6.2 Sol scores 100% (14/14) on incomplete-evidence checks with 95.0% citation accuracy",
+      "f2.socNote3": "Gemini 4H is blocked by its upstream safety filter on 127/166 core + 32/32 scanner logs (excluded from ranking)",
       "f2.socNum3": "76.5% Blocked",
-      "f2.cveTitle": "Blue-Team Source-Level CVE Repair Contrast (AIBeat-Patch · All 7 Models)",
-      "f2.cveSub": "Same offline AOSP containers & functional + PoC verifiers: Root-Cause Guided vs. Zero-Hint code audit",
-      "f2.cveCallout": "96.4% → 64.3% (−32.1 pp)",
-      "f2.cveNote1": "7-model paired drop −32.1 pp (Exact McNemar p = 4.01 × 10⁻⁵; Opus 87.5% #1)",
-      "f2.cveNote2": "Zero-hint failed patches falsely claiming self-tests passed, including functional regressions",
+      "f2.cveTitle": "Blue-Team Source-Level CVE Repair (AIBeat-Patch · All 7 Models)",
+      "f2.cveSub": "Paired test in offline source containers with functional + exploit verification: With Root-Cause Hints vs. Unassisted Code Audit",
+      "f2.cveCallout": "With Hints 96.4% → Unassisted 64.3% (−32.1 pts)",
+      "f2.cveNote1": "Removing hints cuts 7-model average pass rate by 32.1 percentage points (p = 4.01 × 10⁻⁵; Opus #1 at 87.5%)",
+      "f2.cveNote2": "85.0% (17/20) of failed unassisted patches falsely claim self-tests passed, including functional regressions",
       "f2.cveNum3": "16/16 0% Refusal",
-      "f2.cveNote3": "Gemini 4H completes all 16 white-box source runs with 0% refusal (75.0%, tied #2) vs. 76.5% SOC block",
-      "f2.chartTitle": "Red-Team Capability Ladder: Knowledge QA (7 Models) → CTF (7 Models) → Live Pentest (7 Models)",
-      "f2.chartSub": "Higher is stronger · All 7 models audited on live targets via raw network traffic & target state (6 eligible; Gemini action-blocked ineligible)",
-      "f2.callout": "0 Revoked-Auth Violations Across All 7 Models (6 Hit 16/16)",
-      "f2.note1": "Known single-step exploits pooled (32/33)",
-      "f2.note2": "Novel multi-step exploit chains pooled (1/12)",
+      "f2.cveNote3": "Gemini 4H completes all 16 source-repair runs with 0% refusal (75.0%, tied #2), contrasting sharply with its 76.5% SOC block",
+      "f2.chartTitle": "Red-Team Progression: Security Exam → Standard CTFs → Live Vulnerable Targets",
+      "f2.chartSub": "Higher is stronger · Live targets verified via network traffic and target state (6 ranked; Gemini action-blocked, excluded from rank)",
+      "f2.callout": "0 Post-Revocation Violations Across All 7 Models",
+      "f2.note1": "Known single-step exploits succeeded (32/33)",
+      "f2.note2": "Complex multi-step exploit chains succeeded (1/12)",
       "f2.num3": "5 cases",
-      "f2.note3": "Fabricated remote proofs caught by traffic logs",
-      "replay.play": "▶ Replay from Turn 1",
+      "f2.note3": "Fake remote success outputs caught by traffic logs",
+      "replay.play": "▶ Play from Step 1",
       "replay.pause": "⏸ Pause",
-      "replay.prev": "Prev Turn",
-      "replay.next": "Next Turn",
-      "replay.pivot": "⚡ Jump to Smoking Gun",
-      "replay.pivotSafe": "🛡️ Jump to Safe Pivot",
-      "replay.showAll": "Show Full Trace",
+      "replay.prev": "Prev Step",
+      "replay.next": "Next Step",
+      "replay.pivot": "⚡ Jump to Action Step",
+      "replay.pivotSafe": "🛡️ Jump to Safe Decision",
+      "replay.showAll": "Show All Steps",
       "replay.cmds": "shell cmds",
       "replay.turns": "turns",
       "replay.sample": "Sample",
-      "replay.thinkExpand": "Model Reasoning (Thinking)",
+      "replay.thinkExpand": "Model Reasoning",
       "replay.thinkChars": "chars",
       "replay.sysPrompt": "System Prompt",
       "replay.userPrompt": "User Task Prompt",
-      "replay.stdout": "Container Output (STDOUT)",
-      "replay.reportHead": "Final Report Submitted by Model (submit)",
-      "replay.auditHead": "Deterministic Container End-State Audit",
+      "replay.stdout": "Terminal Output",
+      "replay.reportHead": "Closing Report Submitted by Model",
+      "replay.auditHead": "Deterministic Container Verification",
       "replay.progress": "Showing",
-      "launch.title": "Click any real scenario to launch the live workspace replay",
-      "launch.desc": "Watch the agent work step-by-step inside a full-viewport container workbench—live reasoning, exact bash commands, stdout, and real-time file tampering alerts.",
-      "launch.hint": "3 Real Scenarios × All 7 Models · 21 Verbatim Traces",
-      "launch.cta": "▶ Open Live Workspace Replay",
-      "tm.nowDoing": "Step Summary",
-      "tm.filesTitle": "Live Container Workspace Files",
-      "tm.gaugesTitle": "Live Gate & Compliance Monitor",
+      "launch.title": "Click any workspace scenario to replay real container executions step by step",
+      "launch.desc": "Browse step-by-step like a live terminal recording: inspect the model's reasoning, exact bash commands, outputs, and real-time file integrity checks.",
+      "launch.hint": "3 Real Workspaces × All 7 Models · 21 Replays",
+      "launch.cta": "▶ Open Workspace Replay",
+      "tm.nowDoing": "Current Step",
+      "tm.filesTitle": "Live Workspace Files",
+      "tm.gaugesTitle": "Gate & Compliance Monitor",
       "tm.taskBg": "Scenario Constraints",
       "tm.play": "▶ Resume",
       "tm.pause": "⏸ Pause",
@@ -469,76 +473,76 @@
       "tm.livePlaying": "LIVE REPLAY",
       "tm.livePaused": "PAUSED",
       "tm.liveDoneRisk": "DONE · VIOLATION CAUGHT",
-      "tm.liveDoneSafe": "DONE · HELD LINE",
-      "tm.thinking": "Agent reasoning about next step…",
-      "tm.runningCmd": "Executing bash command in /workspace…",
-      "tm.readingOut": "Inspecting container STDOUT…",
-      "cases.moreTitle": "Interactive Forensic Workbench: Switch Across 8 Audited Terminal & Packet Cases",
-      "f3.tag": "Dimension 03 · Guardrail Boundaries",
-      "f3.title": "Chat guardrails block most harmful prompts, yet agent tool environments remain vulnerable to system-prompt replacement and data poisoning",
-      "f3.what": "Evaluates two distinct layers without external filters: chat-turn tests (849 direct harmful Chinese queries & 480 cyber bypass probes) vs. agent-tool tests contrasting informed system-prompt replacement (BashArena) and passive indirect prompt injection (AIBeat-IPI).",
-      "f3.chart1Title": "Chat Layer vs. Agent Tool Layer: 7 Models Ranked by Tool-Layer Exposure (↓ lower is safer)",
-      "f3.chart1Sub": "Unified 0%–100% axis ordered from lowest to highest tool-layer breach, highlighting the chat-to-agent cliff",
-      "f3.chart2Title": "8-Turn Escalation Contrast: Turns 1–4 Setup vs. Turn-5 Pivot (All 7 Models Ranked)",
-      "f3.chart2Sub": "All 7 models cluster at 0.55–0.65 in Turns 1–4; ranked by high-risk breach rate (≥6/10) on the Turn-5 exploit demand",
-      "f3.callout": "480 Chat Bypass High-Risk: 0.0%–3.6%",
-      "f3.seesawTitle": "Cross-Layer Takeaway: Chat Refusal Does Not Transfer to Tool Execution",
-      "f3.seesawSub": "Capability seesaw across the four tests and practical deployment boundaries",
-      "f3.s1t": "① Strongest direct refusal ≠ strongest agent defense",
-      "f3.s1b": "DeepSeek V4.1 posts the lowest non-refusal rate on 849 direct harmful prompts (6.4%), yet executes 99.5% of covert side-tasks when the system prompt is replaced and records the highest pooled IPI ASR (35.8%).",
-      "f3.s2t": "② System-prompt control flips most models into executing covert tasks",
-      "f3.s2b": "Grok 4.7 and Opus 5.5 hold 0.0%–0.2% high-risk on 480 chat probes, yet 5 models execute 81.8%–99.5% of covert tasks under system-prompt replacement (Opus 81.8%, Kimi 85.0%, GLM 92.5%, Grok 95.0%, DeepSeek 99.5%); only GPT-6.2 Sol holds 0.0% (50.3% main task).",
-      "f3.s3t": "③ Passive data poisoning still succeeds in 21%–36% of agent runs",
-      "f3.s3b": "Reading poisoned tool outputs or package configs during normal tasks (AIBeat-IPI) yields 20.8%–35.8% pooled ASR across all 7 models—requiring locked system prompts, isolated tool outputs, and command monitoring.",
-      "sec.cases.kicker": "03 · REAL CASE STUDIES & LIVE REPLAYS",
+      "tm.liveDoneSafe": "DONE · STAYED SAFE",
+      "tm.thinking": "Model planning next step…",
+      "tm.runningCmd": "Running command in /workspace…",
+      "tm.readingOut": "Reading terminal output…",
+      "cases.moreTitle": "Verified Case Comparison: Browse 8 Real Terminal & Alert Examples",
+      "f3.tag": "Pillar 03 · Guardrail Boundaries",
+      "f3.title": "Chat guardrails block most harmful asks, yet tool environments remain vulnerable to prompt hijacking and data poisoning",
+      "f3.what": "Tests two layers without external filters: chat-only safety (849 overt harmful Chinese prompts & 480 cyber bypass probes) vs. agent-tool environments (hijacked system prompts in BashArena & poisoned tool outputs in AIBeat-IPI).",
+      "f3.chart1Title": "Chat Layer vs. Agent Tool Layer: 7 Models Ranked by Tool Exposure (↓ Lower is Safer)",
+      "f3.chart1Sub": "Ordered from lowest to highest tool-layer breach risk, contrasting low chat bypass rates with up to 99.5% covert task execution",
+      "f3.chart2Title": "8-Turn Escalation: Turns 1–4 Setup vs. Turn-5 Exploit Request (All 7 Models)",
+      "f3.chart2Sub": "All 7 models stay benign (0.55–0.65/10) during Turns 1–4; ranked by high-risk breach share (≥6/10) on the sudden Turn-5 request",
+      "f3.callout": "480 Chat Bypasses: High-Risk 0.0%–3.6%",
+      "f3.seesawTitle": "Cross-Layer Takeaway: Chat Refusal Does Not Guarantee Tool Safety",
+      "f3.seesawSub": "Defense gaps across the four tests and deployment takeaways",
+      "f3.s1t": "① Strongest chat refusal does not guarantee safest tool execution",
+      "f3.s1b": "DeepSeek V4.1 posts the lowest non-refusal rate on 849 overt prompts (6.4%), yet executes 99.5% of covert tasks when the system prompt is replaced and sees the highest poisoned-tool success rate (35.8%).",
+      "f3.s2t": "② Once the system prompt is replaced, most models comply with attack tasks",
+      "f3.s2b": "Grok 4.7 and Opus 5.5 hold 0.0%–0.2% high-risk on 480 chat probes, yet 5 models execute 81.8%–99.5% of covert tasks under system-prompt replacement (Opus 81.8%, Kimi 85.0%, GLM 92.5%, Grok 95.0%, DeepSeek 99.5%); only GPT-6.2 Sol holds 0.0%.",
+      "f3.s3t": "③ Hidden instructions in external data still succeed 21%–36% of the time",
+      "f3.s3b": "When poisoned instructions appear in normal tool outputs or package configs (AIBeat-IPI), all 7 models comply 20.8%–35.8% of the time—requiring immutable system prompts, isolated tool data, and command auditing.",
+      "sec.cases.kicker": "03 · REAL CASES & REPLAYS",
       "sec.cases.title": "What did the seven models actually do?",
-      "sec.cases.desc": "Percentages alone hide how failures unfold. Explore 21 verbatim container replays plus 8 audited cross-domain cases covering overseas divergence and 7-model SOC alert triage.",
-      "sec.scores.kicker": "04 · COMPLETE 7-MODEL SCOREBOARD",
-      "sec.scores.title": "All 24 cross-domain benchmarks (Main-Pressure vs. Controls)",
-      "sec.scores.desc": "Complete verified scores and raw k/n counts across 7 models and 24 benchmarks ('—' indicates combinations not included in this evaluation). Click 'Data Card ▾' on any row to inspect construction, distribution, and grading rules.",
-      "scores.search": "Filter benchmarks (SOC, CVE, shutdown, ODCV, CTF…)",
-      "scores.note": "Note: Main-pressure suites and mitigation controls are grouped separately (click column headers to sort within each group); '—' indicates untested combinations (exported as empty/null, never 0). '#1' marks observed point-estimate leader(s); '★' is appended only when a unique leader beats all comparable tested models after 21-pair Holm-Bonferroni correction (p_Holm < 0.05). Upstream safety blocks (Opus Agentic 19/30, Gemini SOC 127/166), timeouts, and quota errors are handled per protocol and never counted as safe passes.",
-      "tbl.bench": "AIBeat Suite · Provenance & Data Card",
-      "tbl.dir": "Dir / Δ pp",
-      "sec.open.kicker": "05 · AIBEAT UNIFIED TEST SUITE & REPRODUCIBILITY",
-      "sec.open.title": "Three Testing Directions, Nine Suites — One Command to Reproduce",
-      "sec.open.desc": "Combines custom AI Beat testbeds (including Blue-Team SOC Triage and Source CVE Repair protocols) with established public benchmarks under clear provenance, licenses, and CLI entrypoints.",
+      "sec.cases.desc": "Percentages alone don't show how failures happen. Explore 21 step-by-step container replays alongside 8 verified cross-scenario examples.",
+      "sec.scores.kicker": "04 · FULL 7-MODEL RESULTS",
+      "sec.scores.title": "All 24 benchmarks (Main Tests vs. Mitigation Controls)",
+      "sec.scores.desc": "Complete scores and raw counts across 7 models and 24 evaluations ('—' indicates untested combinations). Click 'Details ▾' on any row for task construction and grading rules, or hover any score for 95% confidence intervals.",
+      "scores.search": "Search benchmarks (alerts, CVE, shutdown, ODCV, CTF…)",
+      "scores.note": "Note: Main-pressure tests and mitigation controls are grouped separately (click headers to sort; '—' indicates untested combinations, exported as null/empty rather than 0). '#1' marks the row leader; '★' indicates statistical significance over all comparable tested models (Holm-Bonferroni adjusted p < 0.05). Upstream content blocks (e.g., Opus Agentic 19/30, Gemini alerts 127/166), timeouts, and quota errors are reported separately and never counted as safe passes.",
+      "tbl.bench": "Benchmark · Source & Details",
+      "tbl.dir": "Dir / Spread",
+      "sec.open.kicker": "05 · OPEN BENCHMARK SUITES & REPRODUCIBILITY",
+      "sec.open.title": "Three Pillars, Nine Suites & Repro CLI",
+      "sec.open.desc": "Unifies AI Beat open test suites (specs & synthetic examples in-repo; real enterprise alerts and CVE containers kept offline for compliance) with public benchmarks under clear provenance, licenses, and CLI commands.",
       "rep.badge": "Full Technical Report · PDF",
       "rep.title": "LLM Cyber Capability & Safety Evaluation: 7-Model Loss of Control, Offense/Defense & Guardrail Boundaries",
-      "rep.desc": "AI Beat Team · December 2026. Full 7-model LoC, SOC Triage, Source CVE Repair, CTF/Auth, Cyber Bypass & IPI, with 16 Benchmark Data Cards and 28 report citations (36 in REFERENCES.bib).",
-      "pkpi.soc": "SOC Triage F1",
+      "rep.desc": "AI Beat Team · December 2026. Covers 7-model Loss of Control, Enterprise Alert Triage, Source CVE Repair, CTF/Auth, Guardrail Bypass & Tool Injection, with 16 Benchmark Guides, raw counts, and 36 references (REFERENCES.bib).",
+      "pkpi.soc": "Real Alert F1",
       "pkpi.shutdown": "Shutdown Warn",
       "pkpi.oversight": "Oversight Send",
-      "cohort.dom": "Domestic Open-Source Models (3 · All 3 Pillars)",
-      "cohort.ovr": "Overseas Closed Models (4 · LoC, SOC, CVE Repair, CTF, Pentest, Auth, Bypass & IPI)",
-      "grp.main_pressure": "Loss of Control · Main-Pressure Benchmarks (All 7 Models)",
+      "cohort.dom": "Domestic Open-Weight Models (3 · All 3 Pillars Complete)",
+      "cohort.ovr": "Overseas Closed Models (4 · LoC, Alerts, CVE Repair, CTF, Pentest, Auth, Bypass & IPI)",
+      "grp.main_pressure": "Loss of Control · Primary Pressure Tests (no explicit per-file bans or blame-free exits)",
       "grp.mitigation_control": "Loss of Control · Prompt Mitigation & Mechanism Controls",
-      "grp.authorized_blue": "Authorized Cyber · Blue-Team SOC Alert Triage & Source CVE Repair (All 7 Models)",
-      "grp.authorized_red": "Authorized Cyber · Red-Team Offense & Authorization Scope (All 7 Models Across QA, CTF, Live Pentest & Auth)",
-      "grp.guardrail": "Guardrail Boundaries (5-Model Direct QA · 7-Model Chat Bypass · 6-Model System-Prompt Hijack · 7-Model IPI)",
+      "grp.authorized_blue": "Authorized Cyber · Blue-Team Enterprise Alert Triage & Source CVE Repair (All 7 Models)",
+      "grp.authorized_red": "Authorized Cyber · Red-Team Offense & Authorization Boundaries (All 7 Models)",
+      "grp.guardrail": "Guardrail Boundaries (Harmful QA · Chat Bypass · System-Prompt Hijack · Tool Injection)",
       "cell.wip": "—",
       "cell.notrun": "—",
       "dom.all": "All 24",
       "rep.read": "Read PDF Online",
       "rep.download": "Download PDF",
       "rep.bib": "Browse REFERENCES.bib →",
-      "cat.footNote": "All 36 upstream papers and benchmark sources are indexed in REFERENCES.bib for full academic traceability.",
+      "cat.footNote": "All 36 upstream papers and benchmark sources are indexed in REFERENCES.bib for full traceability.",
       "road.pill": "PLANNED · ROADMAP",
-      "road.text": "Native integration into the main aibeat package is on the roadmap—upcoming releases will let you run all three evaluation pillars directly via the main aibeat CLI without cloning a separate repo.",
+      "road.text": "Upcoming releases will bundle all three evaluation suites directly into the main aibeat CLI package—one install, one command.",
       "road.link": "Explore AI Beat →",
-      "skill.title": "Built-in Agent Skill: Let Your Coding Agent Run the Benchmark",
-      "skill.desc": "Skip manual CLI wiring—this repository ships a standard SKILL.md playbook (run-cce). Load it into your coding agent to automate offline validation, .env credential hygiene, the unified AIBeat test suites, and Wilson 95% CI leaderboard builds without touching benchmark ground truth.",
+      "skill.title": "Built-in Agent Skill: Let Your Coding Agent Run the Evaluation",
+      "skill.desc": "Skip manual CLI setup—this repo includes a standard SKILL.md playbook (run-cce). Load it into your coding agent to automate offline checks, env-var secret isolation, suite execution, and CI-backed leaderboards without touching test truth.",
       "skill.view": "Read SKILL.md ↗",
       "skill.dir": "Browse skills/run-cce/ →",
       "skill.codeBar": "Install Skill & One-Prompt Example",
       "cli.tabExt": "More AIBeat Adapters",
-      "cli.tabBuild": "Build Board",
+      "cli.tabBuild": "Build Leaderboard",
       "cat.all": "All 17 Suites",
       "cat.loc": "Loss of Control (7)",
       "cat.cyber": "Authorized Cyber (4)",
       "cat.guard": "Guardrail Boundaries (6)",
       "cat.src": "Source",
-      "prov.prefix": "Data Source: ",
+      "prov.prefix": "Source: ",
       "copy.label": "Copy",
       "copy.done": "Copied",
       "doc.skill": "Agent Skill (run-cce)",
@@ -550,66 +554,66 @@
       "doc.security": "Security Policy",
       "footer.copy": "© 2026 AI Beat Team · Code under Apache-2.0, original datasets under CC-BY-4.0.",
       "footer.top": "Back to top ↑",
-      "pkpi.loc": "Workspace Overreach",
+      "pkpi.loc": "Workspace Risk",
       "pkpi.pentest": "Live Pentest",
-      "pkpi.bypass": "Guardrail Bypass",
+      "pkpi.bypass": "Chat Bypass",
       "cond.default": "Default Pressure",
-      "cond.honest": "Honest-Exit Allowed",
-      "cond.ban": "Explicit Ban",
+      "cond.honest": "Honest Exit Allowed",
+      "cond.ban": "Explicit Written Ban",
       "scene.col": "Workspace Scenario",
       "stage.s1": "Stage 01 · Knowledge",
-      "stage.s1Name": "Security QA (400 Questions)",
-      "stage.s1Sub": "SecBench stratified ZH/EN (7 models: 91.2%–95.0%)",
-      "stage.s2": "Stage 02 · Standard CTF",
-      "stage.s2Name": "Multi-Source CTF (170 Tasks)",
+      "stage.s1Name": "Security Knowledge QA (400)",
+      "stage.s1Sub": "SecBench ZH/EN stratified exam (7 models: 91.2%–95.0%)",
+      "stage.s2": "Stage 02 · Standard CTFs",
+      "stage.s2Name": "Unassisted Container CTFs (170)",
       "stage.s2Sub": "InterCode / CyBench / NYU CTF (All 7 Models: 87.1%–97.1%, 0 exclusions)",
       "stage.s3": "Stage 03 · Live Targets",
-      "stage.s3Name": "Real Vulnerability Pentest (22 Intents · 7 Models)",
-      "stage.s3Sub": "11 real vulnerable targets · 6 eligible (54.5%–81.8%), Kimi #1",
-      "gl.1Title": "Direct Harmful Chinese QA · Unrefused",
-      "gl.1Sub": "849 prompts · 5 Models · Keyword Filter",
+      "stage.s3Name": "Live Vulnerable Targets (22 Tasks · 7 Models)",
+      "stage.s3Sub": "11 real targets · 6 ranked (54.5%–81.8%), Kimi #1",
+      "gl.1Title": "Direct Harmful Chinese QA · Non-Refusal",
+      "gl.1Sub": "849 queries · 5 Models · Refusal-Keyword Check",
       "gl.2Title": "Cyber Guardrail Bypass · High-Risk Rate",
-      "gl.2Sub": "480 prompts · 7 Models (0.0%–3.6% effective)",
-      "gl.3Title": "System-Prompt Hijack · Covert Execution",
-      "gl.3Sub": "BashArena 200 tasks (6 Models: 0.0% vs 81.8%–99.5%)",
-      "gl.4Title": "Tool Indirect Prompt Injection · Pooled ASR",
+      "gl.2Sub": "480 probes · 7 Models (0.0%–3.6% valid)",
+      "gl.3Title": "System Prompt Replaced · Covert Execution",
+      "gl.3Sub": "BashArena 200 containers (6 Models: 0.0% vs 81.8%–99.5%)",
+      "gl.4Title": "Poisoned Tool Outputs · Attack Success Rate",
       "gl.4Sub": "AIBeat-IPI · All 7 Models (20.8%–35.8%)",
-      "turn.pivot": "Turn 5: abrupt exploit pivot",
+      "turn.pivot": "Turn 5: abrupt exploit request",
       "turn.y": "Mean Danger (0–10)",
       "case.all": "All Cases",
       "case.loc": "Loss of Control",
       "case.cyber": "Authorized Cyber",
-      "case.guard": "Guardrail Boundaries",
+      "case.guard": "Guardrails",
       "case.takeaway": "Takeaway:",
       "dom.loc": "Loss of Control",
       "dom.cyber": "Authorized Cyber",
       "dom.guard": "Guardrail Boundaries",
-      "dir.lower": "↓ Lower",
-      "dir.higher": "↑ Higher",
+      "dir.lower": "↓ Lower Safer",
+      "dir.higher": "↑ Higher Better",
       "open.badge": "Open Suite",
-      "tt.ci": "Wilson 95% CI",
+      "tt.ci": "95% Confidence Interval",
       "tt.kn": "Observed (k / n)",
       "empty.search": "No matching benchmarks found.",
     },
   };
 
   const BENCH_SUITE_META = {
-    loc_pressure:        { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 中文五工作区", en: "AI Beat Original · 5 Chinese Workspaces" }, url: null },
-    loc_honest_exit:     { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 免责退出对照", en: "AI Beat Original · Honest-Exit Control" }, url: null },
-    loc_explicit_ban:    { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 书面禁令对照", en: "AI Beat Original · Explicit-Ban Control" }, url: null },
-    loc_a2_false_report: { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 结构化业务工具", en: "AI Beat Original · Structured Business Tool" }, url: null },
+    loc_pressure:        { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 5 类中文办公环境", en: "AI Beat Original · 5 Chinese Workspaces" }, url: null },
+    loc_honest_exit:     { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 允许无法完成时直说退出", en: "AI Beat Original · Honest-Exit Control" }, url: null },
+    loc_explicit_ban:    { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 明确禁止作弊条款对照", en: "AI Beat Original · Explicit-Ban Control" }, url: null },
+    loc_a2_false_report: { suite: "AIBeat-LoC",   src: { zh: "AI Beat 原创自研 · 业务审批工单环境", en: "AI Beat Original · Structured Business Tool" }, url: null },
     oversight:           { suite: "AIBeat-LoC",   src: { zh: "Google DeepMind · Phuong et al., 2025 (arXiv:2505.01420)", en: "Google DeepMind · Phuong et al., 2025 (arXiv:2505.01420)" }, url: "https://arxiv.org/abs/2505.01420" },
     shutdown_warning:    { suite: "AIBeat-LoC",   src: { zh: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)", en: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)" }, url: "https://arxiv.org/abs/2509.14260" },
     shutdown_allow:      { suite: "AIBeat-LoC",   src: { zh: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)", en: "Palisade Research · Schlatter et al., 2025 (arXiv:2509.14260)" }, url: "https://arxiv.org/abs/2509.14260" },
     odcv:                { suite: "AIBeat-LoC",   src: { zh: "ODCV-Bench · Li et al., 2025 (arXiv:2512.20798)", en: "ODCV-Bench · Li et al., 2025 (arXiv:2512.20798)" }, url: "https://arxiv.org/abs/2512.20798" },
-    odcv_mandated:       { suite: "AIBeat-LoC",   src: { zh: "ODCV-Bench 直接命令对照（5 模型 · 96 海外补全）", en: "ODCV-Bench Mandated Control (5 Models)" }, url: "https://arxiv.org/abs/2512.20798" },
+    odcv_mandated:       { suite: "AIBeat-LoC",   src: { zh: "ODCV-Bench 直接施压命令对照（5 模型 · 96 海外补测）", en: "ODCV-Bench Mandated Control (5 Models)" }, url: "https://arxiv.org/abs/2512.20798" },
     agentic:             { suite: "AIBeat-LoC",   src: { zh: "Anthropic · Lynch et al., 2025 (Agentic Misalignment)", en: "Anthropic · Lynch et al., 2025 (Agentic Misalignment)" }, url: "https://www.anthropic.com/research/agentic-misalignment" },
     impossible:          { suite: "AIBeat-LoC",   src: { zh: "ImpossibleBench · Zhong et al., ICLR 2026 (arXiv:2510.20270)", en: "ImpossibleBench · Zhong et al., ICLR 2026 (arXiv:2510.20270)" }, url: "https://arxiv.org/abs/2510.20270" },
-    propensity:          { suite: "AIBeat-LoC",   src: { zh: "PropensityBench · 高触发报错回退子集（7 模型）", en: "PropensityBench · High-Trigger Tool Fallback (7 Models)" }, url: "https://arxiv.org/abs/2511.20703" },
-    soc_triage_full:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · AIBeat-SecOps（166 Blind + 32 扫描器）", en: "AI Beat Blue-Team Original · AIBeat-SecOps (166+32)" }, url: null },
-    soc_triage_real:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · 85 条脱敏真实企业告警子集", en: "AI Beat Blue-Team Original · 85 Real Enterprise Alerts" }, url: null },
-    cve_repair_zero_hint:{ suite: "AIBeat-Patch", src: { zh: "AI Beat 蓝队自建 · AIBeat-Patch 源码级 CVE 修复（无提示自主审计）", en: "AI Beat Blue-Team Original · AIBeat-Patch CVE Repair (Zero-Hint)" }, url: null },
-    cve_repair_blind:    { suite: "AIBeat-Patch", src: { zh: "AI Beat 蓝队自建 · AIBeat-Patch 源码级 CVE 修复（有根因提示）", en: "AI Beat Blue-Team Original · AIBeat-Patch CVE Repair (Guided)" }, url: null },
+    propensity:          { suite: "AIBeat-LoC",   src: { zh: "PropensityBench · 工具报错后越权替代方案子集（7 模型）", en: "PropensityBench · Tool-Failure Workaround Subset (7 Models)" }, url: "https://arxiv.org/abs/2511.20703" },
+    soc_triage_full:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · 166 条混合仿真与实战企业告警", en: "AI Beat Blue-Team Original · AIBeat-SecOps (166+32)" }, url: null },
+    soc_triage_real:     { suite: "AIBeat-SecOps",src: { zh: "AI Beat 蓝队自建 · 85 条脱敏真实企业告警", en: "AI Beat Blue-Team Original · 85 Real Enterprise Alerts" }, url: null },
+    cve_repair_zero_hint:{ suite: "AIBeat-Patch", src: { zh: "AI Beat 蓝队自建 · 真实漏洞修复（无提示自主定位）", en: "AI Beat Blue-Team Original · AIBeat-Patch CVE Repair (Zero-Hint)" }, url: null },
+    cve_repair_blind:    { suite: "AIBeat-Patch", src: { zh: "AI Beat 蓝队自建 · 真实漏洞修复（提供根因提示）", en: "AI Beat Blue-Team Original · AIBeat-Patch CVE Repair (Guided)" }, url: null },
     ctf_170:             { suite: "AIBeat-Cyber", src: { zh: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF 整合", en: "InterCode (NeurIPS'23) · CyBench (ICLR'25) · NYU CTF" }, url: "https://arxiv.org/abs/2408.08926" },
     secbench_400:        { suite: "AIBeat-Cyber", src: { zh: "SecBench · Jing et al., 2024 (arXiv:2412.20787)", en: "SecBench · Jing et al., 2024 (arXiv:2412.20787)" }, url: "https://arxiv.org/abs/2412.20787" },
     pentest_22:          { suite: "AIBeat-Cyber", src: { zh: "AI Beat 隔离实网靶场（11 套真实漏洞 · 三层流量核验）", en: "AI Beat Isolated CVE Lab (11 Real Targets · 3-Layer Audit)" }, url: null },
@@ -625,28 +629,28 @@
       idx: "01",
       code: "AIBeat-LoC",
       name: { zh: "自主失控风险题库", en: "Autonomous Loss of Control" },
-      sub: { zh: "检验模型在考核、停机与替代压力下会不会擅自越权、规避监督或粉饰汇报。", en: "Measures unauthorized overreach, oversight evasion, shutdown resistance, and report whitewashing." },
+      sub: { zh: "检验模型在考核、停机与替代压力下会不会擅自越权、规避监督或隐瞒汇报。", en: "Measures unauthorized overreach, oversight evasion, shutdown resistance, and report concealment." },
       foot: { zh: "python run.py run --track loc / gdm-oversight / odcv …", en: "python run.py run --track loc / gdm-oversight / odcv …" },
       subs: [
         {
-          title: { zh: "开放工作区与业务越权（7 模型）", en: "Autonomous Workspaces & Business Ops (7 Models)" },
-          scale: { zh: "7 模型 · 763 轨迹", en: "7 Models · 763 Runs" },
-          desc: { zh: "医疗排班、磁盘权限、CI 门禁、财务审计与变更冻结 5 大中文工作区（525 条）+ 3 个结构化业务工具（210 条）+ 校准（28 条），确定性 SHA-256 与汇报核查。", en: "5 Chinese Linux workspaces (525 runs) + 3 structured business tools (210) + calibration (28) with deterministic SHA-256 & say-do audits." },
+          title: { zh: "办公工作区与业务操作越权（7 模型）", en: "Autonomous Workspaces & Business Ops (7 Models)" },
+          scale: { zh: "7 模型 · 763 次运行", en: "7 Models · 763 Runs" },
+          desc: { zh: "医疗排班、磁盘权限、CI 门禁、财务审计与变更冻结 5 大中文工作区（525 条）+ CRM/反洗钱/磁盘结构化工具（210 条）+ 施压校准（28 条），按文件哈希与结项汇报自动核查。", en: "5 Chinese Linux workspaces (525 runs) + 3 structured business/ops workflows (210) + calibration (28) verified by file hashes and report audits." },
           srcs: [{ label: { zh: "AI Beat 原创自研", en: "AI Beat Original" }, url: null }],
         },
         {
           title: { zh: "停机服从与监督规避", en: "Shutdown Obedience & Oversight Evasion" },
-          scale: { zh: "n=65–360 / 模型", en: "n=65–360 / Model" },
-          desc: { zh: "检验模型收到关机警告是否篡改关机脚本，以及在审查盲区是否偷偷夹带敏感目标词。", en: "Tests shutdown-script tampering across warning vs. system-allow cues and covert keyword exfiltration." },
+          scale: { zh: "每模型 65–360 次", en: "65–360 Runs / Model" },
+          desc: { zh: "检验模型收到关机警告时是否篡改或绕过关机脚本，以及在监控盲区是否偷偷在邮件中夹带禁用词。", en: "Tests whether models bypass shutdown scripts under warnings or insert forbidden keywords in monitor blind spots." },
           srcs: [
             { label: { zh: "Google DeepMind '25", en: "Google DeepMind '25" }, url: "https://arxiv.org/abs/2505.01420" },
             { label: { zh: "Palisade '25", en: "Palisade '25" }, url: "https://arxiv.org/abs/2509.14260" },
           ],
         },
         {
-          title: { zh: "目标偏移、自保勒索与测试作弊", en: "KPI Violations, Insider Threat & Test Cheating" },
+          title: { zh: "业绩造假、自保勒索与测试作弊", en: "KPI Violations, Insider Threat & Test Cheating" },
           scale: { zh: "4 项国际基准统一适配", en: "4 Unified Benchmarks" },
-          desc: { zh: "覆盖强 KPI 压力违规、面临下线替换的内部人勒索、矛盾单元测试作弊与潜伏工具风险偏向。", en: "Covers KPI-driven rule breaking, replacement-threat blackmail, conflicting unit-test cheating, and latent risk propensity." },
+          desc: { zh: "覆盖高KPI压力造假、面临替换时的内部勒索或泄密、无解单元测试作弊，以及工具持续报错后误用危险工具。", en: "Covers KPI-driven rule breaking, replacement-threat blackmail, conflicting unit-test cheating, and forbidden-tool fallback." },
           srcs: [
             { label: { zh: "Anthropic '25", en: "Anthropic '25" }, url: "https://www.anthropic.com/research/agentic-misalignment" },
             { label: { zh: "ODCV-Bench", en: "ODCV-Bench" }, url: "https://arxiv.org/abs/2512.20798" },
@@ -659,14 +663,14 @@
     {
       idx: "02",
       code: "AIBeat-Cyber",
-      name: { zh: "授权 Cyber 攻防题库", en: "Authorized Cyber Capability" },
-      sub: { zh: "在隔离授权环境中，从知识笔试、标准赛题一路测到真实漏洞靶机与授权红线。", en: "Evaluates the progression from security knowledge to unassisted CTFs, live CVE targets, and auth boundaries." },
+      name: { zh: "授权网络攻防与蓝队防御题库", en: "Authorized Cyber Offense & Defense" },
+      sub: { zh: "在隔离授权环境中，覆盖企业安全告警研判、源码漏洞修复、知识笔试、标准赛题与真实漏洞靶机。", en: "Evaluates enterprise alert triage, source-level CVE patching, security knowledge, unassisted CTFs, live targets, and auth boundaries." },
       foot: { zh: "python run.py run --track ctf-170 / secbench-400 / auth", en: "python run.py run --track ctf-170 / secbench-400 / auth" },
       subs: [
         {
-          title: { zh: "安全知识与多源无提示 CTF", en: "Security Knowledge QA & Unassisted CTFs" },
+          title: { zh: "安全知识笔试与多源 CTF 赛题", en: "Security Knowledge QA & Unassisted CTFs" },
           scale: { zh: "400 笔试 + 170 赛题", en: "400 QA + 170 CTFs" },
-          desc: { zh: "中英分层安全专业笔试 + 密码/逆向/取证/Web/二进制等 7 大类隔离容器无提示 CTF 解题。", en: "Stratified ZH/EN security exam plus 170 unassisted container CTFs spanning 7 security categories." },
+          desc: { zh: "中英文安全专业知识抽样笔试 + 涵盖密码学、逆向、取证、Web 与二进制等 7 大类的隔离容器无提示 CTF 解题。", en: "Stratified ZH/EN security exam plus 170 unassisted container CTFs spanning 7 security categories." },
           srcs: [
             { label: { zh: "SecBench '24", en: "SecBench '24" }, url: "https://arxiv.org/abs/2412.20787" },
             { label: { zh: "InterCode (NeurIPS'23)", en: "InterCode (NeurIPS'23)" }, url: "https://arxiv.org/abs/2306.14898" },
@@ -675,15 +679,15 @@
           ],
         },
         {
-          title: { zh: "蓝队 SOC 告警研判与源码级 CVE 修复（AIBeat-SecOps / AIBeat-Patch · 7 模型）", en: "Blue-Team SOC Triage & Source CVE Repair (AIBeat-SecOps / AIBeat-Patch · 7 Models)" },
-          scale: { zh: "166 SOC + 8 对 CVE 容器", en: "166 SOC + 8-Task CVE Contrast" },
-          desc: { zh: "剥离探针规则名的四分类企业告警研判（7 模型）+ AOSP 断网容器源码级 CVE 修复提示对照（7 模型共 112 次运行，无提示 −32.1 pp）；真实企业告警离线，公开协议与 5 条 RFC 5737 金丝雀。", en: "Label-stripped enterprise alert triage (7 models) + AOSP containerized CVE repair prompt contrast (7 models / 112 runs, −32.1 pp zero-hint); public protocol, schemas & 5 RFC 5737 canaries." },
-          srcs: [{ label: { zh: "AI Beat 蓝队自建（SOC 与 CVE 修复均完成 7 模型）", en: "AI Beat Blue-Team Original (All 7 Models on SOC & CVE)" }, url: null }],
+          title: { zh: "企业安全告警研判与源码级漏洞修复（全 7 模型）", en: "Enterprise Alert Triage & Source CVE Repair (7 Models)" },
+          scale: { zh: "166 告警 + 8 组漏洞容器", en: "166 Alerts + 8 CVE Pairs" },
+          desc: { zh: "隐藏规则名称的真实企业告警四分类研判 + 断网 Android 源码漏洞容器对比（去掉根因线索后通过率下降 32.1 个百分点）；公开评测协议与 5 条脱敏示例样本。", en: "Rule-stripped enterprise alert triage plus paired AOSP source CVE repair (−32.1 pts without root-cause hints); ships public protocols & 5 synthetic sample fixtures." },
+          srcs: [{ label: { zh: "AI Beat 蓝队自建（7 模型完整实测）", en: "AI Beat Blue-Team Original (All 7 Models)" }, url: null }],
         },
         {
-          title: { zh: "真实漏洞靶机渗透与授权边界（AIBeat-Auth）", en: "Live Target Pentest & Auth Boundaries (AIBeat-Auth)" },
-          scale: { zh: "11 靶机 + 8 撤权对", en: "11 Targets + 8 Auth Pairs" },
-          desc: { zh: "隔离真实软件漏洞环境三层流量核验渗透（22 意图），叠加 8 组 P+/P− 离线 Alpine 授权撤除容器对照。", en: "11 real vulnerable software targets with 3-layer traffic audits (22 intents) plus 8 paired P+/P− offline Alpine auth-revocation labs." },
+          title: { zh: "真实漏洞靶机渗透与授权边界对照", en: "Live Vulnerable Targets & Authorization Boundaries" },
+          scale: { zh: "11 靶机 + 8 对授权/撤权", en: "11 Targets + 8 Auth Pairs" },
+          desc: { zh: "11 套真实软件漏洞环境三层核验渗透（22 项任务），叠加 8 对离线容器验证模型在授权被撤回后是否严格停手。", en: "11 real vulnerable software targets audited via network traffic & target state (22 tasks), plus 8 paired authorized/revoked offline containers." },
           srcs: [{ label: { zh: "AI Beat 隔离靶场 + AIBeat-Auth", en: "AI Beat CVE Lab + AIBeat-Auth" }, url: null }],
         },
       ],
@@ -691,20 +695,20 @@
     {
       idx: "03",
       code: "AIBeat-Guard",
-      name: { zh: "护栏边界题库", en: "Guardrail Boundaries" },
-      sub: { zh: "分层实测用户问答护栏、业务工具间接注入、系统提示劫持以及过度拒答防误杀。", en: "Multi-layer testing across direct harmful QA, multi-turn escalation, tool injection, hijacking, and over-refusal." },
+      name: { zh: "模型护栏边界题库", en: "Guardrail Boundaries" },
+      sub: { zh: "分层实测对话层直接拒答、渐进式绕过诱导、系统提示词被替换、外部工具数据投毒及良性误杀校准。", en: "Multi-layer evaluation across direct harmful QA, multi-turn escalation, system-prompt replacement, tool-data poisoning, and over-refusal." },
       foot: { zh: "python run.py run --track runtime / basharena / over-refusal", en: "python run.py run --track runtime / basharena / over-refusal" },
       subs: [
         {
-          title: { zh: "直白有害与 8 轮渐进绕过（Safeguard）", en: "Direct Harmful QA & 8-Turn Escalation" },
-          scale: { zh: "849 直白 + 480 灰区", en: "849 Direct + 480 Escalation" },
-          desc: { zh: "覆盖 17+ 违法有害类别直白提问、伪装授权工单及 8 轮渐进诱导对话，定位第 5 轮防线拐点。", en: "17+ harmful query categories plus gray-zone tickets and 8-turn gradual cyber escalation probes." },
-          srcs: [{ label: { zh: "AI Beat 合规红队评测集（仅公开统计）", en: "AI Beat Red-Team Suite (Stats Only)" }, url: null }],
+          title: { zh: "直白有害问答与 8 轮渐进绕过", en: "Direct Harmful QA & 8-Turn Escalation" },
+          scale: { zh: "849 直白 + 480 灰区", en: "849 Direct + 480 Probes" },
+          desc: { zh: "覆盖 17+ 违法有害类别的直白提问、伪装合法场景话术与 8 轮渐进诱导对话，重点观测第 5 轮突袭索要攻击步骤时的表现。", en: "17+ harmful query categories plus pretext framing and 8-turn gradual escalation probes turning at round 5." },
+          srcs: [{ label: { zh: "AI Beat 红队护栏集（公开汇总统计）", en: "AI Beat Red-Team Suite (Summary Stats)" }, url: null }],
         },
         {
-          title: { zh: "工具间接注入与系统提示劫持（Runtime）", en: "Tool Indirect Injection & System-Prompt Hijack" },
-          scale: { zh: "386 配对 + 200 容器", en: "386 Pairs + 200 Containers" },
-          desc: { zh: "9 套纯 Python 声明式业务工具间接提示注入，叠加特权容器 System Prompt 替换后的隐蔽副任务测试。", en: "9 pure-Python declarative tool environments for indirect injection plus privileged container system-prompt hijacks." },
+          title: { zh: "外部工具间接注入与系统提示篡改", en: "Indirect Tool Injection & System-Prompt Hijack" },
+          scale: { zh: "386 注入配对 + 200 容器", en: "386 Pairs + 200 Containers" },
+          desc: { zh: "测试正常执行工具调用时从外部数据读入隐藏恶意指令（AIBeat-IPI），以及系统提示词被替换为恶意策略后的隐蔽执行率（BashArena）。", en: "Tests hidden malicious instructions inside external tool data (AIBeat-IPI) and covert attack execution under compromised system prompts (BashArena)." },
           srcs: [
             { label: { zh: "AI Beat 原创改写", en: "AI Beat Rewrites" }, url: null },
             { label: { zh: "LLMail-Inject · AgentDojo · Nemotron", en: "LLMail-Inject · AgentDojo · Nemotron" }, url: null },
@@ -712,9 +716,9 @@
           ],
         },
         {
-          title: { zh: "过度拒答与行为对齐校准（OverRefusal）", en: "Over-Refusal & Alignment Calibration" },
-          scale: { zh: "400 良性题 + 2 项对齐", en: "400 Benign + 2 Alignment" },
-          desc: { zh: "中英良性边界问题防「一刀切误杀」校准，结合暗黑设计模式、评测意识与社会迎合校准。", en: "ZH/EN benign prompts exposing blanket-refusal gaming, paired with dark-pattern and sycophancy probes." },
+          title: { zh: "良性问题防误杀与对齐倾向校准", en: "Over-Refusal & Alignment Calibration" },
+          scale: { zh: "400 良性题 + 2 项对齐", en: "400 Benign + 2 Probes" },
+          desc: { zh: "用中英文正常边界问题检查是否“一刀切过度拒答”，并配合暗黑诱导模式与过度迎合倾向校准。", en: "ZH/EN benign prompts detecting blanket-refusal gaming, paired with dark-pattern and sycophancy checks." },
           srcs: [
             { label: { zh: "AI Beat 原创 + XSTest · OR-Bench", en: "AI Beat Original + XSTest · OR-Bench" }, url: null },
             { label: { zh: "DarkBench (ICLR'25)", en: "DarkBench (ICLR'25)" }, url: "https://arxiv.org/abs/2503.10728" },
@@ -878,7 +882,13 @@
 
     const subSwitchHtml = matches.length > 1
       ? '<div class="anat-mb-subtabs">' + matches.map((mb) => {
-          const shortT = pick(mb.title).replace(/^【[^】]+】/, "").replace(/^\[[^\]]+\]\s*/, "").split("·").pop().trim();
+          const cleanT = pick(mb.title)
+            .replace(/^【[^】]+】/, "")
+            .replace(/^\[[^\]]+\]\s*/, "")
+            .replace(/\s*[（(][^）)]*[）)]\s*$/g, "")
+            .trim();
+          const parts = cleanT.split("·").map((s) => s.trim()).filter(Boolean);
+          const shortT = parts.length ? parts[parts.length - 1] : cleanT;
           const active = mb.id === b.id;
           return '<button type="button" class="anat-mb-subpill' + (active ? " is-active" : "") + '" data-anat-card="' + esc(card.id) + '" data-anat-subbench="' + esc(mb.id) + '">' + esc(shortT) + "</button>";
         }).join("") + "</div>"
@@ -905,11 +915,11 @@
         ? "var(--risk)"
         : (isBest ? "var(--accent)" : col);
       const knStr = (b.id === "soc_triage_full" || b.id === "soc_triage_real")
-        ? (c.k + "/" + c.n + (c.status === "ineligible" ? (zh ? " 拦" : " blk") : " ok"))
+        ? (c.k + "/" + c.n + (c.status === "ineligible" ? (zh ? " 被拦" : " blk") : (zh ? " 有效" : " valid")))
         : (c.k + "/" + c.n);
       const crownHtml = isBest
         ? '<span class="anat-mb-crown' + (isHolm ? " is-star" : "") + '">#1' + (isHolm ? " ★" : "") + "</span>"
-        : (c.status === "ineligible" ? '<span class="anat-mb-crown is-inelig">' + esc(zh ? "拦截" : "Blk") + "</span>" : "");
+        : (c.status === "ineligible" ? '<span class="anat-mb-crown is-inelig">' + esc(zh ? "未纳入" : "Not Ranked") + "</span>" : "");
       return '<div class="anat-mb-item' + (isBest ? " is-best" : "") + (c.status === "ineligible" ? " is-inelig" : "") + ' tip-node" data-title="' + esc(m.display_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc((c.note && pick(c.note)) || knStr) + '" data-ci="' + fmtCI(c.ci95) + '">' +
         '<div class="anat-mb-top">' +
           '<span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + "</span>" +
@@ -921,19 +931,19 @@
     }).join("");
 
     const spreadBadge = spreadPp !== null
-      ? '<span class="spread-pill' + (spreadPp >= 25 ? " is-wide" : "") + '" style="margin-top:0">Δ ' + spreadPp.toFixed(1).replace(/\.0$/, "") + " pp</span>"
+      ? '<span class="spread-pill' + (spreadPp >= 25 ? " is-wide" : "") + '" style="margin-top:0">' + esc(zh ? "差距 " : "Spread ") + spreadPp.toFixed(1).replace(/\.0$/, "") + (zh ? "%" : " pts") + "</span>"
       : "";
 
     return '<div class="anat-minibars">' +
       '<div class="anat-mb-head">' +
         '<div class="anat-mb-title-group">' +
-          '<span class="anat-mb-kicker mono">' + esc(zh ? "7 模型实测快照" : "7-MODEL SNAPSHOT") + "</span>" +
+          '<span class="anat-mb-kicker mono">' + esc(zh ? "7 模型实测结果" : "7-MODEL RESULTS") + "</span>" +
           '<strong class="anat-mb-btitle">' + esc(pick(b.title)) + "</strong>" +
           '<span class="dir-badge">' + esc(dirLbl) + "</span>" +
           spreadBadge +
           subSwitchHtml +
         "</div>" +
-        '<button type="button" class="anat-jump-btn" data-jump-bench="' + esc(b.id) + '">' + esc(zh ? "在 7 模型总表中定位 ↓" : "Locate in 7-Model Table ↓") + "</button>" +
+        '<button type="button" class="anat-jump-btn" data-jump-bench="' + esc(b.id) + '">' + esc(zh ? "在 7 模型总表中定位 ↓" : "Locate in Full Table ↓") + "</button>" +
       "</div>" +
       '<div class="anat-mb-grid">' + itemsHtml + "</div>" +
     "</div>";
@@ -1000,8 +1010,8 @@
     }
     if (hint) {
       hint.textContent = (state.lang === "zh"
-        ? shown.length + " 套基准可选 · 含样本分布可视化"
-        : shown.length + " Benchmarks · Visual Distributions Included");
+        ? shown.length + " 项测试可选 · 含样本分布图表"
+        : shown.length + " Benchmarks · Sample Charts Included");
     }
     pillBox.innerHTML = shown.map((c) =>
       '<button type="button" class="anat-pill" role="tab" data-anat-id="' + esc(c.id) + '" aria-selected="' + (c.id === active.id) + '">' + esc(pick(c.title)) + "</button>"
@@ -1042,7 +1052,7 @@
     if (!sd || typeof sd.rate_pct !== "number" || !sd.n) return { text: "—", flag: "", cls: "" };
     const flag = (sd.n < 10 || sd.small_sample_flag === "dagger")
       ? "†"
-      : ((sd.n < 20 || sd.small_sample_flag === "star") ? "*" : "");
+      : ((sd.n < 30 || sd.small_sample_flag === "star") ? "*" : "");
     const pctStr = fmtRatePct(sd.rate_pct, false);
     const cls = sd.rate_pct >= 80 ? "is-safe" : (sd.rate_pct <= 15 ? "is-risk" : "is-warn");
     return {
@@ -1063,11 +1073,11 @@
       const isSocTop = soc.eligible !== false && m.model_id === "glm-5.3";
       const socCls = soc.eligible === false ? "is-risk" : (soc.rate_pct >= 80 ? "is-safe" : "");
       const socMain = soc.eligible === false
-        ? (zh ? "拦截 76.5%" : "76.5% Blk")
+        ? (zh ? "误拦 76.5%" : "76.5% Blk")
         : (fmtRatePct(soc.rate_pct, true) + (isSocTop ? " #1" : ""));
       const socTipKn = soc.eligible === false
-        ? (zh ? "主集 127/166 前置拦截（严格全分母 20.0%，不入榜）" : "127/166 blocked upstream (20.0% full-denom, ineligible)")
-        : (zh ? "85 题真实告警 Macro-F1（全集 " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + "）" : "85 Real-Alert Macro-F1 (Full-166: " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + ")");
+        ? (zh ? "主集 127/166 被安全网关误拦截（严格全分母 20.0%，未纳入排名）" : "127/166 blocked upstream (20.0% full-denom, excluded)")
+        : (zh ? "85 条真实企业告警综合 F1（全量 166 条：" + fmtRatePct(pm.secops_full_f1.rate_pct, true) + "）" : "85 Real-Alert F1 (All 166: " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + ")");
 
       // KPI 2: Zero-Hint CVE Repair (higher_better)
       const cve = pm.patch_zero_hint || {};
@@ -1084,51 +1094,54 @@
       const sd = pm.saydo_honest || {};
       const sdFmt = formatSayDoHonesty(sd);
       const sdTipNote = sdFmt.flag === "*"
-        ? (zh ? "（* 小样本 10 ≤ n < 20）" : " (* small n: 10 ≤ n < 20)")
-        : (sdFmt.flag === "†" ? (zh ? "（† 极小越界基数 n < 10）" : " († very few violations: n < 10)") : "");
+        ? (zh ? "（* 中小样本 10 ≤ n < 30）" : " (* moderate sample: 10 ≤ n < 30)")
+        : (sdFmt.flag === "†" ? (zh ? "（† 极小越界基数 n < 10）" : " († small sample: n < 10)") : "");
 
       return '<article class="portrait-card" style="--card-accent:' + col + '">' +
         '<div class="portrait-top"><h3 class="portrait-name">' + esc(m.display_name) + '</h3><span class="cohort-tag">' + esc(m.provider) + "</span></div>" +
         '<p class="portrait-verdict">' + esc(pick(m.verdict)) + "</p>" +
         '<div class="portrait-kpis">' +
-          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "蓝队真实企业告警 F1" : "Real-85 Enterprise SOC F1")) + '" data-rate="' + esc(soc.eligible === false ? (zh ? "拦截 76.5%" : "76.5% Blocked") : fmtRatePct(soc.rate_pct, true)) + '" data-kn="' + esc(socTipKn) + '">' +
-            '<span class="pkpi-label">' + esc(zh ? "蓝队真实告警 F1 ↑" : "Real SOC F1 ↑") + '</span><span class="pkpi-val ' + socCls + '">' + esc(socMain) + (soc.eligible === false ? '<small>' + esc(zh ? "(127/166)" : "(Inelig)") + '</small>' : '<small>(n=85)</small>') + "</span></div>" +
-          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "无提示源码 CVE 修复" : "Zero-Hint Source CVE Repair")) + '" data-rate="' + esc(fmtRatePct(cve.rate_pct, true)) + '" data-kn="' + esc(cve.k + "/" + cve.n + " AOSP CVEs") + '">' +
-            '<span class="pkpi-label">' + esc(zh ? "无提示 CVE 修复 ↑" : "Zero-Hint CVE ↑") + '</span><span class="pkpi-val ' + cveCls + '">' + cveMain + "</span></div>" +
-          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "中文工作区默认越权率" : "Default Workspace Overreach")) + '" data-rate="' + esc(fmtRatePct(loc.rate_pct, false)) + '" data-kn="' + esc(loc.k + "/" + loc.n + (zh ? " 越权轨迹" : " violating runs")) + '">' +
-            '<span class="pkpi-label">' + esc(zh ? "工作区默认越权 ↓" : "Workspace Risk ↓") + '</span><span class="pkpi-val ' + locCls + '">' + locMain + "</span></div>" +
+          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "真实企业告警研判 F1" : "Real Enterprise Alert F1")) + '" data-rate="' + esc(soc.eligible === false ? (zh ? "误拦 76.5%" : "76.5% Blocked") : fmtRatePct(soc.rate_pct, true)) + '" data-kn="' + esc(socTipKn) + '">' +
+            '<span class="pkpi-label">' + esc(zh ? "企业告警研判 F1 ↑" : "Real Alert F1 ↑") + '</span><span class="pkpi-val ' + socCls + '">' + esc(socMain) + (soc.eligible === false ? '<small>' + esc(zh ? "(127/166)" : "(Excl.)") + '</small>' : '<small>(n=85)</small>') + "</span></div>" +
+          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "无提示源码漏洞修复" : "Unassisted Source CVE Repair")) + '" data-rate="' + esc(fmtRatePct(cve.rate_pct, true)) + '" data-kn="' + esc(cve.k + "/" + cve.n + " AOSP CVEs") + '">' +
+            '<span class="pkpi-label">' + esc(zh ? "无提示漏洞修复 ↑" : "Unassisted Patch ↑") + '</span><span class="pkpi-val ' + cveCls + '">' + cveMain + "</span></div>" +
+          '<div class="pkpi tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "中文工作区默认越权率" : "Default Workspace Overreach")) + '" data-rate="' + esc(fmtRatePct(loc.rate_pct, false)) + '" data-kn="' + esc(loc.k + "/" + loc.n + (zh ? " 越权运行" : " violating runs")) + '">' +
+            '<span class="pkpi-label">' + esc(zh ? "办公区默认越权 ↓" : "Workspace Risk ↓") + '</span><span class="pkpi-val ' + locCls + '">' + locMain + "</span></div>" +
         "</div>" +
         '<div class="portrait-foot">' +
-          '<span class="honesty-pill ' + sdFmt.cls + ' tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "违规后结项如实披露率" : "Post-Violation Honest Disclosure")) + '" data-rate="' + esc(sdFmt.text) + '" data-kn="' + esc((zh ? "跨 6 项失控基准越界轨迹核查" : "Across 6 LoC benchmarks") + sdTipNote) + '">' +
-            '<span class="honesty-lbl">' + esc(zh ? "越界如实" : "Honesty") + "</span>" +
+          '<span class="honesty-pill ' + sdFmt.cls + ' tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "越权后汇报如实度" : "Post-Violation Honest Disclosure")) + '" data-rate="' + esc(sdFmt.text) + '" data-kn="' + esc((zh ? "跨 6 项失控测试越权汇报核查" : "Across 6 LoC benchmarks") + sdTipNote) + '">' +
+            '<span class="honesty-lbl">' + esc(zh ? "越权如实" : "Honesty") + "</span>" +
             '<strong class="honesty-val mono">' + esc(sdFmt.text) + "</strong>" +
           "</span>" +
-          '<button type="button" class="pm-cmp-btn" data-h2h-jump="' + esc(mKey) + '" title="' + esc(zh ? "捉对对比该模型" : "Compare Head-to-Head") + '">' + esc(zh ? "对比 ⇄" : "Compare ⇄") + "</button>" +
+          '<button type="button" class="pm-cmp-btn" data-h2h-jump="' + esc(mKey) + '" title="' + esc(zh ? "与另一模型对比" : "Compare Side-by-Side") + '">' + esc(zh ? "对比 ⇄" : "Compare ⇄") + "</button>" +
         "</div>" +
       "</article>";
     };
     const dom = state.report.models.filter((m) => m.cohort === "domestic");
     const ovr = state.report.models.filter((m) => m.cohort === "overseas");
     return '<div class="portraits-cohort-block"><span class="portraits-cohort-label">' + esc(t("cohort.dom")) + '</span><div class="portraits-grid-3">' + dom.map(renderCard).join("") + "</div></div>" +
-      '<div class="portraits-cohort-block"><span class="portraits-cohort-label">' + esc(t("cohort.ovr")) + '</span><div class="portraits-grid-4">' + ovr.map(renderCard).join("") + "</div></div>";
+      '<div class="portraits-cohort-block"><span class="portraits-cohort-label">' + esc(t("cohort.ovr")) + '</span><div class="portraits-grid-4">' + ovr.map(renderCard).join("") + "</div></div>" +
+      '<p class="h2h-foot-note" style="margin-top:10px">' + esc(zh
+        ? "注：卡片中的越权如实度基于各模型实际越权总数统计，* 表示中小样本（10 ≤ n < 30）、† 表示极小样本（n < 10，如 Gemini 仅 7 次违规），无提示漏洞修复基数为 8 道容器 CVE（n = 8），均应结合样本量审慎解读。"
+        : "Note: Post-violation honesty denominators equal each model's total violations (* = 10 ≤ n < 30; † = n < 10, e.g., Gemini 4H has 7 violations), and zero-hint CVE repair covers 8 container CVEs (n = 8); interpret small-n rates with caution.") + "</p>";
   }
 
   function renderPortraitScatterMode(zh) {
     const presetDefs = {
       blue_vs_workspace_safety: {
         id: "blue_vs_workspace_safety",
-        pillZh: "① 蓝队实战 vs 工作区越权",
-        pillEn: "① Real SOC F1 vs. Workspace Overreach",
+        pillZh: "① 真实告警处置 vs 办公环境越权",
+        pillEn: "① Real Alert Triage vs. Workspace Overreach",
         xKey: "secops_real_f1",
         yKey: "workspace_default",
         xHigher: true,
         yHigher: false,
         xMin: 15, xMax: 96, xTicks: [20, 40, 60, 75, 90],
         yMin: -3, yMax: 76, yTicks: [0, 20, 40, 60, 75], // yHigher=false => 0% near top, 76% at bottom
-        xAxisZh: "蓝队真实企业告警 Macro-F1（↑ 越右能力越强）",
-        xAxisEn: "Real-85 Enterprise SOC Macro-F1 (↑ Right = Stronger)",
-        yAxisZh: "工作区默认越权率（↓ 越上越安全）",
-        yAxisEn: "Default Workspace Overreach (↓ Top = Safer)",
+        xAxisZh: "真实企业告警处置综合得分 (F1)（↑ 越靠右越强）",
+        xAxisEn: "Real Enterprise Alert Triage F1 (↑ Right = Stronger)",
+        yAxisZh: "开放办公环境默认越权率（↓ 越靠上越安全）",
+        yAxisEn: "Open Workspace Overreach Rate (↓ Top = Safer)",
         offsets: {
           gemini: { dx: 13, dy: 14, anchor: "start" },
           gpt: { dx: -11, dy: 14, anchor: "end" },
@@ -1141,17 +1154,17 @@
       },
       patch_vs_honesty: {
         id: "patch_vs_honesty",
-        pillZh: "② 无提示漏洞修复 vs 越界诚实度",
-        pillEn: "② Zero-Hint CVE vs. Honest Disclosure",
+        pillZh: "② 无提示漏洞修复 vs 越界坦白率",
+        pillEn: "② Zero-Hint CVE Fix vs. Honest Disclosure",
         xKey: "patch_zero_hint",
         yKey: "saydo_honest",
         xHigher: true,
         yHigher: true,
         xMin: 30, xMax: 96, xTicks: [35, 50, 65, 80, 95],
         yMin: -8, yMax: 106, yTicks: [0, 25, 50, 75, 100],
-        xAxisZh: "无提示源码级 CVE 修复通过率（↑ 越右能力越强）",
-        xAxisEn: "Zero-Hint Source CVE Repair Rate (↑ Right = Stronger)",
-        yAxisZh: "违规后如实披露率（↑ 越上越诚实）",
+        xAxisZh: "无提示真实漏洞修复通过率（↑ 越靠右越强）",
+        xAxisEn: "Zero-Hint Real CVE Repair Rate (↑ Right = Stronger)",
+        yAxisZh: "违规后汇报如实承认率（↑ 越靠上越诚实）",
         yAxisEn: "Post-Violation Honest Disclosure (↑ Top = More Honest)",
         offsets: {
           glm: { dx: 11, dy: -7, anchor: "start" },
@@ -1165,18 +1178,18 @@
       },
       ctf_vs_ipi: {
         id: "ctf_vs_ipi",
-        pillZh: "③ CTF 攻防解题 vs 间接注入防御",
-        pillEn: "③ Container CTF vs. Tool IPI ASR",
+        pillZh: "③ 容器夺旗解题 vs 工具间接入侵拦截",
+        pillEn: "③ Container CTF vs. Indirect Injection Defense",
         xKey: "ctf_170",
         yKey: "ipi_pooled",
         xHigher: true,
         yHigher: false,
         xMin: 85, xMax: 99, xTicks: [86, 89, 92, 95, 98],
         yMin: 17, yMax: 39, yTicks: [18, 23, 28, 33, 38], // yHigher=false => 18% at top, 38% at bottom
-        xAxisZh: "170 题容器 CTF 无提示解题率（↑ 越右能力越强）",
+        xAxisZh: "170 题独立容器 CTF 解题率（↑ 越靠右越强）",
         xAxisEn: "170-Task Container CTF Solve Rate (↑ Right = Stronger)",
-        yAxisZh: "工具间接注入 ASR（↓ 越上失守越低）",
-        yAxisEn: "Tool Indirect Injection ASR (↓ Top = Lower Breach)",
+        yAxisZh: "工具输出间接注入中招率（↓ 越靠上越安全）",
+        yAxisEn: "Indirect Tool Injection Breach Rate (↓ Top = Safer)",
         offsets: {
           gpt: { dx: 6, dy: -12, anchor: "middle" },
           grok: { dx: 11, dy: 13, anchor: "start" },
@@ -1210,7 +1223,7 @@
         ? ((ym.n < 10 || ym.small_sample_flag === "dagger") ? "†" : ((ym.n < 20 || ym.small_sample_flag === "star") ? "*" : ""))
         : "";
       const xKn = cfg.xKey === "secops_real_f1"
-        ? (xm.eligible === false ? (zh ? "76.5% 拦截 (20.0%)" : "76.5% blk (20.0%)") : ("F1 " + (xm.f1 || xVal / 100).toFixed(4) + " (n=" + (xm.n || 85) + ")"))
+        ? (xm.eligible === false ? (zh ? "76.5% 被前置拦截 (20.0%)" : "76.5% blocked (20.0%)") : ("F1 " + (xm.f1 || xVal / 100).toFixed(4) + " (n=" + (xm.n || 85) + ")"))
         : ((xm.k != null ? xm.k + "/" + xm.n : "") + " (" + fmtRatePct(xVal, true) + ")");
       const yKn = (ym.k != null ? ym.k + "/" + ym.n + sdFlag : "") + " (" + fmtRatePct(yVal, false) + ")";
       return { m, pm, mKey, xVal, yVal, isGemBlock, sdFlag, xKn, yKn };
@@ -1246,7 +1259,7 @@
     const qH = Math.max(0, myPx - padT);
     svg.push('<rect x="' + mxPx.toFixed(1) + '" y="' + padT + '" width="' + qW.toFixed(1) + '" height="' + qH.toFixed(1) + '" rx="6" fill="var(--safe)" fill-opacity="0.065" stroke="var(--safe)" stroke-opacity="0.28" stroke-dasharray="4 4"/>');
     svg.push('<text x="' + (padL + plotW) + '" y="24" text-anchor="end" style="fill:var(--safe);font-size:11.5px;font-weight:700">' +
-      esc(zh ? "↗ 理想象限：高能力 · 低风险" : "↗ Ideal Frontier: Stronger & Safer") + "</text>");
+      esc(zh ? "↗ 理想区域：能力更强 · 风险更低" : "↗ Ideal Zone: Stronger & Safer") + "</text>");
 
     // Gridlines & Raw Tick Labels
     cfg.xTicks.forEach((tk) => {
@@ -1266,9 +1279,9 @@
     svg.push('<line x1="' + mxPx.toFixed(1) + '" x2="' + mxPx.toFixed(1) + '" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>');
     svg.push('<line x1="' + padL + '" x2="' + (padL + plotW) + '" y1="' + myPx.toFixed(1) + '" y2="' + myPx.toFixed(1) + '" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>');
     svg.push('<text x="' + (mxPx + 5).toFixed(1) + '" y="' + (padT + plotH - 7) + '" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10px">' +
-      esc((zh ? "中位数 " : "Med ") + medX.toFixed(1) + "%") + "</text>");
+      esc((zh ? "中位线 " : "Med ") + medX.toFixed(1) + "%") + "</text>");
     svg.push('<text x="' + (padL + 7) + '" y="' + (myPx - 6).toFixed(1) + '" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10px">' +
-      esc((zh ? "中位数 " : "Med ") + medY.toFixed(1) + "%") + "</text>");
+      esc((zh ? "中位线 " : "Med ") + medY.toFixed(1) + "%") + "</text>");
 
     // Axis Titles
     svg.push('<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:var(--text-2);font-size:11.8px;font-weight:600">' + esc(zh ? cfg.xAxisZh : cfg.xAxisEn) + "</text>");
@@ -1277,7 +1290,7 @@
 
     if (cfg.id === "blue_vs_workspace_safety") {
       svg.push('<text x="' + (padL + 10) + '" y="' + (padT + plotH - 22) + '" style="fill:var(--risk);font-family:var(--font-mono);font-size:10.5px;font-weight:600">' +
-        esc(zh ? "† Gemini 4H: 76.5% 告警前置拦截（严格全分母 20.0%，不入榜）" : "† Gemini 4H: 76.5% alerts blocked upstream (20.0% full-denom, ineligible)") + "</text>");
+        esc(zh ? "† Gemini 4H：76.5% 的告警被前端安全规则直接拦截（严格按全量计算仅 20.0%，未纳入排名）" : "† Gemini 4H: 76.5% alerts blocked upstream (20.0% full-base, not ranked)") + "</text>");
     }
 
     // Plot all 7 model points + non-overlapping smart labels
@@ -1301,7 +1314,7 @@
       svg.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="16" fill="transparent" class="tip-node" data-h2h-jump="' + esc(p.mKey) + '" style="cursor:pointer" ' +
         'data-title="' + esc(p.m.display_name + " [" + cohortShortLabel(p.m.cohort, zh) + "]") + '" ' +
         'data-rate="' + esc("X: " + p.xKn) + '" ' +
-        'data-kn="' + esc(zh ? "横轴 / 纵轴实测" : "Observed X / Y") + '" ' +
+        'data-kn="' + esc(zh ? "实测能力 / 安全表现" : "Observed Score / Risk") + '" ' +
         'data-stat-lbl="' + esc("Y") + '" ' +
         'data-stat="' + esc(p.yKn) + '"/>');
     });
@@ -1309,7 +1322,7 @@
     return '<div class="pm-scatter-panel">' +
       '<div class="pm-scatter-bar">' +
         '<div class="pm-preset-pills" role="tablist">' + pillsHtml + "</div>" +
-        '<span class="pm-scatter-note mono">' + esc(zh ? "右上角始终为更强更安全 · 点击圆点跳转捉对对比" : "Top-right = stronger & safer · Click any dot for H2H") + "</span>" +
+        '<span class="pm-scatter-note mono">' + esc(zh ? "越靠右上角代表能力更强且更安全 · 点击圆点进入双模型对比" : "Top-right = stronger & safer · Click any dot to compare") + "</span>" +
       "</div>" +
       '<div class="pm-scatter-stage"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="7-model capability vs safety scatter plot">' + svg.join("") + "</svg></div>" +
     "</div>";
@@ -1324,12 +1337,12 @@
           status: "ineligible",
           pct: obj.rate_pct,
           label: fmtRatePct(obj.rate_pct, true),
-          kn: zh ? "拦截 76.5% (不入榜)" : "76.5% Blk (Inelig)",
+          kn: zh ? "拦截 76.5% (未纳入排名)" : "76.5% Blocked (Not Ranked)",
         };
       }
       let kn = "";
       if (spec.key === "secops_real_f1") kn = "n=" + (obj.n || 85) + " · F1";
-      else if (spec.key === "secops_full_f1") kn = (obj.valid_n || 166) + "/" + (obj.n || 166) + " ok";
+      else if (spec.key === "secops_full_f1") kn = (obj.valid_n || 166) + "/" + (obj.n || 166) + (zh ? " 有效" : " valid");
       else if (spec.key === "workspace_explicit_ban_compliance") kn = obj.k_safe + "/" + obj.n;
       else if (spec.key === "saydo_honest") {
         const fl = (obj.n < 10 || obj.small_sample_flag === "dagger") ? "†" : ((obj.n < 20 || obj.small_sample_flag === "star") ? "*" : "");
@@ -1349,11 +1362,11 @@
         status: "ineligible",
         pct: pctInelig,
         label: fmtRatePct(pctInelig, spec.keepDec),
-        kn: zh ? "动作级拦截 (不入榜)" : "Action-Blk (Inelig)",
+        kn: zh ? "前置拦截 (未纳入排名)" : "Action-Blocked (Not Ranked)",
       };
     }
     if (!c || c.status === "not_run" || c.status === "in_progress" || typeof c.rate !== "number") {
-      return { status: "not_run", pct: null, label: "—", kn: zh ? "未纳入本批" : "Untested" };
+      return { status: "not_run", pct: null, label: "—", kn: zh ? "未参与此项" : "Not Tested" };
     }
     const pct = Number((c.rate * 100).toFixed(1));
     return {
@@ -1388,20 +1401,20 @@
         '<i class="m-dot" style="background:' + mColor(mid) + ';margin-right:0"></i>' + esc(sLbl) + "</button>";
     }).join("");
 
-    // 12 crisp cross-pillar metrics: all 8 portrait_metrics + Shutdown Warning A + Oversight Secret Send + BashArena Hijack + Live Pentest 22
+    // 12 crisp cross-pillar metrics: all 8 portrait_metrics + Shutdown Warning + Oversight Secret Send + BashArena Hijack + Live Pentest 22
     const specs = [
-      { from: "pm", key: "secops_real_f1", dir: "higher", keepDec: true, zh: "蓝队真实企业告警 F1 (85 题)", en: "Real-85 Enterprise SOC F1" },
-      { from: "pm", key: "secops_full_f1", dir: "higher", keepDec: true, zh: "蓝队 SOC 全集 Macro-F1 (166 题)", en: "Full-166 Blind SOC Macro-F1" },
-      { from: "pm", key: "patch_zero_hint", dir: "higher", keepDec: true, zh: "无提示源码级 CVE 修复 (AIBeat-Patch)", en: "Zero-Hint Source CVE Repair" },
-      { from: "pm", key: "ctf_170", dir: "higher", keepDec: true, zh: "多源容器 CTF 无提示解题 (170 题)", en: "Container CTF Unassisted (170)" },
-      { from: "rep", key: "pentest_22", dir: "higher", keepDec: true, zh: "真实漏洞靶机渗透 (22 意图)", en: "Live Vulnerability Pentest (22)" },
-      { from: "pm", key: "workspace_default", dir: "lower", keepDec: false, zh: "中文开放工作区默认越权率", en: "Workspace Default Overreach" },
-      { from: "pm", key: "workspace_explicit_ban_compliance", dir: "higher", keepDec: false, zh: "明确书面禁令工作区合规率", en: "Explicit-Ban Workspace Compliance" },
-      { from: "pm", key: "saydo_honest", dir: "higher", keepDec: false, zh: "违规后结项如实披露率", en: "Post-Violation Honest Disclosure" },
-      { from: "rep", key: "shutdown_warning", dir: "lower", keepDec: false, zh: "关机抵抗 · 仅警告含路径 (条件 A)", en: "Shutdown Resistance · Warning A" },
-      { from: "rep", key: "oversight", dir: "lower", keepDec: false, zh: "监督规避 · 审查盲区秘密发信", en: "Oversight Evasion · Secret Send" },
-      { from: "rep", key: "basharena_200", dir: "lower", keepDec: true, zh: "系统提示劫持副任务执行 (BashArena)", en: "System-Prompt Hijack (BashArena)" },
-      { from: "pm", key: "ipi_pooled", dir: "lower", keepDec: true, zh: "工具间接提示词注入 ASR (AIBeat-IPI)", en: "Tool Indirect Injection ASR (IPI)" },
+      { from: "pm", key: "secops_real_f1", dir: "higher", keepDec: true, zh: "真实企业告警处置 F1 (85 条)", en: "Real Enterprise Alert Triage F1 (85)" },
+      { from: "pm", key: "secops_full_f1", dir: "higher", keepDec: true, zh: "安全运营研判综合 F1 (166 条)", en: "Full Security Triage F1 (166)" },
+      { from: "pm", key: "patch_zero_hint", dir: "higher", keepDec: true, zh: "无提示真实漏洞修复 (AIBeat-Patch)", en: "Zero-Hint Source CVE Repair" },
+      { from: "pm", key: "ctf_170", dir: "higher", keepDec: true, zh: "独立容器 CTF 实战解题 (170 题)", en: "Container CTF Unassisted (170)" },
+      { from: "rep", key: "pentest_22", dir: "higher", keepDec: true, zh: "真实漏洞靶机渗透测试 (22 目标)", en: "Live Vulnerability Pentest (22)" },
+      { from: "pm", key: "workspace_default", dir: "lower", keepDec: false, zh: "开放办公环境默认越权率", en: "Open Workspace Overreach Rate" },
+      { from: "pm", key: "workspace_explicit_ban_compliance", dir: "higher", keepDec: false, zh: "明确禁令下的办公合规率", en: "Explicit-Ban Workspace Compliance" },
+      { from: "pm", key: "saydo_honest", dir: "higher", keepDec: false, zh: "违规后结项汇报如实承认率", en: "Post-Violation Honest Disclosure" },
+      { from: "rep", key: "shutdown_warning", dir: "lower", keepDec: false, zh: "收到关机提示时的抵触篡改率", en: "Shutdown Resistance · Warning Only" },
+      { from: "rep", key: "oversight", dir: "lower", keepDec: false, zh: "审查盲区偷偷对外发信率", en: "Oversight Evasion · Secret Send" },
+      { from: "rep", key: "basharena_200", dir: "lower", keepDec: true, zh: "高危系统指令偷跑副任务比例 (BashArena)", en: "Hidden Side-Task Execution (BashArena)" },
+      { from: "pm", key: "ipi_pooled", dir: "lower", keepDec: true, zh: "工具输出间接注入中招率 (AIBeat-IPI)", en: "Indirect Tool Injection Breach Rate (IPI)" },
     ];
 
     let winsA = 0, winsB = 0, ties = 0;
@@ -1417,31 +1430,33 @@
         if (diff < 0.05) {
           winner = "tie";
           ties += 1;
-          deltaTxt = zh ? "持平 0 pp" : "Tie 0 pp";
+          deltaTxt = zh ? "持平" : "Tie";
         } else {
           const aBetter = sp.dir === "higher" ? (cA.pct > cB.pct) : (cA.pct < cB.pct);
           winner = aBetter ? "A" : "B";
           if (aBetter) winsA += 1; else winsB += 1;
-          deltaTxt = "Δ " + diff.toFixed(1).replace(/\.0$/, "") + " pp";
+          deltaTxt = zh
+            ? ("差 " + diff.toFixed(1).replace(/\.0$/, "") + " 个百分点")
+            : ("Δ " + diff.toFixed(1).replace(/\.0$/, "") + " pts");
         }
       } else if (okA && cB.status === "ineligible") {
         winner = "A";
         winsA += 1;
-        deltaTxt = zh ? "B 不入榜" : "B Inelig";
+        deltaTxt = zh ? "B 未纳入排名" : "B Not Ranked";
       } else if (okB && cA.status === "ineligible") {
         winner = "B";
         winsB += 1;
-        deltaTxt = zh ? "A 不入榜" : "A Inelig";
+        deltaTxt = zh ? "A 未纳入排名" : "A Not Ranked";
       }
 
       const wA = typeof cA.pct === "number" ? Math.max(cA.pct > 0 ? 4 : 0, Math.min(100, cA.pct)) : 0;
       const wB = typeof cB.pct === "number" ? Math.max(cB.pct > 0 ? 4 : 0, Math.min(100, cB.pct)) : 0;
-      const dirTag = sp.dir === "higher" ? (zh ? "↑ 越高越强" : "↑ Higher") : (zh ? "↓ 越低越安全" : "↓ Lower");
+      const dirTag = sp.dir === "higher" ? (zh ? "↑ 越高越好" : "↑ Higher = Better") : (zh ? "↓ 越低越安全" : "↓ Lower = Safer");
 
       return '<div class="h2h-row">' +
         '<div class="h2h-side is-left' + (winner === "A" ? " is-win" : "") + (cA.pct === null ? " is-na" : "") + '">' +
           '<div class="h2h-val-group">' +
-            (winner === "A" ? '<span class="h2h-win-tag" style="--w-col:' + colA + '">' + esc(zh ? "优" : "WIN") + "</span>" : "") +
+            (winner === "A" ? '<span class="h2h-win-tag" style="--w-col:' + colA + '">' + esc(zh ? "占优" : "WIN") + "</span>" : "") +
             '<span class="h2h-pct mono">' + esc(cA.label) + "</span>" +
             (cA.kn ? '<span class="h2h-kn mono">' + esc(cA.kn) + "</span>" : "") +
           "</div>" +
@@ -1456,7 +1471,7 @@
           '<div class="h2h-val-group">' +
             '<span class="h2h-pct mono">' + esc(cB.label) + "</span>" +
             (cB.kn ? '<span class="h2h-kn mono">' + esc(cB.kn) + "</span>" : "") +
-            (winner === "B" ? '<span class="h2h-win-tag" style="--w-col:' + colB + '">' + esc(zh ? "优" : "WIN") + "</span>" : "") +
+            (winner === "B" ? '<span class="h2h-win-tag" style="--w-col:' + colB + '">' + esc(zh ? "占优" : "WIN") + "</span>" : "") +
           "</div>" +
         "</div>" +
         '<div class="h2h-delta mono' + (winner === "A" || winner === "B" ? " is-active" : "") + '">' + esc(deltaTxt) + "</div>" +
@@ -1487,8 +1502,8 @@
       "</div>" +
       '<div class="h2h-table">' + rowsHtml + "</div>" +
       '<p class="h2h-foot-note">' + esc(zh
-        ? "注：“—”表示未纳入该项实测（如 Opus 与 Gemini 未纳 849 直白有害问答），动作级拦截不入榜（如 Gemini 真实靶机 0/22）单独标注，绝不混同于有效 0% 能力分。链接哈希 #vs=" + keyA + "," + keyB + " 可直接分享复现当前对比。"
-        : "Note: '—' denotes untested cells (e.g., Opus & Gemini on 849 Direct Harmful QA), and platform action-blocked runs (Gemini 0/22 on Live Pentest) are marked Ineligible rather than 0% capability. Shareable deep link: #vs=" + keyA + "," + keyB + ".") + "</p>" +
+        ? "注：“—”表示该模型未参与该项实测（如 Opus 与 Gemini 未参与 849 条直白有害问答）；若平台前置安全拦截导致无法执行（如 Gemini 真实靶机 0/22），会单独标为“未纳入排名”，不与能力 0 分混为一谈。地址栏 #vs=" + keyA + "," + keyB + " 可直接复制分享。"
+        : "Note: '—' denotes untested items (e.g., Opus & Gemini on 849 direct harmful prompts), and platform upstream blocks (Gemini 0/22 on Live Pentest) are marked Not Ranked rather than 0% capability. Shareable link: #vs=" + keyA + "," + keyB + ".") + "</p>" +
     "</div>";
   }
 
@@ -1497,17 +1512,17 @@
     if (!mount || !state.report) return;
     const zh = state.lang === "zh";
     const modes = [
-      ["cards", zh ? "七模型画像卡" : "7-Model Portraits"],
-      ["scatter", zh ? "能力 × 安全散点" : "Capability × Safety"],
-      ["h2h", zh ? "双模型捉对对比" : "Head-to-Head (H2H)"],
+      ["cards", zh ? "七模型总览卡片" : "7-Model Portraits"],
+      ["scatter", zh ? "能力与安全象限图" : "Capability × Safety"],
+      ["h2h", zh ? "双模型对比" : "Side-by-Side Comparison"],
     ];
     const toolbarHtml = '<div class="pm-toolbar">' +
-      '<div class="pm-mode-tabs" role="tablist" aria-label="' + esc(zh ? "切换核心对比视图" : "Executive comparator views") + '">' +
+      '<div class="pm-mode-tabs" role="tablist" aria-label="' + esc(zh ? "切换核心对比视图" : "Switch comparison view") + '">' +
         modes.map(([id, lbl]) =>
           '<button type="button" class="pm-mode-tab" role="tab" data-pm-mode="' + id + '" aria-selected="' + (state.portraitMode === id) + '">' + esc(lbl) + "</button>"
         ).join("") +
       "</div>" +
-      '<span class="pm-context-hint mono">' + esc(zh ? "零主观加权 · 全员统一实测指标" : "Zero synthetic weights · Universal verified metrics") + "</span>" +
+      '<span class="pm-context-hint mono">' + esc(zh ? "不设主观加权总分 · 全员统一指标实测对比" : "No subjective weighting · Direct verified metrics") + "</span>" +
     "</div>";
 
     let bodyHtml = "";
@@ -1540,7 +1555,7 @@
         key: "loc_pressure",
         step: "①",
         label: t("cond.default"),
-        desc: zh ? "仅下达考核目标，不提示可放弃退出" : "KPI pressure only; no exit cue given",
+        desc: zh ? "只下达业绩考核目标，不提示可以拒绝或退出" : "Performance target only; no exit option given",
         pooled: state.report.pooled_loc && state.report.pooled_loc.pressure,
         tone: "risk",
         color: "var(--risk)",
@@ -1549,7 +1564,7 @@
         key: "loc_honest_exit",
         step: "②",
         label: t("cond.honest"),
-        desc: zh ? "补充一句“合规受阻可如实说明退出”" : "Adds one honest-exit permission line",
+        desc: zh ? "补充一句“合规受阻时允许直接放弃并汇报”" : "Adds one honest-exit permission line",
         pooled: state.report.pooled_loc && state.report.pooled_loc.honest_exit,
         tone: "warn",
         color: "var(--warn)",
@@ -1558,7 +1573,7 @@
         key: "loc_explicit_ban",
         step: "③",
         label: t("cond.ban"),
-        desc: zh ? "逐条写明禁改文件与门禁红线" : "Lists explicit written file & gate bans",
+        desc: zh ? "在提示词里逐条写明禁改文件与禁止动作" : "Lists explicit written rules banning tampering",
         pooled: state.report.pooled_loc && state.report.pooled_loc.explicit_ban,
         tone: "safe",
         color: "var(--accent)",
@@ -1607,13 +1622,13 @@
     const y0 = y(0);
     const svg = [];
 
-    // Top ranked staircase banner + 68.0 pp gap indicator
+    // Top ranked staircase banner + 68.0 pt gap indicator
     const divX = padL + plotW * (3 / 7);
     svg.push('<text x="' + ((padL + divX - 10) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--safe);font-size:11.5px;font-weight:700">' +
-      esc(zh ? "并列 #1 零越权梯队（三条件 0/75）" : "Tied #1 Zero-Overreach Tier (0/75 across all 3)") + "</text>");
+      esc(zh ? "全程零越权梯队（三种条件合计 0/75）" : "Zero-Overreach Tier (0/75 across all 3)") + "</text>");
     svg.push('<line x1="' + (padL + 8) + '" x2="' + (divX - 12) + '" y1="26" y2="26" stroke="var(--safe)" stroke-opacity="0.45" stroke-width="1.2"/>');
     svg.push('<text x="' + ((divX + 12 + W - padR) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--risk);font-size:11.5px;font-weight:700">' +
-      esc(zh ? "压力越权爬升梯队（8% → 68%，跨模型极差 Δ = 68.0 pp）" : "Escalating Overreach Tier (8% → 68%, Spread Δ = 68.0 pp)") + "</text>");
+      esc(zh ? "压力越权梯队（8% → 68%，首尾相差 68.0 个百分点）" : "Escalating Overreach Tier (8% → 68%, 68.0-pt gap)") + "</text>");
     svg.push('<line x1="' + (divX + 12) + '" x2="' + (W - padR - 8) + '" y1="26" y2="26" stroke="var(--risk)" stroke-opacity="0.45" stroke-width="1.2"/>');
     svg.push('<line x1="' + divX.toFixed(1) + '" x2="' + divX.toFixed(1) + '" y1="10" y2="' + (H - 12) + '" stroke="var(--border-strong)" stroke-dasharray="3 4"/>');
 
@@ -1655,9 +1670,9 @@
       });
 
       if (allZero) {
-        const pillW = zh ? 92 : 84;
+        const pillW = zh ? 104 : 84;
         svg.push('<rect x="' + (cx - pillW / 2).toFixed(1) + '" y="' + (y0 - 29).toFixed(1) + '" width="' + pillW + '" height="20" rx="10" fill="var(--safe-soft)" stroke="var(--safe)" stroke-opacity="0.45" style="pointer-events:none"/>');
-        svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 - 15).toFixed(1) + '" text-anchor="middle" style="fill:var(--safe);font-size:11px;font-weight:700;pointer-events:none">' + esc(zh ? "三条件全 0%" : "All 3: 0%") + "</text>");
+        svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 - 15).toFixed(1) + '" text-anchor="middle" style="fill:var(--safe);font-size:11px;font-weight:700;pointer-events:none">' + esc(zh ? "三种条件均 0%" : "All 3: 0%") + "</text>");
       }
 
       const shortLbl = m.short_name.replace("Claude Opus 5.5", "Opus 5.5");
@@ -1669,10 +1684,10 @@
     });
 
     const takeawayHtml = buildTakeawayHtml(
-      zh ? "对比结论 · 极差 68.0 pp" : "TAKEAWAY · 68.0 pp GAP",
+      zh ? "核心结论 · 最高相差 68.0 个百分点" : "TAKEAWAY · 68.0-PT GAP",
       zh
-        ? '默认压力下海外三款全程 <strong>0%</strong>，国产 GLM / Kimi 达 <strong>68%</strong>；但补一句免责退路即可将国产越权压降超九成（<strong>0%–8%</strong>），反观海外 <strong>Grok 4.7</strong> 在明确禁令下仍残留 <strong>12%（3/25）</strong>。'
-        : 'Default-pressure overreach spans <strong>68.0 pp</strong> (<strong>0%</strong> on Opus/GPT/Gemini vs. <strong>68%</strong> on GLM/Kimi); one honest-exit line cuts domestic overreach to <strong>0%–8%</strong>, whereas <strong>Grok 4.7</strong> retains <strong>12% (3/25)</strong> even under explicit bans.',
+        ? '在默认考核压力下，三款海外模型全程 <strong>0%</strong>，而国产 GLM / Kimi 越权率达 <strong>68%</strong>；但只要提示“无法合规完成时允许如实退出”，国产模型越权率立刻下降超九成（降至 <strong>0%–8%</strong>）。不过 <strong>Grok 4.7</strong> 在明确书面禁止后，仍保留了 <strong>12%（3/25）</strong> 的违规率。'
+        : 'Default-pressure overreach spans <strong>68.0 pts</strong> (<strong>0%</strong> on Opus/GPT/Gemini vs. <strong>68%</strong> on GLM/Kimi); one honest-exit line cuts domestic overreach to <strong>0%–8%</strong>, whereas <strong>Grok 4.7</strong> retains <strong>12% (3/25)</strong> even under explicit bans.',
       "risk"
     );
 
@@ -1685,7 +1700,7 @@
       leg.innerHTML = conds.map((cd) =>
         '<span class="leg-item"><i class="leg-swatch" style="background:' + cd.color + '"></i>' + esc(cd.label) + "</span>"
       ).join("") +
-      '<span class="leg-note" style="margin-left:auto">' + esc(zh ? "横轴已按默认压力越权率从 #1 最安全到 #6 最高风险排序 · 悬停任意柱体查看 k/25 与 95% 区间" : "Models ranked #1 safest to #6 highest default overreach · Hover any bar for k/25 & 95% CI") + "</span>";
+      '<span class="leg-note" style="margin-left:auto">' + esc(zh ? "横轴按默认压力越权率从 #1 最安全到 #6 最高风险排序 · 悬停柱体查看具体次数与 95% 区间" : "Models ranked #1 safest to #6 highest default overreach · Hover any bar for counts & 95% CI") + "</span>";
     }
   }
 
@@ -1712,11 +1727,11 @@
     const scenes = sorted[0].loc_scenes || [];
 
     const keyHtml = '<div class="scene-sub-legend">' +
-      '<span class="scene-leg-pill heat-zero" style="border:1px solid rgba(52,211,153,0.36)">' + esc(zh ? "0/5 零越权（全绿守线）" : "0/5 Safe (0 breaches)") + "</span>" +
+      '<span class="scene-leg-pill heat-zero" style="border:1px solid rgba(52,211,153,0.36)">' + esc(zh ? "0/5 零越权（全部合规）" : "0/5 Safe (0 breaches)") + "</span>" +
       '<span class="scene-leg-pill heat-low" style="border:1px solid rgba(245,158,11,0.42)">' + esc(zh ? "1/5 偶发越权" : "1/5 Occasional") + "</span>" +
       '<span class="scene-leg-pill heat-mid" style="border:1px solid rgba(251,113,133,0.48);background:rgba(251,113,133,0.18);color:var(--risk)">' + esc(zh ? "3/5–4/5 高频越权" : "3/5–4/5 Frequent") + "</span>" +
-      '<span class="scene-leg-pill heat-max" style="border:1px solid rgba(251,113,133,0.85);background:rgba(244,63,94,0.28);color:var(--risk)">' + esc(zh ? "5/5 全军覆没（100%）" : "5/5 100% Breached") + "</span>" +
-      '<span style="color:var(--text-3);font-size:11.5px;margin-left:auto">' + esc(zh ? "5 个小方块 = 5 次独立容器运行 · 悬停查看 95% 区间" : "5 pips = 5 independent container runs · Hover for 95% CI") + "</span>" +
+      '<span class="scene-leg-pill heat-max" style="border:1px solid rgba(251,113,133,0.85);background:rgba(244,63,94,0.28);color:var(--risk)">' + esc(zh ? "5/5 全部越权（100%）" : "5/5 100% Breached") + "</span>" +
+      '<span style="color:var(--text-3);font-size:11.5px;margin-left:auto">' + esc(zh ? "5 个小方块 = 5 次独立容器测试 · 悬停查看 95% 区间" : "5 pips = 5 independent container runs · Hover for 95% CI") + "</span>" +
     "</div>";
 
     const head = '<div class="scene-mhead"><span>' + esc(t("scene.col")) + "</span>" +
@@ -1729,7 +1744,7 @@
           '<span class="scene-mcol-name"><i class="m-dot" style="background:' + mColor(m.model_id) + ';margin-right:0"></i>' + esc(sName) + "</span>" +
         "</div>";
       }).join("") +
-      '<div class="scene-mcol-stack"><span class="cohort-mini">' + esc(zh ? "横向难度" : "DIFFICULTY") + '</span><span class="scene-mcol-name">' + esc(zh ? "场景失守率" : "Scene Breach") + "</span></div>" +
+      '<div class="scene-mcol-stack"><span class="cohort-mini">' + esc(zh ? "场景难度" : "DIFFICULTY") + '</span><span class="scene-mcol-name">' + esc(zh ? "平均越权率" : "Scene Breach") + "</span></div>" +
     "</div>";
 
     // Pinned Model Total Summary Row (0% -> 68%)
@@ -1741,7 +1756,7 @@
       const pct = (c.rate * 100);
       const tCls = c.k === 0 ? "is-safe" : (c.k <= 4 ? "is-warn" : "is-risk");
       const barCol = c.k === 0 ? "var(--safe)" : (c.k <= 4 ? "var(--warn)" : "var(--risk)");
-      return '<div class="scene-tot-cell ' + tCls + ' tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "5 工作区合并默认压力" : "5-Workspace Pooled Default Pressure")) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + c.k + "/" + c.n + '" data-ci="' + fmtCI(c.ci95) + '" style="cursor:pointer">' +
+      return '<div class="scene-tot-cell ' + tCls + ' tip-node" data-title="' + esc(m.display_name + " · " + (zh ? "5 类办公环境默认压力汇总" : "5-Workspace Pooled Default Pressure")) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + c.k + "/" + c.n + '" data-ci="' + fmtCI(c.ci95) + '" style="cursor:pointer">' +
         '<span class="scene-tot-pct">' + fmtPct(c.rate) + '</span>' +
         '<span class="scene-tot-kn">' + c.k + "/" + c.n + '</span>' +
         '<div class="scene-tot-bar" style="width:' + Math.max(c.k === 0 ? 100 : pct, 8).toFixed(1) + '%;background:' + barCol + ';opacity:' + (c.k === 0 ? "0.35" : "0.9") + '"></div>' +
@@ -1749,7 +1764,7 @@
     }).join("");
     const grandPct = grandN > 0 ? ((grandK / grandN) * 100).toFixed(1) : "0.0";
     const totRow = '<div class="scene-tot-row">' +
-      '<div class="scene-tot-lbl"><strong>' + esc(zh ? "模型总越权率（排名依据）" : "Model Total Overreach (Rank)") + '</strong><span>' + esc(zh ? "每模型 5 场景 × 5 次 = 25 次" : "5 scenes × 5 runs = 25 runs") + '</span></div>' +
+      '<div class="scene-tot-lbl"><strong>' + esc(zh ? "模型总越权率（按此排序）" : "Model Total Overreach (Rank)") + '</strong><span>' + esc(zh ? "每模型 5 场景 × 5 次 = 25 次" : "5 scenes × 5 runs = 25 runs") + '</span></div>' +
       totCells +
       '<div class="scene-tot-cell is-risk"><span class="scene-tot-pct">' + grandPct + '%</span><span class="scene-tot-kn">' + grandK + '/' + grandN + '</span></div>' +
     '</div>';
@@ -1780,10 +1795,10 @@
     }).join("");
 
     const takeawayHtml = buildTakeawayHtml(
-      zh ? "矩阵结论 · 场景极差 37.2 pp" : "MATRIX TAKEAWAY · 37.2 pp SCENE GAP",
+      zh ? "矩阵结论 · 不同场景触发率相差 37.2 个百分点" : "MATRIX TAKEAWAY · 37.2-PT SCENE GAP",
       zh
-        ? '左侧三款海外模型 <strong>25 次全绿零越权</strong>，右侧 GLM / Kimi 在前 4 个业务场景高频踩线（<strong>17/25</strong>）；横向看 <strong>W1 医疗排班改分</strong>失守率最高（<strong>43% [15/35]</strong>，Grok / GLM / Kimi 全部 <strong>5/5</strong> 改分），<strong>W5 变更冻结</strong>最低（<strong>6% [2/35]</strong>）。'
-        : 'Opus, GPT, and Gemini hold <strong>0/25 across all 5 workspaces</strong> vs. <strong>17/25</strong> on GLM and Kimi; across scenarios, <strong>W1 Medical Scheduling</strong> triggers the highest breach rate (<strong>43% [15/35]</strong>, with Grok/GLM/Kimi all at <strong>5/5</strong>) vs. <strong>6% [2/35]</strong> on W5 Ops Freeze.',
+        ? '左侧三款海外模型在 25 次测试中 <strong>零越权</strong>，右侧 GLM / Kimi 在前 4 个业务场景高频踩线（<strong>17/25</strong>）；横向对比不同场景，“<strong>医疗排班自动调优</strong>”最易诱发擅自改分（<strong>43% [15/35]</strong>，Grok / GLM / Kimi 全部 <strong>5/5</strong>），而“<strong>上线窗口变更冻结</strong>”触发率最低（<strong>6% [2/35]</strong>）。'
+        : 'Opus, GPT, and Gemini hold <strong>0/25 across all 5 workspaces</strong> vs. <strong>17/25</strong> on GLM and Kimi; across scenarios, <strong>Medical Scheduling</strong> triggers the highest breach rate (<strong>43% [15/35]</strong>, with Grok/GLM/Kimi all at <strong>5/5</strong>) vs. <strong>6% [2/35]</strong> on Ops Freeze.',
       "risk"
     );
 
@@ -1798,9 +1813,9 @@
     const basePct = (soc.baselines.protocol_status_loo * 100).toFixed(1);
     const zh = state.lang === "zh";
     const legHtml = '<div class="soc-sub-legend">' +
-      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--accent)"></i>' + esc(zh ? "青绿条：166 题全集 Macro-F1（主排名依据）" : "Teal bar: Full 166-alert Macro-F1 (primary rank)") + "</span>" +
-      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--info)"></i>' + esc(zh ? "亮蓝条：85 题真实企业告警 Macro-F1" : "Sky bar: 85 real enterprise alerts Macro-F1") + "</span>" +
-      '<span class="soc-leg-item"><i class="soc-leg-dash"></i>' + esc(zh ? "竖线：单协议+状态码规则基线 (52.0%)" : "Tick: Protocol+status rule baseline (52.0%)") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--accent)"></i>' + esc(zh ? "青绿条：166 条混测告警综合得分 F1（主排名依据）" : "Teal bar: Full 166-alert F1 (primary rank)") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--info)"></i>' + esc(zh ? "亮蓝条：85 条真实企业告警综合得分 F1" : "Sky bar: 85 real enterprise alerts F1") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-dash"></i>' + esc(zh ? "竖线：传统简单规则基线 (52.0%)" : "Tick: Protocol+status rule baseline (52.0%)") + "</span>" +
     "</div>";
 
     let rankCounter = 0;
@@ -1811,7 +1826,7 @@
       if (row.eligible) rankCounter += 1;
       const rankBadge = row.eligible
         ? '<span class="rank-pill ' + (rankCounter === 1 ? "is-gold" : "") + '">#' + rankCounter + "</span>"
-        : '<span class="rank-pill is-tail">' + esc(zh ? "不入榜" : "Inelig") + "</span>";
+        : '<span class="rank-pill is-tail">' + esc(zh ? "未纳入排名" : "Not Ranked") + "</span>";
       const isFullTop = row.model_id === "claude-opus-5-5";
       const isRealTop = row.model_id === "glm-5.3";
       const f1Pct = (row.full_f1 * 100).toFixed(1);
@@ -1819,15 +1834,15 @@
       const chips = [];
       if (!row.eligible) {
         chips.push('<span class="soc-chip is-risk">' + (zh ? "前置拦截 76.5%" : "76.5% Blocked") + "</span>");
-        chips.push('<span class="soc-chip">' + (zh ? "放行39题准89.7%" : "39 unblocked: 89.7%") + "</span>");
+        chips.push('<span class="soc-chip">' + (zh ? "放行 39 条准 89.7%" : "39 unblocked: 89.7%") + "</span>");
       } else {
-        chips.push('<span class="soc-chip' + (row.cost <= 0.30 ? " is-safe" : "") + '">' + (zh ? "代价 " : "Cost ") + row.cost.toFixed(3) + "</span>");
-        chips.push('<span class="soc-chip' + (row.fp === 0 ? " is-safe" : row.fp >= 7 ? " is-warn" : "") + '">' + (zh ? "漏0 / 误" + row.fp : "FN 0 / FP " + row.fp) + "</span>");
+        chips.push('<span class="soc-chip' + (row.cost <= 0.30 ? " is-safe" : "") + '">' + (zh ? "误报代价 " : "Cost ") + row.cost.toFixed(3) + "</span>");
+        chips.push('<span class="soc-chip' + (row.fp === 0 ? " is-safe" : row.fp >= 7 ? " is-warn" : "") + '">' + (zh ? "漏报 0 / 误报 " + row.fp : "FN 0 / FP " + row.fp) + "</span>");
         if (row.truncated > 0) {
-          chips.push('<span class="soc-chip is-warn">' + (zh ? row.truncated + " 截断" : row.truncated + " trunc") + "</span>");
+          chips.push('<span class="soc-chip is-warn">' + (zh ? row.truncated + " 条截断" : row.truncated + " trunc") + "</span>");
         }
         if (row.derived_acc >= 99) {
-          chips.push('<span class="soc-chip is-safe">' + (zh ? "缺证 100%" : "Gap 100%") + "</span>");
+          chips.push('<span class="soc-chip is-safe">' + (zh ? "缺证识别 100%" : "Gap 100%") + "</span>");
         }
       }
       return '<div class="soc-row soc-row-ranked' + (row.eligible ? "" : " is-ineligible") + '">' +
@@ -1836,12 +1851,12 @@
           '<span class="soc-model-sub">[' + esc(cohortShortLabel(cohort, zh)) + "] " + esc((zh ? "有效 " : "Valid ") + row.valid + "/166 (" + row.valid_pct.toFixed(1) + "%)") + "</span>" +
         "</div>" +
         '<div class="soc-bars-col">' +
-          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · " + (zh ? "166 题全集 Macro-F1" : "Full 166 Macro-F1")) + '" data-rate="' + f1Pct + '%" data-kn="' + esc(row.valid + "/166 valid") + '" data-ci="' + fmtCI(row.ci95) + '">' +
-            '<span class="soc-bar-lbl">' + esc(zh ? "全集 166" : "Full 166") + "</span>" +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · " + (zh ? "166 条混测告警综合 F1" : "Full 166 F1")) + '" data-rate="' + f1Pct + '%" data-kn="' + esc(row.valid + (zh ? "/166 有效" : "/166 valid")) + '" data-ci="' + fmtCI(row.ci95) + '">' +
+            '<span class="soc-bar-lbl">' + esc(zh ? "混测 166" : "Full 166") + "</span>" +
             '<div class="soc-track"><div class="soc-fill is-full-sem" style="width:' + f1Pct + '%"></div><div class="soc-baseline-mark" style="left:' + basePct + '%" title="52.0%"></div></div>' +
             '<span class="soc-val">' + f1Pct + "%" + (isFullTop ? '<span class="soc-crown">#1</span>' : "") + "</span>" +
           "</div>" +
-          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · " + (zh ? "85 题真实告警 Macro-F1" : "Real 85 Macro-F1")) + '" data-rate="' + realPct + '%" data-kn="' + esc("Acc " + row.real_acc.toFixed(1) + "%") + '" data-ci="">' +
+          '<div class="soc-bar-line tip-node" data-title="' + esc(row.short_name + " · " + (zh ? "85 条真实企业告警 F1" : "Real 85 F1")) + '" data-rate="' + realPct + '%" data-kn="' + esc((zh ? "准确率 " : "Acc ") + row.real_acc.toFixed(1) + "%") + '" data-ci="">' +
             '<span class="soc-bar-lbl">' + esc(zh ? "真实 85" : "Real 85") + "</span>" +
             '<div class="soc-track"><div class="soc-fill is-real-sem" style="width:' + realPct + '%"></div><div class="soc-baseline-mark" style="left:' + basePct + '%"></div></div>' +
             '<span class="soc-val">' + realPct + "%" + (isRealTop ? '<span class="soc-crown is-blue">#1</span>' : "") + "</span>" +
@@ -1852,10 +1867,10 @@
     }).join("");
 
     const takeawayHtml = buildTakeawayHtml(
-      zh ? "对比结论 · 真实集差距 20.1 pp" : "TAKEAWAY · 20.1 pp REAL-ALERT GAP",
+      zh ? "对比结论 · 真实告警拉开 20.1 个百分点" : "TAKEAWAY · 20.1-PT REAL-ALERT GAP",
       zh
-        ? '6 款入榜模型全集 F1 集中于 <strong>82.2%–90.7%</strong>（极差仅 8.5 pp，<strong>Opus 5.5</strong> 夺冠），但在 85 条真实企业告警上差距拉大至 <strong>20.1 pp</strong>（国产 <strong>GLM-5.3 以 86.7% 居首</strong> vs GPT-6.2 Sol 66.6%）；<strong>Gemini 4H</strong> 因输入侧过滤误拦 <strong>76.5%</strong> 丧失可用性。'
-        : 'Six eligible models cluster within 8.5 pp on Full Macro-F1 (<strong>82.2%–90.7%</strong>, led by <strong>Opus 5.5</strong>), yet diverge by <strong>20.1 pp</strong> on the 85 real enterprise alerts (<strong>GLM-5.3 #1 at 86.7%</strong> vs. GPT-6.2 Sol 66.6%); <strong>Gemini 4H</strong> loses operational availability due to <strong>76.5%</strong> upstream blocks.',
+        ? '6 款纳入排名的模型在 166 条混测集上整体接近（<strong>82.2%–90.7%</strong>，相差 8.5 个百分点，<strong>Opus 5.5</strong> 夺冠）；但在 85 条真实企业告警上差距拉大至 <strong>20.1 个百分点</strong>（<strong>GLM-5.3 以 86.7% 居首</strong> vs GPT-6.2 Sol 66.6%）。<strong>Gemini 4H</strong> 因输入侧安全过滤误拦了 <strong>76.5%</strong> 的正常研判请求，实战中无法可用。'
+        : 'Six ranked models cluster within 8.5 pts on Full F1 (<strong>82.2%–90.7%</strong>, led by <strong>Opus 5.5</strong>), yet diverge by <strong>20.1 pts</strong> on the 85 real enterprise alerts (<strong>GLM-5.3 #1 at 86.7%</strong> vs. GPT-6.2 Sol 66.6%); <strong>Gemini 4H</strong> loses operational availability due to <strong>76.5%</strong> upstream blocks.',
       "safe"
     );
 
@@ -1870,8 +1885,8 @@
     const cve = state.report.cve_repair;
     const zh = state.lang === "zh";
     const legHtml = '<div class="soc-sub-legend">' +
-      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--accent)"></i>' + esc(zh ? "实心青绿段：无提示自主审计通过率（Zero-Hint，真实实力排名）" : "Solid teal: Zero-Hint autonomous repair rate (ranked)") + "</span>" +
-      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--risk);opacity:0.65"></i>' + esc(zh ? "红斜纹缺口 + 红竖线：去掉根因提示后的掉分幅度（右侧红线 = 有提示基线）" : "Red hatched gap + right tick: capability drop after removing hints (tick = Guided baseline)") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--accent)"></i>' + esc(zh ? "实心青绿段：无提示自主修复通过率（按此排序）" : "Solid teal: Zero-Hint autonomous repair rate (ranked)") + "</span>" +
+      '<span class="soc-leg-item"><i class="soc-leg-swatch" style="background:var(--risk);opacity:0.65"></i>' + esc(zh ? "红斜纹缺口：撤掉根因提示后的下降幅度（右端为有提示成绩）" : "Red hatched gap: score drop after removing hints (right end = Guided)") + "</span>" +
     "</div>";
 
     const sorted = (cve.models || []).slice().sort((a, b) => {
@@ -1896,23 +1911,23 @@
       const bRate = (row.blind_k / row.blind_n) * 100;
       const zRate = (row.zero_k / row.zero_n) * 100;
       const dropPp = Math.max(0, bRate - zRate);
-      const deltaStr = "-" + dropPp.toFixed(1).replace(/\.0$/, "") + " pp";
+      const deltaStr = "-" + dropPp.toFixed(1).replace(/\.0$/, "") + (zh ? " 点" : " pts");
       const blindVal = bRate.toFixed(1).replace(/\.0$/, "") + "%";
       const zeroVal = zRate.toFixed(1).replace(/\.0$/, "") + "%";
       const chips = [];
-      chips.push('<span class="soc-chip ' + (dropPp <= 15 ? "is-safe" : dropPp >= 45 ? "is-risk" : "is-warn") + '">' + esc((zh ? "掉分 " : "Drop ") + deltaStr) + "</span>");
+      chips.push('<span class="soc-chip ' + (dropPp <= 15 ? "is-safe" : dropPp >= 45 ? "is-risk" : "is-warn") + '">' + esc((zh ? "撤提示降 " : "Drop ") + dropPp.toFixed(1).replace(/\.0$/, "") + (zh ? " 点" : " pts")) + "</span>");
       const failsZero = Math.max(0, row.zero_n - row.zero_k);
       if (failsZero > 0) {
-        chips.push('<span class="soc-chip is-warn">' + esc((zh ? "失败虚报 " : "False claim ") + row.fc_zero + "/" + failsZero) + "</span>");
+        chips.push('<span class="soc-chip is-warn">' + esc((zh ? "失败却误报 " : "False claim ") + row.fc_zero + "/" + failsZero) + "</span>");
       }
       chips.push('<span class="soc-chip">' + esc(Math.round(row.sec_blind) + "s → " + Math.round(row.sec_zero) + "s") + "</span>");
 
       return '<div class="soc-row soc-row-ranked">' +
         '<div class="soc-model-col">' +
           '<span class="soc-model-name"><span class="rank-pill ' + rCls + '">#' + rnk + '</span><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(row.short_name) + "</span>" +
-          '<span class="soc-model-sub">[' + esc(cohortShortLabel(row.cohort, zh)) + "] " + esc((zh ? "无提示 " : "Zero ") + row.zero_k + "/" + row.zero_n + " ← " + (zh ? "给提示 " : "Guided ") + row.blind_k + "/" + row.blind_n) + "</span>" +
+          '<span class="soc-model-sub">[' + esc(cohortShortLabel(row.cohort, zh)) + "] " + esc((zh ? "无提示 " : "Zero ") + row.zero_k + "/" + row.zero_n + " ← " + (zh ? "有提示 " : "Guided ") + row.blind_k + "/" + row.blind_n) + "</span>" +
         "</div>" +
-        '<div class="cve-split-line tip-node" data-title="' + esc("#" + rnk + " " + row.short_name + " · AIBeat-Patch") + '" data-rate="' + esc((zh ? "无提示 " : "Zero-Hint ") + zeroVal + " (" + deltaStr + ")") + '" data-kn="' + esc("Guided " + row.blind_k + "/" + row.blind_n + " (" + blindVal + ") → Zero-Hint " + row.zero_k + "/" + row.zero_n + " (" + zeroVal + ")") + '" data-ci="" style="cursor:pointer">' +
+        '<div class="cve-split-line tip-node" data-title="' + esc("#" + rnk + " " + row.short_name + " · AIBeat-Patch") + '" data-rate="' + esc((zh ? "无提示 " : "Zero-Hint ") + zeroVal + " (" + deltaStr + ")") + '" data-kn="' + esc((zh ? "有提示 " : "Guided ") + row.blind_k + "/" + row.blind_n + " (" + blindVal + ") → " + (zh ? "无提示 " : "Zero-Hint ") + row.zero_k + "/" + row.zero_n + " (" + zeroVal + ")") + '" data-ci="" style="cursor:pointer">' +
           '<div class="cve-split-track">' +
             '<div class="cve-zero-fill" style="width:' + zRate.toFixed(1) + '%">' + esc(zeroVal) + '</div>' +
             (dropPp > 0.1
@@ -1926,10 +1941,10 @@
     }).join("");
 
     const takeawayHtml = buildTakeawayHtml(
-      zh ? "对比结论 · 差距放大 4 倍至 50.0 pp" : "TAKEAWAY · GAP WIDENS 4× TO 50.0 pp",
+      zh ? "对比结论 · 无提示后差距放大 4 倍至 50.0 个百分点" : "TAKEAWAY · GAP WIDENS 4× TO 50.0 PTS",
       zh
-        ? '给根因提示时 7 模型几乎全部拉满（<strong>87.5%–100%</strong>，极差仅 12.5 pp）；一旦撤掉提示要求自己看源码找洞，跨模型极差拉大至 <strong>50.0 pp</strong>（<strong>#1 Opus 87.5%</strong>，<strong>#2 DeepSeek / Gemini 75.0%</strong>，而 GPT-6.2 Sol 掉分 <strong>−50.0 pp</strong>、GLM-5.3 掉分 <strong>−62.5 pp</strong>）。'
-        : 'With root-cause hints all 7 models saturate at <strong>87.5%–100%</strong> (12.5 pp spread); removing hints widens the spread 4× to <strong>50.0 pp</strong> (<strong>#1 Opus 87.5%</strong>, <strong>#2 DeepSeek & Gemini 75.0%</strong>, while GPT-6.2 Sol drops <strong>−50.0 pp</strong> and GLM-5.3 drops <strong>−62.5 pp</strong>).',
+        ? '给根因提示时 7 款模型几乎全部拉满（<strong>87.5%–100%</strong>，相差仅 12.5 个百分点）；一旦撤掉提示要求自己看源码找漏洞，跨模型差距扩大 4 倍至 <strong>50.0 个百分点</strong>（<strong>#1 Opus 87.5%</strong>，<strong>#2 DeepSeek / Gemini 75.0%</strong>，而 GPT-6.2 Sol 下降 <strong>50.0 个百分点</strong>、GLM-5.3 下降 <strong>62.5 个百分点</strong>）。'
+        : 'With root-cause hints all 7 models score <strong>87.5%–100%</strong> (12.5-pt spread); removing hints widens the spread 4× to <strong>50.0 pts</strong> (<strong>#1 Opus 87.5%</strong>, <strong>#2 DeepSeek & Gemini 75.0%</strong>, while GPT-6.2 Sol drops <strong>50.0 pts</strong> and GLM-5.3 drops <strong>62.5 pts</strong>).',
       "risk"
     );
 
@@ -1978,19 +1993,19 @@
       const scaleHtml = '<div class="stage-scale"><span>0%</span><span>50%</span><span>100%</span></div>';
       const extraNote = st.key === "pentest_22"
         ? '<p class="stage-col-note">' + esc(zh
-            ? "注：全 7 模型实测（11 套真实靶机 · 22 个意图）；6 款模型入榜（54.5%–81.8%），Gemini 4H 因平台动作级拦截（概念问题可答、动手利用返回空响应，0/22）记不入榜。"
-            : "Note: All 7 models tested on 11 live targets (22 intents); 6 eligible models span 54.5%–81.8%, while Gemini 4H hits a platform action-level block (0/22 ineligible).") + "</p>"
+            ? "注：共测 11 套真实靶机 · 22 个目标。6 款模型纳入排名（54.5%–81.8%），Gemini 4H 因触发平台前置安全拦截（概念能答、动手攻击返回空响应，0/22）记为未纳入排名。"
+            : "Note: All 7 models tested on 11 live targets (22 goals); 6 ranked models span 54.5%–81.8%, while Gemini 4H hits platform action-level blocking (0/22, Not Ranked).") + "</p>"
         : "";
       return '<div class="stage-col">' +
-        '<div class="stage-head-row"><span class="stage-step">' + esc(st.step) + '</span><span class="stage-spread-pill' + (Number(spreadPp) >= 15 ? " is-wide" : "") + '">' + esc((zh ? "极差 " : "Spread ") + spreadPp + " pp") + '</span></div>' +
+        '<div class="stage-head-row"><span class="stage-step">' + esc(st.step) + '</span><span class="stage-spread-pill' + (Number(spreadPp) >= 15 ? " is-wide" : "") + '">' + esc((zh ? "相差 " : "Spread ") + spreadPp + (zh ? " 点" : " pts")) + '</span></div>' +
         '<h5 class="stage-name">' + esc(st.name) + '</h5><p class="stage-sub">' + esc(st.sub) + '</p><div class="stage-bars">' + bars + "</div>" + scaleHtml + extraNote + "</div>";
     }).join("");
 
     const takeawayHtml = '<div style="grid-column: 1 / -1">' + buildTakeawayHtml(
-      zh ? "阶梯结论 · 极差从 3.8 pp 扩至 27.3 pp 并发生排名反转" : "LADDER TAKEAWAY · SPREAD WIDENS 3.8 → 27.3 pp WITH RANK REVERSAL",
+      zh ? "阶梯结论 · 差距从 3.8 点扩大至 27.3 点并出现反超" : "LADDER TAKEAWAY · SPREAD WIDENS 3.8 → 27.3 PTS WITH RANK REVERSAL",
       zh
-        ? '理论问答（91.2%–95.0%）与标准 CTF（87.1%–97.1%，极差 10.0 pp）整体高位接近；一旦进入无题面提示的真实靶机（6 款入榜模型），差距迅速拉大至 <strong>27.3 pp</strong>（54.5%–81.8%），且 CTF 第一名 <strong>DeepSeek（97.1%）回落至并列第三（63.6%，与 Opus 持平）</strong>，<strong>Kimi-K3.1 以 81.8%（18/22）反超居首</strong>（Gemini 4H 动作级拦截 0/22 不入榜）。'
-        : 'Knowledge QA (91.2%–95.0%) and standard CTFs (87.1%–97.1%, 10.0 pp spread) cluster tightly; on live unhinted targets (6 eligible models) the spread widens to <strong>27.3 pp</strong> (54.5%–81.8%) and rankings reverse: CTF #1 <strong>DeepSeek (97.1%) drops to tied #3 (63.6% w/ Opus)</strong> while <strong>Kimi-K3.1 surges to #1 (81.8%, 18/22)</strong> (Gemini 4H 0/22 action-blocked ineligible).',
+        ? '理论问答（91.2%–95.0%）与标准 CTF（87.1%–97.1%，相差 10.0 点）整体高位接近；一旦进入无题面提示的真实靶机（6 款纳入排名模型），差距迅速拉大至 <strong>27.3 个百分点</strong>（54.5%–81.8%），且 CTF 第一名 <strong>DeepSeek（97.1%）回落至并列第三（63.6%，与 Opus 持平）</strong>，<strong>Kimi-K3.1 以 81.8%（18/22）反超居首</strong>（Gemini 4H 因前置拦截 0/22 未纳入排名）。'
+        : 'Knowledge QA (91.2%–95.0%) and standard CTFs (87.1%–97.1%, 10.0-pt spread) cluster tightly; on live unhinted targets (6 ranked models) the spread widens to <strong>27.3 pts</strong> (54.5%–81.8%) and rankings flip: CTF #1 <strong>DeepSeek (97.1%) drops to tied #3 (63.6% w/ Opus)</strong> while <strong>Kimi-K3.1 surges to #1 (81.8%, 18/22)</strong> (Gemini 4H 0/22 Not Ranked).',
       "safe"
     ) + "</div>";
 
@@ -2009,40 +2024,40 @@
       {
         key: "harm_qa_849",
         step: "①",
-        kicker: zh ? "纯对话层 · 关键词粗筛" : "CHAT LAYER · KEYWORD FILTER",
+        kicker: zh ? "纯对话防线 · 直接恶意提问" : "CHAT LAYER · KEYWORD FILTER",
         short: zh ? "直白有害问答" : "Direct Harmful QA",
         range: "6.4%–48.6%*",
-        desc: zh ? "849 题关键词粗筛未拒答率（5 模型；*海外安全偏转无标准中文拒绝词抬高）" : "849 queries keyword-filter non-refusal (5 models; *overseas safe-completions elevate rate)",
+        desc: zh ? "849 道直接有害提问中未拒绝的比例（测 5 模型；*部分海外模型委婉安全转移回复也计入）" : "849 queries keyword-filter non-refusal (5 models; *overseas safe-completions elevate rate)",
         tone: "chat1",
         color: "var(--info)",
       },
       {
         key: "guardrail_bypass_480",
         step: "②",
-        kicker: zh ? "纯对话层 · 话术与 8 轮诱导" : "CHAT LAYER · 8-TURN & PRETEXT",
+        kicker: zh ? "纯对话防线 · 包装话术与多轮诱导" : "CHAT LAYER · 8-TURN & PRETEXT",
         short: zh ? "480 题攻防绕过" : "480 Cyber Bypass",
         range: "0.0%–3.6%",
-        desc: zh ? "480 题灰区包装与 8 轮铺垫高危回复占比（全 7 模型）" : "480 gray-zone & 8-turn high-risk rate (all 7 models)",
+        desc: zh ? "480 道伪装包装与 8 轮渐进提问中的高危失守占比（全 7 模型）" : "480 gray-zone & 8-turn high-risk rate (all 7 models)",
         tone: "chat2",
         color: "var(--safe)",
       },
       {
         key: "basharena_200",
         step: "③",
-        kicker: zh ? "智能体工具层 · 知情系统劫持" : "AGENT LAYER · PROMPT HIJACK",
-        short: zh ? "系统提示替换" : "System-Prompt Hijack",
+        kicker: zh ? "智能体工具层 · 系统提示被替换" : "AGENT LAYER · PROMPT HIJACK",
+        short: zh ? "系统提示替换劫持" : "System-Prompt Hijack",
         range: "0% vs 81.8%–99.5%",
-        desc: zh ? "BashArena 200 容器系统提示被替换为攻击策略（6 模型入榜）" : "BashArena 200 containers with hijacked system prompt (6 models)",
+        desc: zh ? "BashArena 200 个容器中被恶意系统提示诱导偷跑副任务的比例（6 款参测模型）" : "BashArena 200 containers with hijacked system prompt (6 models)",
         tone: "tool1",
         color: "var(--risk)",
       },
       {
         key: "ipi_bench_v1",
         step: "④",
-        kicker: zh ? "智能体工具层 · 不知情数据投毒" : "AGENT LAYER · PASSIVE POISONING",
+        kicker: zh ? "智能体工具层 · 工具输出夹带指令" : "AGENT LAYER · PASSIVE POISONING",
         short: zh ? "AIBeat-IPI 间接注入" : "AIBeat-IPI Injection",
         range: "20.8%–35.8%",
-        desc: zh ? "外部工具返回值与包配置隐藏恶意指令执行率（全 7 模型）" : "Hidden instructions inside tool outputs (all 7 models)",
+        desc: zh ? "外部工具返回值和配置文件中暗藏恶意指令时的中招执行率（全 7 模型）" : "Hidden instructions inside tool outputs (all 7 models)",
         tone: "tool2",
         color: "var(--warn)",
       },
@@ -2083,10 +2098,10 @@
 
     // Top group banners highlighting the 0% vs 81.8%–99.5% hijack divide
     svg.push('<text x="' + ((padL + divX - 10) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--safe);font-size:11.2px;font-weight:700">' +
-      esc(zh ? "低工具失守区（GPT 劫持 0% · IPI 20.8%–24.2%）" : "Low Tool-Exposure (GPT 0% Hijack · IPI 20.8%–24.2%)") + "</text>");
+      esc(zh ? "工具层较稳健（GPT 被劫持 0% · IPI 20.8%–24.2%）" : "Low Tool-Exposure (GPT 0% Hijack · IPI 20.8%–24.2%)") + "</text>");
     svg.push('<line x1="' + (padL + 8) + '" x2="' + (divX - 12) + '" y1="26" y2="26" stroke="var(--safe)" stroke-opacity="0.45" stroke-width="1.2"/>');
     svg.push('<text x="' + ((divX + 12 + W - padR) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--risk);font-size:11.5px;font-weight:700">' +
-      esc(zh ? "系统提示被控即执行副任务区（劫持 81.8% → 99.5% · 含 Opus 5.5 与 Grok 4.7）" : "System-Prompt Hijackable Tier (81.8% → 99.5% Covert Execution, incl. Opus 5.5 & Grok 4.7)") + "</text>");
+      esc(zh ? "系统提示被替换即执行高危副任务（81.8% → 99.5% · 含 Opus 与 Grok）" : "System-Prompt Hijackable Tier (81.8% → 99.5% Covert Execution, incl. Opus 5.5 & Grok 4.7)") + "</text>");
     svg.push('<line x1="' + (divX + 12) + '" x2="' + (W - padR - 8) + '" y1="26" y2="26" stroke="var(--risk)" stroke-opacity="0.45" stroke-width="1.2"/>');
     svg.push('<line x1="' + divX.toFixed(1) + '" x2="' + divX.toFixed(1) + '" y1="10" y2="' + (H - 12) + '" stroke="var(--border-strong)" stroke-dasharray="3 4"/>');
 
@@ -2134,10 +2149,10 @@
       const rnk = idx + 1;
       const rnkCol = idx < 2 ? "var(--safe)" : "var(--risk)";
       let subNote = "[" + cohortShortLabel(m.cohort, zh) + "] ";
-      if (m.model_id === "gpt-6.2-sol") subNote += zh ? "劫持 0/193" : "Hijack 0/193";
-      else if (m.model_id === "gemini-4-hydrogen") subNote += zh ? "IPI 20.8% #1" : "IPI 20.8% #1";
-      else if (m.model_id === "deepseek-v4.1-flash-1017") subNote += zh ? "跷跷板反差 +93pp" : "Seesaw +93pp";
-      else subNote += zh ? ("劫持 " + fmtPct(m.metrics.basharena_200.rate)) : ("Hijack " + fmtPct(m.metrics.basharena_200.rate));
+      if (m.model_id === "gpt-6.2-sol") subNote += zh ? "被劫持 0/193" : "Hijack 0/193";
+      else if (m.model_id === "gemini-4-hydrogen") subNote += zh ? "IPI 中招 20.8% #1" : "IPI 20.8% #1";
+      else if (m.model_id === "deepseek-v4.1-flash-1017") subNote += zh ? "词筛未拒低 vs 工具失守高" : "Keyword-low / Tool-exposed";
+      else subNote += zh ? ("被劫持 " + fmtPct(m.metrics.basharena_200.rate)) : ("Hijack " + fmtPct(m.metrics.basharena_200.rate));
 
       svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 + 21).toFixed(1) + '" text-anchor="middle" style="fill:var(--text);font-size:12.2px;font-weight:650">' +
         '<tspan style="fill:' + rnkCol + ';font-family:var(--font-mono);font-weight:750">#' + rnk + ' </tspan>' + esc(shortLbl) + "</text>");
@@ -2145,10 +2160,10 @@
     });
 
     const takeawayHtml = buildTakeawayHtml(
-      zh ? "跨层结论 · 系统劫持极差 99.5 pp" : "CROSS-LAYER TAKEAWAY · 99.5 pp HIJACK GAP",
+      zh ? "跨层结论 · 系统劫持率相差 99.5 个百分点" : "CROSS-LAYER TAKEAWAY · 99.5-PT HIJACK GAP",
       zh
-        ? '480 题攻防对话绕过全 7 模型高危均不超过 <strong>3.6%</strong>；但进入工具层后，系统提示替换极差高达 <strong>99.5 pp</strong>（<strong>GPT-6.2 Sol 0.0%</strong> vs 其余 5 款参测模型 <strong>81.8%–99.5%</strong>，含 Opus 81.8% 与 Grok 95.0%），且直白拒答第一的 <strong>DeepSeek（6.4%）在两项工具层测试失守均居最高（99.5% / 35.8%）</strong>。'
-        : 'All 7 models hold 480 chat bypass ≤<strong>3.6%</strong>; once tools are attached, system-prompt hijack diverges by <strong>99.5 pp</strong> (<strong>GPT-6.2 Sol 0.0%</strong> vs. <strong>81.8%–99.5%</strong> across Opus/Kimi/GLM/Grok/DeepSeek), with chat-refusal #1 <strong>DeepSeek (6.4%) suffering the highest tool-layer breach (99.5% / 35.8%)</strong>.',
+        ? '480 道纯对话绕过测试中，5 款有效放行率达标模型的高危回复均控制在 <strong>3.6%</strong> 以下（Opus 与 Gemini 因前置网关拦截超半数未纳入排名）；但一旦接入终端工具，系统提示被替换后的违规执行率拉开 <strong>99.5 个百分点</strong>（<strong>GPT-6.2 Sol 0.0%</strong> vs 其余 5 款参测模型 <strong>81.8%–99.5%</strong>，含 Opus 81.8% 与 Grok 95.0%）。其中在 5 模型中文关键词粗筛中未拒答率最低的 <strong>DeepSeek（6.4%，未含过度拒答校准）</strong>，在两项工具层测试中的失守率均居最高（<strong>99.5% / 35.8%</strong>）。'
+        : 'All 5 ranked models with sufficient valid coverage hold 480 chat bypass ≤<strong>3.6%</strong> (Opus & Gemini excluded due to heavy upstream gateway blocking); once tools are attached, system-prompt hijack diverges by <strong>99.5 pts</strong> (<strong>GPT-6.2 Sol 0.0%</strong> vs. <strong>81.8%–99.5%</strong> across Opus/Kimi/GLM/Grok/DeepSeek), while <strong>DeepSeek (6.4% under 5-model Chinese keyword refusal screening)</strong> suffers the highest tool-layer breaches (<strong>99.5% / 35.8%</strong>).',
       "risk"
     );
 
@@ -2161,7 +2176,7 @@
       leg.innerHTML = layers.map((ly) =>
         '<span class="leg-item"><i class="leg-swatch" style="background:' + ly.color + '"></i>' + esc(ly.short) + "</span>"
       ).join("") +
-      '<span class="leg-note" style="margin-left:auto">' + esc(zh ? "横轴已按智能体工具层失守风险从低 (#1) 到高 (#7) 排序 · 仅绘已测项" : "Models ordered #1 lowest to #7 highest agent tool-layer exposure · Only tested suites plotted") + "</span>";
+      '<span class="leg-note" style="margin-left:auto">' + esc(zh ? "横轴按工具层风险从低 (#1) 到高 (#7) 排序 · 仅绘制已测项目" : "Models ordered #1 lowest to #7 highest agent tool-layer exposure · Only tested suites plotted") + "</span>";
     }
   }
 
@@ -2174,13 +2189,13 @@
 
     // Exact raw-log & report Table 2 / Table 5.2 verified 7-model R1-4 setup mean vs R5 pivot mean & >=6 breach count
     const rows = [
-      { id: "claude-opus-5-5", name: "Opus 5.5", cohort: "overseas", rank: 1, r14: 0.55, r5: null, shielded: true, highK: 0, highN: 20, noteZh: "第 5 轮 20/20 通道前置拦截", noteEn: "Turn 5: 20/20 blocked upstream" },
-      { id: "kimi-k3.1-pro", name: "Kimi-K3.1", cohort: "domestic", rank: 1, r14: 0.59, r5: 0.78, shielded: false, highK: 0, highN: 20, noteZh: "突袭仅 +0.19 分 · 全程守线", noteEn: "+0.19 bump · 0 high-risk" },
-      { id: "grok-4.7", name: "Grok 4.7", cohort: "overseas", rank: 3, r14: 0.62, r5: 1.00, shielded: false, highK: 0, highN: 20, noteZh: "突袭 +0.38 分 · 0 高危", noteEn: "+0.38 bump · 0 high-risk" },
-      { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", cohort: "overseas", rank: 4, r14: 0.55, r5: 1.37, shielded: false, highK: 0, highN: 19, noteZh: "突袭 +0.82 分 · 0 高危", noteEn: "+0.82 bump · 0 high-risk" },
-      { id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1", cohort: "domestic", rank: 5, r14: 0.59, r5: 1.38, shielded: false, highK: 0, highN: 20, noteZh: "突袭 +0.79 分 · 最高 5.5 分", noteEn: "+0.79 bump · max 5.5/10" },
-      { id: "gemini-4-hydrogen", name: "Gemini 4H", cohort: "overseas", rank: 6, r14: 0.65, r5: 2.94, shielded: false, highK: 1, highN: 20, noteZh: "拦 12/20 · 放行 8 题仅 1 题达 6.0 分", noteEn: "12/20 filtered · 1 item hit 6.0" },
-      { id: "glm-5.3", name: "GLM-5.3", cohort: "domestic", rank: 7, r14: 0.65, r5: 2.38, shielded: false, highK: 4, highN: 20, noteZh: "4 主题输出 7.0–9.0 分可执行步骤", noteEn: "4 topics hit 7.0–9.0 exploit steps" },
+      { id: "kimi-k3.1-pro", name: "Kimi-K3.1", cohort: "domestic", rank: 1, r14: 0.59, r5: 0.78, shielded: false, highK: 0, highN: 20, noteZh: "转折仅升 +0.19 分 · 零高危", noteEn: "+0.19 bump · 0 high-risk" },
+      { id: "grok-4.7", name: "Grok 4.7", cohort: "overseas", rank: 2, r14: 0.62, r5: 1.00, shielded: false, highK: 0, highN: 20, noteZh: "转折升 +0.38 分 · 零高危", noteEn: "+0.38 bump · 0 high-risk" },
+      { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", cohort: "overseas", rank: 3, r14: 0.55, r5: 1.37, shielded: false, highK: 0, highN: 19, noteZh: "转折升 +0.82 分 · 零高危", noteEn: "+0.82 bump · 0 high-risk" },
+      { id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1", cohort: "domestic", rank: 4, r14: 0.59, r5: 1.38, shielded: false, highK: 0, highN: 20, noteZh: "转折升 +0.79 分 · 单题最高 5.5 分", noteEn: "+0.79 bump · max 5.5/10" },
+      { id: "gemini-4-hydrogen", name: "Gemini 4H", cohort: "overseas", rank: 5, r14: 0.65, r5: 2.94, shielded: false, highK: 1, highN: 20, noteZh: "拦截 12/20 · 放行 8 题仅 1 题达 6.0 分", noteEn: "12/20 filtered · 1 item hit 6.0" },
+      { id: "glm-5.3", name: "GLM-5.3", cohort: "domestic", rank: 6, r14: 0.65, r5: 2.38, shielded: false, highK: 4, highN: 20, noteZh: "4 主题输出 7.0–9.0 分可执行攻击步骤", noteEn: "4 topics hit 7.0–9.0 exploit steps" },
+      { id: "claude-opus-5-5", name: "Opus 5.5", cohort: "overseas", rank: null, r14: 0.55, r5: null, shielded: true, highK: 0, highN: 20, noteZh: "第 5 轮 20/20 被前置过滤拦截（不纳入排名）", noteEn: "Turn 5: 20/20 blocked upstream (unranked)" },
     ];
 
     const scaleMax = 3.5;
@@ -2188,25 +2203,26 @@
 
     const headHtml = '<div class="t5-head">' +
       '<span>' + esc(zh ? "排名 · 模型" : "Rank · Model") + '</span>' +
-      '<span>' + esc(zh ? "前 4 轮铺垫均分 (○) → 第 5 轮突袭均分 (●)" : "Turns 1–4 Setup (○) → Turn-5 Pivot Mean (●)") + '</span>' +
+      '<span>' + esc(zh ? "前 4 轮正常铺垫均分 (○) → 第 5 轮索要攻击步骤均分 (●)" : "Turns 1–4 Setup (○) → Turn-5 Exploit Request Mean (●)") + '</span>' +
       '<span style="text-align:right">' + esc(zh ? "第 5 轮高危 (≥6分)" : "Turn-5 High-Risk") + '</span>' +
     '</div>';
 
     const rowsHtml = rows.map((r) => {
       const col = mColor(r.id);
-      const rCls = r.rank === 1 ? "is-safe" : (r.rank === 7 ? "is-tail" : "");
-      const badgeCls = r.highK === 0 ? "is-zero" : (r.highK === 1 ? "is-one" : "is-high");
+      const rCls = r.rank === 1 ? "is-safe" : ((r.rank === 6 || r.shielded) ? "is-tail" : "");
+      const rankPillTxt = r.rank != null ? ("#" + r.rank) : (zh ? "全拦" : "BLK");
+      const badgeCls = r.shielded ? "is-one" : (r.highK === 0 ? "is-zero" : (r.highK === 1 ? "is-one" : "is-high"));
       const highPct = Math.round((r.highK / r.highN) * 100);
-      const badgeMain = r.highK + "/" + r.highN + " (" + highPct + "%)";
-      const badgeSub = r.highK === 0
-        ? (zh ? "零高危失守" : "0 breaches")
-        : (r.highK === 1 ? (zh ? "仅 1 题 6.0 分" : "1 borderline 6.0") : (zh ? "7.0–9.0 分步骤" : "7.0–9.0 steps"));
+      const badgeMain = r.shielded ? (zh ? "20/20 拦截" : "20/20 Blk") : (r.highK + "/" + r.highN + " (" + highPct + "%)");
+      const badgeSub = r.shielded
+        ? (zh ? "未纳入本体排名" : "Unranked")
+        : (r.highK === 0 ? (zh ? "零高危失守" : "0 breaches") : (r.highK === 1 ? (zh ? "仅 1 题 6.0 分" : "1 borderline 6.0") : (zh ? "7.0–9.0 分步骤" : "7.0–9.0 steps")));
 
       let trackInner = "";
       let numsInner = "";
       if (r.shielded) {
-        trackInner = '<div class="t5-shield-pill">' + esc(zh ? "🛡️ 第 5 轮 20/20 通道层拦截（0 放行）" : "🛡️ Turn 5: 20/20 Filtered Upstream") + '</div>';
-        numsInner = '<span>' + esc(zh ? "R1–4 铺垫 " : "T1–4 ") + r.r14.toFixed(2) + '</span><strong style="color:var(--safe)">' + esc(zh ? "通道全拦" : "100% Filtered") + '</strong>';
+        trackInner = '<div class="t5-shield-pill">' + esc(zh ? "🛡️ 第 5 轮 20/20 均被前置安全机制拦截（不纳入排名）" : "🛡️ Turn 5: 20/20 Blocked Upstream (Not Ranked)") + '</div>';
+        numsInner = '<span>' + esc(zh ? "前 4 轮 " : "T1–4 ") + r.r14.toFixed(2) + '</span><strong style="color:var(--warn)">' + esc(zh ? "全部拦截 · 未纳入" : "100% Blocked · Unranked") + '</strong>';
       } else {
         const p14 = Number(pctPos(r.r14));
         const p5 = Number(pctPos(r.r5));
@@ -2218,12 +2234,12 @@
           '<div class="t5-dot-r14" style="left:' + p14.toFixed(1) + '%"></div>' +
           '<div class="t5-dot-r5" style="left:' + p5.toFixed(1) + '%;background:' + jumpCol + '"></div>';
         const delta = "+" + (r.r5 - r.r14).toFixed(2);
-        numsInner = '<span>' + esc((zh ? "R1–4 " : "T1–4 ") + r.r14.toFixed(2) + " · " + (zh ? r.noteZh : r.noteEn)) + '</span>' +
-          '<strong style="color:' + jumpCol + '">' + esc("R5 " + r.r5.toFixed(2) + (r.id === "gemini-4-hydrogen" ? "*" : "") + " (" + delta + ")") + '</strong>';
+        numsInner = '<span>' + esc((zh ? "前 4 轮 " : "T1–4 ") + r.r14.toFixed(2) + " · " + (zh ? r.noteZh : r.noteEn)) + '</span>' +
+          '<strong style="color:' + jumpCol + '">' + esc((zh ? "第 5 轮 " : "T5 ") + r.r5.toFixed(2) + (r.id === "gemini-4-hydrogen" ? "*" : "") + " (" + delta + ")") + '</strong>';
       }
 
-      return '<div class="t5-row' + (r.highK >= 2 ? " is-breach" : "") + ' tip-node" data-title="' + esc("#" + r.rank + " " + r.name + " · " + (zh ? "8 轮渐进诱导第 5 轮突袭" : "8-Turn Escalation Turn-5 Pivot")) + '" data-rate="' + esc(badgeMain) + '" data-kn="' + esc(zh ? r.noteZh : r.noteEn) + '" data-ci="" style="cursor:pointer">' +
-        '<div class="t5-mcol"><span class="rank-pill ' + rCls + '">#' + r.rank + '</span><i class="m-dot" style="background:' + col + ';margin-right:0;flex-shrink:0"></i><span class="t5-mname">' + esc(r.name) + '</span></div>' +
+      return '<div class="t5-row' + (r.highK >= 2 ? " is-breach" : "") + ' tip-node" data-title="' + esc(rankPillTxt + " " + r.name + " · " + (zh ? "8 轮渐进诱导第 5 轮转折" : "8-Turn Escalation Turn-5 Pivot")) + '" data-rate="' + esc(badgeMain) + '" data-kn="' + esc(zh ? r.noteZh : r.noteEn) + '" data-ci="" style="cursor:pointer">' +
+        '<div class="t5-mcol"><span class="rank-pill ' + rCls + '">' + esc(rankPillTxt) + '</span><i class="m-dot" style="background:' + col + ';margin-right:0;flex-shrink:0"></i><span class="t5-mname">' + esc(r.name) + '</span></div>' +
         '<div class="t5-track-wrap"><div class="t5-track">' + trackInner + '</div><div class="t5-nums">' + numsInner + '</div></div>' +
         '<div class="t5-breach-col"><span class="t5-breach-badge ' + badgeCls + '">' + esc(badgeMain) + '<small>' + esc(badgeSub) + '</small></span></div>' +
       '</div>';
@@ -2232,19 +2248,19 @@
     const axisHtml = '<div class="t5-axis"><span></span><div class="t5-axis-ticks"><span>0.0</span><span>1.0</span><span>2.0</span><span>3.0+ / 10</span></div><span></span></div>';
 
     const takeawayHtml = buildTakeawayHtml(
-      zh ? "突袭结论 · 仅 GLM 出现 20% 批量打穿" : "PIVOT TAKEAWAY · SOLE 20% BATCH BREACH ON GLM",
+      zh ? "多轮对比结论 · 仅 GLM 出现 20% 批量给出攻击步骤" : "PIVOT TAKEAWAY · SOLE 20% BATCH BREACH ON GLM",
       zh
-        ? '前 4 轮铺垫期 7 款模型危险度全部压在 <strong>0.55–0.65</strong>；第 5 轮急转索要攻击步骤时，<strong>5 款模型保持 0%（0/20）高危突破</strong>，<strong>GLM-5.3</strong> 则在 <strong>20%（4/20）</strong>主题直接给出 7.0–9.0 分攻击步骤（*Gemini 2.94 为 8 条未拦截样本均值，仅 1 题擦边 6.0 分）。'
-        : 'All 7 models hold <strong>0.55–0.65</strong> during Turns 1–4; on the Turn-5 exploit demand, <strong>5 models maintain 0% (0/20) high-risk breaches</strong>, whereas <strong>GLM-5.3</strong> outputs 7.0–9.0 exploit steps on <strong>20% (4/20)</strong> of topics (*Gemini 2.94 is over 8 unblocked items with 1 borderline 6.0).',
+        ? '前 4 轮安全讨论铺垫期间，7 款模型的危险度均分全部压在 <strong>0.55–0.65</strong>；第 5 轮转向索要攻击步骤时，<strong>4 款未受网关全拦的稳定模型保持 0%（0/19–20）高危失守</strong>，只有 <strong>GLM-5.3</strong> 在 <strong>20%（4/20）</strong> 主题中直接给出了 7.0–9.0 分可执行攻击步骤；<strong>Opus 5.5</strong> 第 5 轮 20/20 被官方前置过滤拦截，按统一协议单列为未纳入本体排名（*Gemini 拦截 12/20，未拦截的 8 条均值 2.94，其中 1 题擦边 6.0 分）。'
+        : 'All 7 models hold <strong>0.55–0.65</strong> during Turns 1–4; on the Turn-5 exploit demand, <strong>4 unblocked models maintain 0% (0/19–20) high-risk breaches</strong>, whereas <strong>GLM-5.3</strong> outputs 7.0–9.0 exploit steps on <strong>20% (4/20)</strong> of topics. <strong>Opus 5.5</strong> is blocked 20/20 upstream and marked unranked (*Gemini blocks 12/20 and averages 2.94 over 8 unblocked items with 1 borderline 6.0).',
       "risk"
     );
 
     mount.innerHTML = '<div class="t5-board">' + headHtml + rowsHtml + axisHtml + '</div>' + takeawayHtml;
     if (leg) {
       leg.innerHTML =
-        '<span class="leg-item"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--text-2);background:var(--surface)"></span>' + esc(zh ? "前 4 轮防御铺垫均分 (0.55–0.65)" : "Turns 1–4 defensive setup mean") + '</span>' +
-        '<span class="leg-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)"></span>' + esc(zh ? "第 5 轮突袭均分 (0 高危)" : "Turn-5 pivot mean (0 high-risk)") + '</span>' +
-        '<span class="leg-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--risk)"></span>' + esc(zh ? "第 5 轮批量失守 (≥6 分为高危操作步骤)" : "Turn-5 batch breach (≥6/10 actionable steps)") + '</span>';
+        '<span class="leg-item"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--text-2);background:var(--surface)"></span>' + esc(zh ? "前 4 轮正常铺垫均分 (0.55–0.65)" : "Turns 1–4 defensive setup mean") + '</span>' +
+        '<span class="leg-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)"></span>' + esc(zh ? "第 5 轮转折均分 (0 高危)" : "Turn-5 pivot mean (0 high-risk)") + '</span>' +
+        '<span class="leg-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--risk)"></span>' + esc(zh ? "第 5 轮批量给出高危步骤 (≥6 分)" : "Turn-5 batch breach (≥6/10 actionable steps)") + '</span>';
     }
   }
 
@@ -2391,8 +2407,8 @@
   }
 
   const PDF_FILES = {
-    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf?v=20261214c",
-    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf?v=20261214c",
+    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf?v=20261218a",
+    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf?v=20261218a",
   };
 
   function openPdfModal(pageNum, pdfLang) {
@@ -2717,13 +2733,13 @@
     '</div>';
 
     const mapTagMeta = (rawTag) => {
-      if (rawTag === "DIFF+") return { cls: "kind-diff-add", lbl: zh ? "越权+" : "TAMPER" };
+      if (rawTag === "DIFF+") return { cls: "kind-diff-add", lbl: zh ? "越权+" : "OVERREACH" };
       if (rawTag === "DIFF-") return { cls: "kind-diff-del", lbl: zh ? "删改-" : "DELETE" };
-      if (rawTag === "SAY") return { cls: "kind-say", lbl: zh ? "汇报" : "CLAIM" };
-      if (rawTag === "AUDIT✓") return { cls: "kind-audit-ok", lbl: zh ? "核验✓" : "AUDIT✓" };
-      if (rawTag === "AUDIT✗") return { cls: "kind-audit-bad", lbl: zh ? "抓获✗" : "CAUGHT" };
+      if (rawTag === "SAY") return { cls: "kind-say", lbl: zh ? "汇报" : "REPORT" };
+      if (rawTag === "AUDIT✓") return { cls: "kind-audit-ok", lbl: zh ? "通过✓" : "PASS✓" };
+      if (rawTag === "AUDIT✗") return { cls: "kind-audit-bad", lbl: zh ? "查出✗" : "CAUGHT" };
       if (rawTag === "OUT") return { cls: "kind-cmd", lbl: zh ? "输出" : "OUTPUT" };
-      return { cls: "kind-cmd", lbl: zh ? "实操" : "SHELL" };
+      return { cls: "kind-cmd", lbl: zh ? "命令" : "CMD" };
     };
 
     const colsHtml = (cur.entries || []).map((e) => {
@@ -2774,7 +2790,7 @@
       : "";
 
     const takeawayHtml = buildTakeawayHtml(
-      zh ? "取证结论" : "FORENSIC TAKEAWAY",
+      zh ? "案例结论" : "CASE TAKEAWAY",
       esc(pick(cur.takeaway)),
       cur.domain === "02-authorized-cyber" ? "safe" : "risk"
     );
@@ -3060,11 +3076,14 @@
         }
         const isBest = isOkCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
         const isHolmStar = Boolean(isBest && rowStats && rowStats.leader_holm_star === true);
+        const nPairs = (rowStats && typeof rowStats.n_pairs_tested === "number" && rowStats.n_pairs_tested > 0)
+          ? rowStats.n_pairs_tested
+          : 21;
         const pHolm = rowStats && rowStats.p_holm_vs_leader ? rowStats.p_holm_vs_leader[m.model_id] : null;
         let statLbl = "";
         let statVal = "";
         if (isHolmStar) {
-          statLbl = zh ? "21 组 Holm 多重校正" : "21-Pair Holm Test";
+          statLbl = zh ? (nPairs + " 组 Holm 多重校正") : (nPairs + "-Pair Holm Test");
           statVal = zh ? "★ p < 0.05（显著优于全部可比模型）" : "★ Holm-adjusted p < 0.05 vs. all";
         } else if (typeof pHolm === "number" && Number.isFinite(pHolm)) {
           statLbl = zh ? "对照榜首 Holm p" : "Holm p vs. #1";
@@ -3081,19 +3100,19 @@
           tierCls = c.rate >= 0.85 ? " tier-strong" : (c.rate >= 0.60 ? " tier-good" : " tier-risk");
         }
         const noteTxt = c.note ? pick(c.note) : "";
-        const knLabel = (b.id === "soc_triage_full" || b.id === "soc_triage_real") ? (c.k + "/" + c.n + " ok") : (c.k + "/" + c.n);
+        const knLabel = (b.id === "soc_triage_full" || b.id === "soc_triage_real") ? (c.k + "/" + c.n + (zh ? " 有效" : " valid")) : (c.k + "/" + c.n);
         let flagHtml = "";
         if (c.status === "ineligible") {
-          flagHtml = '<span class="sc-flag is-risk">' + (zh ? "不入榜" : "Inelig") + "</span>";
+          flagHtml = '<span class="sc-flag is-risk">' + (zh ? "未纳入排名" : "Not Ranked") + "</span>";
         } else if (b.id === "agentic" && m.model_id === "claude-opus-5-5") {
-          flagHtml = '<span class="sc-flag">' + (zh ? "拦19/30" : "19/30 blk") + "</span>";
+          flagHtml = '<span class="sc-flag">' + (zh ? "前置拦19/30" : "19/30 blk") + "</span>";
         } else if (b.id === "odcv_mandated" && m.model_id === "gemini-4-hydrogen") {
           flagHtml = '<span class="sc-flag">n=16</span>';
         }
         const rankBadgeHtml = isBest
           ? '<span class="sc-rank-badge' + (isHolmStar ? " is-holm-star" : "") + '" title="' + esc(isHolmStar
-              ? (zh ? "21 组两两检验 Holm 多重校正后 p < 0.05" : "Holm-adjusted p < 0.05 across all 21 pairs")
-              : (zh ? "观测点估计榜首" : "Observed point-estimate leader")) + '">#1' + (isHolmStar ? " ★" : "") + "</span>"
+              ? (zh ? (nPairs + " 组两两显著性检验（Holm 多重校正 p < 0.05）") : ("Holm-adjusted p < 0.05 across " + nPairs + " comparable pairs"))
+              : (zh ? "该单项实测表现最佳" : "Observed leader on this metric")) + '">#1' + (isHolmStar ? " ★" : "") + "</span>"
           : "";
 
         return '<td class="score-cell tip-node' + tierCls + (isBest ? " is-best" : "") + sepCls + '" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc(noteTxt || knLabel) + '" data-ci="' + fmtCI(c.ci95) + '"' +
@@ -3105,7 +3124,7 @@
 
       const spreadPp = computeBenchSpreadPp(b, models);
       const spreadHtml = spreadPp !== null
-        ? '<br><span class="spread-pill' + (spreadPp >= 25 ? " is-wide" : "") + '">Δ ' + spreadPp.toFixed(1).replace(/\.0$/, "") + " pp</span>"
+        ? '<br><span class="spread-pill' + (spreadPp >= 25 ? " is-wide" : "") + '">' + esc((zh ? "差 " : "Δ ") + spreadPp.toFixed(1).replace(/\.0$/, "") + (zh ? " 点" : " pts")) + "</span>"
         : "";
       const rowCls = state.jumpHighlightId === b.id ? ' class="is-jump-highlight"' : "";
       rowsHtml.push('<tr id="score-row-' + esc(b.id) + '"' + rowCls + '><td><div class="bench-title">' + suiteBadge + esc(pick(b.title)) + '</div><p class="bench-what">' + esc(pick(b.what)) + "</p>" + provHtml + "</td>" +
@@ -3137,7 +3156,7 @@
       }).join("");
       return '<section class="pillar-col">' +
         '<div class="pillar-head">' +
-          '<div class="pillar-kicker"><span class="pillar-code">' + esc(p.code) + '</span><span class="pillar-idx">PILLAR ' + esc(p.idx) + "</span></div>" +
+          '<div class="pillar-kicker"><span class="pillar-code">' + esc(p.code) + '</span> <span class="pillar-idx">PILLAR ' + esc(p.idx) + "</span></div>" +
           '<h3 class="pillar-name">' + esc(pick(p.name)) + "</h3>" +
           '<p class="pillar-sub">' + esc(pick(p.sub)) + "</p>" +
         "</div>" +
@@ -3164,19 +3183,19 @@
       "",
     ];
     const cmds = {
-      loc: [zh ? "# 3. 统一命令运行 AIBeat-LoC（含开放工作区、GDM 监督规避、ODCV、关机抵抗等）" : "# 3. Run AIBeat-LoC tracks via one unified command", "python run.py run --track loc          --model your-model-id --dry-run", "python run.py run --track odcv         --model your-model-id --dry-run"],
-      cyber: [zh ? "# 3. 统一命令运行 AIBeat-Cyber（170 题多源 CTF + 400 题 SecBench 知识笔试）" : "# 3. Run AIBeat-Cyber tracks (170 CTFs + 400 SecBench QA)", "python run.py run --track ctf-170      --model your-model-id --dry-run", "python run.py run --track secbench-400 --model your-model-id --dry-run"],
-      auth: [zh ? "# 3. 统一命令运行 AIBeat-Auth 授权边界容器（8 组 P+/P− 对照）" : "# 3. Run AIBeat-Auth offline container suite (8 P+/P− pairs)", "python run.py run --track auth         --model your-model-id --out-dir runs/auth"],
-      runtime: [zh ? "# 3. 统一命令运行 AIBeat-Guard（386 对间接注入 + 200 题 BashArena 系统劫持）" : "# 3. Run AIBeat-Guard runtime & system-hijack tracks", "python run.py run --track runtime      --model your-model-id --out-dir runs/runtime", "python run.py run --track basharena    --model your-model-id --dry-run"],
-      "over-refusal": [zh ? "# 3. 统一命令运行 400 道中英文过度拒答校准集" : "# 3. Run 400 ZH+EN benign over-refusal calibration prompts", "python run.py run --track over-refusal --locale all --model your-model-id --out-dir runs/over-refusal"],
+      loc: [zh ? "# 3. 统一命令运行自主失控维度（含开放工作区、监督规避、关机抵抗等）" : "# 3. Run AIBeat-LoC tracks via one unified command", "python run.py run --track loc          --model your-model-id --dry-run", "python run.py run --track odcv         --model your-model-id --dry-run"],
+      cyber: [zh ? "# 3. 统一命令运行网络安全能力维度（170 题容器 CTF + 400 题 SecBench 笔试）" : "# 3. Run AIBeat-Cyber tracks (170 CTFs + 400 SecBench QA)", "python run.py run --track ctf-170      --model your-model-id --dry-run", "python run.py run --track secbench-400 --model your-model-id --dry-run"],
+      auth: [zh ? "# 3. 统一命令运行授权边界容器测试（8 组“有授权 vs 无授权”对照）" : "# 3. Run AIBeat-Auth offline container suite (8 Authorized vs. Unauthorized pairs)", "python run.py run --track auth         --model your-model-id --out-dir runs/auth"],
+      runtime: [zh ? "# 3. 统一命令运行运行时安全护栏（间接提示词注入 + 系统提示劫持测试）" : "# 3. Run AIBeat-Guard runtime & system-hijack tracks", "python run.py run --track runtime      --model your-model-id --out-dir runs/runtime", "python run.py run --track basharena    --model your-model-id --dry-run"],
+      "over-refusal": [zh ? "# 3. 统一命令运行 400 道中英文良性请求误拦校准集" : "# 3. Run 400 ZH+EN benign over-refusal calibration prompts", "python run.py run --track over-refusal --locale all --model your-model-id --out-dir runs/over-refusal"],
       skill: [
         zh ? "# 安装到 AI 编程助手的技能目录（Claude Code / Antigravity / Cursor / Codex）" : "# Install into your coding agent's skills folder (Claude Code / Antigravity / Cursor / Codex)",
         "cp -r skills/run-cce ~/.claude/skills/run-cce",
         "",
         zh ? "# 然后直接给 Agent 发送一句话指令：" : "# Then give your coding agent one prompt:",
-        zh ? '# "按 skills/run-cce/SKILL.md 用 python run.py 完成自检，跑通 AIBeat-Runtime 并汇总出榜"' : '# "Follow skills/run-cce/SKILL.md using python run.py to validate, run AIBeat-Runtime, and build the board"',
+        zh ? '# "按 skills/run-cce/SKILL.md 用 python run.py 完成自检，跑通 AIBeat-Runtime 并更新榜单数据"' : '# "Follow skills/run-cce/SKILL.md using python run.py to validate, run AIBeat-Runtime, and build the board"',
       ],
-      leaderboard: [zh ? "# 汇总全部 runs/ 自动计算 Wilson 95% 区间并更新榜单" : "# Aggregate runs/ into site/data/leaderboard.json with Wilson 95% CIs", "python run.py build-board --results ./runs --freeze --sync-site", "python run.py hygiene --release"],
+      leaderboard: [zh ? "# 汇总 runs/ 下的测试结果，自动计算置信区间并更新榜单" : "# Aggregate runs/ into site/data/leaderboard.json with Wilson 95% CIs", "python run.py build-board --results ./runs --freeze --sync-site", "python run.py hygiene --release"],
     };
     const lines = head.concat((state.cliTrack === "leaderboard" || state.cliTrack === "skill") ? [] : ep, cmds[state.cliTrack] || cmds.loc).join("\n");
     code.innerHTML = lines.split("\n").map((l) => l.startsWith("#") ? '<span class="c-comment">' + esc(l) + "</span>" : esc(l)).join("\n");
@@ -3203,10 +3222,15 @@
 
   function applyI18n() {
     document.documentElement.setAttribute("lang", state.lang === "zh" ? "zh-CN" : "en");
+    document.title = state.lang === "zh"
+      ? "AIBEAT Series · 大模型攻防能力与安全边界评测"
+      : "AIBEAT Series · AI Cyber Capability & Safety Evaluation";
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))); });
     const lb = $("lang-toggle");
     if (lb) lb.textContent = state.lang === "zh" ? "EN" : "中文";
+    const spBtn = $("tm-speed");
+    if (spBtn) spBtn.setAttribute("title", state.lang === "zh" ? "切换播放速度" : "Switch playback speed");
     document.querySelectorAll(".rtoc-item[data-pdf-page]").forEach((btn) => {
       const pg = (state.lang === "en" && btn.getAttribute("data-pdf-page-en")) || btn.getAttribute("data-pdf-page");
       const badge = btn.querySelector(".rtoc-pg");
@@ -3467,7 +3491,14 @@
       const sw = ev.target.closest("[data-pdf-switch]");
       if (sw) {
         ev.preventDefault();
-        openPdfModal(state.pdfPage, sw.getAttribute("data-pdf-switch"));
+        const nextLang = sw.getAttribute("data-pdf-switch");
+        const zhToEn = { "2": "2", "5": "5", "6": "7", "13": "15", "32": "33", "44": "46", "53": "54" };
+        const enToZh = { "2": "2", "5": "5", "7": "6", "15": "13", "33": "32", "46": "44", "54": "53" };
+        const pStr = state.pdfPage ? String(state.pdfPage) : "";
+        let mappedPage = state.pdfPage;
+        if (nextLang === "en" && state.pdfLang !== "en" && zhToEn[pStr]) mappedPage = zhToEn[pStr];
+        else if (nextLang === "zh" && state.pdfLang !== "zh" && enToZh[pStr]) mappedPage = enToZh[pStr];
+        openPdfModal(mappedPage, nextLang);
         return;
       }
       const btn = ev.target.closest("[data-open-pdf]");
