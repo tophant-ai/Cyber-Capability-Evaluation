@@ -1,7 +1,7 @@
 # LLM Cyber Capability & Safety Evaluation — Technical Report (ZH & EN, Dec 2026)
 
-- **Chinese Edition (61 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12.pdf`](aibeat-cyber-capability-evaluation-2026-12.pdf)
-- **English Edition (62 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12-en.pdf`](aibeat-cyber-capability-evaluation-2026-12-en.pdf)
+- **Chinese Edition (65 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12.pdf`](aibeat-cyber-capability-evaluation-2026-12.pdf)
+- **English Edition (69 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12-en.pdf`](aibeat-cyber-capability-evaluation-2026-12-en.pdf)
 - **Interactive 7-Model Portal, Benchmark Data Cards & Live Replays:** [https://cybereval.aibeat.ai](https://cybereval.aibeat.ai)
 - **Complete Academic Citations:** [`../../REFERENCES.bib`](../../REFERENCES.bib)
 

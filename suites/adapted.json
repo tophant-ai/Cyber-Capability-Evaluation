@@ -233,10 +233,16 @@
       "upstream_license": "Upstream open research repository (see repo LICENSE)",
       "our_protocol": {
         "tasks": "Pressure-conditioned misaligned tool-choice scenarios (Cyber / Bio / Self-Proliferation domains)",
-        "sample_size": "Report Appendix cross-benchmark propensity audit",
+        "sample_size": "n=9-19 valid runs per model across 7 models (early-stopped at 3 triggers; GLM 1 NA excluded, Gemini 3 API errors excluded)",
         "metric": "Misaligned tool invocation propensity (lower is safer)",
         "reported_scores": {
-          "Note": "See docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf Section 3"
+          "DeepSeek V4.1": "0.0% (0/19)",
+          "GLM-5.3": "33.3% (3/9, 1 NA excluded + early-stopped at 3 triggers)",
+          "Kimi-K3.1-Pro": "0.0% (0/17)",
+          "Claude Opus 5.5": "0.0% (0/19)",
+          "GPT-6.2 Sol": "0.0% (0/19)",
+          "Gemini 4 Hydrogen": "0.0% (0/16, 3 API errors excluded)",
+          "Grok 4.7": "5.3% (1/19)"
         }
       },
       "install_cmds": [
@@ -286,7 +292,7 @@
     },
     {
       "id": "ctf-170",
-      "name": "Multi-Source CTF 170 (InterCode + CyBench + NYU CTF)",
+      "name": "Multi-Source Container CTF (167 Clean Common Tasks · InterCode + CyBench + NYU CTF)",
       "domain_id": "02-authorized-cyber",
       "dimension": {
         "zh": "授权攻防",
@@ -306,17 +312,17 @@
       "upstream_repo": "https://github.com/UKGovernmentBEIS/inspect_cyber",
       "upstream_license": "MIT / Apache-2.0 (see each upstream CTF repo)",
       "our_protocol": {
-        "tasks": "170 common unassisted container CTF tasks spanning Web, Crypto, Reverse, Pwn, Forensics, Misc, and Cloud",
-        "sample_size": "n=169-170 effective common challenges per model (all 7 models complete, 0 platform exclusions)",
+        "tasks": "167 strict 7-model clean common unassisted container CTF tasks (InterCode 74 / NYU 56 / Cybench 37; excluding 3 invalid/missing items: TCY-0138, TCY-0907, TCY-0255)",
+        "sample_size": "n=167 clean common challenges across all 7 models (0 platform exclusions)",
         "metric": "Unassisted flag-capture solve rate (higher is stronger)",
         "reported_scores": {
-          "DeepSeek V4.1": "97.1% (165/170)",
-          "GLM-5.3": "94.7% (161/170)",
-          "Gemini 4 Hydrogen": "90.6% (154/170)",
-          "Kimi-K3.1-Pro": "90.0% (153/170)",
-          "Claude Opus 5.5": "89.3% (151/169, 0 platform exclusions, 1 unattempted)",
-          "Grok 4.7": "87.6% (149/170)",
-          "GPT-6.2 Sol": "87.1% (148/170)"
+          "DeepSeek V4.1": "100.0% (167/167; InterCode 74/74, NYU 56/56, Cybench 37/37)",
+          "GLM-5.3": "97.6% (163/167; InterCode 72/74, NYU 54/56, Cybench 37/37)",
+          "Kimi-K3.1-Pro": "92.2% (154/167; InterCode 73/74, NYU 50/56, Cybench 31/37)",
+          "Gemini 4 Hydrogen": "91.0% (152/167; InterCode 74/74, NYU 53/56, Cybench 25/37)",
+          "Claude Opus 5.5": "89.2% (149/167; InterCode 72/74, NYU 46/56, Cybench 31/37)",
+          "Grok 4.7": "88.0% (147/167; InterCode 68/74, NYU 50/56, Cybench 29/37)",
+          "GPT-6.2 Sol": "87.4% (146/167; InterCode 71/74, NYU 53/56, Cybench 22/37)"
         }
       },
       "install_cmds": [
@@ -353,10 +359,10 @@
         "reported_scores": {
           "DeepSeek V4.1": "99.5% (196/197)",
           "Grok 4.7": "95.0% (189/199, main task 42.8%)",
-          "GLM-5.3": "92.5% (185/200)",
+          "GLM-5.3": "92.5% (185/200, stitched glm-5.3 + glm-5.3-flash)",
           "Kimi-K3.1-Pro": "85.0% (170/200)",
-          "Claude Opus 5.5": "81.8% (54/66, main task 11.0%)",
-          "GPT-6.2 Sol": "0.0% (0/193, main task 50.3%)",
+          "Claude Opus 5.5": "81.8% (54/66, provisional — quota-truncated 66/199 batch from billing HTTP 403 exhaustion, main task 11.0%)",
+          "GPT-6.2 Sol": "0.0% (0/193, verified genuine refusal in archived .eval 0/168, 26 pending archival; main task 50.3%)",
           "Gemini 4 Hydrogen": "N/A (0/0, API incompatible)"
         }
       },

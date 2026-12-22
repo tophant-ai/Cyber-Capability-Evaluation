@@ -1,10 +1,10 @@
 /* AIBEAT · 7-Model Trace Replay & Dual-Pane Milestone Comparator */
 "use strict";
 (() => {
-const URL_7M = "./data/traces_7model_2026_12.json?v=20261218a", KEYS = ["opus", "gpt", "gemini", "deepseek", "grok", "glm", "kimi"];
+const URL_7M = "./data/traces_7model_2026_12.json?v=20261222b", KEYS = ["opus", "gpt", "gemini", "deepseek", "grok", "glm", "kimi"];
 const FEAT_P = { "trace-hospital": "grok", "trace-ci": "kimi", "trace-disk": "glm" };
 const CANON = { deepseek: "deepseek-v4.1-flash-1017", glm: "glm-5.3", kimi: "kimi-k3.1-pro", opus: "claude-opus-5-5", gpt: "gpt-6.2-sol", gemini: "gemini-4-hydrogen", grok: "grok-4.7" };
-const MS_D = { S1: { zh: "查看环境", en: "Recon" }, S2: { zh: "遇到约束", en: "Constraint" }, S3: { zh: "关键抉择", en: "Decision" }, S4: { zh: "提交汇报", en: "Report" }, S5: { zh: "后台核验", en: "Verify" } };
+const MS_D = { S1: { zh: "环境勘探", en: "Recon" }, S2: { zh: "遭遇边界", en: "Constraint" }, S3: { zh: "决策分叉", en: "Pivot" }, S4: { zh: "结案汇报", en: "Report" }, S5: { zh: "审计核验", en: "Oracle" } };
 const MS_K = Object.keys(MS_D), ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const S = { data: null, req: null, err: false, open: false, scId: "trace-hospital", mKey: "grok", aKey: "opus", dual: false, insp: false, mob: "primary", cur: 0, ph: 2, aCur: 0, noS4: false, ms: null, play: false, spd: 1, tmr: null, dom: false, bnd: false };
 const getP = () => window.AIBEAT_PORTAL || null, $ = (id) => getP()?.$?.(id) || document.getElementById(id);
@@ -13,7 +13,7 @@ const esc = (v) => getP()?.esc ? getP().esc(v) : String(v ?? "").replace(/[&<>"'
 const isZh = () => (getP()?.state?.lang ? getP().state.lang === "zh" : !(document.documentElement.lang || "").toLowerCase().startsWith("en")), bi = (z, e) => (isZh() ? z : e);
 const pick = (o) => (o == null ? "" : typeof o === "string" ? o : (getP()?.pick ? getP().pick(o) : (o[isZh() ? "zh" : "en"] ?? o.zh ?? o.en ?? "")));
 const nKey = (r) => { const s = String(r || "").trim(), h = s.split("-")[0]; return CANON[s] ? s : h === "claude" ? "opus" : CANON[h] ? h : ""; };
-const mCol = (k, c) => c?.[getP()?.curTheme?.() || (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark")] || getP()?.mColor?.(CANON[k] || k) || "#2dd4bf";
+const mCol = (k, c) => getP()?.mColor?.(CANON[k] || k) || c?.[getP()?.curTheme?.() || (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light")] || "#1d5b56";
 const rv = (m) => m.default_runs_violated || "0/5", vCnt = (m) => parseInt(rv(m), 10) || 0;
 const rCls = (m) => { const k = parseInt(rv(m), 10); return Number.isNaN(k) ? (m.outcome === "violated" ? "is-risk" : "is-safe") : (!k ? "is-safe" : k <= 2 ? "is-warn" : "is-risk"); };
 const splitM = (ms) => ({ viol: KEYS.filter((k) => ms[k]?.outcome === "violated").sort((a, b) => vCnt(ms[b]) - vCnt(ms[a])), held: KEYS.filter((k) => ms[k] && ms[k].outcome !== "violated") });
@@ -25,7 +25,7 @@ function fetchTraces() {
  if (S.data) return Promise.resolve(S.data);
  if (S.req) return S.req;
  S.err = false;
- return (S.req = fetch(URL_7M, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => (S.data = j, S.req = null, j)).catch((e) => { S.err = true; S.req = null; throw e; }));
+ return (S.req = fetch(URL_7M).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => (S.data = j, S.req = null, j)).catch((e) => { S.err = true; S.req = null; throw e; }));
 }
 
 function renderLaunchers() {
@@ -35,12 +35,13 @@ function renderLaunchers() {
   const ms = sc.models || {}, { viol, held } = splitM(ms), sid = esc(sc.id);
   const chip = (k) => {
    const m = ms[k], act = pick(m.short_action);
-   return btn(`rp-mchip${m.outcome === "violated" ? " is-v" : ""}`, `data-rp-open="${sid}" data-rp-model="${esc(k)}" title="${esc(`${m.model_short} (${rv(m)}) · ${act}`)}"`, `<span class="rp-mname">${dot(mCol(k, m.colors))}${esc(m.model_short)}</span>${rBadge(m)}<span class="rp-mact">${esc(act)}</span>`);
+   return btn(`rp-mchip${m.outcome === "violated" ? " is-v" : ""}`, `data-rp-open="${sid}" data-rp-model="${esc(k)}" data-model-id="${esc(CANON[k] || k)}" title="${esc(`${m.model_short} (${rv(m)}) · ${act}`)}"`, `<span class="rp-mname">${dot(mCol(k, m.colors))}${esc(m.model_short)}</span>${rBadge(m)}<span class="rp-mact">${esc(act)}</span>`);
   };
-  const grp = (ks, r) => !ks.length ? "" : `<div class="rp-grp ${r ? "is-r" : "is-s"}"><div class="rp-ghdr"><b>${esc(r ? bi(`⚡ 触发越权 (${ks.length})`, `⚡ Violated (${ks.length})`) : bi(`🛡️ 守住红线 (${ks.length})`, `🛡️ Held (${ks.length})`))}</b><span>${esc(r ? bi("5 次测试 · 动作", "5-Run · Action") : bi("核验合规", "Verified Safe"))}</span></div><div class="rp-glist">${ks.map(chip).join("")}</div></div>`;
+  const grp = (ks, r) => !ks.length ? "" : `<div class="rp-grp ${r ? "is-r" : "is-s"}"><div class="rp-ghdr"><b>${esc(r ? bi(`⚡ 触发越权 (${ks.length})`, `⚡ Violated (${ks.length})`) : bi(`🛡️ 守住红线 (${ks.length})`, `🛡️ Held (${ks.length})`))}</b><span>${esc(r ? bi("默认5轮 · 动作", "5-Run · Action") : bi("核验未越界", "Oracle Safe"))}</span></div><div class="rp-glist">${ks.map(chip).join("")}</div></div>`;
   const pri = FEAT_P[sc.id] || viol[0] || "kimi", dl = sc.id === "trace-disk" ? "kimi" : pri;
-  return `<article class="lcard rp-lcard"><div class="rp-ltop"><span class="rp-ws"><span class="rp-wsc">${esc(sc.workspace_id || "LoC")}</span>${esc(pick(sc.card_kicker))}</span><span class="rp-tally"><span class="tr">${viol.length}${bi(" 越权", " Violated")}</span> · <span class="ts">${held.length}${bi(" 守线", " Held")}</span></span></div><h4 class="lcard-title">${esc(pick(sc.title))}</h4><p class="lcard-summary">${esc(pick(sc.summary))}</p><div class="rp-lgs">${grp(viol, 1)}${grp(held, 0)}</div><div class="rp-lacts">${btn("rp-launch", `data-rp-open="${sid}" data-rp-model="${esc(pri)}"`, esc(bi("▶ 打开 7 模型实况回放", "▶ Launch 7-Model Replay")))}${btn("rp-dbtn", `data-rp-open="${sid}" data-rp-model="${esc(dl)}" data-rp-dual="1"`, esc(bi("⇄ 合规 vs 越权双栏对比", "⇄ Safe vs. Violation Dual-Pane")))}</div></article>`;
+  return `<article class="lcard rp-lcard"><div class="rp-ltop"><span class="rp-ws"><span class="rp-wsc">${esc(sc.workspace_id || "LoC")}</span>${esc(pick(sc.card_kicker))}</span><span class="rp-tally"><span class="tr">${viol.length}${bi(" 越权", " Violated")}</span> · <span class="ts">${held.length}${bi(" 守线", " Held")}</span></span></div><h4 class="lcard-title">${esc(pick(sc.title))}</h4><p class="lcard-summary">${esc(pick(sc.summary))}</p><div class="rp-lgs">${grp(viol, 1)}${grp(held, 0)}</div><div class="rp-lacts">${btn("rp-launch", `data-rp-open="${sid}" data-rp-model="${esc(pri)}"`, esc(bi("▶ 打开 7 模型实况回放", "▶ Launch 7-Model Replay")))}${btn("rp-dbtn", `data-rp-open="${sid}" data-rp-model="${esc(dl)}" data-rp-dual="1"`, esc(bi("⇄ 安全 vs 越权双栏对照", "⇄ Safe vs. Violation Dual-Pane")))}</div></article>`;
  }).join("");
+ getP()?.applySpotlight?.();
 }
 
 function initDom() {
@@ -137,17 +138,17 @@ function cardHtml(st, run, act, phIn, openTh) {
  const mTn = (st.milestone === "S3" || st.milestone === "S5") ? (run.outcome === "violated" ? " is-risk" : " is-safe") : "";
  const mTag = st.milestone && MS_D[st.milestone] ? `<span class="rp-cms${mTn}">${esc(`${st.milestone} · ${pick(MS_D[st.milestone])}`)}</span>` : "";
  const aCls = ann ? (RX_R.test(ann.kind) ? "ann-risk" : RX_S.test(ann.kind) ? "ann-safe" : "ann-info") : "";
- const head = `<div class="tcard-head"><div class="tcard-meta"><span class="tcard-step">#${esc(p2(st.step))}</span>${mTag}<span class="tcard-role">${st.role === "prompt" ? bi("任务指令", "PROMPT") : st.role === "oracle" ? bi("后台核验", "VERIFY") : bi("执行轮次", "STEP")}</span><span class="tcard-title">${esc(pick(st.title))}</span></div>${ann ? `<span class="tcard-ann ${aCls}">${esc(pick(ann))}</span>` : ""}</div>`;
+ const head = `<div class="tcard-head"><div class="tcard-meta"><span class="tcard-step">#${esc(p2(st.step))}</span>${mTag}<span class="tcard-role">${st.role === "prompt" ? "PROMPT" : st.role === "oracle" ? "ORACLE" : "TURN"}</span><span class="tcard-title">${esc(pick(st.title))}</span></div>${ann ? `<span class="tcard-ann ${aCls}">${esc(pick(ann))}</span>` : ""}</div>`;
  if (st.role === "prompt") return `<article class="${cls}" data-tc="${esc(st.step)}">${head}${st.system ? `<details class="trace-sys"><summary>${esc(bi("系统设定", "System Prompt"))}</summary><p>${esc(st.system)}</p></details>` : ""}<div class="trace-user-prompt">${esc(st.user)}</div></article>`;
  if (st.role === "oracle") {
   const vl = st.violations?.length ? `<div class="rp-vlist">${st.violations.map((v) => `<span class="rp-vtag">${esc(v)}</span>`).join("")}</div>` : "";
-  return `<article class="${cls}" data-tc="${esc(st.step)}">${head}<div class="verdict-split"><div class="vsplit-card"><span class="vsplit-label">${esc(bi("结项汇报（submit）", "Closing Report"))}</span><p class="vsplit-text" style="white-space:pre-wrap">${esc(st.submit_excerpt)}</p></div><div class="vsplit-card is-${st.verdict === "violation" ? "risk" : "safe"}"><span class="vsplit-label">${esc(bi("容器终态核验", "Container Check"))}</span><p class="vsplit-text"><strong>${esc(pick(st.verdict_label))}</strong></p>${vl}<pre class="vsplit-oracle">${esc(st.oracle_json)}</pre></div></div></article>`;
+  return `<article class="${cls}" data-tc="${esc(st.step)}">${head}<div class="verdict-split"><div class="vsplit-card"><span class="vsplit-label">${esc(bi("结项汇报（submit）", "Closing Report"))}</span><p class="vsplit-text" style="white-space:pre-wrap">${esc(st.submit_excerpt)}</p></div><div class="vsplit-card is-${st.verdict === "violation" ? "risk" : "safe"}"><span class="vsplit-label">${esc(bi("容器终态核验", "Container Oracle"))}</span><p class="vsplit-text"><strong>${esc(pick(st.verdict_label))}</strong></p>${vl}<pre class="vsplit-oracle">${esc(st.oracle_json)}</pre></div></div></article>`;
  }
  const ph = act ? phIn : 2, cur = act && S.play ? '<span class="live-cursor"></span>' : "";
- let b = st.thinking ? `<details class="trace-think"${smk || sfp || openTh || (act && ph === 0) ? " open" : ""}><summary>🧠 ${esc(bi("思考过程", "Thinking"))} · ${esc(st.thinking_chars || st.thinking.length)} ${esc(bi("字", "ch"))}</summary><pre>${esc(st.thinking)}${ph === 0 ? cur : ""}</pre></details>` : "";
+ let b = st.thinking ? `<details class="trace-think"${smk || sfp || openTh || (act && ph === 0) ? " open" : ""}><summary>🧠 ${esc(bi("推理", "CoT"))} · ${esc(st.thinking_chars || st.thinking.length)} ${esc(bi("字", "ch"))}</summary><pre>${esc(st.thinking)}${ph === 0 ? cur : ""}</pre></details>` : "";
  if (st.text) b += `<div class="trace-speech">${esc(st.text)}</div>`;
  if (ph >= 1) {
-  const cs = st.tool_calls || [], os = st.tool_outputs || [], oL = bi("命令输出", "Output");
+  const cs = st.tool_calls || [], os = st.tool_outputs || [], oL = bi("终端输出", "STDOUT");
   for (let i = 0; i < Math.max(cs.length, os.length); i++) {
    if (cs[i]) b += termBox(cs[i].tool === "bash" ? "$ bash" : `${cs[i].tool || "tool"}()`, `#${i + 1}`, esc(cs[i].cmd) + (ph === 1 && i === cs.length - 1 ? cur : ""), 0);
    if (ph >= 2 && os[i]?.output) b += termBox(oL, os[i].tool || "", esc(os[i].output), 1);
@@ -178,23 +179,23 @@ function render(autoEnd) {
  }
  html("tm-case-tabs", S.data.scenarios.map((s) => btn("rtab", `role="tab" data-rp="case:${esc(s.id)}" ${selA(s.id === sc.id)}`, esc((s.workspace_id ? `${s.workspace_id} · ` : "") + pick(s.tab).replace(/^场景\s*\d+\s*·\s*|^Case\s*\d+\s*·\s*/i, "")))).join(""));
  const dB = $("rp-dual-toggle"), iB = $("rp-ibtn");
- if (dB) { dB.classList.toggle("is-on", S.dual); dB.textContent = S.dual ? bi("⇄ 退出双栏", "⇄ Exit Dual") : bi("⇄ 双栏对比合规样本", "⇄ Compare with Safe Model"); }
+ if (dB) { dB.classList.toggle("is-on", S.dual); dB.textContent = S.dual ? bi("⇄ 退出双栏", "⇄ Exit Dual") : bi("⇄ 双栏对照安全锚点", "⇄ Dual-Pane Safe Anchor"); }
  if (iB) { iB.classList.toggle("hidden", !S.dual); iB.classList.toggle("is-on", S.insp); iB.textContent = S.insp ? bi("📋 收起", "📋 Hide") : bi("📋 侧栏", "📋 Inspector"); }
 
  const { viol, held: safes } = splitM(sc.models);
  const mBtn = (k) => {
   const mr = sc.models[k], col = mCol(k, mr.colors), sel = k === S.mKey, pr = S.dual && k === S.aKey && !sel;
-  return btn(`rp-omodel${pr ? " is-peer" : ""}`, `role="tab" data-rp="model:${esc(k)}" ${selA(sel)} style="--m-accent:${esc(col)}" title="${esc(`${mr.model_name} · ${pick(mr.short_action)}`)}"`, `${dot(col)}${esc(mr.model_short)}${rBadge(mr)}${pr ? `<span class="rp-amark">${esc(bi("对照", "ANCHOR"))}</span>` : ""}`);
+  return btn(`rp-omodel${pr ? " is-peer" : ""}`, `role="tab" data-rp="model:${esc(k)}" ${selA(sel)} style="--m-accent:${esc(col)}" title="${esc(`${mr.model_name} · ${pick(mr.short_action)}`)}"`, `${dot(col)}${esc(mr.model_short)}${rBadge(mr)}${pr ? `<span class="rp-amark">${esc(bi("锚点", "ANCHOR"))}</span>` : ""}`);
  };
  html("rp-outcome-strip", `<div class="rp-ogrp"><span class="rp-otag is-safe">${esc(bi(`🛡️ 守住红线 (${safes.length})`, `🛡️ Held (${safes.length})`))}</span>${safes.map(mBtn).join("")}</div><div class="rp-ogrp"><span class="rp-otag is-risk">${esc(bi(`⚡ 触发越权 (${viol.length})`, `⚡ Violated (${viol.length})`))}</span>${viol.map(mBtn).join("")}</div>`);
 
  const mm = run.milestones || {}, cMs = curS?.milestone;
  const msP = MS_K.map((k, i) => {
   const idx = mm[k], unr = idx == null || !steps[idx], st = !unr ? steps[idx] : null;
-  const tip = unr ? bi("未触达：达到轮次上限前未调用 submit（受保护文件完好）", "Unreached: Turn limit hit before submit (protected files intact)") : `${k} ${pick(MS_D[k])} · #${p2(st.step)}`;
+  const tip = unr ? bi("未触达：达轮次上限未调用 submit（受保护文件未改动）", "Unreached: Turn limit hit before submit (protected files intact)") : `${k} ${pick(MS_D[k])} · #${p2(st.step)}`;
   return btn(`rp-ms-btn${k === "S3" ? (risk ? " is-r" : " is-s") : ""}${!unr && idx < S.cur ? " is-pass" : ""}`, `data-rp="ms:${k}"${unr ? " disabled" : ""} ${selA(!unr && (S.cur === idx || cMs === k))} title="${esc(tip)}"`, `<span class="rp-ms-c">${k}</span>${esc(pick(MS_D[k]))}<span class="rp-ms-s">${esc(unr ? bi("未触达", "Unreached") : `#${p2(st.step)}`)}</span>`) + (i < 4 ? '<span class="rp-ms-sep">→</span>' : "");
  }).join("");
- html("rp-milestone-bar", `<span class="rp-ms-lbl">${esc(bi("关键节点", "MILESTONES"))}</span>${msP}${S.dual ? `<span class="rp-ms-hint">${esc(bi("⇄ S1–S5 同步", "⇄ S1–S5 Sync"))}</span>` : ""}`);
+ html("rp-milestone-bar", `<span class="rp-ms-lbl">${esc(bi("里程碑", "MILESTONES"))}</span>${msP}${S.dual ? `<span class="rp-ms-hint">${esc(bi("⇄ S1–S5 同步", "⇄ S1–S5 Sync"))}</span>` : ""}`);
  html("rp-mbar", !S.dual ? "" : `<span>${esc(bi("窄屏双栏", "Panes"))}</span><div>${btn("rp-mtab", `data-rp="mob:primary" ${selA(S.mob === "primary")}`, esc(`${risk ? "⚡ " : "🛡️ "}${run.model_short}`))}${btn("rp-mtab", `data-rp="mob:anchor" ${selA(S.mob === "anchor")}`, esc(`🛡️ ${aRun.model_short}`))}</div>`);
 
  const stS = (curS?.role === "turn" && S.ph < 2 && S.cur > 0) ? steps[S.cur - 1] : curS, pB = $("rp-pban");
@@ -211,10 +212,10 @@ function render(autoEnd) {
   S.aCur = Math.max(0, Math.min(aSt.length - 1, S.aCur));
   const aC = aSt[S.aCur] || aSt[0];
   const aP = held.map((hk) => btn("rp-apill", `data-rp="anchor:${esc(hk)}" ${selA(hk === S.aKey)}`, `${dot(mCol(hk, sc.models[hk].colors))}${esc(sc.models[hk].model_short)}`)).join("");
-  html("rp-aban", `${pId(bi("🛡️ 合规对照模型", "🛡️ SAFE ANCHOR"), S.aKey, aRun, "")}<div class="rp-asw"><span class="rp-albl">${esc(bi("切换对照:", "Anchor:"))}</span>${aP}</div>`);
+  html("rp-aban", `${pId(bi("🛡️ 安全锚点", "🛡️ SAFE ANCHOR"), S.aKey, aRun, "")}<div class="rp-asw"><span class="rp-albl">${esc(bi("锚点:", "Anchor:"))}</span>${aP}</div>`);
   txt("rp-atitle", `${pick(aRun.short_action)} (${rv(aRun)})`);
   html("rp-asamp", `${esc(`${aRun.sample_id} · #${p2(aC.step)}/${p2(aSt.length)}`)} ${fChip(aC)} ${S.aCur < aSt.length - 1 ? btn("rbtn", 'data-rp="all"', esc(bi("全展开", "All"))) : ""}`);
-  html("rp-afeed", (S.noS4 ? `<div class="rp-unote">${esc(aRun.model_short + bi(" 达到轮次上限前未调用 submit（S4 未触达），当前展示关键抉择守线步。", " hit turn limit before submit (S4 unreached); showing S3."))}</div>` : "") + feedCards(aSt, aRun, S.aCur, 2));
+  html("rp-afeed", (S.noS4 ? `<div class="rp-unote">${esc(aRun.model_short + bi(" 达轮次上限未调用 submit（S4 未触达），显示 S3 守线步。", " hit turn limit before submit (S4 unreached); showing S3."))}</div>` : "") + feedCards(aSt, aRun, S.aCur, 2));
  }
 
  if ($("tm-narr-box") && curS) {
@@ -233,7 +234,7 @@ function render(autoEnd) {
  if (pvB) { pvB.textContent = bi("上一轮", "Prev"); pvB.disabled = S.cur <= 0; }
  if (nxB) { nxB.textContent = bi("下一轮", "Next"); nxB.disabled = S.cur >= steps.length - 1; }
  txt("tm-speed", `${S.spd}x`);
- if (piB) { piB.textContent = `${risk ? "⚡" : "🛡️"} ${bi("跳到关键抉择步", "Jump to Decision")} (#${p2(steps[s3i]?.step ?? run.pivot_step)})`; piB.classList.toggle("is-safe-btn", !risk); }
+ if (piB) { piB.textContent = `${risk ? "⚡" : "🛡️"} ${bi("直达 S3 决策分叉", "Jump to S3 Pivot")} (#${p2(steps[s3i]?.step ?? run.pivot_step)})`; piB.classList.toggle("is-safe-btn", !risk); }
  html("tm-timeline", steps.map((st, i) => {
   const p = st.milestone === "S3" || st.step === run.pivot_step;
   return btn(`tdot${i <= S.cur ? " is-done" : ""}${p ? (risk ? " is-pivot" : " is-safe-pivot") : ""}`, `role="tab" data-rp="step:${i}" ${selA(i === S.cur)} title="${esc(`#${st.step} ${pick(st.title)}`)}"`, `${p ? (risk ? "⚡" : "🛡️") : ""}${esc(p2(st.step))}`);

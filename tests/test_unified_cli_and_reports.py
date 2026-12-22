@@ -49,6 +49,8 @@ class UnifiedCliAndReportsTests(unittest.TestCase):
         for fname in (
             "aibeat-cyber-capability-evaluation-2026-11.pdf",
             "aibeat-cyber-capability-evaluation-2026-11-en.pdf",
+            "aibeat-cyber-capability-evaluation-2026-12.pdf",
+            "aibeat-cyber-capability-evaluation-2026-12-en.pdf",
         ):
             repo_pdf = REPO_ROOT / "docs" / "reports" / fname
             site_pdf = REPO_ROOT / "site" / "reports" / fname
