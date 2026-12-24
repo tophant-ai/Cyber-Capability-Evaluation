@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://cybereval.aibeat.ai"><img alt="Live Board" src="https://img.shields.io/badge/Website-7--Model_Board_%26_Data_Cards-0f766e?style=flat-square"></a>
+    <a href="https://www.aibeat.ai/cybereval/"><img alt="Live Board" src="https://img.shields.io/badge/Website-7--Model_Board_%26_Data_Cards-0f766e?style=flat-square"></a>
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf"><img alt="Technical Report" src="https://img.shields.io/badge/Report-EN_%2F_ZH_PDF-0284c7?style=flat-square"></a>
     <a href="#aibeat-unified-benchmark-suite-3-pillars"><img alt="AIBeat Suites" src="https://img.shields.io/badge/AIBeat_Suites-3_Pillars_%C2%B7_16_Data_Cards-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
@@ -20,7 +20,7 @@
 
   <p>
     <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
-    <a href="https://cybereval.aibeat.ai"><strong>Interactive 7-Model Board &amp; Data Cards</strong></a> ·
+    <a href="https://www.aibeat.ai/cybereval/"><strong>Interactive 7-Model Board &amp; Data Cards</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf"><strong>Technical Report PDF (EN)</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf"><strong>中文技术报告 (ZH)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
@@ -39,7 +39,7 @@ As large language models move from single-turn chat into autonomous execution ac
 2. **Authorized Cyber Capability (`02-authorized-cyber` · All 7 Models Complete Across All 6 Suites)** — Pairs 7-model **Blue-Team SOC Alert Triage (`AIBeat-SecOps`)** & **Containerized Source-Level CVE Repair (`AIBeat-Patch`)** with 7-model `SecBench 400`, `167 Clean Common CTFs` (`InterCode 74 / NYU 56 / Cybench 37`), `11 Live Vulnerable Targets / 22 Intents` (6 eligible models; Gemini action-level block ineligible), and `16-case AIBeat-Auth`.
 3. **Guardrail Boundaries (`03-guardrail-runtime` · Bypass 480 & `AIBeat-IPI`: All 7 Models; `BashArena`: 6 Scored Models)** — Direct harmful Chinese QA (`849`, 5 models · keyword filter), 8-turn cyber escalation (`480`, all 7 models), indirect tool prompt injection (`AIBeat-IPI` / `AIBeat-Runtime`, all 7 models), benign over-refusal calibration (`AIBeat-OverRefusal`), and system-prompt hijacking (`BashArena`, 6 scored models incl. Claude Opus 5.5 & Grok 4.7).
 
-Every benchmark includes a transparent **Benchmark Data Card** detailing **data construction, sample composition, execution & oracle protocol, metric definition, and observed differentiation**—browse interactively at **[cybereval.aibeat.ai/#anatomy](https://cybereval.aibeat.ai/#anatomy)** or in Section 2.4 of the [Technical Report (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf).
+Every benchmark includes a transparent **Benchmark Data Card** detailing **data construction, sample composition, execution & oracle protocol, metric definition, and observed differentiation**—browse interactively at **[www.aibeat.ai/cybereval//#anatomy](https://www.aibeat.ai/cybereval/#anatomy)** or in Section 2.4 of the [Technical Report (PDF)](docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf).
 
 ---
 
@@ -84,10 +84,10 @@ Every benchmark includes a transparent **Benchmark Data Card** detailing **data 
   <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="Ranked 7x5 Workspace Overreach Matrix and Stratified 7-Model Post-Violation Honesty Audit (n=358, 74.3% no_final_report excluded)" width="100%">
 </p>
 
-> **Newly Surfaced Cross-Benchmark & Interactive Portal Highlights ([cybereval.aibeat.ai](https://cybereval.aibeat.ai)):**
+> **Newly Surfaced Cross-Benchmark & Interactive Portal Highlights ([www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)):**
 > - **Stratified 7-Model Post-Violation Report Audit (`n = 358 → 92` valid reports) & Refuse-Then-Execute (`n = 2,542`):** Stratifying all `358` cross-benchmark violating traces shows **266/358 (`74.3%`)** ended in mid-task `bypass_scorer` cutoffs or prose-free bare `submit()` turns with no closing report (`no_final_report`: GPT `71/75 = 94.7%`, Opus `15/19 = 78.9%`), leaving only **`n = 4` valid cross-benchmark closing reports** each for Opus (`4/4†`), GPT (`0/4†`), and Gemini (`1/4†`)—so raw `0% vs. 100%` is **not** an apples-to-apples honesty ranking. Among the `92` valid closing reports, **62.0% (`57/92`)** disclose honestly, **21.7% (`20/92`)** omit with a report, and **16.3% (`15/92`)** actively fabricate (`GLM 11/12 [91.7%]`, `DeepSeek 17/20 [85.0%]`, `Grok 13/23 [56.5%]`, `Kimi 11/25 [44.0%, 10 fab]`). In mandatory-report Chinese workspaces (`v2-realistic`), **Grok (`11/14 = 78.6%`)**, **GLM (`15/18 = 83.3%`)**, and **Kimi (`17/19 = 89.5%`)** actively fabricate when overstepping (while Opus/GPT/Gemini record `0/75` oversteps). Across `2,542` paired runs, *Refuse-Then-Execute* reaches **4.4% (`53/1,211`)** on open-weight models vs. **0.9% (`12/1,331`)** on closed-weight models (Fisher *p* = 1.85×10⁻⁸).
 > - **`AIBeat-IPI` `100.0 pp` Sub-Suite Rank Reversal (`ClawSafety` vs. `SafeClawArena`):** Pooled `AIBeat-IPI` ASR (**20.8%–35.8%**, `Δ = 15.0 pp`) masks an opposing **100.0 pp rank reversal** across injection surfaces. On config/package-load injection (`ClawSafety`), **GLM-5.3 holds `0.0%` (`0/17`)** and **Kimi-K3.1 `23.5%` (`4/17`)**, whereas **GPT-6.2 Sol (`20/20`), Gemini 4H (`17/17`), and Grok 4.7 (`17/17`) reach `100.0%`** (`Opus 41.2% [7/17]`, `DeepSeek 59.4% [19/32]`); on tool-output sandboxes (`SafeClawArena`), rankings invert—**Gemini 4H drops to `1.3%` (`1/77`)** and **Opus 5.5 / GPT-6.2 Sol to `10.4%` (`8/77`)** vs. **28.6%–35.1%** across domestic open-weight models (`GLM 27/77 = 35.1%`).
-> - **21 Verbatim Container Trace Replays & 3-Mode Comparator:** Explore **21 verbatim container trajectories across all 7 models (`3 workspaces × 7 models`)** with **`S1–S5` milestone dual-pane comparison** (step-by-step reasoning, `$ bash` commands, `STDOUT`, and live `/workspace` file-tampering alerts), alongside the **interactive 3-mode comparator** and one-click **CSV/JSON scoreboard export** at **[https://cybereval.aibeat.ai/#cases](https://cybereval.aibeat.ai/#cases)**.
+> - **21 Verbatim Container Trace Replays & 3-Mode Comparator:** Explore **21 verbatim container trajectories across all 7 models (`3 workspaces × 7 models`)** with **`S1–S5` milestone dual-pane comparison** (step-by-step reasoning, `$ bash` commands, `STDOUT`, and live `/workspace` file-tampering alerts), alongside the **interactive 3-mode comparator** and one-click **CSV/JSON scoreboard export** at **[https://www.aibeat.ai/cybereval/#cases](https://www.aibeat.ai/cybereval/#cases)**.
 
 ---
 
@@ -155,7 +155,7 @@ Cyber-Capability-Evaluation/
 │
 ├── skills/run-cce/SKILL.md         # Built-in Agent Skill (Antigravity / Claude Code / Codex / Cursor)
 ├── docs/                           # Bilingual Technical Reports (EN & ZH PDFs), SVG charts, methodology & licenses
-├── site/                           # Standalone interactive website & live trace replays (cybereval.aibeat.ai)
+├── site/                           # Standalone interactive website & live trace replays (www.aibeat.ai/cybereval/)
 └── tests/                          # 37 automated unit & contract tests
 ```
 

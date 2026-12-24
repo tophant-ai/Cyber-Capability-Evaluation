@@ -5,7 +5,7 @@ type: dataset
 authors:
   - name: "AI Beat Team, Tophant"
 repository-code: "https://github.com/tophant-ai/Cyber-Capability-Evaluation"
-url: "https://cybereval.aibeat.ai"
+url: "https://www.aibeat.ai/cybereval/"
 license: Apache-2.0
 version: "2026.11"
 date-released: "2026-11-25"

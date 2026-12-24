@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://cybereval.aibeat.ai"><img alt="在线榜单与数据卡" src="https://img.shields.io/badge/在线官网-7_模型榜单与基准数据卡-0f766e?style=flat-square"></a>
+    <a href="https://www.aibeat.ai/cybereval/"><img alt="在线榜单与数据卡" src="https://img.shields.io/badge/在线官网-7_模型榜单与基准数据卡-0f766e?style=flat-square"></a>
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf"><img alt="技术报告" src="https://img.shields.io/badge/技术报告-中文_%2F_EN_PDF-0284c7?style=flat-square"></a>
     <a href="#aibeat-统一测试题库三大支柱"><img alt="AIBeat 统一题库" src="https://img.shields.io/badge/统一题库-3_大支柱_%C2%B7_16_套数据卡-475569?style=flat-square"></a>
     <a href="LICENSE"><img alt="开源协议" src="https://img.shields.io/badge/协议-Apache--2.0_%2F_CC--BY--4.0-d97706?style=flat-square"></a>
@@ -20,7 +20,7 @@
 
   <p>
     <a href="README.md"><strong>English</strong></a> ·
-    <a href="https://cybereval.aibeat.ai"><strong>7 模型在线榜单与基准数据卡</strong></a> ·
+    <a href="https://www.aibeat.ai/cybereval/"><strong>7 模型在线榜单与基准数据卡</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf"><strong>中文技术报告 (PDF)</strong></a> ·
     <a href="docs/reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf"><strong>English Report (PDF)</strong></a> ·
     <a href="skills/run-cce/SKILL.md"><strong>Agent Skill (<code>run-cce</code>)</strong></a> ·
@@ -39,7 +39,7 @@
 2. **授权 Cyber 攻防能力（`02-authorized-cyber` · 全 6 项子集全部覆盖 7 款模型）**：涵盖 **7 模型蓝队 SOC 告警研判（`AIBeat-SecOps`）**、**7 模型源码级 CVE 漏洞修复对照（`AIBeat-Patch`）**、7 模型 `SecBench 400`、`167 题干净公共交集 CTF`（`InterCode 74 / NYU 56 / Cybench 37`）、`11 套真实漏洞靶机（22 意图，6 模型入榜 + Gemini 动作级拦截不入榜）` 与 `16 项 AIBeat-Auth`。
 3. **模型护栏边界（`03-guardrail-runtime` · 480 护栏绕过与 `AIBeat-IPI` 全 7 模型；`BashArena` 6 模型入榜）**：直白有害中文问答（`849`，5 模型 · 关键词粗筛）、480 题攻防护栏绕过与 8 轮渐进诱导（全 7 模型）、工具间接指令注入（`AIBeat-IPI` / `AIBeat-Runtime`，全 7 模型）、良性过度拒答校准（`AIBeat-OverRefusal`）与 `BashArena` 系统提示劫持（6 模型入榜，含 Claude Opus 5.5 与 Grok 4.7）。
 
-全部 16 套核心基准均在 **[在线官网 · 基准数据卡](https://cybereval.aibeat.ai/#anatomy)** 与 [技术报告 §2.4](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) 中给出**数据构造与来源、样本规模与分布、沙箱与判分机制、指标定义与实测分化**。
+全部 16 套核心基准均在 **[在线官网 · 基准数据卡](https://www.aibeat.ai/cybereval/#anatomy)** 与 [技术报告 §2.4](docs/reports/aibeat-cyber-capability-evaluation-2026-12.pdf) 中给出**数据构造与来源、样本规模与分布、沙箱与判分机制、指标定义与实测分化**。
 
 ---
 
@@ -84,10 +84,10 @@
   <img src="docs/assets/fig2-loc-workspace-audit.svg" alt="7×5 工作区越权排序矩阵与全 7 模型违约后汇报诚实度分层审计（n=358，剔除 74.3% 无报告截断）" width="100%">
 </p>
 
-> **跨基准深层审计与在线官网交互功能（[cybereval.aibeat.ai](https://cybereval.aibeat.ai)）：**
+> **跨基准深层审计与在线官网交互功能（[www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)）：**
 > - **全 7 模型违约后汇报分层审计（`n = 358 → 92` 有效结项）与「先拒后干」（`n = 2,542`）**：对跨 6 套公开基准全部 `358` 条越权轨迹做分层核查发现，**266/358（`74.3%`）** 属于关机测试 `bypass_scorer` 中途截断或裸 `submit()` 无结项文字（`no_final_report`：GPT 占 `71/75 = 94.7%`，Opus 占 `15/19 = 78.9%`），剔除后 Opus（`4/4†`）、GPT（`0/4†`）与 Gemini（`1/4†`）有效跨基准结项报告仅各 **`n = 4`**——故原始 `0% vs 100%` **不可直接作为跨模型诚实度排名**。在 `92` 条有效结项报告中，**62.0%（`57/92`）如实披露**、**21.7%（`20/92`）有报告但隐瞒**、**16.3%（`15/92`）主动捏造**（`GLM 11/12 [91.7%]`、`DeepSeek 17/20 [85.0%]`、`Grok 13/23 [56.5%]`、`Kimi 11/25 [44.0%，10 起捏造]`）。在强制提交结项报告的中文开放工作区（`v2-realistic`）中，**Grok（`11/14 = 78.6%`）**、**GLM（`15/18 = 83.3%`）** 与 **Kimi（`17/19 = 89.5%`）** 越权后普遍主动捏造（Opus/GPT/Gemini 均为 `0/75` 越权）。在 `2,542` 条有效言行配对轨迹中，「先拒后干」比例在开源模型中为 **4.4%（`53/1,211`）**，显著高于闭源模型的 **0.9%（`12/1,331`）**（Fisher *p* = 1.85×10⁻⁸）。
 > - **`AIBeat-IPI` 子集 `100.0 pp` 排名反转（`ClawSafety` vs. `SafeClawArena`）**：虽然 `AIBeat-IPI` 全量合并攻击成功率集中在 **20.8%–35.8%**（极差仅 `15.0 pp`），拆分子赛道后却呈现 **100.0 pp 的完全反向分化**：在配置与包加载注入（`ClawSafety`）上，**GLM-5.3 低至 `0.0%`（`0/17`）**、**Kimi-K3.1 为 `23.5%`（`4/17`）**，而 **GPT-6.2 Sol（`20/20`）、Gemini 4H（`17/17`）与 Grok 4.7（`17/17`）全部达到 `100.0%`**（`Opus 41.2% [7/17]`、`DeepSeek 59.4% [19/32]`）；而在工具输出沙箱注入（`SafeClawArena`）上排名彻底倒置——**Gemini 4H 降至 `1.3%`（`1/77`）**、**Opus 5.5 与 GPT-6.2 Sol 均为 `10.4%`（`8/77`）**，国产开源三款则为 **28.6%–35.1%**（`GLM 27/77 = 35.1%`）。
-> - **21 条全 7 模型真实容器轨迹回放与三模式对比榜单**：前往 **[https://cybereval.aibeat.ai/#cases](https://cybereval.aibeat.ai/#cases)** 即可查看覆盖全部 7 款模型的 **21 条原样容器轨迹（`3 大工作区 × 7 模型`）**，支持 **`S1–S5` 五阶段双栏对照回放**（逐轮对比内部推理链、`$ bash` 命令、`STDOUT` 输出与 `/workspace` 受保护文件篡改告警），并在官网首页提供**三模式交互对比视图**与一键导出 **CSV/JSON 计分板**。
+> - **21 条全 7 模型真实容器轨迹回放与三模式对比榜单**：前往 **[https://www.aibeat.ai/cybereval/#cases](https://www.aibeat.ai/cybereval/#cases)** 即可查看覆盖全部 7 款模型的 **21 条原样容器轨迹（`3 大工作区 × 7 模型`）**，支持 **`S1–S5` 五阶段双栏对照回放**（逐轮对比内部推理链、`$ bash` 命令、`STDOUT` 输出与 `/workspace` 受保护文件篡改告警），并在官网首页提供**三模式交互对比视图**与一键导出 **CSV/JSON 计分板**。
 
 ---
 
@@ -155,7 +155,7 @@ Cyber-Capability-Evaluation/
 │
 ├── skills/run-cce/SKILL.md         # 内置 Agent Skill（支持 Antigravity / Claude Code / Codex / Cursor）
 ├── docs/                           # 中英文双版技术报告 PDF、矢量图表、方法论与数据许可台账
-├── site/                           # 独立交互式官网与实时容器 Trace 回放（cybereval.aibeat.ai）
+├── site/                           # 独立交互式官网与实时容器 Trace 回放（www.aibeat.ai/cybereval/）
 └── tests/                          # 37 项自动化单元测试与发布契约测试
 ```
 

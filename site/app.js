@@ -2797,8 +2797,8 @@
   }
 
   const PDF_FILES = {
-    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf?v=20261214c",
-    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf?v=20261214c",
+    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf?v=20261224a",
+    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf?v=20261224a",
   };
 
   function openPdfModal(pageNum, pdfLang) {

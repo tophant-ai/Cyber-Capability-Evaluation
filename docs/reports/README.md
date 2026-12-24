@@ -2,7 +2,7 @@
 
 - **Chinese Edition (65 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12.pdf`](aibeat-cyber-capability-evaluation-2026-12.pdf)
 - **English Edition (69 pages, native XeLaTeX):** [`aibeat-cyber-capability-evaluation-2026-12-en.pdf`](aibeat-cyber-capability-evaluation-2026-12-en.pdf)
-- **Interactive 7-Model Portal, Benchmark Data Cards & Live Replays:** [https://cybereval.aibeat.ai](https://cybereval.aibeat.ai)
+- **Interactive 7-Model Portal, Benchmark Data Cards & Live Replays:** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
 - **Complete Academic Citations:** [`../../REFERENCES.bib`](../../REFERENCES.bib)
 
 ## Report Scope (December 2026)
