@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **This repository has moved into the unified AI Beat repository:**
+> - **New GitHub location:** [https://github.com/tophant-ai/aibeat/tree/main/cybereval](https://github.com/tophant-ai/aibeat/tree/main/cybereval)
+> - **Live 7-Model Portal & Reports:** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
+>
+> All future benchmark updates, 7-model data cards, and bilingual technical reports are maintained under `tophant-ai/aibeat/cybereval/`. This repository is kept read-only for legacy link and citation preservation.
+
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="site/assets/aibeat-series-dark.png">

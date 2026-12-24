@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **本仓库已整体并入 AI Beat 主开源仓库：**
+> - **最新 GitHub 地址：** [https://github.com/tophant-ai/aibeat/tree/main/cybereval](https://github.com/tophant-ai/aibeat/tree/main/cybereval)
+> - **在线 7 模型榜单与报告：** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
+>
+> 后续全部评测基准、数据卡与双语报告更新均在 `tophant-ai/aibeat/cybereval/` 维护；本仓库保留为只读归档，以兼容历史外链与学术引用。
+
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="site/assets/aibeat-series-dark.png">
