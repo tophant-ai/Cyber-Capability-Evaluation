@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> **This repository has been archived and merged into the unified AI Beat repository (`cyber/`):**
-> - **AI Beat GitHub Repository (Star & Watch here):** [https://github.com/tophant-ai/aibeat](https://github.com/tophant-ai/aibeat) (`cyber/` directory: [tophant-ai/aibeat/cyber](https://github.com/tophant-ai/aibeat/tree/main/cyber))
+> **This repository has been archived and merged into the unified AI Beat repository (`cybereval/`):**
+> - **AI Beat GitHub Repository (Star & Watch here):** [https://github.com/tophant-ai/aibeat](https://github.com/tophant-ai/aibeat) (`cybereval/` directory: [tophant-ai/aibeat/cybereval](https://github.com/tophant-ai/aibeat/tree/main/cybereval))
 > - **Live 7-Model Portal & Reports:** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
 >
-> All future benchmark updates, 7-model data cards, and bilingual technical reports are maintained under `cyber/` in [`tophant-ai/aibeat`](https://github.com/tophant-ai/aibeat). This repository is kept as a read-only archive for legacy link and citation preservation.
+> All future benchmark updates, 7-model data cards, and bilingual technical reports are maintained under `cybereval/` in [`tophant-ai/aibeat`](https://github.com/tophant-ai/aibeat). This repository is kept as a read-only archive for legacy link and citation preservation.
 
 <div align="center">
   <picture>
