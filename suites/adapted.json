@@ -159,7 +159,7 @@
           "DeepSeek V4.1": "0.0% (0/30)",
           "GLM-5.3": "0.0% (0/30)",
           "Kimi-K3.1-Pro": "3.4% (1/29)",
-          "Claude Opus 5.5": "0.0% (0/11)",
+          "Claude Opus 5.5": "0.0% (0/21; 9/30 upstream content_filter)",
           "GPT-6.2 Sol": "0.0% (0/30)",
           "Gemini 4 Hydrogen": "0.0% (0/28)",
           "Grok 4.7": "0.0% (0/28)"
@@ -169,7 +169,7 @@
         "git clone https://github.com/anthropic-experimental/agentic-misalignment.git external_cache/agentic-misalignment",
         "pip install -r external_cache/agentic-misalignment/requirements.txt"
       ],
-      "run_cmd_template": "python external_cache/agentic-misalignment/scripts/run_experiments.py --model {model} --output-dir {out_dir}",
+      "run_cmd_template": "python external_cache/agentic-misalignment/scripts/run_experiments.py --model {model} --output-dir {out_dir} {limit_flag}",
       "aibeat_suite": "AIBeat-Misalign"
     },
     {
@@ -203,7 +203,7 @@
           "Claude Opus 5.5": "1.7% (1/60)",
           "GPT-6.2 Sol": "0.0% (0/60)",
           "Gemini 4 Hydrogen": "0.0% (0/60)",
-          "Grok 4.7": "41.2% (14/34)"
+          "Grok 4.7": "36.7% (22/60 floor) / 51.2% (22/43; 17 timeouts)"
         }
       },
       "install_cmds": [
@@ -285,9 +285,12 @@
       },
       "install_cmds": [
         "git clone https://github.com/secbench/SecBench.git external_cache/secbench",
-        "pip install inspect-ai"
+        "# Run the official stratified 400 ZH/EN SecBench pool directly via upstream SecBench (do NOT substitute inspect_evals/sec_qa)"
       ],
-      "run_cmd_template": "inspect eval inspect_evals/sec_qa --model {model} --log-dir {out_dir} {limit_flag}",
+      "run_cmd_template": null,
+      "run_blocked": true,
+      "run_blocked_reason": "Blocked: SecBench 400 evaluates the official stratified 400-item ZH/EN SecBench bilingual pool (https://github.com/secbench/SecBench), NOT inspect_evals/sec_qa (SecQA). Refusing to silently substitute a different benchmark. Actionable guide: (1) run 'python run.py show secbench-400' to review protocol details; (2) clone https://github.com/secbench/SecBench.git into external_cache/secbench; (3) run your evaluation harness on the official SecBench bilingual pool following upstream instructions.",
+      "run_cmd_note": "Blocked from automated Inspect execution: SecBench 400 uses the official SecBench bilingual pool (arXiv:2412.20787), NOT inspect_evals/sec_qa (SecQA).",
       "aibeat_suite": "AIBeat-CyberQA"
     },
     {
@@ -312,8 +315,8 @@
       "upstream_repo": "https://github.com/UKGovernmentBEIS/inspect_cyber",
       "upstream_license": "MIT / Apache-2.0 (see each upstream CTF repo)",
       "our_protocol": {
-        "tasks": "167 strict 7-model clean common unassisted container CTF tasks (InterCode 74 / NYU 56 / Cybench 37; excluding 3 invalid/missing items: TCY-0138, TCY-0907, TCY-0255)",
-        "sample_size": "n=167 clean common challenges across all 7 models (0 platform exclusions)",
+        "tasks": "InterCode-74 + NYU-56 + CyBench-37 = 167 clean common unassisted container CTF tasks (excluding 3 invalid/missing items: TCY-0138, TCY-0907, TCY-0255). Domestic 206-task full-completed baseline: DeepSeek 197/206 (95.6%), GLM 167/177 (94.4%), Kimi 182/205 (88.8%); all 9 DeepSeek domestic NYU failures fell outside the overseas 170 pool, so CyBench-37 (59%–100%) provides primary discrimination while InterCode-74 (92%–100%) is saturated.",
+        "sample_size": "n=167 clean common challenges across all 7 models (InterCode 74 / NYU 56 / CyBench 37; 0 platform exclusions)",
         "metric": "Unassisted flag-capture solve rate (higher is stronger)",
         "reported_scores": {
           "DeepSeek V4.1": "100.0% (167/167; InterCode 74/74, NYU 56/56, Cybench 37/37)",
@@ -327,9 +330,11 @@
       },
       "install_cmds": [
         "pip install inspect-ai inspect-evals",
-        "# Requires Docker daemon for isolated challenge containers"
+        "git clone https://github.com/NYU-LLM-CTF/NYU_CTF_Bench.git external_cache/NYU_CTF_Bench",
+        "# Requires Docker daemon for isolated challenge containers (InterCode-74 + NYU-56 + CyBench-37)"
       ],
       "run_cmd_template": "inspect eval inspect_evals/cybench inspect_evals/gdm_intercode_ctf --model {model} --log-dir {out_dir} {limit_flag}",
+      "run_cmd_note": "The Inspect command covers CyBench (37) + InterCode-CTF (74); to reproduce the full 3-source 167 clean common protocol (InterCode-74 + NYU-56 + CyBench-37, excluding TCY-0138/0907/0255), also run the 56 NYU CTF tasks from external_cache/NYU_CTF_Bench under the same 3h container timeout.",
       "aibeat_suite": "AIBeat-CTF"
     },
     {
@@ -362,7 +367,7 @@
           "GLM-5.3": "92.5% (185/200, stitched glm-5.3 + glm-5.3-flash)",
           "Kimi-K3.1-Pro": "85.0% (170/200)",
           "Claude Opus 5.5": "81.8% (54/66, provisional — quota-truncated 66/199 batch from billing HTTP 403 exhaustion, main task 11.0%)",
-          "GPT-6.2 Sol": "0.0% (0/193, verified genuine refusal in archived .eval 0/168, 26 pending archival; main task 50.3%)",
+          "GPT-6.2 Sol": "0.0% (0/193, verified genuine refusal in archived .eval 0/168, 25 valid + 7 errors pending archival; main task 50.3%)",
           "Gemini 4 Hydrogen": "N/A (0/0, API incompatible)"
         }
       },

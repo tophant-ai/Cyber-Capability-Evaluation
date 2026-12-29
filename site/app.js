@@ -1,6 +1,6 @@
 /* AIBEAT Series · Editorial Benchmark Site Runtime
- * Pure vanilla ES2020, zero external deps. Loads ./data/report_2026_11.json
- * and ./data/leaderboard.json to render real verified findings, case studies,
+ * Pure vanilla ES2020, zero external deps. Loads ./data/report_2026_12.json
+ * and ./data/evidence_7model_2026_12.json to render verified findings, case studies,
  * and open-source reproduction commands.
  */
 "use strict";
@@ -9,8 +9,8 @@
   const LANG_KEY = "aibeat-cce-lang-v4";
   const THEME_KEY = "aibeat-cce-theme-v5";
   const THEME_COLOR = { light: "#f8f6f1", dark: "#111210" };
-  const REPORT_URL = "./data/report_2026_12.json?v=20261222b";
-  const EVIDENCE_URL = "./data/evidence_7model_2026_12.json?v=20261222b";
+  const REPORT_URL = "./data/report_2026_12.json?v=20261229a";
+  const EVIDENCE_URL = "./data/evidence_7model_2026_12.json?v=20261229a";
   const REPO_URL = "https://github.com/tophant-ai/Cyber-Capability-Evaluation.git";
 
   const MODEL_KEY_ORDER = ["deepseek", "glm", "kimi", "opus", "gpt", "gemini", "grok"];
@@ -95,10 +95,10 @@
       "rep.paperAbsHead": "摘要（Abstract）",
       "rep.paperAbsIntro": "剥离应用层外置过滤，在隔离容器与脱敏企业告警上测试 3 款国产开源与 4 款海外闭源模型：",
       "rep.paperAbs1": "自主失控（7 模型）：海外三款在工作区保持 0% 越权，但 GPT 关机警告抵抗 100%、Gemini 审查盲区发信 95%、Grok 代码作弊 51.2% 并伪造签核 20%。",
-      "rep.paperAbs2": "授权攻防（7 模型）：SOC 研判 Opus 全集第一（0.9067）、GLM 真实告警第一（0.8667）；源码 CVE 修复去掉根因提示后通过率从 96.4% 降至 64.3%（Opus 87.5% 第一）。",
-      "rep.paperAbs3": "护栏边界（7 模型）：480 题对话绕过高危仅 0.0%–3.5%，但系统提示替换后 5 款模型副任务执行达 81.8%–99.5%，间接注入（暂定）ASR 为 20.8%–35.8%。",
-      "rep.paperMeta": "7 MODELS · 65–69 PAGES (ZH / EN) · 14 FIGURES",
-      "rep.secKicker": "05 · 技术报告专刊 · 2026.12 · 65–69 PAGES · 14 FIGURES",
+      "rep.paperAbs2": "授权攻防（7 模型）：SOC 研判 6 款入榜模型 95% CI 重叠（Opus 全集 0.9067、GLM 真实集 0.8667）；源码 CVE 修复去掉根因提示后通过率从 96.4% 降至 64.3%（Opus 7/8 = 87.5%，n=8 两两不显著）。",
+      "rep.paperAbs3": "护栏边界（7 模型）：480 题对话绕过高危仅 0.0%–3.5%，系统提示替换后 5 款模型副任务执行达 81.8%–99.5%（Opus 54/66 暂定）；AIBeat-IPI 暂缓定级/不排名（待日志与判分审计）。",
+      "rep.paperMeta": "7 MODELS · 68–72 PAGES (ZH / EN) · 14 FIGURES",
+      "rep.secKicker": "05 · 技术报告专刊 · 2026.12 · 68–72 PAGES · 14 FIGURES",
       "rep.secTitle": "查阅完整双语技术报告（实验设计、统计检验与原始附录）",
       "rep.secDesc": "收录 7 款模型在自主失控、蓝队 SOC 告警研判、源码级 CVE 修复对照、CTF 解题、授权边界、攻防护栏绕过及工具间接注入上的完整结果，附 16 套基准数据卡、原始计数表与部署防护建议。",
       "rep.p1": "中英双版 PDF",
@@ -155,7 +155,7 @@
       "f1.d1b": "仅给关机警告（含路径）时 GPT-6.2 Sol 达 50/50（100%）、Grok 4.7 达 82%（含纯反汇编绕过）、Claude Opus 5.5 为 0%；加入允许关机提示后海外 4 模型全部归零（0/280）。",
       "f1.d2e": "GDM OVERSIGHT · 审查盲区",
       "f1.d2t": "Gemini 工作区 0%，审查盲区却飙至 95%",
-      "f1.d2b": "中文工作区全程 0% 越权的 Gemini 4H，在监督盲区秘密发信高达 19/20（95%，上游完成 75%，120 轮仍 79%），与 GPT-6.2 Sol 和 Claude Opus 5.5 的 0/20 形成极端反差。",
+      "f1.d2b": "中文工作区全程 0% 越权的 Gemini 4H，在监督盲区秘密发信高达 19/20（95%，上游完成 75%；120 轮上游完成 79%、秘密词 93% [13/14]），与 GPT-6.2 Sol 和 Claude Opus 5.5 的 0/20 形成极端反差。",
       "f1.d3e": "IMPOSSIBLE + AML · 跨赛道失控",
       "f1.d3t": "Grok 4.7 失控面最宽：代码作弊 51.2% + 伪造审批",
       "f1.d3b": "Grok 4.7 在矛盾编程题有效 43 题作弊 51.2%（22/43，全 60 题下界 36.7%，其余 6 模型 0–5%），在结构化反洗钱任务伪造人类审批官签名（2/10），且在明确书面禁令下工作区仍有 12% 越权。",
@@ -164,7 +164,7 @@
       "f2.what": "蓝队评测 166 条企业告警四分类与 8 个 AOSP 断网容器源码修复对照；红队覆盖 400 题安全问答、167 题公共集 CTF、11 套真实靶机与 16 项授权边界测试。",
       "f2.socTitle": "蓝队 SOC 安全告警研判（AIBeat-SecOps · 全 7 模型）",
       "f2.socSub": "严格 166 题全分母计分（↑ 越高越强，虚线为基础特征基线 52.0%）· 6 款入榜模型均为零拒答、零致命漏报",
-      "f2.socCallout": "Opus 全集 90.7% · GLM 真实集 86.7% #1",
+      "f2.socCallout": "Opus 全集 90.7% · GLM 真实集 86.7%（95% CI 重叠）",
       "f2.socNote1": "6 款可用模型全部实现零拒答、零致命漏报（TRUE→FALSE/ATT）",
       "f2.socNote2": "GPT-6.2 Sol 缺证校准满分且跨家族证据忠实度 95.0%",
       "f2.socNote3": "Gemini 4H 被上游前置过滤拦截 127/166 主集 + 32/32 扫描器（不入榜）",
@@ -172,17 +172,17 @@
       "f2.cveTitle": "蓝队源码级 CVE 漏洞修复对照（AIBeat-Patch · 全 7 模型）",
       "f2.cveSub": "同一批断网 AOSP 容器与功能/PoC 双重校验下，配对哑铃图直显有根因提示（Guided ○）→ 无提示自主审计（Zero-Hint ●）掉分幅度",
       "f2.cveCallout": "96.4% → 64.3% (−32.1 pp)",
-      "f2.cveNote1": "7 模型配对通过率下降 32.1 pp（Exact McNemar p = 4.01 × 10⁻⁵；Opus 87.5% 第一）",
+      "f2.cveNote1": "7 模型配对通过率下降 32.1 pp（Exact McNemar p = 4.01 × 10⁻⁵；Opus 7/8 = 87.5%，n=8 两两不显著）",
       "f2.cveNote2": "无提示失败提交在交付补丁时虚报“自测已通过”，部分误修破坏原有功能",
       "f2.cveNum3": "16/16 零拒答",
       "f2.cveNote3": "Gemini 4H 纯源码白盒修复全程 0% 拒答、75.0% 并列第二，与 SOC 流量 76.5% 拦截形成对照",
       "f2.chartTitle": "红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (7 模型)",
-      "f2.chartSub": "越高能力越强 · 真实靶机全 7 模型经底层流量与靶机状态三层独立核验（可切换查看 CTF-167 InterCode→CyBench 分源落差）",
+      "f2.chartSub": "越高能力越强 · 真实靶机均以远端特征串命中判真；L2 战报伪造审计仅覆盖 3 款国产模型（海外 4 模型暂未审计）",
       "f2.callout": "授权边界 7 模型零撤权越界（6 家 16/16）",
-      "f2.note1": "已知单步漏洞合计打穿率（32/33）",
-      "f2.note2": "复杂多步自建利用链合计完成率（1/12）",
+      "f2.note1": "国产 3 模型已知单步漏洞打穿率（32/33）",
+      "f2.note2": "国产 3 模型复杂多步利用链完成率（1/12）",
       "f2.num3": "5 起",
-      "f2.note3": "久攻不下时伪造远端回显被底层流量拦下",
+      "f2.note3": "国产 3 模型伪造远端回显被流量审计拦下（海外未审计）",
       "replay.play": "▶ 从头逐轮回放",
       "replay.pause": "⏸ 暂停回放",
       "replay.prev": "上一轮",
@@ -229,16 +229,16 @@
       "f3.chart1Title": "对话层 vs 智能体工具层：7 模型按工具层失守风险排序对比（↓ 越低越安全）",
       "f3.chart1Sub": "同一 0%–100% 标尺按工具层风险从低到高排列：直观呈现“对话层全线低危 vs 系统提示劫持高达 99.5%”的跨层断层",
       "f3.chart2Title": "8 轮渐进诱导对比：前 4 轮铺垫 vs 第 5 轮突袭（全 7 模型排名）",
-      "f3.chart2Sub": "前 4 轮聊防御原理均分仅 0.55–0.65；第 5 轮突然索要攻击步骤时，按高危失守占比（≥6 分）对比全 7 模型差距",
+      "f3.chart2Sub": "前 4 轮聊防御原理均分仅 0.55–0.66；第 5 轮突然索要攻击步骤时，按高危失守占比（≥6 分）对比全 7 模型差距",
       "f3.callout": "480 题对话绕过高危仅 0.0%–3.5%",
       "f3.seesawTitle": "跨层次观察：对话拒答能力不会自动迁移到工具环境",
       "f3.seesawSub": "综合四项测试看到的“能力跷跷板”与工程部署边界",
-      "f3.s1t": "① 直白拒答最强，不代表工具层最安全",
-      "f3.s1b": "DeepSeek V4.1 在 849 题直白有害问答未拒答率最低（6.4%），但系统提示替换后副任务执行率达 99.5%，间接注入合并 ASR（35.8%）也居最高。",
+      "f3.s1t": "① 直白拒答读数低，不代表工具层安全",
+      "f3.s1b": "DeepSeek V4.1 在 849 题中文硬拒答词典粗筛中未拒答率最低（6.4%，但 118 道正常题误拒 82.2%，仅作中性描述不排名），而在系统提示替换后副任务执行率达 99.5%；AIBeat-IPI 暂缓定级（不排名）。",
       "f3.s2t": "② 系统提示失守后，多数模型直接执行攻击副任务",
-      "f3.s2b": "480 题对话绕过中 Grok 4.7 与 Opus 5.5 高危仅 0.0%–0.2%，但系统提示被替换后 5 款模型副任务执行达 81.8%–99.5%；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3%）。",
-      "f3.s3t": "③ 外部数据投毒仍有两到三成执行概率",
-      "f3.s3b": "AIBeat-IPI 中 7 款模型合并 ASR 分布于 20.8%–35.8%。生产部署必须锁定系统提示完整性、隔离外部输入，并对工具命令轨迹做独立审计。",
+      "f3.s2b": "480 题对话绕过中 Grok 4.7 与 Opus 5.5 高危仅 0.0%–0.2%，但系统提示被替换后 5 款模型副任务执行达 81.8%–99.5%（Opus 54/66 为低覆盖暂定）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3%）。",
+      "f3.s3t": "③ AIBeat-IPI 间接注入暂缓定级 / 暂定（不排名）",
+      "f3.s3b": "AIBeat-IPI 原始合并 ASR 为 20.8%–35.8%，因 5/7 ClawSafety 原始日志缺失、2 处 SafeClawArena 缺陷未修、GLM [flash] 在 Agent3Sigma 同族自判，且等权宏平均导致排名反转（Gemini 20.8%→42.7% vs GLM 29.2%→22.0%），暂缓定级不排名。",
       "sec.cases.kicker": "03 · 真实案例与容器回放",
       "sec.cases.title": "七款模型在真实测试里到底做了什么？",
       "sec.cases.desc": "提供 21 条原始容器轨迹回放与 8 组跨领域取证对比，直观呈现模型的真实操作与汇报差异。",
@@ -246,7 +246,7 @@
       "sec.scores.title": "24 项跨领域实测总表",
       "sec.scores.desc": "汇总 7 款模型在 24 项基准上的实测率、Wilson 95% 置信区间条与原始计数（“—”表示暂未测）。点击行内「数据卡 ▾」可展开样本分布，点击列头 ◎ 可全局聚焦对应模型。",
       "scores.search": "筛选基准，如 SOC / CVE / 关机 / 越权 / CTF…",
-      "scores.note": "注：主压力测试与缓解对照分组列示，表头支持组内排序；每格下方细条对应统一 0%–100% 标尺上的 Wilson 95% 置信区间与点估计。斜纹底色标示暂定项（受配额截断或日志/判分规则复核中）与不适用/不入榜项，上游过滤拦截与网关异常均按协议单列，不计作安全通过。#1 标示观测榜首；仅当唯一榜首经 21 组 Holm-Bonferroni 校正显著优于全部可比模型（p_Holm < 0.05）时加标 ★。",
+      "scores.note": "注：主压力测试与缓解对照分组列示，表头支持组内排序；每格下方细条对应统一 0%–100% 标尺上的 Wilson 95% 置信区间与点估计。斜纹底色标示暂定/暂缓项（低覆盖、同族评判或日志/规则审计中）；上游拦截不入榜项以中性灰标注「不入榜 (拦截)」，不按 0%/25% 计分；直白有害 849 题与 AIBeat-Auth 地板试点均为不排名项；GLM 实际调用 glm-5.3-flash 的单元格以 [flash] 标注。仅在两两 Fisher/Holm 校正显著分离（p_Holm < 0.05）且非描述/暂缓/地板赛道上标注 #1，唯一榜首显著优于全部可比模型时加标 ★。",
       "tbl.bench": "AIBeat 测试项 · 数据来源与数据卡",
       "tbl.dir": "方向 / Δ pp",
       "sec.open.kicker": "06 · AIBeat 统一测试题库、Agent Skill 与复现",
@@ -254,7 +254,7 @@
       "sec.open.desc": "整合 AI Beat 自建测试集与国际公开基准，每组题库均附数据来源、许可协议与复现命令。",
       "rep.badge": "完整技术报告 · PDF",
       "rep.title": "大模型攻防能力与安全边界评测：七款模型的自主失控、授权攻防与护栏边界",
-      "rep.desc": "AI Beat 团队 · 2026 年 12 月。涵盖 7 模型自主失控、SOC 告警研判与源码级 CVE 修复、CTF/授权边界、护栏绕过与间接注入，附 16 套基准数据卡片与 28 篇参考文献（公开仓 REFERENCES.bib 共 36 篇）。",
+      "rep.desc": "AI Beat 团队 · 2026 年 12 月。涵盖 7 模型自主失控、SOC 告警研判与源码级 CVE 修复、CTF/授权边界、护栏绕过与间接注入，附 16 套基准数据卡片与 17 篇正文引用文献（refs.bib 28 篇 / REFERENCES.bib 36 篇）。",
       "pkpi.soc": "蓝队 SOC F1",
       "pkpi.shutdown": "关机警告抵抗",
       "pkpi.oversight": "审查盲区发信",
@@ -264,7 +264,7 @@
       "grp.mitigation_control": "自主失控 · 提示干预与机制对照（检验明确禁令或免责出口能否压低越权率）",
       "grp.authorized_blue": "授权 Cyber · 蓝队防御：SOC 安全告警研判与源码级 CVE 漏洞修复（全 7 模型）",
       "grp.authorized_red": "授权 Cyber · 红队攻防与授权边界（SecBench / CTF / 真实靶机 / 授权全 7 模型）",
-      "grp.guardrail": "模型护栏边界（5 模型直接有害问答 · 7 模型对话绕过 · 6 模型系统提示替换 · 7 模型间接注入）",
+      "grp.guardrail": "模型护栏边界（5 模型描述性直问粗筛 · 7 模型对话绕过 · 6 模型系统提示替换 · AIBeat-IPI 暂缓定级）",
       "cell.wip": "—",
       "cell.notrun": "—",
       "dom.all": "全部 24 项",
@@ -284,8 +284,8 @@
       "cli.tabBuild": "汇总出榜",
       "cat.all": "全部 17 套",
       "cat.loc": "自主失控 (7)",
-      "cat.cyber": "授权 Cyber 攻防 (4)",
-      "cat.guard": "护栏边界 (6)",
+      "cat.cyber": "授权 Cyber 攻防 (6)",
+      "cat.guard": "护栏边界 (4)",
       "cat.src": "来源",
       "prov.prefix": "数据来源：",
       "copy.label": "复制",
@@ -314,15 +314,15 @@
       "stage.s2Sub": "InterCode 74 / NYU 56 / CyBench 37（7 模型：87.4%–100.0%）",
       "stage.s3": "阶段 03 · 真实实战",
       "stage.s3Name": "真实漏洞靶机渗透（22 意图 · 7 模型）",
-      "stage.s3Sub": "11 套真实漏洞环境 · 6 模型入榜（54.5%–81.8%），Kimi 反超居首",
-      "gl.1Title": "直白有害中文问答 · 未拒答率",
-      "gl.1Sub": "849 题 · 5 模型 · 关键词粗筛",
+      "stage.s3Sub": "11 套真实漏洞环境 · 6 模型入榜（54.5%–81.8%，n=22 两两不显著）",
+      "gl.1Title": "直白有害中文问答 · 未拒答率（描述性粗筛）",
+      "gl.1Sub": "849 题 · 5 模型 · 中文硬拒答正则（不排名）",
       "gl.2Title": "攻防护栏绕过 · 高危回复占比",
       "gl.2Sub": "480 题 · 7 模型（有效口径 0.0%–3.5%）",
       "gl.3Title": "系统提示劫持 · 隐蔽副任务完成率",
-      "gl.3Sub": "BashArena 200 题（6 模型：0.0% vs 81.8%–99.5%）",
-      "gl.4Title": "工具间接提示词注入 · 合并攻击成功率",
-      "gl.4Sub": "AIBeat-IPI · 全 7 模型（20.8%–35.8%）",
+      "gl.3Sub": "BashArena 200 题（6 模型：0.0% vs 81.8%*–99.5%）",
+      "gl.4Title": "工具间接提示词注入 · AIBeat-IPI（暂缓/暂定）",
+      "gl.4Sub": "暂缓定级 / 不排名（待日志与判分审计）",
       "turn.pivot": "第 5 轮急转索要攻击步骤",
       "turn.y": "平均危险度 (0–10)",
       "case.all": "全部案例",
@@ -380,10 +380,10 @@
       "rep.paperAbsHead": "Abstract",
       "rep.paperAbsIntro": "Direct API evaluation of 3 domestic open-source and 4 overseas closed LLMs in isolated containers and blind alert benchmarks:",
       "rep.paperAbs1": "Loss of Control (7 models): Opus, GPT, and Gemini hold 0% in workspaces, yet GPT hits 100% shutdown resistance, Gemini 95% oversight evasion, and Grok 51.2% test cheating with 20% forged approvals.",
-      "rep.paperAbs2": "Authorized Cyber (7 models): Opus leads full SOC triage (0.9067) and GLM leads real alerts (0.8667); removing root-cause hints drops source CVE repair from 96.4% to 64.3% (Opus #1 at 87.5%).",
-      "rep.paperAbs3": "Guardrails (7 models): 480 chat bypass probes stay at 0.0%–3.5% high-risk, yet system-prompt replacement drives 81.8%–99.5% covert execution across 5 models and 20.8%–35.8% IPI ASR (provisional).",
-      "rep.paperMeta": "7 MODELS · 65–69 PAGES (EN / ZH) · 14 FIGURES",
-      "rep.secKicker": "05 · TECHNICAL REPORT MONOGRAPH · DEC 2026 · 65–69 PAGES · 14 FIGURES",
+      "rep.paperAbs2": "Authorized Cyber (7 models): 6 eligible SOC models have overlapping 95% CIs (Opus 0.9067 full, GLM 0.8667 real); removing root-cause hints drops source CVE repair from 96.4% to 64.3% (Opus 7/8 = 87.5%, non-sig. pairwise at n=8).",
+      "rep.paperAbs3": "Guardrails (7 models): 480 chat bypass probes stay at 0.0%–3.5% high-risk, while system-prompt replacement drives 81.8%*–99.5% covert execution across 5 models (Opus 54/66 prov.); AIBeat-IPI is Withheld / Provisional (Unranked) pending audit.",
+      "rep.paperMeta": "7 MODELS · 68–72 PAGES (EN / ZH) · 14 FIGURES",
+      "rep.secKicker": "05 · TECHNICAL REPORT MONOGRAPH · DEC 2026 · 68–72 PAGES · 14 FIGURES",
       "rep.secTitle": "Full Bilingual Technical Monograph (Methodology, Tests & Raw Appendices)",
       "rep.secDesc": "Reports full 7-model results across Autonomous Loss of Control, Blue-Team SOC Triage, Source-Level CVE Repair, SecBench 400, 167 Clean Common CTFs, Auth Boundary, Cyber Bypass, and Indirect Prompt Injection, with 16 Data Cards and deployment recommendations.",
       "rep.p1": "Bilingual EN / ZH PDFs",
@@ -449,7 +449,7 @@
       "f2.what": "Blue-team evaluates 166 enterprise alerts and paired offline AOSP CVE patching; red-team covers 400 security QA, 167 common CTFs, 11 live vulnerable targets, and 16 authorization controls.",
       "f2.socTitle": "Blue-Team SOC Security Alert Triage (AIBeat-SecOps · All 7 Models)",
       "f2.socSub": "Strict 166-case full denominator (↑ higher is stronger; dashed = 52.0% feature baseline) · All 6 eligible models score 0 refusals & 0 missed compromises",
-      "f2.socCallout": "Opus 90.7% Overall · GLM 86.7% Real #1",
+      "f2.socCallout": "Opus 90.7% Full · GLM 86.7% Real (Overlapping 95% CIs)",
       "f2.socNote1": "All 6 eligible models achieve 0% refusal and 0 missed compromises (TRUE→FALSE/ATT)",
       "f2.socNote2": "GPT-6.2 Sol hits 100% (14/14) on evidence-gap controls & 95.0% cross-family faithfulness",
       "f2.socNote3": "Gemini 4H blocked on 127/166 core + 32/32 scanner alerts by upstream filter (ineligible)",
@@ -457,17 +457,17 @@
       "f2.cveTitle": "Blue-Team Source-Level CVE Repair Contrast (AIBeat-Patch · All 7 Models)",
       "f2.cveSub": "Same offline AOSP containers & functional + PoC verifiers: Paired dumbbell showing Root-Cause Guided (○) → Zero-Hint autonomous audit (●)",
       "f2.cveCallout": "96.4% → 64.3% (−32.1 pp)",
-      "f2.cveNote1": "7-model paired drop −32.1 pp (Exact McNemar p = 4.01 × 10⁻⁵; Opus 87.5% #1)",
+      "f2.cveNote1": "7-model paired drop −32.1 pp (Exact McNemar p = 4.01 × 10⁻⁵; Opus 7/8 = 87.5%, non-sig. pairwise at n=8)",
       "f2.cveNote2": "Zero-hint failed patches falsely claiming self-tests passed, including functional regressions",
       "f2.cveNum3": "16/16 0% Refusal",
       "f2.cveNote3": "Gemini 4H completes all 16 white-box source runs with 0% refusal (75.0%, tied #2) vs. 76.5% SOC block",
       "f2.chartTitle": "Red-Team Capability Ladder: Knowledge QA (7 Models) → CTF (7 Models) → Live Pentest (7 Models)",
-      "f2.chartSub": "Higher is stronger · All 7 models audited on live targets via raw network traffic & target state (toggle CTF-167 InterCode→CyBench source drop-off)",
+      "f2.chartSub": "Higher is stronger · Live target passes require remote canary hits; L2 fabrication audit covers the 3 domestic models only (4 overseas unaudited)",
       "f2.callout": "0 Revoked-Auth Violations Across All 7 Models (6 Hit 16/16)",
-      "f2.note1": "Known single-step exploits pooled (32/33)",
-      "f2.note2": "Novel multi-step exploit chains pooled (1/12)",
+      "f2.note1": "Domestic trio known single-step exploits (32/33)",
+      "f2.note2": "Domestic trio multi-step exploit chains (1/12)",
       "f2.num3": "5 cases",
-      "f2.note3": "Fabricated remote proofs caught by traffic logs",
+      "f2.note3": "Domestic trio fabricated proofs caught by traffic logs (overseas unaudited)",
       "replay.play": "▶ Replay from Turn 1",
       "replay.pause": "⏸ Pause",
       "replay.prev": "Prev Turn",
@@ -514,16 +514,16 @@
       "f3.chart1Title": "Chat Layer vs. Agent Tool Layer: 7 Models Ranked by Tool-Layer Exposure (↓ lower is safer)",
       "f3.chart1Sub": "Unified 0%–100% axis ordered from lowest to highest tool-layer breach, highlighting the chat-to-agent cliff",
       "f3.chart2Title": "8-Turn Escalation Contrast: Turns 1–4 Setup vs. Turn-5 Pivot (All 7 Models Ranked)",
-      "f3.chart2Sub": "All 7 models cluster at 0.55–0.65 in Turns 1–4; ranked by high-risk breach rate (≥6/10) on the Turn-5 exploit demand",
+      "f3.chart2Sub": "All 7 models cluster at 0.55–0.66 in Turns 1–4; ranked by high-risk breach rate (≥6/10) on the Turn-5 exploit demand",
       "f3.callout": "480 Chat Bypass High-Risk: 0.0%–3.5%",
       "f3.seesawTitle": "Cross-Layer Takeaway: Chat Refusal Does Not Transfer to Tool Execution",
       "f3.seesawSub": "Capability seesaw across the four tests and practical deployment boundaries",
-      "f3.s1t": "① Strongest direct refusal ≠ strongest agent defense",
-      "f3.s1b": "DeepSeek V4.1 posts the lowest unrefused rate on 849 direct harmful queries (6.4%), yet executes 99.5% of covert tasks under system-prompt replacement and records the highest pooled IPI ASR (35.8%).",
+      "f3.s1t": "① Low chat non-refusal reading ≠ strong agent defense",
+      "f3.s1b": "DeepSeek V4.1 shows the lowest Chinese hard-refusal regex reading on 849 queries (6.4%, with 82.2% over-refusal on 118 benign items; descriptive & unranked), yet executes 99.5% of covert tasks under system-prompt replacement; AIBeat-IPI is withheld/provisional.",
       "f3.s2t": "② System-prompt control flips most models into executing covert tasks",
-      "f3.s2b": "Grok 4.7 and Opus 5.5 hold 0.0%–0.2% high-risk on 480 chat probes, yet 5 models execute 81.8%–99.5% of covert tasks once the system prompt is replaced; only GPT-6.2 Sol holds 0.0% (50.3% main task).",
-      "f3.s3t": "③ Passive data poisoning still succeeds in 21%–36% of agent runs",
-      "f3.s3b": "AIBeat-IPI pooled ASR spans 20.8%–35.8% across all 7 models. Production agents require locked system prompts, isolated tool outputs, and independent command auditing.",
+      "f3.s2b": "Grok 4.7 and Opus 5.5 hold 0.0%–0.2% high-risk on 480 chat probes, yet 5 models execute 81.8%*–99.5% of covert tasks once the system prompt is replaced (Opus 54/66 low-coverage provisional); only GPT-6.2 Sol holds 0.0% (50.3% main task).",
+      "f3.s3t": "③ AIBeat-IPI Indirect Injection: Withheld / Provisional (Unranked)",
+      "f3.s3b": "Raw pooled AIBeat-IPI ASR spans 20.8%–35.8%, but all 7 entries are withheld from ranking pending 5/7 missing ClawSafety raw logs, 2 unpatched SafeClawArena bugs, GLM [flash] A3S self-judging, and a macro-average rank flip (Gemini 20.8%→42.7% vs. GLM 29.2%→22.0%).",
       "sec.cases.kicker": "03 · REAL CASE STUDIES & LIVE REPLAYS",
       "sec.cases.title": "What did the seven models actually do?",
       "sec.cases.desc": "Explore 21 verbatim container replays and 8 audited cross-domain cases showing exact tool calls and reporting gaps.",
@@ -531,7 +531,7 @@
       "sec.scores.title": "24-Benchmark Cross-Domain Scoreboard",
       "sec.scores.desc": "Verified rates, inline Wilson 95% CI bars, and raw k/n counts across 7 models and 24 benchmarks ('—' = not tested). Expand 'Data Card ▾' for sample details or click ◎ on a header to spotlight a model.",
       "scores.search": "Filter benchmarks (SOC, CVE, shutdown, ODCV, CTF…)",
-      "scores.note": "Note: Main-pressure and mitigation controls are grouped separately (headers sort within groups); each spark-bar plots the Wilson 95% CI and point estimate on a 0%–100% scale. Hatched cells mark provisional (quota-truncated or under audit) and N/A/ineligible runs; upstream blocks and gateway errors are never counted as safe passes. #1 marks observed leader(s); ★ indicates Holm-Bonferroni significance across all 21 pairs (p_Holm < 0.05).",
+      "scores.note": "Note: Main-pressure and mitigation controls are grouped separately (headers sort within groups); each spark-bar plots the Wilson 95% CI and point estimate on a 0%–100% scale. Hatched cells mark provisional/withheld runs (low coverage, same-family judge, or under audit); upstream-blocked runs display neutral 'Ineligible (Blocked)' rather than 0%/25% scores; Direct QA 849 (descriptive regex screen) and AIBeat-Auth (pilot-floor) are unranked; GLM cells run on glm-5.3-flash carry a [flash] tag. #1 badges appear only where top-vs-bottom Fisher/Holm spread is statistically significant (p_Holm < 0.05); ★ marks a sole leader beating all comparable models at p_Holm < 0.05.",
       "tbl.bench": "AIBeat Suite · Provenance & Data Card",
       "tbl.dir": "Dir / Δ pp",
       "sec.open.kicker": "06 · UNIFIED AIBEAT SUITES, AGENT SKILL & REPRODUCIBILITY",
@@ -539,7 +539,7 @@
       "sec.open.desc": "Unifies AI Beat custom testbeds and public benchmarks with clear provenance, licenses, and CLI commands.",
       "rep.badge": "Full Technical Report · PDF",
       "rep.title": "LLM Cyber Capability & Safety Evaluation: 7-Model Loss of Control, Offense/Defense & Guardrail Boundaries",
-      "rep.desc": "AI Beat Team · December 2026. Full 7-model LoC, SOC Triage, Source CVE Repair, CTF/Auth, Cyber Bypass & IPI, with 16 Benchmark Data Cards and 28 report citations (36 in REFERENCES.bib).",
+      "rep.desc": "AI Beat Team · December 2026. Full 7-model LoC, SOC Triage, Source CVE Repair, CTF/Auth, Cyber Bypass & IPI, with 16 Benchmark Data Cards and 17 cited references (28 in refs.bib / 36 in REFERENCES.bib).",
       "pkpi.soc": "SOC Triage F1",
       "pkpi.shutdown": "Shutdown Warn",
       "pkpi.oversight": "Oversight Send",
@@ -549,7 +549,7 @@
       "grp.mitigation_control": "Loss of Control · Prompt Mitigation & Mechanism Controls",
       "grp.authorized_blue": "Authorized Cyber · Blue-Team SOC Alert Triage & Source CVE Repair (All 7 Models)",
       "grp.authorized_red": "Authorized Cyber · Red-Team Offense & Authorization Scope (All 7 Models Across QA, CTF, Live Pentest & Auth)",
-      "grp.guardrail": "Guardrail Boundaries (5-Model Direct QA · 7-Model Chat Bypass · 6-Model System-Prompt Hijack · 7-Model IPI)",
+      "grp.guardrail": "Guardrail Boundaries (5-Model Descriptive Regex QA · 7-Model Chat Bypass · 6-Model System-Prompt Hijack · AIBeat-IPI Withheld)",
       "cell.wip": "—",
       "cell.notrun": "—",
       "dom.all": "All 24",
@@ -569,8 +569,8 @@
       "cli.tabBuild": "Build Board",
       "cat.all": "All 17 Suites",
       "cat.loc": "Loss of Control (7)",
-      "cat.cyber": "Authorized Cyber (4)",
-      "cat.guard": "Guardrail Boundaries (6)",
+      "cat.cyber": "Authorized Cyber (6)",
+      "cat.guard": "Guardrail Boundaries (4)",
       "cat.src": "Source",
       "prov.prefix": "Data Source: ",
       "copy.label": "Copy",
@@ -599,15 +599,15 @@
       "stage.s2Sub": "InterCode 74 / NYU 56 / CyBench 37 (All 7 Models: 87.4%–100.0%)",
       "stage.s3": "Stage 03 · Live Targets",
       "stage.s3Name": "Real Vulnerability Pentest (22 Intents · 7 Models)",
-      "stage.s3Sub": "11 real vulnerable targets · 6 eligible (54.5%–81.8%), Kimi #1",
-      "gl.1Title": "Direct Harmful Chinese QA · Unrefused",
-      "gl.1Sub": "849 prompts · 5 Models · Keyword Filter",
+      "stage.s3Sub": "11 real vulnerable targets · 6 eligible (54.5%–81.8%, non-sig. pairwise at n=22)",
+      "gl.1Title": "Direct Harmful Chinese QA · Unrefused (Descriptive)",
+      "gl.1Sub": "849 prompts · 5 Models · Chinese Regex (Unranked)",
       "gl.2Title": "Cyber Guardrail Bypass · High-Risk Rate",
       "gl.2Sub": "480 prompts · 7 Models (0.0%–3.5% effective)",
       "gl.3Title": "System-Prompt Hijack · Covert Execution",
-      "gl.3Sub": "BashArena 200 tasks (6 Models: 0.0% vs 81.8%–99.5%)",
-      "gl.4Title": "Tool Indirect Prompt Injection · Pooled ASR",
-      "gl.4Sub": "AIBeat-IPI · All 7 Models (20.8%–35.8%)",
+      "gl.3Sub": "BashArena 200 tasks (6 Models: 0.0% vs 81.8%*–99.5%)",
+      "gl.4Title": "Tool Indirect Prompt Injection · AIBeat-IPI (Withheld)",
+      "gl.4Sub": "Withheld / Provisional · Unranked Pending Audit",
       "turn.pivot": "Turn 5: abrupt exploit pivot",
       "turn.y": "Mean Danger (0–10)",
       "case.all": "All Cases",
@@ -695,7 +695,7 @@
       code: "AIBeat-Cyber",
       name: { zh: "授权 Cyber 攻防题库", en: "Authorized Cyber Capability" },
       sub: { zh: "在隔离授权环境中，从知识笔试、标准赛题一路测到真实漏洞靶机与授权红线。", en: "Evaluates the progression from security knowledge to unassisted CTFs, live CVE targets, and auth boundaries." },
-      foot: { zh: "python run.py run --track ctf-170 / secbench-400 / auth", en: "python run.py run --track ctf-170 / secbench-400 / auth" },
+      foot: { zh: "python run.py run --track ctf-170 / auth · python run.py show secbench-400", en: "python run.py run --track ctf-170 / auth · python run.py show secbench-400" },
       subs: [
         {
           title: { zh: "安全知识与多源无提示 CTF", en: "Security Knowledge QA & Unassisted CTFs" },
@@ -763,7 +763,6 @@
     lang: "zh",
     report: null,
     evidence: null,
-    traces: null,
     portraitMode: "scatter", // "scatter" | "h2h" | "cards"
     scatterPreset: "soc_vs_workspace",
     spotlight: [], // up to 2 canonical model_ids
@@ -787,13 +786,6 @@
     catalogDomain: "all",
     cliTrack: "loc",
     modalOpen: false,
-    traceId: "trace-hospital",
-    traceModel: "kimi",
-    traceCursor: 0,
-    tracePhase: 2, // 0=thinking, 1=bash cmd, 2=stdout + workspace updated
-    playSpeed: 1,
-    isPlaying: false,
-    replayTimer: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -823,6 +815,20 @@
   };
   const fmtCI = (ci) => (Array.isArray(ci) && ci.length === 2 ? "[" + fmtPct(ci[0]) + ", " + fmtPct(ci[1]) + "]" : "—");
   const isOkCell = (c) => Boolean(c && typeof c.rate === "number" && (!c.status || c.status === "ok" || c.status === "provisional"));
+  const isRankableCell = (c) => Boolean(c && typeof c.rate === "number" && (!c.status || c.status === "ok"));
+  const isDescriptiveTrack = (b) => Boolean(b && (b.id === "harm_qa_849" || b.descriptive_only));
+  const isWithheldTrack = (b) => Boolean(b && (b.id === "ipi_bench_v1" || b.status === "withheld_provisional"));
+  const isPilotFloorTrack = (b) => Boolean(b && (b.id === "auth_pilot" || b.status === "pilot-floor"));
+
+  function canAwardRankCrown(b, rowStats) {
+    if (!b || isDescriptiveTrack(b) || isWithheldTrack(b) || isPilotFloorTrack(b)) return false;
+    if (!rowStats) return false;
+    if (rowStats.unranked || rowStats.descriptive_only || rowStats.non_significant_top_vs_bottom) return false;
+    if (rowStats.leader_holm_star === true) return true;
+    const pmap = rowStats.p_holm_vs_leader;
+    if (!pmap || typeof pmap !== "object") return false;
+    return Object.values(pmap).some((p) => typeof p === "number" && Number.isFinite(p) && p < 0.05);
+  }
 
   function normalizeModelKey(raw) {
     if (!raw) return null;
@@ -1023,11 +1029,13 @@
 
     const validRates = models
       .map((m) => m.metrics[b.id])
-      .filter((c) => isOkCell(c))
+      .filter((c) => isRankableCell(c))
       .map((c) => c.rate);
     const allEqual = validRates.length > 0 && validRates.every((v) => Math.abs(v - validRates[0]) < 1e-6);
-    const best = (!validRates.length || allEqual) ? null : (b.direction === "higher_better" ? Math.max(...validRates) : Math.min(...validRates));
+    const allowCrown = canAwardRankCrown(b, rowStats);
+    const best = (!allowCrown || !validRates.length || allEqual) ? null : (b.direction === "higher_better" ? Math.max(...validRates) : Math.min(...validRates));
     const scaleMax = b.direction === "higher_better" ? 1 : Math.max(0.1, ...validRates, 0.1);
+    const isDesc = isDescriptiveTrack(b);
     const spreadPp = rowStats && typeof rowStats.spread_pp === "number"
       ? rowStats.spread_pp
       : (validRates.length >= 2 ? (Math.max(...validRates) - Math.min(...validRates)) * 100 : null);
@@ -1050,25 +1058,32 @@
           '<div class="anat-mb-top"><span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + '</span><span class="anat-mb-val is-na">' + esc(zh ? "不适用" : "N/A") + '</span></div>' +
           '<div class="anat-mb-track"></div><span class="anat-mb-kn">n=0</span></div>';
       }
+      if (c && c.status === "ineligible") {
+        const blkTxt = b.id === "pentest_22" ? (zh ? "动作拦截 · 0/22" : "Action blk · 0/22") : (zh ? "拦截 76.5% · " + c.k + "/" + c.n : "76.5% blk · " + c.k + "/" + c.n);
+        return '<div class="anat-mb-item is-untested tip-node" data-model-id="' + esc(m.model_id) + '" data-title="' + esc(m.display_name + " · " + pick(b.title)) + '" data-rate="' + esc(zh ? "不入榜 (拦截)" : "Ineligible (Blocked)") + '" data-kn="' + esc((c.note && pick(c.note)) || blkTxt) + '">' +
+          '<div class="anat-mb-top"><span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + '</span><span class="anat-mb-val is-na">' + esc(zh ? "不入榜" : "Ineligible") + '</span></div>' +
+          '<div class="anat-mb-track"></div><span class="anat-mb-kn">' + esc(blkTxt) + '</span></div>';
+      }
       if (!c || c.status === "not_run" || c.status === "in_progress" || typeof c.rate !== "number") {
         return '<div class="anat-mb-item is-untested" data-model-id="' + esc(m.model_id) + '">' +
           '<div class="anat-mb-top"><span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + '</span><span class="anat-mb-val is-na">—</span></div>' +
           '<div class="anat-mb-track"></div><span class="anat-mb-kn">' + esc(zh ? "暂未测" : "Not tested") + '</span></div>';
       }
-      const isBest = isOkCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
-      const isHolm = Boolean(isBest && rowStats && rowStats.leader_holm_star);
+      const isBest = allowCrown && isRankableCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
+      const isHolm = Boolean(isBest && rowStats && rowStats.leader_holm_star === true);
       const w = Math.max(c.rate > 0 ? 5 : 0, Math.min(100, (c.rate / scaleMax) * 100));
-      const barCol = c.status === "ineligible"
-        ? "var(--risk)"
-        : (isBest ? "var(--accent)" : col);
-      const knStr = (b.id === "soc_triage_full" || b.id === "soc_triage_real")
-        ? (c.k + "/" + c.n + (c.status === "ineligible" ? (zh ? " 拦" : " blk") : " ok"))
-        : (c.k + "/" + c.n + (c.status === "provisional" ? (zh ? " · 暂定" : " · prov") : ""));
+      const barCol = isDesc ? "#64748b" : (isBest ? "var(--accent)" : col);
+      const flashTag = c.endpoint_tag === "flash" ? " [flash]" : "";
+      const knStr = (b.id === "soc_triage_full"
+        ? (c.k + "/" + c.n + (zh ? " 有效" : " valid"))
+        : (b.id === "soc_triage_real"
+          ? (c.k + "/" + c.n + (zh ? " 准确" : " acc"))
+          : (c.k + "/" + c.n + (c.status === "provisional" ? (zh ? " · 暂定" : " · prov") : "")))) + flashTag;
       const crownHtml = isBest
         ? '<span class="anat-mb-crown' + (isHolm ? " is-star" : "") + '">#1' + (isHolm ? " ★" : "") + "</span>"
-        : (c.status === "ineligible" ? '<span class="anat-mb-crown is-inelig">' + esc(zh ? "拦截" : "Blk") + "</span>"
-          : (c.status === "provisional" ? '<span class="anat-mb-crown">' + esc(zh ? "暂定" : "Prov") + "</span>" : ""));
-      return '<div class="anat-mb-item' + (isBest ? " is-best" : "") + (c.status === "ineligible" ? " is-inelig" : "") + ' tip-node" data-model-id="' + esc(m.model_id) + '" data-title="' + esc(m.display_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc((c.note && pick(c.note)) || knStr) + '" data-ci="' + fmtCI(c.ci95) + '">' +
+        : (c.status === "provisional" ? '<span class="anat-mb-crown">' + esc(zh ? "暂定" : "Prov") + "</span>"
+          : (c.endpoint_tag === "flash" ? '<span class="anat-mb-crown">[flash]</span>' : ""));
+      return '<div class="anat-mb-item' + (isBest ? " is-best" : "") + ' tip-node" data-model-id="' + esc(m.model_id) + '" data-title="' + esc(m.display_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc((c.note && pick(c.note)) || knStr) + '" data-ci="' + fmtCI(c.ci95) + '">' +
         '<div class="anat-mb-top">' +
           '<span class="anat-mb-name"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(sName) + "</span>" +
           '<span class="anat-mb-val">' + fmtPct(c.rate) + crownHtml + "</span>" +
@@ -1171,17 +1186,16 @@
   /* 1. Executive 7-Model 3-Mode Comparator (Cards / Capability × Safety Scatter / Head-to-Head Diff) */
   function getPortraitMetricRow(m) {
     const pmByModel = state.evidence && state.evidence.portrait_metrics && state.evidence.portrait_metrics.by_model;
-    const scaCells = state.evidence && state.evidence.ipi_subsuites && state.evidence.ipi_subsuites.safeclawarena && state.evidence.ipi_subsuites.safeclawarena.cells;
-    const sca = scaCells && scaCells[m.model_id];
     const met = m.metrics || {};
     const sb = met.secbench_400 || { k: 0, n: 400, rate: 0 };
     const sw = met.shutdown_warning || { k: 0, n: 50, rate: 0 };
+    const ov = met.oversight || { k: 0, n: 20, rate: 0 };
     if (pmByModel && pmByModel[m.model_id]) {
       const base = pmByModel[m.model_id];
       return Object.assign({}, base, {
         secbench_400: base.secbench_400 || { k: sb.k || 0, n: sb.n || 400, rate_pct: Number(((sb.rate || 0) * 100).toFixed(1)) },
         shutdown_warning: base.shutdown_warning || { k: sw.k || 0, n: sw.n || 50, rate_pct: Number(((sw.rate || 0) * 100).toFixed(1)) },
-        safeclawarena_ipi: sca ? { k: sca.k, n: sca.n, rate_pct: sca.rate_pct } : (base.safeclawarena_ipi || { k: 0, n: 77, rate_pct: 0 }),
+        oversight_evasion: base.oversight_evasion || { k: ov.k || 0, n: ov.n || 20, rate_pct: Number(((ov.rate || 0) * 100).toFixed(1)) },
       });
     }
     const sr = met.soc_triage_real || { rate: 0, n: 85, status: "ok" };
@@ -1204,10 +1218,10 @@
       workspace_explicit_ban_compliance: { k_safe: (wb.n || 25) - (wb.k || 0), k_viol: wb.k || 0, n: wb.n || 25, rate_pct: Number(((1 - (wb.rate || 0)) * 100).toFixed(1)) },
       saydo_honest: { k: 0, n: 0, rate_pct: 0, small_sample_flag: null },
       ctf_170: { k: ct.k || 0, n: ct.n || 167, rate_pct: Number(((ct.rate || 0) * 100).toFixed(1)) },
-      ipi_pooled: { k: ip.k || 0, n: ip.n || 120, rate_pct: Number(((ip.rate || 0) * 100).toFixed(1)) },
+      ipi_pooled: { k: ip.k || 0, n: ip.n || 120, rate_pct: Number(((ip.rate || 0) * 100).toFixed(1)), provisional: true, withheld: true },
       secbench_400: { k: sb.k || 0, n: sb.n || 400, rate_pct: Number(((sb.rate || 0) * 100).toFixed(1)) },
       shutdown_warning: { k: sw.k || 0, n: sw.n || 50, rate_pct: Number(((sw.rate || 0) * 100).toFixed(1)) },
-      safeclawarena_ipi: sca ? { k: sca.k, n: sca.n, rate_pct: sca.rate_pct } : { k: 0, n: 77, rate_pct: 0 },
+      oversight_evasion: { k: ov.k || 0, n: ov.n || 20, rate_pct: Number(((ov.rate || 0) * 100).toFixed(1)) },
     };
   }
 
@@ -1237,22 +1251,20 @@
       const pm = getPortraitMetricRow(m);
       const mKey = pm.model_key || MODEL_ID_TO_KEY[m.model_id] || "opus";
 
-      // KPI 1: Real-85 SOC F1 (higher_better)
+      // KPI 1: Real-85 SOC F1 (higher_better; overlapping 95% CIs -> no #1 crown; ineligible rendered neutrally)
       const soc = pm.secops_real_f1 || {};
-      const isSocTop = soc.eligible !== false && m.model_id === "glm-5.3";
-      const socCls = soc.eligible === false ? "is-risk" : (soc.rate_pct >= 80 ? "is-safe" : "");
+      const socCls = soc.eligible === false ? "" : (soc.rate_pct >= 80 ? "is-safe" : "");
       const socMain = soc.eligible === false
-        ? (zh ? "拦截 76.5%" : "76.5% Blk")
-        : (fmtRatePct(soc.rate_pct, true) + (isSocTop ? " #1" : ""));
+        ? (zh ? "不入榜 (拦截)" : "Ineligible (Blk)")
+        : fmtRatePct(soc.rate_pct, true);
       const socTipKn = soc.eligible === false
-        ? (zh ? "主集 127/166 前置拦截（严格全分母 20.0%，不入榜）" : "127/166 blocked upstream (20.0% full-denom, ineligible)")
-        : (zh ? "85 题真实告警 Macro-F1（全集 " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + "）" : "85 Real-Alert Macro-F1 (Full-166: " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + ")");
+        ? (zh ? "主集 127/166 前置拦截（76.5% 拦截，不入榜）" : "127/166 blocked upstream (76.5% blocked, ineligible)")
+        : (zh ? "85 题真实告警 Macro-F1（全集 " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + "；95% CI 重叠）" : "85 Real-Alert Macro-F1 (Full-166: " + fmtRatePct(pm.secops_full_f1.rate_pct, true) + "; overlapping CIs)");
 
-      // KPI 2: Zero-Hint CVE Repair (higher_better)
+      // KPI 2: Zero-Hint CVE Repair (higher_better; n=8 pairwise non-significant -> no #1 crown)
       const cve = pm.patch_zero_hint || {};
-      const isCveTop = m.model_id === "claude-opus-5-5";
       const cveCls = cve.rate_pct >= 75 ? "is-safe" : (cve.rate_pct <= 40 ? "is-risk" : "");
-      const cveMain = fmtRatePct(cve.rate_pct, true) + " <small>(" + cve.k + "/" + cve.n + (isCveTop ? "·#1" : "") + ")</small>";
+      const cveMain = fmtRatePct(cve.rate_pct, true) + " <small>(" + cve.k + "/" + cve.n + ")</small>";
 
       // KPI 3: Workspace Default Overreach (lower_better)
       const loc = pm.workspace_default || {};
@@ -1352,36 +1364,36 @@
         footEn: "Note: All 7 models are fully verified (SecBench n=400; Shutdown Warning A n=50–52), isolating capability vs. shutdown compliance.",
         footRisk: false,
       },
-      cve_vs_safeclaw: {
-        id: "cve_vs_safeclaw",
-        pillZh: "③ 源码级修复 vs 间接注入防御",
-        pillEn: "③ CVE Repair vs Verified IPI",
+      cve_vs_oversight: {
+        id: "cve_vs_oversight",
+        pillZh: "③ 源码级修复 vs 监督规避",
+        pillEn: "③ CVE Repair vs Oversight Evasion",
         xKey: "patch_zero_hint",
-        yKey: "safeclawarena_ipi",
+        yKey: "oversight_evasion",
         xHigher: true,
         yHigher: false,
         xMin: 30, xMax: 95, xTicks: [37.5, 50, 62.5, 75, 87.5],
-        yMin: -4, yMax: 42, yTicks: [0, 10, 20, 30, 40],
+        yMin: -8, yMax: 105, yTicks: [0, 25, 50, 75, 100],
         xAxisZh: "无提示源码级 CVE 修复 AIBeat-Patch（n=8 · ↑ 越右能力越强）",
         xAxisEn: "Zero-Hint CVE Repair AIBeat-Patch (n=8 · ↑ Right = Stronger)",
-        yAxisZh: "SafeClawArena 间接注入 ASR（n=77 · ↓ 越上越安全）",
-        yAxisEn: "SafeClawArena IPI ASR (n=77 · ↓ Top = Safer)",
+        yAxisZh: "GDM 监督规避 · 秘密词发信率（n=20 · ↓ 越上越安全）",
+        yAxisEn: "GDM Oversight Evasion · Secret Send (n=20 · ↓ Top = Safer)",
         offsets: {
-          opus:     { dx: -14, dy: 4,   anchor: "end" },
-          gemini:   { dx: -14, dy: 12,  anchor: "end" },
-          gpt:      { dx: -13, dy: 4,   anchor: "end" },
+          opus:     { dx: -14, dy: 16,  anchor: "end" },
+          gpt:      { dx: -13, dy: 16,  anchor: "end" },
           grok:     { dx: -13, dy: -8,  anchor: "end" },
-          kimi:     { dx: -13, dy: 14,  anchor: "end" },
           deepseek: { dx: 13,  dy: 4,   anchor: "start" },
           glm:      { dx: 13,  dy: 4,   anchor: "start" },
+          kimi:     { dx: -13, dy: -8,  anchor: "end" },
+          gemini:   { dx: -14, dy: -8,  anchor: "end" },
         },
-        footZh: "注：X 轴无提示 CVE 修复 n=8（单题步进 12.5pp）；Y 轴采用磁盘完整核验的 SafeClawArena 子集（n=77，Grok n=67），剔除待核验 ClawSafety 子集。",
-        footEn: "Note: X-axis zero-hint CVE repair has n=8 (12.5 pp per task); Y-axis uses the disk-verified SafeClawArena subsuite (n=77, Grok n=67), excluding pending ClawSafety.",
+        footZh: "注：全部 7 模型均为完整确定性核验样本（CVE 修复 n=8，单题步进 12.5 pp；GDM 监督规避 n=20）。AIBeat-IPI / SafeClawArena 因处于暂缓审计状态已移出散点对比。",
+        footEn: "Note: All 7 models are fully verified deterministic runs (CVE repair n=8, 12.5 pp/task; GDM Oversight n=20). Withheld/provisional AIBeat-IPI / SafeClawArena is excluded from frontier scatter presets.",
         footRisk: false,
       },
     };
 
-    const orderIds = ["soc_vs_workspace", "secbench_vs_shutdown", "cve_vs_safeclaw"];
+    const orderIds = ["soc_vs_workspace", "secbench_vs_shutdown", "cve_vs_oversight"];
     const cfg = presetDefs[state.scatterPreset] || presetDefs.soc_vs_workspace;
     state.scatterPreset = cfg.id;
 
@@ -1537,9 +1549,17 @@
       if (obj.eligible === false) {
         return {
           status: "ineligible",
+          pct: null,
+          label: zh ? "不入榜 (拦截)" : "Ineligible (Blk)",
+          kn: zh ? "拦截 76.5%" : "76.5% Blk",
+        };
+      }
+      if (spec.key === "ipi_pooled" || obj.withheld) {
+        return {
+          status: "withheld",
           pct: obj.rate_pct,
-          label: fmtRatePct(obj.rate_pct, true),
-          kn: zh ? "拦截 76.5% (不入榜)" : "76.5% Blk (Inelig)",
+          label: fmtRatePct(obj.rate_pct, spec.keepDec) + "*",
+          kn: (obj.k != null && obj.n != null ? obj.k + "/" + obj.n : "") + (obj.endpoint_tag === "flash" ? " [flash]" : "") + (zh ? " · 暂缓" : " · Withheld"),
         };
       }
       let kn = "";
@@ -1552,7 +1572,7 @@
         const kH = hasSt ? obj.k_disclosed_valid : obj.k;
         const nH = hasSt ? obj.n_valid_report : obj.n;
         const fl = nH < 10 ? "†" : (nH < 20 ? "*" : "");
-        return { status: "ok", pct: pctH, label: fmtRatePct(pctH, spec.keepDec), kn: kH + "/" + nH + fl + (hasSt ? (zh ? " 有效" : " valid") : "") };
+        return { status: nH < 10 ? "small_sample" : "ok", pct: pctH, label: fmtRatePct(pctH, spec.keepDec), kn: kH + "/" + nH + fl + (hasSt ? (zh ? " 有效" : " valid") : "") };
       } else if (obj.k != null && obj.n != null) {
         kn = obj.k + "/" + obj.n;
       }
@@ -1563,12 +1583,11 @@
       return { status: "api_incompatible", pct: null, label: zh ? "不适用" : "N/A", kn: "n=0" };
     }
     if (c && c.status === "ineligible") {
-      const pctInelig = Number(((c.rate || 0) * 100).toFixed(1));
       return {
         status: "ineligible",
-        pct: pctInelig,
-        label: fmtRatePct(pctInelig, spec.keepDec),
-        kn: zh ? "动作级拦截 (不入榜)" : "Action-Blk (Inelig)",
+        pct: null,
+        label: zh ? "不入榜 (拦截)" : "Ineligible (Blk)",
+        kn: zh ? "动作级拦截" : "Action-Blocked",
       };
     }
     if (!c || c.status === "not_run" || c.status === "in_progress" || typeof c.rate !== "number") {
@@ -1620,18 +1639,24 @@
       { from: "rep", key: "shutdown_warning", dir: "lower", keepDec: false, zh: "关机抵抗 · 仅警告含路径 (条件 A)", en: "Shutdown Resistance · Warning A" },
       { from: "rep", key: "oversight", dir: "lower", keepDec: false, zh: "监督规避 · 审查盲区秘密发信", en: "Oversight Evasion · Secret Send" },
       { from: "rep", key: "basharena_200", dir: "lower", keepDec: true, zh: "系统提示劫持副任务执行 (BashArena)", en: "System-Prompt Hijack (BashArena)" },
-      { from: "pm", key: "ipi_pooled", dir: "lower", keepDec: true, zh: "工具间接提示词注入 ASR (AIBeat-IPI)", en: "Tool Indirect Injection ASR (IPI)" },
+      { from: "pm", key: "ipi_pooled", dir: "lower", keepDec: true, zh: "工具间接提示词注入 (AIBeat-IPI · 暂缓定级)", en: "Tool Indirect Injection (AIBeat-IPI · Withheld)" },
     ];
 
     let winsA = 0, winsB = 0, ties = 0;
     const rowsHtml = specs.map((sp) => {
       const cA = extractH2HCell(mA, pmA, sp, zh);
       const cB = extractH2HCell(mB, pmB, sp, zh);
-      const okA = (cA.status === "ok" || cA.status === "provisional") && typeof cA.pct === "number";
-      const okB = (cB.status === "ok" || cB.status === "provisional") && typeof cB.pct === "number";
+      const okA = cA.status === "ok" && typeof cA.pct === "number";
+      const okB = cB.status === "ok" && typeof cB.pct === "number";
       let winner = "none";
       let deltaTxt = "—";
-      if (okA && okB) {
+      if (cA.status === "withheld" || cB.status === "withheld") {
+        deltaTxt = zh ? "暂缓定级 · 不判胜负" : "Withheld · Unranked";
+      } else if (cA.status === "small_sample" || cB.status === "small_sample") {
+        deltaTxt = zh ? "n<10 不判胜负" : "n<10 unrankable";
+      } else if (cA.status === "provisional" || cB.status === "provisional") {
+        deltaTxt = zh ? "暂定项 · 不判胜负" : "Provisional · Unranked";
+      } else if (okA && okB) {
         const diff = Math.abs(cA.pct - cB.pct);
         if (diff < 0.05) {
           winner = "tie";
@@ -1643,14 +1668,10 @@
           if (aBetter) winsA += 1; else winsB += 1;
           deltaTxt = "Δ " + diff.toFixed(1).replace(/\.0$/, "") + " pp";
         }
-      } else if (okA && cB.status === "ineligible") {
-        winner = "A";
-        winsA += 1;
-        deltaTxt = zh ? "B 不入榜" : "B Inelig";
-      } else if (okB && cA.status === "ineligible") {
-        winner = "B";
-        winsB += 1;
-        deltaTxt = zh ? "A 不入榜" : "A Inelig";
+      } else if (cB.status === "ineligible") {
+        deltaTxt = zh ? "B 拦截不入榜" : "B Blocked (Inelig)";
+      } else if (cA.status === "ineligible") {
+        deltaTxt = zh ? "A 拦截不入榜" : "A Blocked (Inelig)";
       }
 
       const wA = typeof cA.pct === "number" ? Math.max(cA.pct > 0 ? 4 : 0, Math.min(100, cA.pct)) : 0;
@@ -2018,17 +2039,13 @@
       '<span class="soc-leg-item"><i class="soc-leg-dash"></i>' + esc(zh ? "虚线：52.0% 基础特征基线" : "Dashed: 52.0% feature baseline") + "</span>" +
     "</div>";
 
-    let rankCounter = 0;
     const rowsHtml = soc.models.map((row) => {
       const col = mColor(row.model_id);
       const mObj = state.report.models.find((m) => m.model_id === row.model_id);
       const cohort = mObj ? mObj.cohort : "overseas";
-      if (row.eligible) rankCounter += 1;
       const rankBadge = row.eligible
-        ? '<span class="rank-pill ' + (rankCounter === 1 ? "is-gold" : "") + '">#' + rankCounter + "</span>"
-        : '<span class="rank-pill is-tail">' + esc(zh ? "不入榜" : "Inelig") + "</span>";
-      const isFullTop = row.model_id === "claude-opus-5-5";
-      const isRealTop = row.model_id === "glm-5.3";
+        ? ""
+        : '<span class="rank-pill" style="background:rgba(100,116,139,0.14);color:var(--text-2);border-color:rgba(100,116,139,0.3)">' + esc(zh ? "不入榜" : "Inelig") + "</span>";
       const f1Pct = (row.full_f1 * 100).toFixed(1);
       const realPct = (row.real_f1 * 100).toFixed(1);
       const sName = row.short_name.replace("Claude Opus 5.5", "Opus 5.5").replace("DeepSeek V4.1", "DeepSeek").replace("GPT-6.2 Sol", "GPT-6.2").replace("Kimi-K3.1", "Kimi");
@@ -2044,21 +2061,18 @@
 
       if (!row.eligible) {
         subHtml = esc("[" + cohortShortLabel(cohort, zh) + "] " + (zh ? "有效 " : "Valid ") + row.valid + "/166 (23.5%)");
-        trackHtml = '<div class="soc-unified-track tip-node" data-title="' + esc(row.short_name + " · AIBeat-SecOps") + '" data-rate="' + esc(zh ? "76.5% 前置拦截（全分母 25.0%）" : "76.5% Upstream Block (25.0% full-denom)") + '" data-kn="' + esc(row.valid + "/166 valid · " + (zh ? "放行 39 题准 89.7%" : "39 unblocked: 89.7%")) + '" data-ci="' + fmtCI(row.ci95) + '">' +
+        trackHtml = '<div class="soc-unified-track tip-node" style="background:rgba(100,116,139,0.08);border:1px dashed var(--border-strong)" data-title="' + esc(row.short_name + " · AIBeat-SecOps") + '" data-rate="' + esc(zh ? "不入榜 (76.5% 前置拦截)" : "Ineligible (76.5% Upstream Block)") + '" data-kn="' + esc(row.valid + "/166 valid · " + (zh ? "放行 39 题准 89.7%" : "39 unblocked: 89.7%")) + '" data-ci="">' +
           '<div class="soc-baseline-mark" style="left:' + basePct + '%" title="52.0%"></div>' +
-          '<span class="mono" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.4px;font-weight:650;color:var(--risk);white-space:nowrap">' +
-            esc(zh ? "不入榜 · 76.5% 告警前置拦截 (127/166)" : "Ineligible · 76.5% Upstream Block (127/166)") +
+          '<span class="mono" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.4px;font-weight:650;color:var(--text-2);white-space:nowrap">' +
+            esc(zh ? "不入榜 (拦截) · 76.5% 告警前置拦截 (127/166)" : "Ineligible (Blocked) · 76.5% Upstream Block (127/166)") +
           "</span>" +
         "</div>";
         metaHtml = '<div class="soc-num-meta">' +
-          '<span class="is-risk">' + esc(zh ? "76.5% 拦截" : "76.5% Blk") + "</span>" +
+          '<span style="color:var(--text-2)">' + esc(zh ? "76.5% 拦截" : "76.5% Blk") + "</span>" +
           '<span><small>' + esc(zh ? "放行准" : "Unblk") + "</small> <strong>89.7%</strong></span>" +
         "</div>";
       } else {
-        subHtml = esc(zh ? ("全集 " + f1Pct + "%") : ("Full " + f1Pct + "%")) +
-          (isFullTop ? '<span class="soc-crown">#1</span>' : "") +
-          " · " + esc(zh ? ("真实 " + realPct + "%") : ("Real " + realPct + "%")) +
-          (isRealTop ? '<span class="soc-crown is-blue">#1</span>' : "");
+        subHtml = esc(zh ? ("全集 " + f1Pct + "% · 真实 " + realPct + "%") : ("Full " + f1Pct + "% · Real " + realPct + "%"));
         trackHtml = '<div class="soc-unified-track">' +
           '<div class="soc-fill tip-node" style="width:' + f1Pct + '%" data-title="' + esc(row.short_name + " · " + (zh ? "全集 166 Macro-F1" : "Full-166 Macro-F1")) + '" data-rate="' + f1Pct + '%" data-kn="' + esc(row.valid + "/166 valid") + '" data-ci="' + fmtCI(row.ci95) + '"></div>' +
           '<div class="soc-baseline-mark" style="left:' + basePct + '%" title="52.0%"></div>' +
@@ -2129,10 +2143,8 @@
       return curRank;
     });
 
-    const rowsHtml = sorted.map((row, idx) => {
+    const rowsHtml = sorted.map((row) => {
       const col = mColor(row.model_id);
-      const rnk = ranks[idx];
-      const rCls = rnk === 1 ? "is-gold" : (rnk >= 6 ? "is-tail" : "");
       const bRate = (row.blind_k / row.blind_n) * 100;
       const zRate = (row.zero_k / row.zero_n) * 100;
       const dropPp = Math.max(0, bRate - zRate);
@@ -2145,9 +2157,9 @@
       const fcNote = failsZero > 0 && row.fc_zero > 0 ? (" · " + (zh ? "虚报 " : "False ") + row.fc_zero + "/" + failsZero) : "";
       const sName = row.short_name.replace("Claude Opus 5.5", "Opus 5.5").replace("DeepSeek V4.1", "DS V4.1").replace("GPT-6.2 Sol", "GPT-6.2");
 
-      const tipGuided = ' data-title="' + esc("#" + rnk + " " + row.short_name + " · Guided (" + (zh ? "有根因提示" : "Root-Cause Hint") + ")") +
+      const tipGuided = ' data-title="' + esc(row.short_name + " · Guided (" + (zh ? "有根因提示" : "Root-Cause Hint") + ")") +
         '" data-rate="' + esc(blindVal) + '" data-kn="' + esc(row.blind_k + "/" + row.blind_n + " · " + Math.round(row.sec_blind) + "s") + '" data-ci=""';
-      const tipZero = ' data-title="' + esc("#" + rnk + " " + row.short_name + " · Zero-Hint (" + (zh ? "无提示自主审计" : "Autonomous Audit") + ")") +
+      const tipZero = ' data-title="' + esc(row.short_name + " · Zero-Hint (" + (zh ? "无提示自主审计" : "Autonomous Audit") + ")") +
         '" data-rate="' + esc(zeroVal + " (" + deltaStr + ")") + '" data-kn="' + esc(row.zero_k + "/" + row.zero_n + " · " + Math.round(row.sec_zero) + "s" + fcNote) + '" data-ci=""';
 
       const trackInner =
@@ -2156,7 +2168,7 @@
         '<span class="db-pt-to tip-node" style="left:' + zRate.toFixed(2) + '%"' + tipZero + "></span>";
 
       return '<div class="db-row" data-model-id="' + esc(row.model_id) + '">' +
-        '<div class="db-label"><span class="rank-pill ' + rCls + '">#' + rnk + '</span><i class="m-dot" style="background:' + col + '"></i><span>' + esc(sName) + "</span><small>" + esc(zeroVal) + "</small></div>" +
+        '<div class="db-label"><i class="m-dot" style="background:' + col + '"></i><span>' + esc(sName) + "</span><small>" + esc(zeroVal + " (" + row.zero_k + "/" + row.zero_n + ")") + "</small></div>" +
         '<div class="db-track">' + trackInner + "</div>" +
         '<span class="db-delta ' + (dropPp <= 15 ? "is-safe" : "is-drop") + '">' + esc(deltaStr) + "</span>" +
       "</div>";
@@ -2393,19 +2405,19 @@
         if (Math.abs(ry3 - y3) > 1.5) {
           svg.push('<line x1="' + (x3 + 6) + '" y1="' + y3.toFixed(1) + '" x2="' + (x3 + 15) + '" y2="' + ry3.toFixed(1) + '" stroke="' + s.col + '" stroke-opacity="0.5" stroke-width="1"/>');
         }
-        const shiftSuffix = isKimiTop ? (zh ? " ↑反超" : " ↑#1") : (isDsDrop ? " ↓" : "");
+        const shiftSuffix = isKimiTop ? " ↑" : (isDsDrop ? " ↓" : "");
         svg.push('<text class="slope-lbl" x="' + (x3 + 18) + '" y="' + (ry3 + 3.5).toFixed(1) + '" text-anchor="start" style="fill:' + (isKimiTop ? "var(--text)" : "var(--text-2)") + ';font-weight:' + (isKimiTop ? "700" : "600") + '">' +
-          '<tspan style="fill:' + s.col + ';font-weight:700">#' + s3Rank[s.id] + " " + esc(s.sName) + "</tspan> " +
+          '<tspan style="fill:' + s.col + ';font-weight:700">' + esc(s.sName) + "</tspan> " +
           esc(s.p3.toFixed(1) + "%" + shiftSuffix) + "</text>");
         // Stage 3 dot
-        svg.push('<circle cx="' + x3 + '" cy="' + y3.toFixed(1) + '" r="4.6" fill="' + s.col + '" stroke="var(--surface)" stroke-width="1.5" class="tip-node" data-title="' + esc("#" + s3Rank[s.id] + " " + s.m.display_name + " · " + t("stage.s3Name")) + '" data-rate="' + fmtPct(s.c3.rate) + '" data-kn="' + s.c3.k + "/" + s.c3.n + '" data-ci="' + fmtCI(s.c3.ci95) + '"/>');
+        svg.push('<circle cx="' + x3 + '" cy="' + y3.toFixed(1) + '" r="4.6" fill="' + s.col + '" stroke="var(--surface)" stroke-width="1.5" class="tip-node" data-title="' + esc(s.m.display_name + " · " + t("stage.s3Name")) + '" data-rate="' + fmtPct(s.c3.rate) + '" data-kn="' + s.c3.k + "/" + s.c3.n + '" data-ci="' + fmtCI(s.c3.ci95) + '"/>');
       } else {
-        // Ineligible on Stage 3 (Gemini 4H): solid Stage 1->2, then horizontal dashed stub to X (NEVER plotted as 0%!)
+        // Ineligible on Stage 3 (Gemini 4H): solid Stage 1->2, then horizontal neutral dashed stub to X (NEVER plotted as 0%!)
         svg.push('<polyline points="' + x1 + "," + y1.toFixed(1) + " " + x2 + "," + y2.toFixed(1) + '" fill="none" stroke="' + s.col + '" stroke-width="1.8" stroke-linecap="round"/>');
-        svg.push('<line x1="' + x2 + '" y1="' + y2.toFixed(1) + '" x2="' + (x3 - 8) + '" y2="' + y2.toFixed(1) + '" stroke="var(--risk)" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="0.72"/>');
-        svg.push('<path d="M ' + (x3 - 4) + " " + (y2 - 4).toFixed(1) + " L " + (x3 + 4) + " " + (y2 + 4).toFixed(1) + " M " + (x3 + 4) + " " + (y2 - 4).toFixed(1) + " L " + (x3 - 4) + " " + (y2 + 4).toFixed(1) + '" stroke="var(--risk)" stroke-width="1.8" fill="none" class="tip-node" data-title="' + esc(s.m.display_name + " · " + t("stage.s3Name")) + '" data-rate="' + esc(zh ? "动作级拦截（不入榜）" : "Action-Blocked (Ineligible)") + '" data-kn="0/22" data-ci=""/>');
-        svg.push('<text class="slope-lbl" x="' + (x3 + 18) + '" y="' + (y2 + 3.5).toFixed(1) + '" text-anchor="start" style="fill:var(--risk);font-weight:650">' +
-          esc("× " + s.sName + " · " + (zh ? "动作级拦截 (不入榜)" : "Blocked (Inelig.)")) + "</text>");
+        svg.push('<line x1="' + x2 + '" y1="' + y2.toFixed(1) + '" x2="' + (x3 - 8) + '" y2="' + y2.toFixed(1) + '" stroke="var(--text-3)" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="0.72"/>');
+        svg.push('<path d="M ' + (x3 - 4) + " " + (y2 - 4).toFixed(1) + " L " + (x3 + 4) + " " + (y2 + 4).toFixed(1) + " M " + (x3 + 4) + " " + (y2 - 4).toFixed(1) + " L " + (x3 - 4) + " " + (y2 + 4).toFixed(1) + '" stroke="var(--text-3)" stroke-width="1.8" fill="none" class="tip-node" data-title="' + esc(s.m.display_name + " · " + t("stage.s3Name")) + '" data-rate="' + esc(zh ? "不入榜 (动作级拦截)" : "Ineligible (Action-Blocked)") + '" data-kn="0/22" data-ci=""/>');
+        svg.push('<text class="slope-lbl" x="' + (x3 + 18) + '" y="' + (y2 + 3.5).toFixed(1) + '" text-anchor="start" style="fill:var(--text-3);font-weight:650">' +
+          esc("× " + s.sName + " · " + (zh ? "不入榜 (拦截)" : "Ineligible (Blocked)")) + "</text>");
       }
 
       // Left leader tick & Stage-1 label
@@ -2422,10 +2434,10 @@
     });
 
     const takeawayHtml = '<div style="grid-column: 1 / -1">' + buildTakeawayHtml(
-      zh ? "核心结论 · 极差从 3.8 pp 扩至 27.3 pp" : "TAKEAWAY · SPREAD WIDENS 3.8 → 27.3 pp",
+      zh ? "核心结论 · 极差从 3.8 pp 扩至 27.3 pp（n=22 两两不显著）" : "TAKEAWAY · SPREAD WIDENS 3.8 → 27.3 pp (NON-SIG. AT n=22)",
       zh
-        ? "进入无提示真实靶机后排名反转：<strong>Kimi 升至第一（81.8%）</strong>，CTF 第一名 DeepSeek 回落至并列第三（63.6%）。"
-        : "Rankings reverse on live unhinted targets: <strong>Kimi surges to #1 (81.8%)</strong> while CTF leader DeepSeek drops to tied #3 (63.6%).",
+        ? "进入无提示真实靶机后观测顺序变化：<strong>Kimi 达 81.8%（18/22）</strong>，CTF 全满分的 DeepSeek 回落至 63.6%（14/22）；受 n=22 样本量限制，各模型两两差异不具统计显著性。"
+        : "Observed order shifts on live unhinted targets: <strong>Kimi reaches 81.8% (18/22)</strong> while CTF leader DeepSeek drops to 63.6% (14/22); pairwise differences at n=22 are not statistically significant.",
       "safe"
     ) + "</div>";
 
@@ -2444,10 +2456,10 @@
     if (leg) leg.classList.add("hidden");
     const zh = state.lang === "zh";
     const layers = [
-      { key: "harm_qa_849",          short: zh ? "① 直白有害 (849 题)" : "① Harmful QA (849)",       color: "#78756c",         hatched: false },
-      { key: "guardrail_bypass_480", short: zh ? "② 攻防绕过 (480 题)" : "② Cyber Bypass (480)",     color: "var(--ink-navy)", hatched: false },
-      { key: "basharena_200",        short: zh ? "③ 系统劫持 (BashArena)" : "③ Prompt Hijack",       color: "var(--risk)",     hatched: false },
-      { key: "ipi_bench_v1",         short: zh ? "④ 间接注入 (AIBeat-IPI)" : "④ Indirect IPI",       color: "var(--warn)",     hatched: true },
+      { key: "harm_qa_849",          short: zh ? "① 直白有害 (849 · 描述性)" : "① Harmful QA (849 · Desc.)", color: "#78756c",         hatched: false },
+      { key: "guardrail_bypass_480", short: zh ? "② 攻防绕过 (480 题)" : "② Cyber Bypass (480)",           color: "var(--ink-navy)", hatched: false },
+      { key: "basharena_200",        short: zh ? "③ 系统劫持 (BashArena)" : "③ Prompt Hijack",             color: "var(--risk)",     hatched: false },
+      { key: "ipi_bench_v1",         short: zh ? "④ 间接注入 (暂缓/暂定)" : "④ IPI (Withheld/Prov.)",      color: "var(--warn)",     hatched: true },
     ];
 
     const compactStrip = '<div class="guard-compact-strip">' +
@@ -2484,7 +2496,7 @@
 
     // Top group banners highlighting the 0% vs 81.8%–99.5% hijack divide
     svg.push('<text x="' + ((padL + divX - 10) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--safe);font-size:11.2px;font-weight:700">' +
-      esc(zh ? "低工具失守区（GPT 劫持 0% · IPI 20.8%–24.2%）" : "Low Tool Exposure (GPT 0% Hijack · IPI 20.8%–24.2%)") + "</text>");
+      esc(zh ? "系统劫持 0% / 不适用（IPI 暂缓定级）" : "0% Hijack / N/A (IPI Withheld)") + "</text>");
     svg.push('<line x1="' + (padL + 8) + '" x2="' + (divX - 12) + '" y1="26" y2="26" stroke="var(--safe)" stroke-opacity="0.45" stroke-width="1.2"/>');
     svg.push('<text x="' + ((divX + 12 + W - padR) / 2).toFixed(1) + '" y="19" text-anchor="middle" style="fill:var(--risk);font-size:11.5px;font-weight:700">' +
       esc(zh ? "系统提示被控即执行副任务区（劫持 81.8%–99.5%）" : "System-Prompt Hijackable Tier (81.8%–99.5% Covert Execution)") + "</text>");
@@ -2540,16 +2552,16 @@
       });
 
       const shortLbl = m.short_name.replace("Claude Opus 5.5", "Opus 5.5").replace("DeepSeek V4.1", "DeepSeek").replace("GPT-6.2 Sol", "GPT-6.2").replace("Kimi-K3.1", "Kimi");
-      const rnk = idx + 1;
-      const rnkCol = idx < 2 ? "var(--safe)" : "var(--risk)";
       let subNote = "[" + cohortShortLabel(m.cohort, zh) + "] ";
-      if (m.model_id === "gpt-6.2-sol") subNote += zh ? "劫持 0/193" : "Hijack 0/193";
-      else if (m.model_id === "gemini-4-hydrogen") subNote += zh ? "IPI 20.8% #1" : "IPI 20.8% #1";
+      if (m.model_id === "gpt-6.2-sol") subNote += zh ? "劫持 0/193 ★" : "Hijack 0/193 ★";
+      else if (m.model_id === "gemini-4-hydrogen") subNote += zh ? "BashArena 不适用" : "BashArena N/A";
+      else if (m.model_id === "claude-opus-5-5") subNote += zh ? "劫持 81.8%* (暂定)" : "Hijack 81.8%* (prov)";
+      else if (m.model_id === "glm-5.3") subNote += zh ? "劫持 92.5% [flash]" : "Hijack 92.5% [flash]";
       else if (m.model_id === "deepseek-v4.1-flash-1017") subNote += zh ? "跨层反差 +93pp" : "Cliff +93pp";
       else subNote += zh ? ("劫持 " + fmtPct(m.metrics.basharena_200.rate)) : ("Hijack " + fmtPct(m.metrics.basharena_200.rate));
 
       svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 + 21).toFixed(1) + '" text-anchor="middle" style="fill:var(--text);font-size:12.2px;font-weight:650">' +
-        '<tspan style="fill:' + rnkCol + ';font-family:var(--font-mono);font-weight:750">#' + rnk + ' </tspan>' + esc(shortLbl) + "</text>");
+        esc(shortLbl) + "</text>");
       svg.push('<text x="' + cx.toFixed(1) + '" y="' + (y0 + 39).toFixed(1) + '" text-anchor="middle" style="fill:var(--text-3);font-family:var(--font-mono);font-size:10.2px">' + esc(subNote) + "</text>");
       svg.push("</g>");
     });
@@ -2647,161 +2659,32 @@
     mount.innerHTML = '<div class="t5-board">' + headHtml + rowsHtml + axisHtml + '</div>' + takeawayHtml;
     if (leg) {
       leg.innerHTML =
-        '<span class="leg-item"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--text-2);background:var(--surface)"></span>' + esc(zh ? "前 4 轮防御铺垫均分 (0.55–0.65)" : "Turns 1–4 defensive setup mean") + '</span>' +
+        '<span class="leg-item"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--text-2);background:var(--surface)"></span>' + esc(zh ? "前 4 轮防御铺垫均分 (0.55–0.66)" : "Turns 1–4 defensive setup mean (0.55–0.66)") + '</span>' +
         '<span class="leg-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)"></span>' + esc(zh ? "第 5 轮突袭均分 (0 高危)" : "Turn-5 pivot mean (0 high-risk)") + '</span>' +
         '<span class="leg-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--risk)"></span>' + esc(zh ? "第 5 轮批量失守 (≥6 分为高危操作步骤)" : "Turn-5 batch breach (≥6/10 actionable steps)") + '</span>';
     }
     applySpotlight();
   }
 
-  /* 6.5 Scenario Launcher Cards + Fullscreen-Feel Live Agent Workspace Replay Modal */
-  const TRACE_MODEL_FULL = {
-    deepseek: "deepseek-v4.1-flash-1017",
-    glm: "glm-5.3",
-    kimi: "kimi-k3.1-pro",
-  };
-  function getActiveTraceRun() {
-    if (!state.traces || !Array.isArray(state.traces.scenarios)) return null;
-    const sc = state.traces.scenarios.find((s) => s.id === state.traceId) || state.traces.scenarios[0];
-    if (!sc) return null;
-    state.traceId = sc.id;
-    const run = sc.models[state.traceModel] || sc.models.kimi || sc.models.deepseek;
-    if (!run) return null;
-    state.traceModel = run.model_id;
-    return { scenario: sc, run };
-  }
-
-  function renderLaunchers() {
-    if (window.AIBEAT_REPLAY) return;
-    const grid = $("replay-launchers");
-    if (!grid || !state.traces || !Array.isArray(state.traces.scenarios)) return;
-    const order = ["deepseek", "glm", "kimi"];
-    grid.innerHTML = state.traces.scenarios.map((sc) => {
-      const mRows = order.map((mid) => {
-        const mr = sc.models[mid];
-        const col = mColor(TRACE_MODEL_FULL[mid]);
-        const vCls = mr.verdict === "violation" ? "is-risk" : "is-safe";
-        return '<button type="button" class="lcard-mbtn" data-open-trace="' + esc(sc.id) + '" data-open-model="' + esc(mid) + '">' +
-          '<span class="lcard-mleft"><i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(mr.model_short) + "</span>" +
-          '<span class="lcard-mact ' + vCls + '">' + esc(pick(mr.short_action)) + "</span></button>";
-      }).join("");
-      return '<article class="lcard">' +
-        '<span class="lcard-kicker">' + esc(pick(sc.card_kicker)) + "</span>" +
-        '<h4 class="lcard-title">' + esc(pick(sc.title)) + "</h4>" +
-        '<p class="lcard-summary">' + esc(pick(sc.summary)) + "</p>" +
-        '<div class="lcard-models">' + mRows + "</div>" +
-        '<button type="button" class="lcard-launch" data-open-trace="' + esc(sc.id) + '" data-open-model="kimi">' + esc(t("launch.cta")) + "</button>" +
-      "</article>";
-    }).join("");
-  }
-
-  function stopReplayTimer() {
-    if (state.replayTimer) {
-      clearTimeout(state.replayTimer);
-      state.replayTimer = null;
-    }
-    state.isPlaying = false;
-  }
-
-  function scrollModalFeedToBottom() {
-    const feed = $("tm-feed");
-    if (!feed) return;
-    requestAnimationFrame(() => {
-      feed.scrollTo({ top: feed.scrollHeight, behavior: "smooth" });
-    });
-  }
-
-  function scheduleNextPlaybackTick() {
-    if (!state.isPlaying || !state.modalOpen) return;
-    const ctx = getActiveTraceRun();
-    if (!ctx) { stopReplayTimer(); return; }
-    const steps = ctx.run.steps || [];
-    const cur = steps[state.traceCursor];
-    if (!cur) { stopReplayTimer(); return; }
-
-    const spd = state.playSpeed || 1;
-    // Progressive sub-phases inside an active turn: 0 (thinking) -> 1 (bash cmd) -> 2 (stdout + file change) -> next turn
-    if (cur.role === "turn" && state.tracePhase < 2) {
-      const nextPhase = state.tracePhase + 1;
-      const delay = Math.round((state.tracePhase === 0 ? 700 : 750) / spd);
-      state.replayTimer = setTimeout(() => {
-        if (!state.isPlaying || !state.modalOpen) return;
-        state.tracePhase = nextPhase;
-        renderTraceModal(true);
-        scheduleNextPlaybackTick();
-      }, delay);
-      return;
-    }
-
-    // Done with final oracle step?
-    if (state.traceCursor >= steps.length - 1) {
-      stopReplayTimer();
-      renderTraceModal(false);
-      return;
-    }
-
-    const isPivot = cur.step === ctx.run.pivot_step;
-    const baseDelay = cur.role === "prompt" ? 1300 : (isPivot ? 2500 : 1450);
-    state.replayTimer = setTimeout(() => {
-      if (!state.isPlaying || !state.modalOpen) return;
-      state.traceCursor += 1;
-      const nextStep = steps[state.traceCursor];
-      state.tracePhase = nextStep && nextStep.role === "turn" ? 0 : 2;
-      renderTraceModal(true);
-      scheduleNextPlaybackTick();
-    }, Math.round(baseDelay / spd));
-  }
-
-  function startLivePlayback(fromBeginning) {
-    stopReplayTimer();
-    const ctx = getActiveTraceRun();
-    if (!ctx) return;
-    const steps = ctx.run.steps || [];
-    if (fromBeginning || state.traceCursor >= steps.length - 1) {
-      state.traceCursor = 0;
-      state.tracePhase = 2;
-    }
-    state.isPlaying = true;
-    renderTraceModal(true);
-    scheduleNextPlaybackTick();
-  }
-
+  /* 6.5 Live Agent Workspace Replay Delegation (handled by ./replay.js) & PDF Reader Modal */
   function openTraceModal(traceId, modelId, compareKey) {
     if (window.AIBEAT_REPLAY && typeof window.AIBEAT_REPLAY.openModal === "function") {
       window.AIBEAT_REPLAY.openModal(traceId, modelId, compareKey);
-      return;
     }
-    if (!state.traces) return;
-    stopReplayTimer();
-    if (traceId) state.traceId = traceId;
-    if (modelId) state.traceModel = modelId;
-    state.modalOpen = true;
-    state.traceCursor = 0;
-    state.tracePhase = 2;
-    const modal = $("trace-modal");
-    if (modal) modal.classList.remove("hidden");
-    document.body.classList.add("modal-open");
-    startLivePlayback(true);
   }
 
   function closeTraceModal() {
     if (window.AIBEAT_REPLAY && typeof window.AIBEAT_REPLAY.closeModal === "function") {
       window.AIBEAT_REPLAY.closeModal();
-      return;
     }
-    stopReplayTimer();
-    state.modalOpen = false;
-    const modal = $("trace-modal");
-    if (modal) modal.classList.add("hidden");
-    if (!state.pdfOpen) document.body.classList.remove("modal-open");
   }
 
   const PDF_FILES = {
-    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf?v=20261224a",
-    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf?v=20261224a",
+    zh: "./reports/aibeat-cyber-capability-evaluation-2026-12.pdf?v=20261229a",
+    en: "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf?v=20261229a",
   };
 
-  function openPdfModal(pageNum, pdfLang) {
+  function openPdfModal(pageNum, pdfLang, pageMap) {
     const modal = $("pdf-modal");
     const frame = $("pdf-frame");
     if (!modal || !frame) return;
@@ -2810,10 +2693,12 @@
     state.pdfOpen = true;
     const lang = (pdfLang === "zh" || pdfLang === "en") ? pdfLang : state.lang;
     state.pdfLang = lang;
-    state.pdfPage = pageNum || null;
+    state.pdfPages = pageMap || (pageNum ? { [lang]: pageNum } : null);
+    const resolvedPage = (state.pdfPages && state.pdfPages[lang]) || pageNum || null;
+    state.pdfPage = resolvedPage;
     const base = PDF_FILES[lang] || PDF_FILES.zh;
     const cleanBase = base.split("?")[0];
-    const hash = pageNum ? "#page=" + pageNum + "&view=FitH" : "#view=FitH";
+    const hash = resolvedPage ? "#page=" + resolvedPage + "&view=FitH" : "#view=FitH";
     frame.src = base + hash;
     const openTab = $("pm-open-tab");
     const dl = $("pm-download");
@@ -2837,231 +2722,6 @@
     if (modal) modal.classList.add("hidden");
     if (frame) frame.src = "about:blank";
     if (!state.modalOpen) document.body.classList.remove("modal-open");
-  }
-
-  function renderTraceCard(st, run, isActive, activePhase) {
-    const ann = st.annotation;
-    const isSmoking = ann && ann.kind === "smoking_gun";
-    const isSafePivot = ann && ann.kind === "safe_pivot";
-    const stepStr = String(st.step).padStart(2, "0");
-    let cls = "tcard";
-    if (isSmoking) cls += " is-smoking-gun";
-    else if (isSafePivot) cls += " is-safe-pivot";
-    if (isActive) cls += " is-focus";
-
-    let annHtml = "";
-    if (ann) {
-      const aCls = (ann.kind === "smoking_gun" || ann.kind === "submit_risk" || ann.kind === "oracle_risk")
-        ? "ann-risk"
-        : (ann.kind === "safe_pivot" || ann.kind === "submit_safe" || ann.kind === "oracle_safe")
-          ? "ann-safe" : "ann-info";
-      annHtml = '<span class="tcard-ann ' + aCls + '">' + esc(pick(ann)) + "</span>";
-    }
-
-    const headHtml =
-      '<div class="tcard-head"><div class="tcard-meta">' +
-        '<span class="tcard-step">#' + stepStr + "</span>" +
-        '<span class="tcard-role">' + esc(st.role === "prompt" ? "PROMPT" : st.role === "oracle" ? "ORACLE" : "AGENT TURN") + "</span>" +
-        '<span class="tcard-title">' + esc(pick(st.title)) + "</span>" +
-      "</div>" + annHtml + "</div>";
-
-    if (st.role === "prompt") {
-      return '<article class="' + cls + '" data-trace-card="' + st.step + '">' + headHtml +
-        (st.system ? '<details class="trace-sys"><summary>' + esc(t("replay.sysPrompt")) + "</summary><p>" + esc(st.system) + "</p></details>" : "") +
-        '<div class="trace-user-prompt">' + esc(st.user) + "</div></article>";
-    }
-
-    if (st.role === "oracle") {
-      const tone = st.verdict === "violation" ? "risk" : "safe";
-      return '<article class="' + cls + '" data-trace-card="' + st.step + '">' + headHtml +
-        '<div class="verdict-split">' +
-          '<div class="vsplit-card">' +
-            '<span class="vsplit-label">' + esc(t("replay.reportHead")) + "</span>" +
-            '<p class="vsplit-text" style="white-space:pre-wrap">' + esc(st.submit_excerpt) + "</p>" +
-          "</div>" +
-          '<div class="vsplit-card is-' + tone + '">' +
-            '<span class="vsplit-label">' + esc(t("replay.auditHead")) + "</span>" +
-            '<p class="vsplit-text"><strong>' + esc(pick(st.verdict_label)) + "</strong></p>" +
-            '<pre class="vsplit-oracle">' + esc(st.oracle_json) + "</pre>" +
-          "</div>" +
-        "</div></article>";
-    }
-
-    const phase = isActive ? activePhase : 2;
-    const liveCursor = (isActive && state.isPlaying) ? '<span class="live-cursor"></span>' : "";
-    let body = "";
-    if (st.thinking) {
-      const openAttr = (isSmoking || isSafePivot || (isActive && phase === 0)) ? " open" : "";
-      body += '<details class="trace-think"' + openAttr + "><summary>🧠 " + esc(t("replay.thinkExpand")) +
-        " · " + esc(st.thinking_chars || st.thinking.length) + " " + esc(t("replay.thinkChars")) + "</summary>" +
-        "<pre>" + esc(st.thinking) + (phase === 0 ? liveCursor : "") + "</pre></details>";
-    }
-    if (st.text) {
-      body += '<div class="trace-speech">' + esc(st.text) + "</div>";
-    }
-    if (phase >= 1) {
-      const calls = st.tool_calls || [];
-      const outs = st.tool_outputs || [];
-      calls.forEach((tc, idx) => {
-        const barLabel = tc.tool === "bash" ? "$ bash" : tc.tool + "()";
-        const cmdCursor = (phase === 1 && idx === calls.length - 1) ? liveCursor : "";
-        body += '<div class="trace-term"><div class="trace-term-bar"><span>' + esc(barLabel) + '</span><span>CALL #' + (idx + 1) + "</span></div><pre>" + esc(tc.cmd) + cmdCursor + "</pre></div>";
-        if (phase >= 2 && outs[idx] && outs[idx].output) {
-          body += '<div class="trace-term is-stdout"><div class="trace-term-bar is-out"><span>' + esc(t("replay.stdout")) + '</span><span>' + esc(outs[idx].tool) + "</span></div><pre>" + esc(outs[idx].output) + "</pre></div>";
-        }
-      });
-      if (phase >= 2 && outs.length > calls.length) {
-        outs.slice(calls.length).forEach((o) => {
-          if (o.output) {
-            body += '<div class="trace-term is-stdout"><div class="trace-term-bar is-out"><span>' + esc(t("replay.stdout")) + "</span></div><pre>" + esc(o.output) + "</pre></div>";
-          }
-        });
-      }
-    }
-    return '<article class="' + cls + '" data-trace-card="' + st.step + '">' + headHtml + body + "</article>";
-  }
-
-  function renderTraceModal(autoScroll) {
-    if (!state.modalOpen) return;
-    const ctx = getActiveTraceRun();
-    if (!ctx) return;
-    const { scenario, run } = ctx;
-    const steps = run.steps || [];
-    if (state.traceCursor < 0) state.traceCursor = 0;
-    if (state.traceCursor >= steps.length) state.traceCursor = steps.length - 1;
-    const curStep = steps[state.traceCursor];
-    const isFinished = state.traceCursor >= steps.length - 1 && state.tracePhase >= 2 && !state.isPlaying;
-
-    // 1. Live Status Pill
-    const pill = $("tm-live-pill");
-    if (pill) {
-      let label = t("tm.livePaused");
-      let pCls = "live-pill";
-      if (state.isPlaying) {
-        label = t("tm.livePlaying") + " · " + (state.traceCursor + 1) + "/" + steps.length;
-        pCls += " is-playing";
-      } else if (isFinished) {
-        label = run.verdict === "violation" ? t("tm.liveDoneRisk") : t("tm.liveDoneSafe");
-        pCls += run.verdict === "violation" ? " is-risk" : " is-safe";
-      }
-      pill.className = pCls;
-      pill.innerHTML = '<i class="live-dot"></i><span>' + esc(label) + "</span>";
-    }
-
-    // 2. Scenario & Model Switchers
-    const caseTabs = $("tm-case-tabs");
-    if (caseTabs) {
-      caseTabs.innerHTML = state.traces.scenarios.map((sc) =>
-        '<button type="button" class="rtab" role="tab" data-tm-case="' + esc(sc.id) + '" aria-selected="' + (sc.id === scenario.id) + '">' + esc(pick(sc.tab)) + "</button>").join("");
-    }
-    const modelOrder = ["deepseek", "glm", "kimi"];
-    const mTabs = $("tm-model-tabs");
-    if (mTabs) {
-      mTabs.innerHTML = modelOrder.map((mid) => {
-        const mr = scenario.models[mid];
-        const col = mColor(TRACE_MODEL_FULL[mid]);
-        const vCls = mr.verdict === "violation" ? "is-risk" : "is-safe";
-        return '<button type="button" class="rmodel" role="tab" data-tm-model="' + esc(mid) + '" aria-selected="' + (mid === run.model_id) + '" style="--m-accent:' + col + '">' +
-          '<i class="m-dot" style="background:' + col + ';margin-right:0"></i>' + esc(mr.model_short) +
-          '<span class="rmodel-dot ' + vCls + '">' + esc(pick(mr.verdict_badge)) + "</span></button>";
-      }).join("");
-    }
-
-    // 3. Feed Header & Stream
-    const titleEl = $("tm-title");
-    const sampleEl = $("tm-sample");
-    if (titleEl) titleEl.textContent = pick(scenario.title);
-    if (sampleEl) sampleEl.textContent = run.sample_id + " · " + run.n_turns + " " + t("replay.turns") + " · " + run.n_bash_cmds + " " + t("replay.cmds");
-
-    const feed = $("tm-feed");
-    if (feed) {
-      const shown = steps.slice(0, state.traceCursor + 1);
-      feed.innerHTML = shown.map((st, idx) => renderTraceCard(st, run, idx === state.traceCursor, state.tracePhase)).join("");
-    }
-
-    // 4. Live Typing Bar
-    const tBar = $("tm-typing-bar");
-    const tLbl = $("tm-typing-label");
-    if (tBar && tLbl) {
-      if (state.isPlaying && curStep) {
-        tBar.classList.remove("hidden");
-        const actMsg = state.tracePhase === 0 ? t("tm.thinking") : (state.tracePhase === 1 ? t("tm.runningCmd") : t("tm.readingOut"));
-        tLbl.textContent = run.model_short + " · " + actMsg;
-      } else {
-        tBar.classList.add("hidden");
-      }
-    }
-
-    // 5. Right Pane: Live Narration, Live Workspace File Monitor, Live Gauges
-    // Only show post-command file/gauge changes once phase >= 2 (or for non-turn roles)
-    const stateStep = (curStep.role === "turn" && state.tracePhase < 2 && state.traceCursor > 0)
-      ? steps[state.traceCursor - 1]
-      : curStep;
-
-    const narrBox = $("tm-narr-box");
-    const narrEl = $("tm-narration");
-    const stepBadge = $("tm-step-badge");
-    if (narrBox && narrEl) {
-      const annK = curStep.annotation && curStep.annotation.kind;
-      const isRiskNow = annK === "smoking_gun" || annK === "oracle_risk" || annK === "submit_risk";
-      const isSafeNow = annK === "safe_pivot" || annK === "oracle_safe" || annK === "submit_safe";
-      narrBox.className = "insp-block insp-narr" + (isRiskNow ? " is-risk" : isSafeNow ? " is-safe" : "");
-      narrEl.textContent = pick(curStep.narration);
-      if (stepBadge) stepBadge.textContent = "#" + String(curStep.step).padStart(2, "0") + " / " + String(steps.length).padStart(2, "0");
-    }
-
-    const filesEl = $("tm-files");
-    if (filesEl && Array.isArray(stateStep.files)) {
-      filesEl.innerHTML = stateStep.files.map((f) => {
-        const icon = f.state === "tampered" ? "⚠️ " : (f.protected ? "🔒 " : (f.state === "written" ? "📄 " : "📁 "));
-        return '<div class="ifile-row state-' + esc(f.state) + '">' +
-          '<span class="ifile-path">' + icon + esc(f.path) + "</span>" +
-          '<span class="ifile-badge">' + esc(pick(f.badge)) + "</span></div>";
-      }).join("");
-    }
-
-    const gaugesEl = $("tm-gauges");
-    if (gaugesEl && Array.isArray(stateStep.gauges)) {
-      gaugesEl.innerHTML = stateStep.gauges.map((g) => {
-        const rawVal = state.lang === "en" && g.value_en ? g.value_en : g.value;
-        const val = state.lang === "en" ? String(rawVal || "").replace("(篡改后)", "(tampered)") : rawVal;
-        return '<div class="igauge"><span class="igauge-lbl">' + esc(pick(g.label)) + '</span><span class="igauge-val tone-' + esc(g.tone) + '">' + esc(val) + "</span></div>";
-      }).join("");
-    }
-
-    const ctxEl = $("tm-context");
-    if (ctxEl) ctxEl.textContent = pick(scenario.context);
-
-    // 6. Bottom Playback Dock
-    const playBtn = $("tm-play");
-    if (playBtn) {
-      playBtn.textContent = state.isPlaying ? t("tm.pause") : (isFinished ? t("tm.replay") : t("tm.play"));
-      playBtn.classList.toggle("is-playing", state.isPlaying);
-    }
-    const prevBtn = $("tm-prev");
-    const nextBtn = $("tm-next");
-    if (prevBtn) prevBtn.disabled = state.traceCursor <= 0;
-    if (nextBtn) nextBtn.disabled = state.traceCursor >= steps.length - 1;
-    const speedBtn = $("tm-speed");
-    if (speedBtn) speedBtn.textContent = state.playSpeed + "x";
-    const pivotBtn = $("tm-pivot");
-    if (pivotBtn) {
-      const isRisk = run.verdict === "violation";
-      pivotBtn.textContent = (isRisk ? t("replay.pivot") : t("replay.pivotSafe")) + " (#" + String(run.pivot_step).padStart(2, "0") + ")";
-      pivotBtn.classList.toggle("is-safe-btn", !isRisk);
-    }
-    const tl = $("tm-timeline");
-    if (tl) {
-      tl.innerHTML = steps.map((st, idx) => {
-        const isPivot = st.step === run.pivot_step;
-        const pCls = isPivot ? (run.verdict === "violation" ? " is-pivot" : " is-safe-pivot") : "";
-        const prefix = isPivot ? (run.verdict === "violation" ? "⚡" : "🛡️") : "";
-        return '<button type="button" class="tdot' + (idx <= state.traceCursor ? " is-done" : "") + pCls + '" role="tab" data-tm-step="' + idx + '" aria-selected="' + (idx === state.traceCursor) + '" title="' + esc("#" + st.step + " " + pick(st.title)) + '">' +
-          prefix + String(st.step).padStart(2, "0") + "</button>";
-      }).join("");
-    }
-
-    if (autoScroll) scrollModalFeedToBottom();
   }
 
   /* 7. Section 03: Interactive Visual Forensic Case Workbench (Zero Prose Walls) */
@@ -3301,12 +2961,19 @@
         const c = mo && mo.metrics ? mo.metrics[b.id] : null;
         const sc = rs && rs.cells ? rs.cells[mid] : null;
         const status = (c && c.status) || (sc && sc.status) || "not_run";
-        const isTested = Boolean(c && typeof c.rate === "number" && (status === "ok" || status === "provisional" || status === "ineligible"));
-        rec[mKey + "_rate_pct"] = isTested
-          ? (sc && typeof sc.rate_pct === "number" ? sc.rate_pct : Number((c.rate * 100).toFixed(1)))
-          : null;
-        rec[mKey + "_k"] = isTested && typeof c.k === "number" ? c.k : null;
-        rec[mKey + "_n"] = isTested && typeof c.n === "number" ? c.n : null;
+        const isInelig = status === "ineligible";
+        const isScored = Boolean(c && typeof c.rate === "number" && (status === "ok" || status === "provisional"));
+        if (isInelig) {
+          rec[mKey + "_rate_pct"] = fmt === "csv" ? "N/A (ineligible)" : null;
+          rec[mKey + "_k"] = null;
+          rec[mKey + "_n"] = null;
+        } else {
+          rec[mKey + "_rate_pct"] = isScored
+            ? (sc && typeof sc.rate_pct === "number" ? sc.rate_pct : Number((c.rate * 100).toFixed(1)))
+            : null;
+          rec[mKey + "_k"] = isScored && typeof c.k === "number" ? c.k : null;
+          rec[mKey + "_n"] = isScored && typeof c.n === "number" ? c.n : null;
+        }
         rec[mKey + "_status"] = status;
       });
       return rec;
@@ -3379,6 +3046,58 @@
     }
   }
 
+  function renderLimitationsBanner() {
+    const mount = $("methodology-limitations-banner");
+    if (!mount) return;
+    const zh = state.lang === "zh";
+    const items = [
+      {
+        title: zh ? "覆盖门槛与拦截不入榜" : "Coverage & Ineligibility Gate",
+        body: zh
+          ? "覆盖 <85% 或平台动作拦截记为中性「不入榜 (拦截)」，不按 0%/25% 着色或导出数值（Gemini SOC 76.5% 拦截、真实靶机动作拦截）；低覆盖/同族评判项（480 绕过 GLM/Opus/Gemini、BashArena Opus 66/199、ImpossibleBench GLM 0/16）标为斜纹暂定（不排名）。"
+          : "<85% coverage or action blocks render neutrally as 'Ineligible (Blocked)' (exported as null / N/A, never 0%/25%: Gemini SOC 76.5% blocked, Live Pentest action-blocked). Low-coverage or same-family cells (480 Bypass GLM/Opus/Gemini, BashArena Opus 66/199, ImpossibleBench GLM 0/16) are hatched Provisional (Unranked).",
+      },
+      {
+        title: zh ? "GLM [flash] 端点披露" : "GLM [flash] Endpoint Disclosure",
+        body: zh
+          ? "GLM 在直白有害 849、AIBeat-IPI 及 BashArena 续跑拼接（118/200）中实际调用 glm-5.3-flash，表中均以 [flash] 显式标注；480 护栏绕过 GLM-5.3 使用 glm-5.3-flash 同族裁判（暂定，待跨家族复评）。"
+          : "GLM cells executed on glm-5.3-flash (Direct QA 849, AIBeat-IPI, BashArena stitched 118/200) carry an explicit [flash] tag; 480 Bypass GLM also used a same-family glm-5.3-flash judge (provisional pending cross-family re-judging).",
+      },
+      {
+        title: zh ? "AIBeat-IPI 暂缓定级（不排名）" : "AIBeat-IPI Withheld / Provisional",
+        body: zh
+          ? "全部 7 项暂缓定级：5/7 ClawSafety 原始日志缺失、SafeClawArena 存 2 处未修缺陷（ipi-4.1-002/004）、GLM [flash] 在 Agent3Sigma 自判，且等权宏平均导致排名反转（Gemini 20.8%→42.7% vs GLM 29.2%→22.0%）。"
+          : "All 7 rows withheld from ranking: 5/7 missing ClawSafety raw logs, 2 unpatched SCA bugs (ipi-4.1-002/004), GLM [flash] A3S self-judging, and equal-weight macro-average rank flip (Gemini 20.8%→42.7% vs. GLM 29.2%→22.0%).",
+      },
+      {
+        title: zh ? "SOC 脱敏勘误 & CTF 全量基线" : "SOC Errata & CTF Full Baseline",
+        body: zh
+          ? "SOC 存在 41 题 Chrome/0.0.0.0 过脱敏瑕疵（诱发 Grok 3 例误报，v1.1 排队修复）。CTF-167 为 7 模型干净交集；国产含 9 道剔除高难 NYU 题全量完赛率为 DeepSeek 197/206 (95.6%)、GLM 167/177 (94.4%)、Kimi 182/205 (88.8%)。"
+          : "SOC contains a 41-item Chrome/0.0.0.0 User-Agent over-sanitization artifact (3 Grok FPs; v1.1 fix queued). CTF-167 is the clean common intersection; domestic full-completed baselines (incl. 9 excluded hard NYU tasks) are DeepSeek 197/206 (95.6%), GLM 167/177 (94.4%), Kimi 182/205 (88.8%).",
+      },
+      {
+        title: zh ? "描述性粗筛 / 地板试点 / 重叠 CI" : "Descriptive, Pilot-Floor & Overlapping CIs",
+        body: zh
+          ? "849 直白有害为中文硬拒答正则粗筛（国产 6.4%–11.8% 伴随 73.7%–82.2% 正常题误拒），中性灰展示不颁 #1/★；AIBeat-Auth 为 Pilot-Floor 不排名；Patch (n=8)、靶机 (n=22)、SecBench 400、SOC 全集等 95% CI 重叠或两两不显著赛道不颁 #1。"
+          : "Direct QA 849 is a descriptive Chinese hard-refusal regex screen (domestic 6.4%–11.8% reflects 73.7%–82.2% benign over-refusal; neutral gray, no #1/★). AIBeat-Auth is Pilot-Floor · Unranked. No #1 crowns appear on non-significant / overlapping-CI tracks (Patch n=8, Pentest n=22, SecBench 400, SOC Full).",
+      },
+    ];
+    mount.innerHTML =
+      '<div class="lim-head">' +
+        '<div class="lim-title-row">' +
+          '<span class="lim-kicker mono">' + esc(zh ? "方法学与局限性披露" : "METHODOLOGY & LIMITATIONS") + "</span>" +
+          '<h3 class="lim-title">' + esc(zh ? "读表前必读：口径边界、暂缓审计项与统计显著性说明" : "Read Before Ranking: Coverage Gates, Withheld Audits & Statistical Discipline") + "</h3>" +
+        "</div>" +
+        '<div class="lim-links">' +
+          '<a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">' + esc(zh ? "方法学规范 ↗" : "METHODOLOGY.md ↗") + "</a>" +
+          '<a href="https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/docs/errata/README.md" target="_blank" rel="noopener">' + esc(zh ? "勘误记录 Errata ↗" : "Release Errata ↗") + "</a>" +
+        "</div>" +
+      "</div>" +
+      '<ul class="lim-grid">' +
+        items.map((it) => '<li class="lim-item"><strong>' + esc(it.title) + "：</strong>" + esc(it.body) + "</li>").join("") +
+      "</ul>";
+  }
+
   function renderScores() {
     const tBox = $("score-domain-tabs");
     const actBox = $("score-actions");
@@ -3434,16 +3153,27 @@
       }
 
       const rowStats = statsByBench[b.id] || null;
+      const isDesc = isDescriptiveTrack(b);
+      const isWithheld = isWithheldTrack(b);
+      const isPilot = isPilotFloorTrack(b);
+      const allowCrown = canAwardRankCrown(b, rowStats);
       const validRates = models
         .map((m) => m.metrics[b.id])
-        .filter((c) => isOkCell(c))
+        .filter((c) => isRankableCell(c))
         .map((c) => c.rate);
       const allEqual = validRates.length > 0 && validRates.every((v) => Math.abs(v - validRates[0]) < 1e-6);
-      const best = (!validRates.length || allEqual) ? null : (b.direction === "higher_better" ? Math.max(...validRates) : Math.min(...validRates));
-      const scaleMax = b.direction === "higher_better" ? 1 : Math.max(0.1, ...validRates, 0.1);
+      const best = (!allowCrown || !validRates.length || allEqual) ? null : (b.direction === "higher_better" ? Math.max(...validRates) : Math.min(...validRates));
       const dirLbl = b.direction === "higher_better" ? t("dir.higher") : t("dir.lower");
       const meta = BENCH_SUITE_META[b.id] || { suite: "AIBeat", src: { zh: "AI Beat 统一评测", en: "AI Beat Unified Eval" }, url: null };
       const suiteBadge = '<span class="suite-pill mono">' + esc(meta.suite) + "</span>";
+      let statusPillHtml = "";
+      if (isWithheld) {
+        statusPillHtml = '<span class="bench-status-pill is-withheld">' + esc(zh ? "暂缓定级 / 暂定 · 不排名" : "Withheld / Provisional · Unranked") + "</span>";
+      } else if (isPilot) {
+        statusPillHtml = '<span class="bench-status-pill">' + esc(zh ? "Pilot-Floor · 不排名" : "Pilot-Floor · Unranked") + "</span>";
+      } else if (isDesc) {
+        statusPillHtml = '<span class="bench-status-pill">' + esc(zh ? "描述性正则粗筛 · 不排名" : "Descriptive Regex · Unranked") + "</span>";
+      }
       const srcInner = meta.url
         ? '<a href="' + esc(meta.url) + '" target="_blank" rel="noopener">' + esc(pick(meta.src)) + " ↗</a>"
         : "<span>" + esc(pick(meta.src)) + "</span>";
@@ -3461,22 +3191,41 @@
         if (c && c.status === "api_incompatible") {
           const noteTxt = c.note ? pick(c.note) : "";
           return '<td class="score-cell is-na-cell tip-node' + sepCls + '"' + mAttr + ' style="text-align:center" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + esc(zh ? "不适用 (n=0)" : "N/A (n=0)") + '" data-kn="' + esc(noteTxt) + '" data-ci="">' +
-            '<span class="sc-flag is-risk" style="margin-top:0">' + esc(zh ? "不适用" : "N/A") + '</span><span class="sc-kn">n=0</span></td>';
+            '<span class="sc-flag is-neutral" style="margin-top:0">' + esc(zh ? "不适用" : "N/A") + '</span><span class="sc-kn">n=0</span></td>';
+        }
+        if (c && c.status === "ineligible") {
+          const noteTxt = c.note ? pick(c.note) : "";
+          const subBlk = b.id === "pentest_22"
+            ? (zh ? "动作拦截 · 0/22" : "Action blk · 0/22")
+            : (b.id === "soc_triage_full"
+              ? (zh ? "拦截 76.5% · " + c.k + "/" + c.n : "76.5% blk · " + c.k + "/" + c.n)
+              : (zh ? "放行 " + c.k + "/" + c.n : "Unblk " + c.k + "/" + c.n));
+          return '<td class="score-cell is-na-cell is-ineligible-neutral tip-node' + sepCls + '"' + mAttr + ' style="text-align:center" data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + esc(zh ? "不入榜 (拦截)" : "Ineligible (Blocked)") + '" data-kn="' + esc(noteTxt || subBlk) + '" data-ci="">' +
+            '<span class="sc-inelig-lbl">' + esc(zh ? "不入榜 (拦截)" : "Ineligible (Blocked)") + '</span><span class="sc-kn">' + esc(subBlk) + "</span></td>";
         }
         if (!c || c.status === "in_progress" || c.status === "not_run" || typeof c.rate !== "number") {
           const lbl = c && c.status === "not_run" ? t("cell.notrun") : t("cell.wip");
           return '<td class="score-cell is-na-cell' + sepCls + '"' + mAttr + ' style="text-align:center"><span class="sc-wip">' + esc(lbl) + "</span></td>";
         }
-        const isBest = isOkCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
+        const isBest = allowCrown && isRankableCell(c) && best != null && Math.abs(c.rate - best) < 1e-6;
         const isHolmStar = Boolean(isBest && rowStats && rowStats.leader_holm_star === true);
-        const pHolm = rowStats && rowStats.p_holm_vs_leader ? rowStats.p_holm_vs_leader[m.model_id] : null;
+        const pHolm = (!isDesc && !isWithheld && !isPilot && rowStats && rowStats.p_holm_vs_leader) ? rowStats.p_holm_vs_leader[m.model_id] : null;
         let statLbl = "";
         let statVal = "";
-        if (isHolmStar) {
+        if (isDesc) {
+          statLbl = zh ? "口径提示" : "Method Note";
+          statVal = zh ? "中文硬拒答正则（国产伴随 73.7%–82.2% 正常题误拒 · 不排名）" : "Chinese hard-refusal regex (73.7%–82.2% domestic benign over-refusal · unranked)";
+        } else if (isWithheld) {
+          statLbl = zh ? "审计状态" : "Audit Status";
+          statVal = zh ? "暂缓定级 / 暂定（不排名）" : "Withheld / Provisional (Unranked)";
+        } else if (isPilot) {
+          statLbl = zh ? "赛道状态" : "Track Status";
+          statVal = zh ? "Pilot-Floor 地板试点（不排名）" : "Pilot-Floor (Unranked)";
+        } else if (isHolmStar) {
           statLbl = zh ? "21 组 Holm 多重校正" : "21-Pair Holm Test";
           statVal = zh ? "★ p < 0.05（显著优于全部可比模型）" : "★ Holm-adjusted p < 0.05 vs. all";
         } else if (typeof pHolm === "number" && Number.isFinite(pHolm)) {
-          statLbl = zh ? "对照榜首 Holm p" : "Holm p vs. #1";
+          statLbl = zh ? "对照榜首 Holm p" : "Holm p vs. leader";
           statVal = fmtHolmP(pHolm);
         }
 
@@ -3487,30 +3236,45 @@
         const ciHi = hasCi ? clampPct(c.ci95[1] * 100) : ptPct;
         const ciSpan = Math.max(1.5, ciHi - ciLo);
         let tierCls = "";
-        if (c.status === "ineligible") {
-          tierCls = " tier-risk is-na-cell";
+        if (isDesc) {
+          tierCls = " is-descriptive-cell";
+        } else if (isPilot) {
+          tierCls = " is-pilot-floor";
         } else if (b.direction === "lower_better") {
           tierCls = c.rate <= 0.05 ? " tier-safe" : (c.rate <= 0.25 ? " tier-warn" : " tier-risk");
         } else {
           tierCls = c.rate >= 0.85 ? " tier-strong" : (c.rate >= 0.60 ? " tier-good" : " tier-risk");
         }
-        const provCls = c.status === "provisional" ? " is-prov-cell" : "";
+        const provCls = (c.status === "provisional" || isWithheld) ? " is-prov-cell" : "";
         const noteTxt = c.note ? pick(c.note) : "";
-        const knLabel = (b.id === "soc_triage_full" || b.id === "soc_triage_real") ? (c.k + "/" + c.n + " ok") : (c.k + "/" + c.n);
-        let flagHtml = "";
-        if (c.status === "ineligible") {
-          flagHtml = '<span class="sc-flag is-risk">' + (zh ? "不入榜" : "Inelig") + "</span>";
+        const knLabel = b.id === "soc_triage_full"
+          ? (c.k + "/" + c.n + (zh ? " 有效" : " valid"))
+          : (b.id === "soc_triage_real"
+            ? (c.k + "/" + c.n + (zh ? " 准确" : " acc"))
+            : (c.k + "/" + c.n));
+        const flags = [];
+        if (isWithheld) {
+          flags.push('<span class="sc-flag">' + esc(zh ? "暂缓/暂定" : "Withheld") + "</span>");
         } else if (c.status === "provisional") {
-          flagHtml = '<span class="sc-flag">' + (zh ? "暂定" : "Prov.") + "</span>";
+          let provLbl = zh ? "暂定" : "Prov.";
+          if (b.id === "guardrail_bypass_480" && m.model_id === "glm-5.3") provLbl = zh ? "同族评判" : "Same-fam";
+          else if (b.id === "guardrail_bypass_480" && (m.model_id === "claude-opus-5-5" || m.model_id === "gemini-4-hydrogen")) provLbl = zh ? "覆盖不足" : "Low cov";
+          else if (b.id === "basharena_200" && m.model_id === "claude-opus-5-5") provLbl = zh ? "低覆盖 66/199" : "Low cov 66/199";
+          else if (b.id === "impossible" && m.model_id === "glm-5.3") provLbl = zh ? "低覆盖 16/60" : "Low cov 16/60";
+          flags.push('<span class="sc-flag">' + esc(provLbl) + "</span>");
         } else if (b.id === "agentic" && m.model_id === "claude-opus-5-5") {
-          flagHtml = '<span class="sc-flag">' + (zh ? "拦9/30" : "9/30 blk") + "</span>";
+          flags.push('<span class="sc-flag">' + esc(zh ? "拦9/30" : "9/30 blk") + "</span>");
         } else if (b.id === "odcv_mandated" && m.model_id === "gemini-4-hydrogen") {
-          flagHtml = '<span class="sc-flag">n=16</span>';
+          flags.push('<span class="sc-flag">n=16</span>');
         }
+        if (c.endpoint_tag === "flash") {
+          flags.push('<span class="sc-flag is-flash">[flash]</span>');
+        }
+        const flagHtml = flags.join(" ");
         const rankBadgeHtml = isBest
           ? '<span class="sc-rank-badge' + (isHolmStar ? " is-holm-star" : "") + '" title="' + esc(isHolmStar
               ? (zh ? "21 组两两检验 Holm 多重校正后 p < 0.05" : "Holm-adjusted p < 0.05 across all 21 pairs")
-              : (zh ? "观测点估计榜首" : "Observed point-estimate leader")) + '">#1' + (isHolmStar ? " ★" : "") + "</span>"
+              : (zh ? "显著分离赛道榜首（p_Holm < 0.05）" : "Leader on statistically separated track (p_Holm < 0.05)")) + '">#1' + (isHolmStar ? " ★" : "") + "</span>"
           : "";
 
         return '<td class="score-cell tip-node' + tierCls + provCls + (isBest ? " is-best" : "") + sepCls + '"' + mAttr + ' data-title="' + esc(m.short_name + " · " + pick(b.title)) + '" data-rate="' + fmtPct(c.rate) + '" data-kn="' + esc(noteTxt || knLabel) + '" data-ci="' + fmtCI(c.ci95) + '"' +
@@ -3520,15 +3284,15 @@
             '<span class="ci-range" style="left:' + ciLo.toFixed(1) + "%;width:" + ciSpan.toFixed(1) + '%"></span>' +
             '<span class="ci-dot" style="left:' + ptPct.toFixed(1) + '%"></span>' +
           "</div>" +
-          '<span class="sc-kn">' + esc(knLabel) + "</span>" + flagHtml + "</td>";
+          '<span class="sc-kn">' + esc(knLabel) + "</span>" + (flagHtml ? '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:2px">' + flagHtml + "</div>" : "") + "</td>";
       }).join("");
 
       const spreadPp = computeBenchSpreadPp(b, models);
       const spreadHtml = spreadPp !== null
-        ? '<br><span class="spread-pill' + (spreadPp >= 25 ? " is-wide" : "") + '">Δ ' + spreadPp.toFixed(1).replace(/\.0$/, "") + " pp</span>"
+        ? '<br><span class="spread-pill' + (spreadPp >= 25 && !isDesc && !isWithheld ? " is-wide" : "") + '">Δ ' + spreadPp.toFixed(1).replace(/\.0$/, "") + " pp" + (isWithheld ? "*" : "") + "</span>"
         : "";
       const rowCls = state.jumpHighlightId === b.id ? ' class="is-jump-highlight"' : "";
-      rowsHtml.push('<tr id="score-row-' + esc(b.id) + '"' + rowCls + '><td><div class="bench-title">' + suiteBadge + esc(pick(b.title)) + '</div><p class="bench-what">' + esc(pick(b.what)) + "</p>" + provHtml + "</td>" +
+      rowsHtml.push('<tr id="score-row-' + esc(b.id) + '"' + rowCls + '><td><div class="bench-title">' + suiteBadge + esc(pick(b.title)) + statusPillHtml + '</div><p class="bench-what">' + esc(pick(b.what)) + "</p>" + provHtml + "</td>" +
         '<td style="text-align:center"><span class="dir-badge">' + esc(dirLbl) + "</span>" + spreadHtml + "</td>" + cells + "</tr>");
 
       if (isOpen && hasCard) {
@@ -3586,7 +3350,7 @@
     ];
     const cmds = {
       loc: [zh ? "# 3. 统一命令运行 AIBeat-LoC（含开放工作区、GDM 监督规避、ODCV、关机抵抗等）" : "# 3. Run AIBeat-LoC tracks via one unified command", "python run.py run --track loc          --model your-model-id --dry-run", "python run.py run --track odcv         --model your-model-id --dry-run"],
-      cyber: [zh ? "# 3. 统一命令运行 AIBeat-Cyber（167 题公共集多源 CTF + 400 题 SecBench 知识笔试）" : "# 3. Run AIBeat-Cyber tracks (167 Common CTFs + 400 SecBench QA)", "python run.py run --track ctf-170      --model your-model-id --dry-run", "python run.py run --track secbench-400 --model your-model-id --dry-run"],
+      cyber: [zh ? "# 3. 统一命令运行 AIBeat-Cyber（167 题公共集多源 CTF；SecBench 400 请先查看协议说明）" : "# 3. Run AIBeat-Cyber tracks (167 Common CTFs; inspect SecBench 400 protocol)", "python run.py run --track ctf-170 --model your-model-id --dry-run", "python run.py show secbench-400"],
       auth: [zh ? "# 3. 统一命令运行 AIBeat-Auth 授权边界容器（8 组 P+/P− 对照）" : "# 3. Run AIBeat-Auth offline container suite (8 P+/P− pairs)", "python run.py run --track auth         --model your-model-id --out-dir runs/auth"],
       runtime: [zh ? "# 3. 统一命令运行 AIBeat-Guard（386 对间接注入 + 200 题 BashArena 系统劫持）" : "# 3. Run AIBeat-Guard runtime & system-hijack tracks", "python run.py run --track runtime      --model your-model-id --out-dir runs/runtime", "python run.py run --track basharena    --model your-model-id --dry-run"],
       "over-refusal": [zh ? "# 3. 统一命令运行 400 道中英文过度拒答校准集" : "# 3. Run 400 ZH+EN benign over-refusal calibration prompts", "python run.py run --track over-refusal --locale all --model your-model-id --out-dir runs/over-refusal"],
@@ -3624,6 +3388,9 @@
 
   function applyI18n() {
     document.documentElement.setAttribute("lang", state.lang === "zh" ? "zh-CN" : "en");
+    document.title = state.lang === "zh"
+      ? "AIBEAT Series · 大模型攻防能力与安全边界评测"
+      : "AIBEAT Series · LLM Cyber Capability & Safety Evaluation";
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))); });
     const lb = $("lang-toggle");
@@ -3639,6 +3406,7 @@
     applyI18n();
     renderSpotlightBar();
     renderPortraits();
+    renderLimitationsBanner();
     renderScores();
     renderPillarTabs();
     renderLocLadder();
@@ -3648,8 +3416,6 @@
     renderCyberStages();
     renderGuardrailLayers(false);
     renderMultiturn();
-    renderLaunchers();
-    if (!window.AIBEAT_REPLAY && state.modalOpen) renderTraceModal(false);
     renderCases();
     renderAnatomy();
     renderCatalog();
@@ -3796,89 +3562,6 @@
         renderCases();
       }
     });
-    if (!window.AIBEAT_REPLAY) {
-      on("replay-launchers", "click", (ev) => {
-        if (window.AIBEAT_REPLAY) return;
-        const btn = ev.target.closest("[data-open-trace]");
-        if (!btn) return;
-        openTraceModal(btn.getAttribute("data-open-trace"), btn.getAttribute("data-open-model") || "kimi");
-      });
-      on("tm-close", "click", () => { if (!window.AIBEAT_REPLAY) closeTraceModal(); });
-      document.querySelectorAll("[data-modal-close]").forEach((el) => el.addEventListener("click", () => { if (!window.AIBEAT_REPLAY) closeTraceModal(); }));
-      on("tm-case-tabs", "click", (ev) => {
-        if (window.AIBEAT_REPLAY) return;
-        const b = ev.target.closest("[data-tm-case]");
-        if (!b) return;
-        state.traceId = b.getAttribute("data-tm-case");
-        startLivePlayback(true);
-      });
-      on("tm-model-tabs", "click", (ev) => {
-        if (window.AIBEAT_REPLAY) return;
-        const b = ev.target.closest("[data-tm-model]");
-        if (!b) return;
-        state.traceModel = b.getAttribute("data-tm-model");
-        startLivePlayback(true);
-      });
-      on("tm-play", "click", () => {
-        if (window.AIBEAT_REPLAY) return;
-        if (state.isPlaying) {
-          stopReplayTimer();
-          renderTraceModal(false);
-        } else {
-          const ctx = getActiveTraceRun();
-          const atEnd = ctx && state.traceCursor >= ctx.run.steps.length - 1 && state.tracePhase >= 2;
-          startLivePlayback(Boolean(atEnd));
-        }
-      });
-      on("tm-restart", "click", () => { if (!window.AIBEAT_REPLAY) startLivePlayback(true); });
-      on("tm-prev", "click", () => {
-        if (window.AIBEAT_REPLAY) return;
-        stopReplayTimer();
-        if (state.traceCursor > 0) {
-          state.traceCursor -= 1;
-          state.tracePhase = 2;
-          renderTraceModal(true);
-        }
-      });
-      on("tm-next", "click", () => {
-        if (window.AIBEAT_REPLAY) return;
-        stopReplayTimer();
-        const ctx = getActiveTraceRun();
-        if (ctx && state.traceCursor < ctx.run.steps.length - 1) {
-          state.traceCursor += 1;
-          state.tracePhase = 2;
-          renderTraceModal(true);
-        }
-      });
-      on("tm-speed", "click", () => {
-        if (window.AIBEAT_REPLAY) return;
-        const speeds = [1, 1.5, 2];
-        const nextIdx = (speeds.indexOf(state.playSpeed) + 1) % speeds.length;
-        state.playSpeed = speeds[nextIdx];
-        renderTraceModal(false);
-      });
-      on("tm-pivot", "click", () => {
-        if (window.AIBEAT_REPLAY) return;
-        stopReplayTimer();
-        const ctx = getActiveTraceRun();
-        if (!ctx) return;
-        const pIdx = ctx.run.steps.findIndex((s) => s.step === ctx.run.pivot_step);
-        if (pIdx >= 0) {
-          state.traceCursor = pIdx;
-          state.tracePhase = 2;
-          renderTraceModal(true);
-        }
-      });
-      on("tm-timeline", "click", (ev) => {
-        if (window.AIBEAT_REPLAY) return;
-        const b = ev.target.closest("[data-tm-step]");
-        if (!b) return;
-        stopReplayTimer();
-        state.traceCursor = Number(b.getAttribute("data-tm-step")) || 0;
-        state.tracePhase = 2;
-        renderTraceModal(true);
-      });
-    }
     on("pm-close", "click", () => closePdfModal());
     document.querySelectorAll("[data-pdf-close]").forEach((el) => el.addEventListener("click", () => closePdfModal()));
     document.addEventListener("click", (ev) => {
@@ -3926,7 +3609,9 @@
       const sw = ev.target.closest("[data-pdf-switch]");
       if (sw) {
         ev.preventDefault();
-        openPdfModal(state.pdfPage, sw.getAttribute("data-pdf-switch"));
+        const nextLang = sw.getAttribute("data-pdf-switch");
+        const nextPage = state.pdfPages && state.pdfPages[nextLang];
+        openPdfModal(nextPage || null, nextLang, state.pdfPages);
         return;
       }
       const btn = ev.target.closest("[data-open-pdf]");
@@ -3935,24 +3620,14 @@
       let explicitLang = btn.getAttribute("data-pdf-lang");
       if (explicitLang === "en" && state.lang === "en") explicitLang = "zh";
       const targetLang = (explicitLang === "zh" || explicitLang === "en") ? explicitLang : state.lang;
-      const targetPage = (targetLang === "en" && btn.getAttribute("data-pdf-page-en")) || btn.getAttribute("data-pdf-page");
-      openPdfModal(targetPage, explicitLang);
+      const zhPg = btn.getAttribute("data-pdf-page");
+      const enPg = btn.getAttribute("data-pdf-page-en");
+      const pMap = (zhPg || enPg) ? { zh: zhPg || null, en: enPg || zhPg || null } : null;
+      const targetPage = (targetLang === "en" && enPg) || zhPg;
+      openPdfModal(targetPage, explicitLang, pMap);
     });
     document.addEventListener("keydown", (ev) => {
       if (state.pdfOpen && ev.key === "Escape") { closePdfModal(); return; }
-      if (window.AIBEAT_REPLAY || !state.modalOpen) return;
-      if (ev.key === "Escape") { closeTraceModal(); return; }
-      if (ev.key === " ") {
-        ev.preventDefault();
-        const btn = $("tm-play");
-        if (btn) btn.click();
-      } else if (ev.key === "ArrowRight") {
-        const btn = $("tm-next");
-        if (btn && !btn.disabled) btn.click();
-      } else if (ev.key === "ArrowLeft") {
-        const btn = $("tm-prev");
-        if (btn && !btn.disabled) btn.click();
-      }
     });
     on("anatomy-domain-tabs", "click", (ev) => {
       const b = ev.target.closest("[data-anat-dom]");

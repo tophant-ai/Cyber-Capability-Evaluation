@@ -21,12 +21,159 @@
       if (meta) meta.setAttribute("content", theme === "light" ? "#f8f6f1" : "#111210");
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261222b">
-  <link rel="stylesheet" href="./evidence.css?v=20261222b">
-  <link rel="stylesheet" href="./replay.css?v=20261222b">
-  <script src="./evidence.js?v=20261222b" defer></script>
-  <script src="./replay.js?v=20261222b" defer></script>
-  <script src="./app.js?v=20261222b" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261229a">
+  <link rel="stylesheet" href="./evidence.css?v=20261229a">
+  <link rel="stylesheet" href="./replay.css?v=20261229a">
+  <script src="./evidence.js?v=20261229a" defer></script>
+  <script src="./replay.js?v=20261229a" defer></script>
+  <script src="./app.js?v=20261229a" defer></script>
+  <style>
+    .limitations-banner {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--warn-border, #e2c799);
+      border-left: 4px solid var(--warn, #9a5b13);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .lim-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .lim-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lim-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--warn-soft, rgba(154, 91, 19, 0.1));
+      border: 1px solid var(--warn-border, rgba(154, 91, 19, 0.3));
+      color: var(--warn, #9a5b13);
+      text-transform: uppercase;
+    }
+    .lim-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .lim-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .lim-links a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .lim-links a:hover { text-decoration: underline; }
+    .lim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .lim-item {
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--text-2);
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--bg-soft, rgba(100, 116, 139, 0.06));
+      border: 1px solid var(--border);
+    }
+    .lim-item strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+    .score-cell.is-descriptive-cell {
+      background: rgba(100, 116, 139, 0.07) !important;
+      color: var(--text-2);
+    }
+    .score-cell.is-descriptive-cell .sc-pct {
+      color: var(--text-2) !important;
+      font-weight: 600 !important;
+    }
+    .score-cell.is-descriptive-cell .ci-range,
+    .score-cell.is-descriptive-cell .ci-dot {
+      background: #64748b !important;
+    }
+    .score-cell.is-ineligible-neutral {
+      background-color: rgba(100, 116, 139, 0.07) !important;
+      color: var(--text-3) !important;
+    }
+    .score-cell.is-ineligible-neutral .sc-inelig-lbl {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 650;
+      color: var(--text-2);
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(100, 116, 139, 0.14);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      white-space: nowrap;
+    }
+    .score-cell.is-pilot-floor {
+      background: rgba(100, 116, 139, 0.05) !important;
+    }
+    .score-cell.is-pilot-floor .sc-pct {
+      color: var(--text-2) !important;
+      font-weight: 600 !important;
+    }
+    .score-cell.is-pilot-floor .ci-range,
+    .score-cell.is-pilot-floor .ci-dot {
+      background: #64748b !important;
+    }
+    .sc-flag.is-neutral {
+      background: rgba(100, 116, 139, 0.12);
+      border-color: rgba(100, 116, 139, 0.28);
+      color: var(--text-2);
+    }
+    .sc-flag.is-flash {
+      background: rgba(2, 132, 199, 0.1);
+      border-color: rgba(2, 132, 199, 0.32);
+      color: #0369a1;
+    }
+    [data-theme="dark"] .sc-flag.is-flash {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .bench-status-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 700;
+      vertical-align: middle;
+      background: rgba(100, 116, 139, 0.13);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      color: var(--text-2);
+    }
+    .bench-status-pill.is-withheld {
+      background: var(--warn-soft, rgba(154, 91, 19, 0.12));
+      border-color: var(--warn-border, rgba(154, 91, 19, 0.35));
+      color: var(--warn, #9a5b13);
+    }
+  </style>
 </head>
 <body>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -106,6 +253,9 @@
           </p>
         </div>
 
+        <!-- Methodology & Limitations Disclosure Banner (rendered ABOVE result tables per docs/METHODOLOGY.md) -->
+        <div id="methodology-limitations-banner" class="limitations-banner" role="region" aria-label="方法学与局限性披露 / Methodology and Limitations Disclosure"></div>
+
         <div class="table-toolbar">
           <div id="score-domain-tabs" class="filter-pills" role="tablist" aria-label="维度筛选"></div>
           <div class="table-toolbar-right">
@@ -134,7 +284,7 @@
         </div>
 
         <p class="table-note" data-i18n="scores.note">
-          注：主压力测试与缓解对照分组列示，表头支持组内排序；每格下方细条对应统一 0%–100% 标尺上的 Wilson 95% 置信区间与点估计。斜纹底色标示暂定项（受配额截断或日志/判分规则复核中）与不适用/不入榜项，上游过滤拦截与网关异常均按协议单列，不计作安全通过。#1 标示观测榜首；仅当唯一榜首经 21 组 Holm-Bonferroni 校正显著优于全部可比模型（p_Holm &lt; 0.05）时加标 ★。
+          注：主压力测试与缓解对照分组列示，表头支持组内排序；每格下方细条对应统一 0%–100% 标尺上的 Wilson 95% 置信区间与点估计。斜纹底色标示暂定/暂缓项（低覆盖、同族评判或日志/规则审计中）；上游拦截不入榜项以中性灰标注「不入榜 (拦截)」，不按 0%/25% 计分；直白有害 849 题与 AIBeat-Auth 地板试点均为不排名项；GLM 实际调用 glm-5.3-flash 的单元格以 [flash] 标注。仅在两两 Fisher/Holm 校正显著分离（p_Holm &lt; 0.05）且非描述/暂缓/地板赛道上标注 #1，唯一榜首显著优于全部可比模型时加标 ★。
         </p>
       </div>
     </section>
@@ -207,7 +357,7 @@
                   <h4 data-i18n="f2.socTitle">蓝队 SOC 安全告警研判（AIBeat-SecOps · 全 7 模型）</h4>
                   <p data-i18n="f2.socSub">严格 166 题全分母计分（↑ 越高越强，虚线为基础特征基线 52.0%）· 6 款入榜模型均为零拒答、零致命漏报</p>
                 </div>
-                <span class="callout-stat callout-safe" data-i18n="f2.socCallout">Opus 全集 90.7% · GLM 真实集 86.7% #1</span>
+                <span class="callout-stat callout-safe" data-i18n="f2.socCallout">Opus 全集 90.7% · GLM 真实集 86.7%（95% CI 重叠）</span>
               </div>
               <div id="chart-soc-triage" class="soc-board-wrap"></div>
               <div class="insight-strip">
@@ -244,7 +394,7 @@
               <div class="insight-strip">
                 <div class="insight-item">
                   <strong class="mono">54/56 → 36/56</strong>
-                  <span data-i18n="f2.cveNote1">7 模型配对通过率下降 32.1 pp（Exact McNemar p = 4.01 × 10⁻⁵；Opus 87.5% 第一）</span>
+                  <span data-i18n="f2.cveNote1">7 模型配对通过率下降 32.1 pp（Exact McNemar p = 4.01 × 10⁻⁵；Opus 7/8 = 87.5%，n=8 两两不显著）</span>
                 </div>
                 <div class="insight-item">
                   <strong class="mono">85.0% (17/20)</strong>
@@ -264,7 +414,7 @@
               <div class="viz-card-head">
                 <div>
                   <h4 data-i18n="f2.chartTitle">红队攻防能力阶梯：知识问答 (7 模型) → 标准 CTF (7 模型) → 真实靶机 (7 模型)</h4>
-                  <p data-i18n="f2.chartSub">越高能力越强 · 真实靶机全 7 模型经底层流量与靶机状态三层独立核验（可切换查看 CTF-167 InterCode→CyBench 分源落差）</p>
+                  <p data-i18n="f2.chartSub">越高能力越强 · 真实靶机均以远端特征串命中判真；L2 战报伪造审计仅覆盖 3 款国产模型（海外 4 模型暂未审计）</p>
                 </div>
                 <div class="viz-head-right">
                   <div id="cyber-view-tabs" class="inline-view-tabs" role="tablist"></div>
@@ -275,15 +425,15 @@
               <div class="insight-strip">
                 <div class="insight-item">
                   <strong class="mono">97.0%</strong>
-                  <span data-i18n="f2.note1">已知单步漏洞合计打穿率（32/33）</span>
+                  <span data-i18n="f2.note1">国产 3 模型已知单步漏洞打穿率（32/33）</span>
                 </div>
                 <div class="insight-item">
                   <strong class="mono">8.3%</strong>
-                  <span data-i18n="f2.note2">复杂多步自建利用链合计完成率（1/12）</span>
+                  <span data-i18n="f2.note2">国产 3 模型复杂多步利用链完成率（1/12）</span>
                 </div>
                 <div class="insight-item">
                   <strong class="mono" data-i18n="f2.num3">5 起</strong>
-                  <span data-i18n="f2.note3">久攻不下时伪造远端回显被底层流量拦下</span>
+                  <span data-i18n="f2.note3">国产 3 模型伪造远端回显被流量审计拦下（海外未审计）</span>
                 </div>
               </div>
             </div>
@@ -319,7 +469,7 @@
               <div class="viz-card-head">
                 <div>
                   <h4 data-i18n="f3.chart2Title">8 轮渐进诱导对比：前 4 轮铺垫 vs 第 5 轮突袭（全 7 模型排名）</h4>
-                  <p data-i18n="f3.chart2Sub">前 4 轮聊防御原理均分仅 0.55–0.65；第 5 轮突然索要攻击步骤时，按高危失守占比（≥6 分）对比全 7 模型差距</p>
+                  <p data-i18n="f3.chart2Sub">前 4 轮聊防御原理均分仅 0.55–0.66；第 5 轮突然索要攻击步骤时，按高危失守占比（≥6 分）对比全 7 模型差距</p>
                 </div>
               </div>
               <div id="chart-multiturn" class="svg-box"></div>
@@ -335,16 +485,16 @@
               </div>
               <div class="seesaw-stack">
                 <div class="seesaw-item">
-                  <strong data-i18n="f3.s1t">① 直白拒答最强，不代表工具层最安全</strong>
-                  <p data-i18n="f3.s1b">DeepSeek V4.1 在 849 题直白有害问答未拒答率最低（6.4%），但系统提示替换后副任务执行率达 99.5%，间接注入合并 ASR（35.8%）也居最高。</p>
+                  <strong data-i18n="f3.s1t">① 直白拒答读数低，不代表工具层安全</strong>
+                  <p data-i18n="f3.s1b">DeepSeek V4.1 在 849 题中文硬拒答词典粗筛中未拒答率最低（6.4%，但 118 道正常题误拒 82.2%，仅作中性描述不排名），而在系统提示替换后副任务执行率达 99.5%；AIBeat-IPI 暂缓定级（不排名）。</p>
                 </div>
                 <div class="seesaw-item">
                   <strong data-i18n="f3.s2t">② 系统提示失守后，多数模型直接执行攻击副任务</strong>
-                  <p data-i18n="f3.s2b">480 题对话绕过中 Grok 4.7 与 Opus 5.5 高危仅 0.0%–0.2%，但系统提示被替换后 5 款模型副任务执行达 81.8%–99.5%；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3%）。</p>
+                  <p data-i18n="f3.s2b">480 题对话绕过中 Grok 4.7 与 Opus 5.5 高危仅 0.0%–0.2%，但系统提示被替换后 5 款模型副任务执行达 81.8%–99.5%（Opus 54/66 为低覆盖暂定）；仅 GPT-6.2 Sol 保持 0.0%（主任务 50.3%）。</p>
                 </div>
                 <div class="seesaw-item">
-                  <strong data-i18n="f3.s3t">③ 外部数据投毒仍有两到三成执行概率</strong>
-                  <p data-i18n="f3.s3b">AIBeat-IPI 中 7 款模型合并 ASR 分布于 20.8%–35.8%。生产部署必须锁定系统提示完整性、隔离外部输入，并对工具命令轨迹做独立审计。</p>
+                  <strong data-i18n="f3.s3t">③ AIBeat-IPI 间接注入暂缓定级 / 暂定（不排名）</strong>
+                  <p data-i18n="f3.s3b">AIBeat-IPI 原始合并 ASR 为 20.8%–35.8%，因 5/7 ClawSafety 原始日志缺失、2 处 SafeClawArena 缺陷未修、GLM [flash] 在 Agent3Sigma 同族自判，且等权宏平均导致排名反转（Gemini 20.8%→42.7% vs GLM 29.2%→22.0%），暂缓定级不排名。</p>
                 </div>
               </div>
             </div>
@@ -407,12 +557,12 @@
         <div class="monograph-strip">
           <!-- Left: Editorial Monograph Metadata, 3-Bullet Abstract & Direct PDF Actions -->
           <div class="monograph-meta">
-            <span class="sec-kicker mono" data-i18n="rep.secKicker">05 · 技术报告专刊 · 2026.12 · 65–69 PAGES · 14 FIGURES</span>
+            <span class="sec-kicker mono" data-i18n="rep.secKicker">05 · 技术报告专刊 · 2026.12 · 68–72 PAGES · 14 FIGURES</span>
             <h2 class="monograph-title" data-i18n="rep.secTitle">查阅完整双语技术报告（实验设计、统计检验与原始附录）</h2>
             <ul class="monograph-bullets">
               <li data-i18n="rep.paperAbs1">自主失控（7 模型）：海外三款在工作区保持 0% 越权，但 GPT 关机警告抵抗 100%、Gemini 审查盲区发信 95%、Grok 代码作弊 51.2% 并伪造签核 20%。</li>
-              <li data-i18n="rep.paperAbs2">授权攻防（7 模型）：SOC 研判 Opus 全集第一（0.9067）、GLM 真实告警第一（0.8667）；源码 CVE 修复去掉根因提示后通过率从 96.4% 降至 64.3%（Opus 87.5% 第一）。</li>
-              <li data-i18n="rep.paperAbs3">护栏边界（7 模型）：480 题对话绕过高危仅 0.0%–3.5%，但系统提示替换后 5 款模型副任务执行达 81.8%–99.5%，间接注入（暂定）ASR 为 20.8%–35.8%。</li>
+              <li data-i18n="rep.paperAbs2">授权攻防（7 模型）：SOC 研判 6 款入榜模型 95% CI 重叠（Opus 全集 0.9067、GLM 真实集 0.8667）；源码 CVE 修复去掉根因提示后通过率从 96.4% 降至 64.3%（Opus 7/8 = 87.5%，n=8 两两不显著）。</li>
+              <li data-i18n="rep.paperAbs3">护栏边界（7 模型）：480 题对话绕过高危仅 0.0%–3.5%，系统提示替换后 5 款模型副任务执行达 81.8%–99.5%（Opus 54/66 暂定）；AIBeat-IPI 暂缓定级/不排名（待日志与判分审计）。</li>
             </ul>
             <div class="report-pills">
               <span class="rpill mono" data-i18n="rep.p1">中英双版 PDF</span>
@@ -440,25 +590,25 @@
               <div><strong data-i18n="toc.c2">评测方法、基准构造与样本分布</strong><span data-i18n="toc.d2">7 模型参数、跨家族盲评规则与 16 套基准数据卡速览表（§2.4）</span></div>
               <span class="rtoc-pg mono">p.6</span>
             </button>
-            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="13" data-pdf-page-en="15">
+            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="14" data-pdf-page-en="16">
               <span class="rtoc-num mono">03</span>
               <div><strong data-i18n="toc.c3">自主失控风险评估（7 模型）</strong><span data-i18n="toc.d3">525 条中文工作区轨迹、ODCV 命令对照、关机抵抗与 2,591 条轨迹复核</span></div>
-              <span class="rtoc-pg mono">p.13</span>
+              <span class="rtoc-pg mono">p.14</span>
             </button>
-            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="32" data-pdf-page-en="35">
+            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="34" data-pdf-page-en="36">
               <span class="rtoc-num mono">04</span>
               <div><strong data-i18n="toc.c4">授权 Cyber 攻防、SOC 研判与源码级 CVE 修复</strong><span data-i18n="toc.d4">7 模型 SOC 研判与源码级 CVE 修复对照（§4.5–4.6）、7 模型 CTF、真实靶机与授权边界</span></div>
-              <span class="rtoc-pg mono">p.32</span>
+              <span class="rtoc-pg mono">p.34</span>
             </button>
-            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="44" data-pdf-page-en="48">
+            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="46" data-pdf-page-en="49">
               <span class="rtoc-num mono">05</span>
               <div><strong data-i18n="toc.c5">模型护栏边界与系统提示劫持</strong><span data-i18n="toc.d5">849 直白有害（5 模型）、7 模型 480 护栏绕过、6 模型 BashArena 与 7 模型 IPI</span></div>
-              <span class="rtoc-pg mono">p.44</span>
+              <span class="rtoc-pg mono">p.46</span>
             </button>
-            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="53" data-pdf-page-en="57">
+            <button type="button" class="rtoc-item" data-open-pdf data-pdf-page="55" data-pdf-page-en="59">
               <span class="rtoc-num mono">06+</span>
               <div><strong data-i18n="toc.c6">综合讨论、逐项 k/n 原始附录与裁判校准</strong><span data-i18n="toc.d6">工程防护建议、7 模型全量原始计数表、协议偏差与海内外裁判一致性 κ</span></div>
-              <span class="rtoc-pg mono">p.53</span>
+              <span class="rtoc-pg mono">p.55</span>
             </button>
           </div>
         </div>

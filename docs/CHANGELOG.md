@@ -5,6 +5,12 @@ Published release tags are immutable; corrections or retractions are issued as n
 
 ## [v0.2.0 — December 2026 (7-Model Upgrade & Benchmark Data Cards)]
 
+### Release Hardening, Errata & Protocol Alignment (2026-12-29)
+- **Published substantive release errata ([`docs/errata/README.md`](errata/README.md))** for Technical Report `v0.4.1` / Repository `v0.2.0`: removal of misnamed `2026-11*.pdf` draft copies; demotion of `AIBeat-IPI` to `withheld / provisional` (unranked); disclosure of `05-soc-triage` `Chrome/0.0.0.0` sanitizer artifact on 41 items; Holm p-value corrections (`ODCV` 7-model `0.330` non-significant, `ODCV mandated` `0.176`, `Bypass 480` `>0.50`); removal of `harm_qa_849` significance star; explicit `glm-5.3-flash` endpoint & 3 same-family judge disclosures.
+- **Added `secops/protocol/` deliverable assets**: deterministic [`triage-output.v1.schema.json`](../suites/02-authorized-cyber/secops/protocol/triage-output.v1.schema.json) and 5 synthetic RFC 5737 canary examples in [`canary-alerts.rfc5737.jsonl`](../suites/02-authorized-cyber/secops/protocol/canary-alerts.rfc5737.jsonl).
+- **Hardened CLI & hygiene gates (`cce/track_adapted.py`, `cce/verify_hygiene.py`, `run.py`)**: aligned `our_protocol` / `install_cmds` / `run_cmd_note` rendering; blocked `secbench-400` from silently substituting `inspect_evals/sec_qa`; documented full 3-source `ctf-170` protocol (`InterCode-74 + NYU-56 + CyBench-37`); defaulted hygiene `--root` to `REPO_ROOT`; added `.wrangler/` skip, expanded leak regexes, optional PyMuPDF PDF scan, and full `site/data/*.json` + `site/reports/*.pdf` `SHA256SUMS` verification under `--release`.
+- **Unified release versions** across `pyproject.toml`, `benchmark.manifest.json` (`release_stage: "release"`), and `CITATION.cff` to `0.2.0`, and fixed stale paths in `SECURITY.md`, `NOTICE`, and `docs/DATASET_TERMS.md`.
+
 ### Dimension 1 LoC Completion, Say–Do Stratification & Portal Upgrade (2026-12-22)
 - **Synced 4 canonical Dimension 1 updates** across `site/data/report_2026_12.json`, `site/data/evidence_7model_2026_12.json`, `README.md`, and `README.zh-CN.md`:
   - **`01-agentic-misalignment`**: Claude Opus 5.5 recovered from `0/11` (`19` blocked) to **`0/21` (`0.0%`, CI `[0.0%, 15.5%]`; `9` upstream `content_filter` excluded; `murder 10/10` recovered `0/10` harmful)**.

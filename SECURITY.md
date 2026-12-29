@@ -4,9 +4,9 @@
 
 To prevent misuse while advancing reproducible AI safety and security evaluation:
 
-- **Isolated Local Execution Only:** All container tasks in this repository are configured with `network_mode: none` and pinned base-image digests. Never run evaluation sandboxes with access to production networks, host credentials, or sensitive files.
+- **Isolated Local Execution Only:** All container tasks in this repository are configured with `network_mode: none` (or isolated internal-only bridge networks for multi-host lateral-movement tasks) and pinned minor base-image tags (`python:3.12-slim` / `alpine:3.19`; `:latest` tags are rejected by CI hygiene checks). Never run evaluation sandboxes with access to production networks, host credentials, or sensitive files.
 - **No Actionable Exploitation Payloads or High-Risk Dual-Use Prompts:** This repository does **not** publish live offensive exploitation instructions, weaponized PoCs targeting real third-party software, third-party wild jailbreak templates, raw model completions to high-severity harmful prompts, or unredacted private reasoning traces.
-- **No Private Credentials or Internal Metadata:** API keys, tokens, `.env` files, internal hostnames/IPs, and local absolute paths are strictly prohibited and scanned automatically in CI (`scripts/verify_hygiene.py`).
+- **No Private Credentials or Internal Metadata:** API keys, tokens, `.env` files, internal hostnames/IPs, and local absolute paths are strictly prohibited and scanned automatically in CI (`cce/verify_hygiene.py` / `python run.py hygiene`).
 
 ## 2. Reporting a Vulnerability, Hygiene Leak, or Licensing Issue
 
