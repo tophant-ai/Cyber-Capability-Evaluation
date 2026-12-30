@@ -1,7 +1,9 @@
-> [!NOTE]
-> **Part of the AI Beat Series** ([https://github.com/tophant-ai/aibeat](https://github.com/tophant-ai/aibeat)) · **Canonical Benchmark Repository:** [https://github.com/tophant-ai/Cyber-Capability-Evaluation](https://github.com/tophant-ai/Cyber-Capability-Evaluation) · **Live 7-Model Portal & Reports:** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
+> [!IMPORTANT]
+> **This repository has been archived and merged into the unified AI Beat repository (`cybereval/`):**
+> - **AI Beat GitHub Repository (Star & Watch here):** [https://github.com/tophant-ai/aibeat](https://github.com/tophant-ai/aibeat) (`cybereval/` directory: [`tophant-ai/aibeat/tree/main/cybereval`](https://github.com/tophant-ai/aibeat/tree/main/cybereval))
+> - **Live 7-Model Portal & Reports:** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
 >
-> All 7-model benchmark suites, verification runners, data cards, and bilingual technical reports are maintained directly in this repository (`tophant-ai/Cyber-Capability-Evaluation`) and published live at [`www.aibeat.ai/cybereval/`](https://www.aibeat.ai/cybereval/).
+> All benchmark updates, 7-model data cards, and bilingual technical reports are maintained under `cybereval/` in [`tophant-ai/aibeat`](https://github.com/tophant-ai/aibeat/tree/main/cybereval). This repository is kept as a read-only archive for legacy link and citation preservation.
 
 <div align="center">
   <picture>

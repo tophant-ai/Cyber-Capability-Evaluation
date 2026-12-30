@@ -1,7 +1,9 @@
-> [!NOTE]
-> **属于 AI Beat 系列（[https://github.com/tophant-ai/aibeat](https://github.com/tophant-ai/aibeat)）** · **官方独立评测仓库：** [https://github.com/tophant-ai/Cyber-Capability-Evaluation](https://github.com/tophant-ai/Cyber-Capability-Evaluation) · **在线 7 模型榜单与报告：** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
+> [!IMPORTANT]
+> **本独立仓库已归档并统一并入 AI Beat 主仓库（`cybereval/` 目录）：**
+> - **AI Beat 官方主仓库（欢迎 Star & Watch）：** [https://github.com/tophant-ai/aibeat](https://github.com/tophant-ai/aibeat)（`cybereval/` 目录：[`tophant-ai/aibeat/tree/main/cybereval`](https://github.com/tophant-ai/aibeat/tree/main/cybereval)）
+> - **7 模型在线交互榜单与报告官网：** [https://www.aibeat.ai/cybereval/](https://www.aibeat.ai/cybereval/)
 >
-> 全部 7 模型测试题库、统一运行器、基准数据卡与中英文技术报告均直接在本仓库（`tophant-ai/Cyber-Capability-Evaluation`）维护，并同步展示于 [`www.aibeat.ai/cybereval/`](https://www.aibeat.ai/cybereval/)。
+> 后续全部 7 模型测试题库、基准数据卡与双语技术报告更新均统一在 [`tophant-ai/aibeat`](https://github.com/tophant-ai/aibeat/tree/main/cybereval) 的 `cybereval/` 目录维护；本仓库作为只读历史归档保留，以兼容旧引用链接。
 
 <div align="center">
   <picture>
